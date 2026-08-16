@@ -1,0 +1,38 @@
+name: Sync images from vipach.at
+
+on:
+  workflow_dispatch: {}
+  schedule:
+    # Every Monday 04:00 UTC — picks up any new/changed photos on the live
+    # www.vipach.at site automatically.
+    - cron: "0 4 * * 1"
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Pull current images from www.vipach.at
+        run: python3 scripts/sync_vipach_images.py
+
+      - name: Commit updated images (if any)
+        run: |
+          git config user.name "vipach-image-sync[bot]"
+          git config user.email "actions@users.noreply.github.com"
+          git add images/
+          if git diff --cached --quiet; then
+            echo "No image changes — nothing to commit."
+          else
+            git commit -m "chore: sync images from www.vipach.at"
+            git push
+          fi

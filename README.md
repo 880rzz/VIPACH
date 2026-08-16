@@ -27,20 +27,44 @@ vipach-site/
 ## Képek
 
 Ez a projekt egy hálózat-korlátozott sandboxban készült, ahonnan nem volt
-elérhető a `static.wixstatic.com` CDN, ezért az `images/` mappa jelenleg
-**egyszerű, generált helykitöltő képeket** tartalmaz (sötét gradiens +
-"placeholder" felirat), a valós fotók helyén.
+elérhető a `static.wixstatic.com` CDN, ezért az `images/` mappában alapból
+**egyszerű, generált helykitöltő képek** vannak a valós fotók helyén, amíg a
+szinkronizálás le nem fut.
 
-A repó klónozása után egyszer futtasd le:
+### Automatikus szinkronizálás (GitHub Actions)
+
+A `.github/workflows/sync-images.yml` workflow a `scripts/sync_vipach_images.py`
+szkriptet futtatja, ami **élőben lekéri a www.vipach.at oldal aloldalait**
+(a blog nélkül), és a talált képeket a hozzájuk tartozó `alt` szöveg alapján
+párosítja a site által használt fájlnevekhez (`logo.png`, `hero-*.jpg`,
+`exhibit-*.jpg`). Ez azért jobb, mint egy fixre beégetett CDN-URL-lista, mert
+a Wix minden képcserénél új hash-t generál — az `alt` szöveg viszont stabil
+marad, így a szkript akkor is működik, ha időközben lecserélnek egy fotót az
+élő oldalon.
+
+A workflow:
+
+- **kézzel indítható** — repo → *Actions* → *Sync images from vipach.at* →
+  *Run workflow*
+- **hetente automatikusan lefut** (hétfő 04:00 UTC)
+- ha talál változást, a szkript letölti a képeket az `images/` mappába, és
+  önműködően commitolja/pusholja azokat a repóba
+
+A minden aloldalról begyűjtött, de a curated fájlnevekhez nem illeszkedő
+képeket a szkript `images/source/` alá menti (referenciaként, hogy semmi ne
+vesszen el), és egy `images/manifest.json` fájlba írja, honnan melyik kép
+származik és mikor futott a szinkron.
+
+### Manuális futtatás
+
+A repó klónozása után egyszer futtasd le helyben is (Python 3, külső
+csomag nem kell):
 
 ```bash
+python3 scripts/sync_vipach_images.py
+# vagy a régi, ugyanerre mutató parancs:
 bash download-images.sh
 ```
-
-Ez letölti az eredeti VIPACH-fotókat (logó, hero-háttérkép, kiállítási
-képek) közvetlenül a Wix CDN-ről, és felülírja a placeholdereket. Ha egy adott
-kép URL-je időközben megváltozna, nyisd meg a https://www.vipach.at oldalt,
-és cseréld le az URL-t a szkriptben.
 
 ## Oldal újragenerálása
 
