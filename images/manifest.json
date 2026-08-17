@@ -1,0 +1,170 @@
+{
+  "synced_at": "2026-08-17T04:32:32Z",
+  "targets": {
+    "logo.png": {
+      "source": "https://static.wixstatic.com/media/b0aee1_9c13ad951ca541c586c7126e570279f9~mv2.png",
+      "alt": "VIPACH logo",
+      "bytes": 2900873
+    },
+    "logo-alt.png": {
+      "source": "https://static.wixstatic.com/media/b0aee1_9c13ad951ca541c586c7126e570279f9~mv2.png",
+      "alt": "VIPACH logo",
+      "bytes": 2900873
+    },
+    "hero-about.jpg": {
+      "source": "https://static.wixstatic.com/media/11062b_b9e4eaeea1e14361a9922299ada08703~mv2.jpg",
+      "alt": "Abstract Blue Gradient",
+      "bytes": 8848860
+    },
+    "hero-exhibitions.jpg": {
+      "source": "https://static.wixstatic.com/media/11062b_b9e4eaeea1e14361a9922299ada08703~mv2.jpg",
+      "alt": "Abstract Blue Gradient",
+      "bytes": 8848860
+    },
+    "hero-media.jpg": {
+      "source": "https://static.wixstatic.com/media/11062b_b9e4eaeea1e14361a9922299ada08703~mv2.jpg",
+      "alt": "Abstract Blue Gradient",
+      "bytes": 8848860
+    },
+    "hero-photostudio.jpg": {
+      "source": "https://static.wixstatic.com/media/11062b_b9e4eaeea1e14361a9922299ada08703~mv2.jpg",
+      "alt": "Abstract Blue Gradient",
+      "bytes": 8848860
+    },
+    "hero-events.jpg": {
+      "source": "https://static.wixstatic.com/media/11062b_b9e4eaeea1e14361a9922299ada08703~mv2.jpg",
+      "alt": "Abstract Blue Gradient",
+      "bytes": 8848860
+    },
+    "hero-photography.jpg": {
+      "source": "https://static.wixstatic.com/media/11062b_b9e4eaeea1e14361a9922299ada08703~mv2.jpg",
+      "alt": "Abstract Blue Gradient",
+      "bytes": 8848860
+    },
+    "hero-gallery.jpg": {
+      "source": "https://static.wixstatic.com/media/11062b_b9e4eaeea1e14361a9922299ada08703~mv2.jpg",
+      "alt": "Abstract Blue Gradient",
+      "bytes": 8848860
+    },
+    "hero-teambuilding.jpg": {
+      "source": "https://static.wixstatic.com/media/11062b_b9e4eaeea1e14361a9922299ada08703~mv2.jpg",
+      "alt": "Abstract Blue Gradient",
+      "bytes": 8848860
+    },
+    "hero-contact.jpg": {
+      "source": "https://static.wixstatic.com/media/11062b_b9e4eaeea1e14361a9922299ada08703~mv2.jpg",
+      "alt": "Abstract Blue Gradient",
+      "bytes": 8848860
+    },
+    "exhibit-eletemkepe.jpg": {
+      "source": "https://static.wixstatic.com/media/b0aee1_506e478e39ce41f8ac77ae5ed4230ae8~mv2.jpg",
+      "alt": "4. | Életem képe",
+      "bytes": 265253
+    },
+    "exhibit-asilikeit.jpg": {
+      "source": "https://static.wixstatic.com/media/b0aee1_d27a29eada734b63b5d9aa841e40b3cb~mv2.jpg",
+      "alt": "5. | As I Like It Austria",
+      "bytes": 1649420
+    },
+    "exhibit-femmefatale.jpg": {
+      "source": "https://static.wixstatic.com/media/b0aee1_fc0b51b5f0dc4ad9ba02785286d8e7e2~mv2.jpg",
+      "alt": "4. | Famme Fatale",
+      "bytes": 247201
+    },
+    "exhibit-en-a-no.jpg": {
+      "source": "https://static.wixstatic.com/media/b0aee1_69ff1c41836d48bf975c3fec04d555bb~mv2.jpg",
+      "alt": "2. | Én a NŐ",
+      "bytes": 1398877
+    },
+    "exhibit-touch.jpg": {
+      "source": "https://static.wixstatic.com/media/b0aee1_70a78a6dc75a4c6aa1d7ee3a43b20c41~mv2.jpg",
+      "alt": "1. | Touch 2.0",
+      "bytes": 481806
+    },
+    "hero-home.jpg": {
+      "source": "https://static.wixstatic.com/media/b0aee1_75e83c8e82ba47e59d471ea7c22b7569~mv2.jpg",
+      "alt": "",
+      "bytes": 5111073
+    }
+  },
+  "source_extras": [
+    {
+      "file": "source/b0aee1_6d5e5bdc0ed24389a9e50c341665e970.jpg",
+      "source": "https://static.wixstatic.com/media/b0aee1_6d5e5bdc0ed24389a9e50c341665e970~mv2.jpg",
+      "alt": "",
+      "bytes": 1846718
+    },
+    {
+      "file": "source/vipach-youtube.png",
+      "source": "https://static.wixstatic.com/media/11062b_7268d2bd4cf9497b997234c7cb71f24b~mv2.png",
+      "alt": "VIPACH YouTube",
+      "bytes": 4267
+    },
+    {
+      "file": "source/vipach-for-business-digitális-és-vizuális-pozicionálás-magyar-vállalkozóknak-ausztriában.png",
+      "source": "https://static.wixstatic.com/media/b0aee1_a22b4837bed345ce9e17185cd2ee1de6~mv2.png",
+      "alt": "VIPACH for Business: digitális és vizuális pozicionálás magyar vállalkozóknak Ausztriában",
+      "bytes": 2126547
+    },
+    {
+      "file": "source/vipach---vienna-photo-art-amp-creative-hub---facebook-group.png",
+      "source": "https://static.wixstatic.com/media/11062b_f4e3e7f537ff4762a1914aa14e3e36b9~mv2.png",
+      "alt": "VIPACH - Vienna Photo Art &amp; Creative Hub - facebook group",
+      "bytes": 3010
+    },
+    {
+      "file": "source/vipach---vienna-photo-art-amp-creative-hub---linkedin.png",
+      "source": "https://static.wixstatic.com/media/11062b_7dcffe5daf2944b7be0a46ac6d472634~mv2.png",
+      "alt": "VIPACH - Vienna Photo Art &amp; Creative Hub - LinkedIn",
+      "bytes": 3163
+    },
+    {
+      "file": "source/vipach---vienna-photo-art-amp-creative-hub---instagram.png",
+      "source": "https://static.wixstatic.com/media/11062b_603340b7bcb14e7785c7b65b233cd9f9~mv2.png",
+      "alt": "VIPACH - Vienna Photo Art &amp; Creative Hub - Instagram",
+      "bytes": 4446
+    },
+    {
+      "file": "source/vipach---vienna-photo-art-amp-creative-hub---whatsapp-group.png",
+      "source": "https://static.wixstatic.com/media/11062b_dc9641e157b2422b9f6a74d9b2b07f84~mv2.png",
+      "alt": "VIPACH - Vienna Photo Art &amp; Creative Hub - WhatsApp group",
+      "bytes": 4574
+    },
+    {
+      "file": "source/vipach-youtube-csatorna.png",
+      "source": "https://static.wixstatic.com/media/11062b_c67939a99eaf442d95d3f851857ceedf~mv2.png",
+      "alt": "VIPACH | Youtube csatorna",
+      "bytes": 3226
+    },
+    {
+      "file": "source/reklamrendelo.png",
+      "source": "https://static.wixstatic.com/media/b0aee1_2f708f17a0324299a1604b6b1fba185c~mv2.png",
+      "alt": "reklamrendelo",
+      "bytes": 73657
+    },
+    {
+      "file": "source/om-system-logo.png",
+      "source": "https://static.wixstatic.com/media/b0aee1_2904475802a947f7ba08434a7439ab63~mv2.png",
+      "alt": "OM System logo",
+      "bytes": 16265
+    },
+    {
+      "file": "source/b0aee1_8d66c00d87e1477f99edf8fff7bca9ff.png",
+      "source": "https://static.wixstatic.com/media/b0aee1_8d66c00d87e1477f99edf8fff7bca9ff~mv2.png",
+      "alt": "",
+      "bytes": 3581685
+    },
+    {
+      "file": "source/b0aee1_a578e4f469ac4dff842ee2985faacaec.jpg",
+      "source": "https://static.wixstatic.com/media/b0aee1_a578e4f469ac4dff842ee2985faacaec~mv2.jpg",
+      "alt": "",
+      "bytes": 121561
+    },
+    {
+      "file": "source/b0aee1_a958f412fbaf412b812889a0d5fdcf89.jpg",
+      "source": "https://static.wixstatic.com/media/b0aee1_a958f412fbaf412b812889a0d5fdcf89~mv2.jpg",
+      "alt": "",
+      "bytes": 800432
+    }
+  ]
+}
