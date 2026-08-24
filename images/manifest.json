@@ -1,5 +1,5 @@
 {
-  "synced_at": "2026-08-17T04:32:32Z",
+  "synced_at": "2026-08-24T04:36:01Z",
   "targets": {
     "logo.png": {
       "source": "https://static.wixstatic.com/media/b0aee1_9c13ad951ca541c586c7126e570279f9~mv2.png",
@@ -55,31 +55,6 @@
       "source": "https://static.wixstatic.com/media/11062b_b9e4eaeea1e14361a9922299ada08703~mv2.jpg",
       "alt": "Abstract Blue Gradient",
       "bytes": 8848860
-    },
-    "exhibit-eletemkepe.jpg": {
-      "source": "https://static.wixstatic.com/media/b0aee1_506e478e39ce41f8ac77ae5ed4230ae8~mv2.jpg",
-      "alt": "4. | Életem képe",
-      "bytes": 265253
-    },
-    "exhibit-asilikeit.jpg": {
-      "source": "https://static.wixstatic.com/media/b0aee1_d27a29eada734b63b5d9aa841e40b3cb~mv2.jpg",
-      "alt": "5. | As I Like It Austria",
-      "bytes": 1649420
-    },
-    "exhibit-femmefatale.jpg": {
-      "source": "https://static.wixstatic.com/media/b0aee1_fc0b51b5f0dc4ad9ba02785286d8e7e2~mv2.jpg",
-      "alt": "4. | Famme Fatale",
-      "bytes": 247201
-    },
-    "exhibit-en-a-no.jpg": {
-      "source": "https://static.wixstatic.com/media/b0aee1_69ff1c41836d48bf975c3fec04d555bb~mv2.jpg",
-      "alt": "2. | Én a NŐ",
-      "bytes": 1398877
-    },
-    "exhibit-touch.jpg": {
-      "source": "https://static.wixstatic.com/media/b0aee1_70a78a6dc75a4c6aa1d7ee3a43b20c41~mv2.jpg",
-      "alt": "1. | Touch 2.0",
-      "bytes": 481806
     },
     "hero-home.jpg": {
       "source": "https://static.wixstatic.com/media/b0aee1_75e83c8e82ba47e59d471ea7c22b7569~mv2.jpg",
@@ -153,18 +128,6 @@
       "source": "https://static.wixstatic.com/media/b0aee1_8d66c00d87e1477f99edf8fff7bca9ff~mv2.png",
       "alt": "",
       "bytes": 3581685
-    },
-    {
-      "file": "source/b0aee1_a578e4f469ac4dff842ee2985faacaec.jpg",
-      "source": "https://static.wixstatic.com/media/b0aee1_a578e4f469ac4dff842ee2985faacaec~mv2.jpg",
-      "alt": "",
-      "bytes": 121561
-    },
-    {
-      "file": "source/b0aee1_a958f412fbaf412b812889a0d5fdcf89.jpg",
-      "source": "https://static.wixstatic.com/media/b0aee1_a958f412fbaf412b812889a0d5fdcf89~mv2.jpg",
-      "alt": "",
-      "bytes": 800432
     }
   ]
 }
