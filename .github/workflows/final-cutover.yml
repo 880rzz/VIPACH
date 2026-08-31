@@ -36,7 +36,12 @@ jobs:
               s=p.read_text(encoding='utf-8')
               assert 'href="blog.html"' not in s, p
               assert '40 published articles' not in s and '40 publikált bejegyzés' not in s, p
-              assert s.count('<h1') == 1, p
+              if 'name="robots" content="noindex"' in s:
+                  assert 'rel="canonical"' in s, p
+                  assert 'http-equiv="refresh"' in s, p
+              else:
+                  assert s.count('<h1') == 1, p
+                  assert 'rel="canonical"' in s, p
           for p in (Path('index.html'),Path('en/index.html'),Path('de/index.html')):
               assert BLOG in p.read_text(encoding='utf-8'), p
           for p in (Path('fotokiallitasok.html'),Path('en/fotokiallitasok.html'),Path('de/fotokiallitasok.html')):
