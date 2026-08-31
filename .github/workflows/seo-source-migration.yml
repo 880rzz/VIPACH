@@ -1,0 +1,31 @@
+name: Durable SEO source migration
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - tools/seo_migrate.py
+      - .github/workflows/seo-source-migration.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply source-of-truth migration and regenerate pages
+        run: python3 tools/seo_migrate.py
+      - name: Commit generated source and pages when changed
+        run: |
+          if git diff --quiet; then
+            echo "No changes required"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add build.py '*.html'
+          git commit -m "Add canonical social metadata to generated VIPACH pages"
+          git push
