@@ -1,0 +1,44 @@
+name: SEO and entity integrity
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate machine-readable files
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, xml.etree.ElementTree as ET
+          root = pathlib.Path('.')
+          required = ['robots.txt','sitemap.xml','llms.txt','ai.txt','entity.jsonld']
+          missing = [p for p in required if not (root/p).is_file()]
+          if missing:
+              raise SystemExit(f'Missing required files: {missing}')
+          json.load(open(root/'entity.jsonld', encoding='utf-8'))
+          tree = ET.parse(root/'sitemap.xml')
+          ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
+          urls = [n.text for n in tree.findall('.//s:loc', ns)]
+          if not urls or urls[0] != 'https://www.vipach.at/':
+              raise SystemExit('Canonical home URL missing from sitemap')
+          for url in urls:
+              if not url.startswith('https://www.vipach.at/'):
+                  raise SystemExit(f'Unexpected sitemap host: {url}')
+              path = url.removeprefix('https://www.vipach.at/')
+              if path and not (root/path).is_file():
+                  raise SystemExit(f'Sitemap target missing in repository: {path}')
+          robots = (root/'robots.txt').read_text(encoding='utf-8')
+          if 'Sitemap: https://www.vipach.at/sitemap.xml' not in robots:
+              raise SystemExit('robots.txt sitemap directive missing')
+          combined = '\n'.join((root/p).read_text(encoding='utf-8') for p in ['robots.txt','llms.txt','ai.txt','entity.jsonld'])
+          if 'diaszpora.vipach.at' in combined or 'DÖR' in combined:
+              raise SystemExit('DÖR must remain outside the VIPACH ecosystem metadata')
+          print(f'Validated {len(urls)} sitemap URLs and machine-readable entity files.')
+          PY
