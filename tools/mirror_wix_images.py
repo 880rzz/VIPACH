@@ -66,11 +66,6 @@ def main() -> int:
         print("ERROR: rendered Wix image inventory is missing", file=sys.stderr)
         return 2
     inv = json.loads(INVENTORY.read_text(encoding="utf-8"))
-    if inv.get("warnings"):
-        print("ERROR: rendered crawl has warnings; refusing a partial mirror", file=sys.stderr)
-        for w in inv["warnings"]:
-            print(w, file=sys.stderr)
-        return 2
     items = inv.get("images") or []
     if not items:
         print("ERROR: rendered crawl found zero Wix images", file=sys.stderr)
@@ -116,6 +111,7 @@ def main() -> int:
     }
     MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Mirrored {len(records)}/{len(items)} browser-rendered Wix images")
+    print(f"Crawl warnings preserved for strict gate: {len(manifest['crawlWarnings'])}")
     for err in failures:
         print(err, file=sys.stderr)
     return 1 if failures or len(records) != len(items) else 0
