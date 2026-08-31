@@ -1,0 +1,3147 @@
+{
+  "sourceSite": "https://www.vipach.at/",
+  "blogRoutesExcluded": true,
+  "crawledPageCount": 59,
+  "imageCount": 193,
+  "images": [
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/01c3aff52f2a4dffa526d7a9843d46ea.png",
+      "localPath": "/images/wix-mirror/01c3aff52f2a4dffa526d7a9843d46ea-de9f4818d5.webp",
+      "sourcePages": [
+        "http://www.vipach.at/",
+        "https://www.vipach.at/",
+        "https://www.vipach.at/ajanlatkeres",
+        "https://www.vipach.at/artist/adamski",
+        "https://www.vipach.at/artist/andreawettstein",
+        "https://www.vipach.at/artist/anettelek",
+        "https://www.vipach.at/artist/bella",
+        "https://www.vipach.at/artist/bodoviktoria",
+        "https://www.vipach.at/artist/denisetrajkovska",
+        "https://www.vipach.at/artist/ecaterina",
+        "https://www.vipach.at/artist/editgaertner",
+        "https://www.vipach.at/artist/eszter",
+        "https://www.vipach.at/artist/farkastamas",
+        "https://www.vipach.at/artist/ficho",
+        "https://www.vipach.at/artist/hajnika",
+        "https://www.vipach.at/artist/isa",
+        "https://www.vipach.at/artist/jowantrajkovski",
+        "https://www.vipach.at/artist/jupiter",
+        "https://www.vipach.at/artist/kmd",
+        "https://www.vipach.at/artist/lenaerdos",
+        "https://www.vipach.at/artist/liz",
+        "https://www.vipach.at/artist/loksi67",
+        "https://www.vipach.at/artist/manototh",
+        "https://www.vipach.at/artist/mariannvisual",
+        "https://www.vipach.at/artist/matefidalma",
+        "https://www.vipach.at/artist/nagymarton",
+        "https://www.vipach.at/artist/nativepictures",
+        "https://www.vipach.at/artist/naylivart",
+        "https://www.vipach.at/artist/nina",
+        "https://www.vipach.at/artist/norbertbanhalmi",
+        "https://www.vipach.at/artist/speierviko",
+        "https://www.vipach.at/artist/tamaspfundt",
+        "https://www.vipach.at/artist/vikiphotoart",
+        "https://www.vipach.at/artist/zoltankondits",
+        "https://www.vipach.at/artist/zz",
+        "https://www.vipach.at/asilikeit",
+        "https://www.vipach.at/asilikeit-gallery",
+        "https://www.vipach.at/bemutatkozas",
+        "https://www.vipach.at/csapatepites",
+        "https://www.vipach.at/eletemkepe",
+        "https://www.vipach.at/eletemkepe-gallery",
+        "https://www.vipach.at/event-details/asilikeit",
+        "https://www.vipach.at/event-details/eletem-kepe-kozossegi-fotokiallitas",
+        "https://www.vipach.at/event-list",
+        "https://www.vipach.at/fotokiallitasok",
+        "https://www.vipach.at/fotokiallitasok/enano",
+        "https://www.vipach.at/fotokiallitasok/femmefatale",
+        "https://www.vipach.at/fotokiallitasok/touch",
+        "https://www.vipach.at/galeria",
+        "https://www.vipach.at/kapcsolat",
+        "https://www.vipach.at/kapcsolat/impresszum",
+        "https://www.vipach.at/kapcsolat/jogi-nyilatkozat",
+        "https://www.vipach.at/media-megjelenesek",
+        "https://www.vipach.at/photostudio"
+      ],
+      "width": 200,
+      "height": 200,
+      "bytes": 1814,
+      "sha256": "97335db99b5e090833347178a24af693f985276c10cee051011d93b5e674bca3"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/0fdef751204647a3bbd7eaa2827ed4f9.png",
+      "localPath": "/images/wix-mirror/0fdef751204647a3bbd7eaa2827ed4f9-720dca04a1.webp",
+      "sourcePages": [
+        "http://www.vipach.at/",
+        "https://www.vipach.at/",
+        "https://www.vipach.at/ajanlatkeres",
+        "https://www.vipach.at/artist/adamski",
+        "https://www.vipach.at/artist/andreawettstein",
+        "https://www.vipach.at/artist/anettelek",
+        "https://www.vipach.at/artist/bella",
+        "https://www.vipach.at/artist/bodoviktoria",
+        "https://www.vipach.at/artist/denisetrajkovska",
+        "https://www.vipach.at/artist/ecaterina",
+        "https://www.vipach.at/artist/editgaertner",
+        "https://www.vipach.at/artist/eszter",
+        "https://www.vipach.at/artist/farkastamas",
+        "https://www.vipach.at/artist/ficho",
+        "https://www.vipach.at/artist/hajnika",
+        "https://www.vipach.at/artist/isa",
+        "https://www.vipach.at/artist/jowantrajkovski",
+        "https://www.vipach.at/artist/jupiter",
+        "https://www.vipach.at/artist/kmd",
+        "https://www.vipach.at/artist/lenaerdos",
+        "https://www.vipach.at/artist/liz",
+        "https://www.vipach.at/artist/loksi67",
+        "https://www.vipach.at/artist/manototh",
+        "https://www.vipach.at/artist/mariannvisual",
+        "https://www.vipach.at/artist/matefidalma",
+        "https://www.vipach.at/artist/nagymarton",
+        "https://www.vipach.at/artist/nativepictures",
+        "https://www.vipach.at/artist/naylivart",
+        "https://www.vipach.at/artist/nina",
+        "https://www.vipach.at/artist/norbertbanhalmi",
+        "https://www.vipach.at/artist/speierviko",
+        "https://www.vipach.at/artist/tamaspfundt",
+        "https://www.vipach.at/artist/vikiphotoart",
+        "https://www.vipach.at/artist/zoltankondits",
+        "https://www.vipach.at/artist/zz",
+        "https://www.vipach.at/asilikeit",
+        "https://www.vipach.at/asilikeit-gallery",
+        "https://www.vipach.at/bemutatkozas",
+        "https://www.vipach.at/csapatepites",
+        "https://www.vipach.at/eletemkepe",
+        "https://www.vipach.at/eletemkepe-gallery",
+        "https://www.vipach.at/event-details/asilikeit",
+        "https://www.vipach.at/event-details/eletem-kepe-kozossegi-fotokiallitas",
+        "https://www.vipach.at/event-list",
+        "https://www.vipach.at/fotokiallitasok",
+        "https://www.vipach.at/fotokiallitasok/enano",
+        "https://www.vipach.at/fotokiallitasok/femmefatale",
+        "https://www.vipach.at/fotokiallitasok/touch",
+        "https://www.vipach.at/galeria",
+        "https://www.vipach.at/kapcsolat",
+        "https://www.vipach.at/kapcsolat/impresszum",
+        "https://www.vipach.at/kapcsolat/jogi-nyilatkozat",
+        "https://www.vipach.at/media-megjelenesek",
+        "https://www.vipach.at/photostudio"
+      ],
+      "width": 200,
+      "height": 200,
+      "bytes": 416,
+      "sha256": "dde0fe2c9b67374a7fdd7992ac184d4687e3cc030adf0a24760e0a4c3f1c4ddc"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/11062b_0bec1cadb27b4d4a9898a740648fc5a9~mv2.png",
+      "localPath": "/images/wix-mirror/11062b_0bec1cadb27b4d4a9898a740648fc5a9-mv2-562f675a14.webp",
+      "sourcePages": [
+        "https://www.vipach.at/blog",
+        "https://www.vipach.at/blog/categories/foto-t%C3%B6rt%C3%A9nelem",
+        "https://www.vipach.at/blog/categories/klubtal%C3%A1lkoz%C3%B3ink",
+        "https://www.vipach.at/blog/categories/projects",
+        "https://www.vipach.at/blog/categories/tippek-tr%C3%BCkk%C3%B6k"
+      ],
+      "width": 201,
+      "height": 200,
+      "bytes": 1456,
+      "sha256": "a4762a4e6ac9c10415b778bff0144c1a408404699ad6834fc2416b3a0717a5bb"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/11062b_23e5890c2dfc4a04af80178b43ef66fd~mv2.png",
+      "localPath": "/images/wix-mirror/11062b_23e5890c2dfc4a04af80178b43ef66fd-mv2-7c66322d26.webp",
+      "sourcePages": [
+        "https://www.vipach.at/blog",
+        "https://www.vipach.at/blog/categories/foto-t%C3%B6rt%C3%A9nelem",
+        "https://www.vipach.at/blog/categories/klubtal%C3%A1lkoz%C3%B3ink",
+        "https://www.vipach.at/blog/categories/projects",
+        "https://www.vipach.at/blog/categories/tippek-tr%C3%BCkk%C3%B6k"
+      ],
+      "width": 201,
+      "height": 201,
+      "bytes": 1560,
+      "sha256": "d2f2416964f267ee0f87097f272ce99ceaa0d72d54d536f02de827b418f77971"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/11062b_366f7fdbcafc4effaeddb0dba92014c1~mv2.png",
+      "localPath": "/images/wix-mirror/11062b_366f7fdbcafc4effaeddb0dba92014c1-mv2-cf0b098fcc.webp",
+      "sourcePages": [
+        "https://www.vipach.at/asilikeit",
+        "https://www.vipach.at/eletemkepe"
+      ],
+      "width": 201,
+      "height": 201,
+      "bytes": 1728,
+      "sha256": "3ba513a53980353d984248142eb51c5d95b6a9c857246007bee2f5b3126d9b59"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/11062b_482d38aa2aaa49a5b45774ebe9a5b544~mv2.png",
+      "localPath": "/images/wix-mirror/11062b_482d38aa2aaa49a5b45774ebe9a5b544-mv2-d1e5db1618.webp",
+      "sourcePages": [
+        "https://www.vipach.at/blog",
+        "https://www.vipach.at/blog/categories/foto-t%C3%B6rt%C3%A9nelem",
+        "https://www.vipach.at/blog/categories/klubtal%C3%A1lkoz%C3%B3ink",
+        "https://www.vipach.at/blog/categories/projects",
+        "https://www.vipach.at/blog/categories/tippek-tr%C3%BCkk%C3%B6k"
+      ],
+      "width": 201,
+      "height": 201,
+      "bytes": 2258,
+      "sha256": "7a7cfcd54197ffc77b3af9ca2d432ab7b549929c9a0e385171a017ab289734e0"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/11062b_603340b7bcb14e7785c7b65b233cd9f9~mv2.png",
+      "localPath": "/images/wix-mirror/11062b_603340b7bcb14e7785c7b65b233cd9f9-mv2-59649818be.webp",
+      "sourcePages": [
+        "http://www.vipach.at/",
+        "https://www.vipach.at/",
+        "https://www.vipach.at/ajanlatkeres",
+        "https://www.vipach.at/artist/adamski",
+        "https://www.vipach.at/artist/andreawettstein",
+        "https://www.vipach.at/artist/anettelek",
+        "https://www.vipach.at/artist/bella",
+        "https://www.vipach.at/artist/bodoviktoria",
+        "https://www.vipach.at/artist/denisetrajkovska",
+        "https://www.vipach.at/artist/ecaterina",
+        "https://www.vipach.at/artist/editgaertner",
+        "https://www.vipach.at/artist/eszter",
+        "https://www.vipach.at/artist/farkastamas",
+        "https://www.vipach.at/artist/ficho",
+        "https://www.vipach.at/artist/hajnika",
+        "https://www.vipach.at/artist/isa",
+        "https://www.vipach.at/artist/jowantrajkovski",
+        "https://www.vipach.at/artist/jupiter",
+        "https://www.vipach.at/artist/kmd",
+        "https://www.vipach.at/artist/lenaerdos",
+        "https://www.vipach.at/artist/liz",
+        "https://www.vipach.at/artist/loksi67",
+        "https://www.vipach.at/artist/manototh",
+        "https://www.vipach.at/artist/mariannvisual",
+        "https://www.vipach.at/artist/matefidalma",
+        "https://www.vipach.at/artist/nagymarton",
+        "https://www.vipach.at/artist/nativepictures",
+        "https://www.vipach.at/artist/naylivart",
+        "https://www.vipach.at/artist/nina",
+        "https://www.vipach.at/artist/norbertbanhalmi",
+        "https://www.vipach.at/artist/speierviko",
+        "https://www.vipach.at/artist/tamaspfundt",
+        "https://www.vipach.at/artist/vikiphotoart",
+        "https://www.vipach.at/artist/zoltankondits",
+        "https://www.vipach.at/artist/zz",
+        "https://www.vipach.at/asilikeit",
+        "https://www.vipach.at/asilikeit-gallery",
+        "https://www.vipach.at/bemutatkozas",
+        "https://www.vipach.at/csapatepites",
+        "https://www.vipach.at/eletemkepe",
+        "https://www.vipach.at/eletemkepe-gallery",
+        "https://www.vipach.at/event-details/asilikeit",
+        "https://www.vipach.at/event-details/eletem-kepe-kozossegi-fotokiallitas",
+        "https://www.vipach.at/event-list",
+        "https://www.vipach.at/fotokiallitasok",
+        "https://www.vipach.at/fotokiallitasok/enano",
+        "https://www.vipach.at/fotokiallitasok/femmefatale",
+        "https://www.vipach.at/fotokiallitasok/touch",
+        "https://www.vipach.at/galeria",
+        "https://www.vipach.at/kapcsolat",
+        "https://www.vipach.at/kapcsolat/impresszum",
+        "https://www.vipach.at/kapcsolat/jogi-nyilatkozat",
+        "https://www.vipach.at/media-megjelenesek",
+        "https://www.vipach.at/photostudio"
+      ],
+      "width": 201,
+      "height": 201,
+      "bytes": 2116,
+      "sha256": "0e026c64e4c8462788a47816cc7bbd2ca8f6cd3345b81ea55da5c076ab670f96"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/11062b_6e9638ad803e4099a6116eb750b5a584~mv2.png",
+      "localPath": "/images/wix-mirror/11062b_6e9638ad803e4099a6116eb750b5a584-mv2-c076232bc5.webp",
+      "sourcePages": [
+        "https://www.vipach.at/asilikeit",
+        "https://www.vipach.at/eletemkepe"
+      ],
+      "width": 200,
+      "height": 200,
+      "bytes": 3802,
+      "sha256": "831525dd660cac02296cb886e81608f1d9757a17ba9f5d15343b0a4fab0ce6c8"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/11062b_7268d2bd4cf9497b997234c7cb71f24b~mv2.png",
+      "localPath": "/images/wix-mirror/11062b_7268d2bd4cf9497b997234c7cb71f24b-mv2-2361b7d27b.webp",
+      "sourcePages": [
+        "http://www.vipach.at/",
+        "https://www.vipach.at/",
+        "https://www.vipach.at/ajanlatkeres",
+        "https://www.vipach.at/artist/adamski",
+        "https://www.vipach.at/artist/andreawettstein",
+        "https://www.vipach.at/artist/anettelek",
+        "https://www.vipach.at/artist/bella",
+        "https://www.vipach.at/artist/bodoviktoria",
+        "https://www.vipach.at/artist/denisetrajkovska",
+        "https://www.vipach.at/artist/ecaterina",
+        "https://www.vipach.at/artist/editgaertner",
+        "https://www.vipach.at/artist/eszter",
+        "https://www.vipach.at/artist/farkastamas",
+        "https://www.vipach.at/artist/ficho",
+        "https://www.vipach.at/artist/hajnika",
+        "https://www.vipach.at/artist/isa",
+        "https://www.vipach.at/artist/jowantrajkovski",
+        "https://www.vipach.at/artist/jupiter",
+        "https://www.vipach.at/artist/kmd",
+        "https://www.vipach.at/artist/lenaerdos",
+        "https://www.vipach.at/artist/liz",
+        "https://www.vipach.at/artist/loksi67",
+        "https://www.vipach.at/artist/manototh",
+        "https://www.vipach.at/artist/mariannvisual",
+        "https://www.vipach.at/artist/matefidalma",
+        "https://www.vipach.at/artist/nagymarton",
+        "https://www.vipach.at/artist/nativepictures",
+        "https://www.vipach.at/artist/naylivart",
+        "https://www.vipach.at/artist/nina",
+        "https://www.vipach.at/artist/norbertbanhalmi",
+        "https://www.vipach.at/artist/speierviko",
+        "https://www.vipach.at/artist/tamaspfundt",
+        "https://www.vipach.at/artist/vikiphotoart",
+        "https://www.vipach.at/artist/zoltankondits",
+        "https://www.vipach.at/artist/zz",
+        "https://www.vipach.at/asilikeit",
+        "https://www.vipach.at/asilikeit-gallery",
+        "https://www.vipach.at/bemutatkozas",
+        "https://www.vipach.at/csapatepites",
+        "https://www.vipach.at/eletemkepe",
+        "https://www.vipach.at/eletemkepe-gallery",
+        "https://www.vipach.at/event-details/asilikeit",
+        "https://www.vipach.at/event-details/eletem-kepe-kozossegi-fotokiallitas",
+        "https://www.vipach.at/event-list",
+        "https://www.vipach.at/fotokiallitasok",
+        "https://www.vipach.at/fotokiallitasok/enano",
+        "https://www.vipach.at/fotokiallitasok/femmefatale",
+        "https://www.vipach.at/fotokiallitasok/touch",
+        "https://www.vipach.at/galeria",
+        "https://www.vipach.at/kapcsolat",
+        "https://www.vipach.at/kapcsolat/impresszum",
+        "https://www.vipach.at/kapcsolat/jogi-nyilatkozat",
+        "https://www.vipach.at/media-megjelenesek",
+        "https://www.vipach.at/photostudio"
+      ],
+      "width": 201,
+      "height": 201,
+      "bytes": 2136,
+      "sha256": "ca8859283a1e3239727b40eb9deacde3bf7d44aab7a8220ea7d57fbdd3440d68"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/11062b_79d54dec4397444e81dfec60f6a1b38c~mv2.png",
+      "localPath": "/images/wix-mirror/11062b_79d54dec4397444e81dfec60f6a1b38c-mv2-8343cb4f5b.webp",
+      "sourcePages": [
+        "https://www.vipach.at/blog",
+        "https://www.vipach.at/blog/categories/foto-t%C3%B6rt%C3%A9nelem",
+        "https://www.vipach.at/blog/categories/klubtal%C3%A1lkoz%C3%B3ink",
+        "https://www.vipach.at/blog/categories/projects",
+        "https://www.vipach.at/blog/categories/tippek-tr%C3%BCkk%C3%B6k"
+      ],
+      "width": 201,
+      "height": 201,
+      "bytes": 1654,
+      "sha256": "6d43a2be611bf02484d0a66d09a7cf546511a07242bab4523b4bd0bb321d7bc7"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/11062b_7dcffe5daf2944b7be0a46ac6d472634~mv2.png",
+      "localPath": "/images/wix-mirror/11062b_7dcffe5daf2944b7be0a46ac6d472634-mv2-238aaab164.webp",
+      "sourcePages": [
+        "http://www.vipach.at/",
+        "https://www.vipach.at/",
+        "https://www.vipach.at/ajanlatkeres",
+        "https://www.vipach.at/artist/adamski",
+        "https://www.vipach.at/artist/andreawettstein",
+        "https://www.vipach.at/artist/anettelek",
+        "https://www.vipach.at/artist/bella",
+        "https://www.vipach.at/artist/bodoviktoria",
+        "https://www.vipach.at/artist/denisetrajkovska",
+        "https://www.vipach.at/artist/ecaterina",
+        "https://www.vipach.at/artist/editgaertner",
+        "https://www.vipach.at/artist/eszter",
+        "https://www.vipach.at/artist/farkastamas",
+        "https://www.vipach.at/artist/ficho",
+        "https://www.vipach.at/artist/hajnika",
+        "https://www.vipach.at/artist/isa",
+        "https://www.vipach.at/artist/jowantrajkovski",
+        "https://www.vipach.at/artist/jupiter",
+        "https://www.vipach.at/artist/kmd",
+        "https://www.vipach.at/artist/lenaerdos",
+        "https://www.vipach.at/artist/liz",
+        "https://www.vipach.at/artist/loksi67",
+        "https://www.vipach.at/artist/manototh",
+        "https://www.vipach.at/artist/mariannvisual",
+        "https://www.vipach.at/artist/matefidalma",
+        "https://www.vipach.at/artist/nagymarton",
+        "https://www.vipach.at/artist/nativepictures",
+        "https://www.vipach.at/artist/naylivart",
+        "https://www.vipach.at/artist/nina",
+        "https://www.vipach.at/artist/norbertbanhalmi",
+        "https://www.vipach.at/artist/speierviko",
+        "https://www.vipach.at/artist/tamaspfundt",
+        "https://www.vipach.at/artist/vikiphotoart",
+        "https://www.vipach.at/artist/zoltankondits",
+        "https://www.vipach.at/artist/zz",
+        "https://www.vipach.at/asilikeit",
+        "https://www.vipach.at/asilikeit-gallery",
+        "https://www.vipach.at/bemutatkozas",
+        "https://www.vipach.at/csapatepites",
+        "https://www.vipach.at/eletemkepe",
+        "https://www.vipach.at/eletemkepe-gallery",
+        "https://www.vipach.at/event-details/asilikeit",
+        "https://www.vipach.at/event-details/eletem-kepe-kozossegi-fotokiallitas",
+        "https://www.vipach.at/event-list",
+        "https://www.vipach.at/fotokiallitasok",
+        "https://www.vipach.at/fotokiallitasok/enano",
+        "https://www.vipach.at/fotokiallitasok/femmefatale",
+        "https://www.vipach.at/fotokiallitasok/touch",
+        "https://www.vipach.at/galeria",
+        "https://www.vipach.at/kapcsolat",
+        "https://www.vipach.at/kapcsolat/impresszum",
+        "https://www.vipach.at/kapcsolat/jogi-nyilatkozat",
+        "https://www.vipach.at/media-megjelenesek",
+        "https://www.vipach.at/photostudio"
+      ],
+      "width": 201,
+      "height": 201,
+      "bytes": 1388,
+      "sha256": "ce25290ac3e348ff5f5dd8dbef37239352336ac48ed3321f04b96263211eef9a"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/11062b_9b5298beac114275b2aa5382ea1e3c92~mv2.png",
+      "localPath": "/images/wix-mirror/11062b_9b5298beac114275b2aa5382ea1e3c92-mv2-c315a9d30f.webp",
+      "sourcePages": [
+        "https://www.vipach.at/blog",
+        "https://www.vipach.at/blog/categories/foto-t%C3%B6rt%C3%A9nelem",
+        "https://www.vipach.at/blog/categories/klubtal%C3%A1lkoz%C3%B3ink",
+        "https://www.vipach.at/blog/categories/projects",
+        "https://www.vipach.at/blog/categories/tippek-tr%C3%BCkk%C3%B6k"
+      ],
+      "width": 201,
+      "height": 201,
+      "bytes": 2350,
+      "sha256": "424e2ca164d3ddd942b0c12713e8e736e73b61ec927ab9ed93ad9aa3e099069b"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/11062b_b9e4eaeea1e14361a9922299ada08703~mv2.jpg",
+      "localPath": "/images/wix-mirror/11062b_b9e4eaeea1e14361a9922299ada08703-mv2-01931d6d58.webp",
+      "sourcePages": [
+        "https://www.vipach.at/ajanlatkeres",
+        "https://www.vipach.at/asilikeit",
+        "https://www.vipach.at/bemutatkozas",
+        "https://www.vipach.at/csapatepites",
+        "https://www.vipach.at/eletemkepe",
+        "https://www.vipach.at/event-list",
+        "https://www.vipach.at/fotokiallitasok",
+        "https://www.vipach.at/kapcsolat",
+        "https://www.vipach.at/kapcsolat/impresszum",
+        "https://www.vipach.at/kapcsolat/jogi-nyilatkozat",
+        "https://www.vipach.at/media-megjelenesek"
+      ],
+      "width": 1920,
+      "height": 1358,
+      "bytes": 34224,
+      "sha256": "b9ac52e488a44b850d614dd36d500fec74b48485021ca82b0a9f319a759d6b94"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/11062b_c67939a99eaf442d95d3f851857ceedf~mv2.png",
+      "localPath": "/images/wix-mirror/11062b_c67939a99eaf442d95d3f851857ceedf-mv2-8f3c89744f.webp",
+      "sourcePages": [
+        "http://www.vipach.at/",
+        "https://www.vipach.at/",
+        "https://www.vipach.at/ajanlatkeres",
+        "https://www.vipach.at/artist/adamski",
+        "https://www.vipach.at/artist/andreawettstein",
+        "https://www.vipach.at/artist/anettelek",
+        "https://www.vipach.at/artist/bella",
+        "https://www.vipach.at/artist/bodoviktoria",
+        "https://www.vipach.at/artist/denisetrajkovska",
+        "https://www.vipach.at/artist/ecaterina",
+        "https://www.vipach.at/artist/editgaertner",
+        "https://www.vipach.at/artist/eszter",
+        "https://www.vipach.at/artist/farkastamas",
+        "https://www.vipach.at/artist/ficho",
+        "https://www.vipach.at/artist/hajnika",
+        "https://www.vipach.at/artist/isa",
+        "https://www.vipach.at/artist/jowantrajkovski",
+        "https://www.vipach.at/artist/jupiter",
+        "https://www.vipach.at/artist/kmd",
+        "https://www.vipach.at/artist/lenaerdos",
+        "https://www.vipach.at/artist/liz",
+        "https://www.vipach.at/artist/loksi67",
+        "https://www.vipach.at/artist/manototh",
+        "https://www.vipach.at/artist/mariannvisual",
+        "https://www.vipach.at/artist/matefidalma",
+        "https://www.vipach.at/artist/nagymarton",
+        "https://www.vipach.at/artist/nativepictures",
+        "https://www.vipach.at/artist/naylivart",
+        "https://www.vipach.at/artist/nina",
+        "https://www.vipach.at/artist/norbertbanhalmi",
+        "https://www.vipach.at/artist/speierviko",
+        "https://www.vipach.at/artist/tamaspfundt",
+        "https://www.vipach.at/artist/vikiphotoart",
+        "https://www.vipach.at/artist/zoltankondits",
+        "https://www.vipach.at/artist/zz",
+        "https://www.vipach.at/asilikeit",
+        "https://www.vipach.at/asilikeit-gallery",
+        "https://www.vipach.at/bemutatkozas",
+        "https://www.vipach.at/csapatepites",
+        "https://www.vipach.at/eletemkepe",
+        "https://www.vipach.at/eletemkepe-gallery",
+        "https://www.vipach.at/event-details/asilikeit",
+        "https://www.vipach.at/event-details/eletem-kepe-kozossegi-fotokiallitas",
+        "https://www.vipach.at/event-list",
+        "https://www.vipach.at/fotokiallitasok",
+        "https://www.vipach.at/fotokiallitasok/enano",
+        "https://www.vipach.at/fotokiallitasok/femmefatale",
+        "https://www.vipach.at/fotokiallitasok/touch",
+        "https://www.vipach.at/galeria",
+        "https://www.vipach.at/kapcsolat",
+        "https://www.vipach.at/kapcsolat/impresszum",
+        "https://www.vipach.at/kapcsolat/jogi-nyilatkozat",
+        "https://www.vipach.at/media-megjelenesek",
+        "https://www.vipach.at/photostudio"
+      ],
+      "width": 201,
+      "height": 201,
+      "bytes": 1488,
+      "sha256": "2b09983256f60f171391c95edf1d4113a07e41a6d757386313823d745d534e09"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/11062b_dc9641e157b2422b9f6a74d9b2b07f84~mv2.png",
+      "localPath": "/images/wix-mirror/11062b_dc9641e157b2422b9f6a74d9b2b07f84-mv2-dd91eb7d0a.webp",
+      "sourcePages": [
+        "http://www.vipach.at/",
+        "https://www.vipach.at/",
+        "https://www.vipach.at/ajanlatkeres",
+        "https://www.vipach.at/artist/adamski",
+        "https://www.vipach.at/artist/andreawettstein",
+        "https://www.vipach.at/artist/anettelek",
+        "https://www.vipach.at/artist/bella",
+        "https://www.vipach.at/artist/bodoviktoria",
+        "https://www.vipach.at/artist/denisetrajkovska",
+        "https://www.vipach.at/artist/ecaterina",
+        "https://www.vipach.at/artist/editgaertner",
+        "https://www.vipach.at/artist/eszter",
+        "https://www.vipach.at/artist/farkastamas",
+        "https://www.vipach.at/artist/ficho",
+        "https://www.vipach.at/artist/hajnika",
+        "https://www.vipach.at/artist/isa",
+        "https://www.vipach.at/artist/jowantrajkovski",
+        "https://www.vipach.at/artist/jupiter",
+        "https://www.vipach.at/artist/kmd",
+        "https://www.vipach.at/artist/lenaerdos",
+        "https://www.vipach.at/artist/liz",
+        "https://www.vipach.at/artist/loksi67",
+        "https://www.vipach.at/artist/manototh",
+        "https://www.vipach.at/artist/mariannvisual",
+        "https://www.vipach.at/artist/matefidalma",
+        "https://www.vipach.at/artist/nagymarton",
+        "https://www.vipach.at/artist/nativepictures",
+        "https://www.vipach.at/artist/naylivart",
+        "https://www.vipach.at/artist/nina",
+        "https://www.vipach.at/artist/norbertbanhalmi",
+        "https://www.vipach.at/artist/speierviko",
+        "https://www.vipach.at/artist/tamaspfundt",
+        "https://www.vipach.at/artist/vikiphotoart",
+        "https://www.vipach.at/artist/zoltankondits",
+        "https://www.vipach.at/artist/zz",
+        "https://www.vipach.at/asilikeit",
+        "https://www.vipach.at/asilikeit-gallery",
+        "https://www.vipach.at/bemutatkozas",
+        "https://www.vipach.at/csapatepites",
+        "https://www.vipach.at/eletemkepe",
+        "https://www.vipach.at/eletemkepe-gallery",
+        "https://www.vipach.at/event-details/asilikeit",
+        "https://www.vipach.at/event-details/eletem-kepe-kozossegi-fotokiallitas",
+        "https://www.vipach.at/event-list",
+        "https://www.vipach.at/fotokiallitasok",
+        "https://www.vipach.at/fotokiallitasok/enano",
+        "https://www.vipach.at/fotokiallitasok/femmefatale",
+        "https://www.vipach.at/fotokiallitasok/touch",
+        "https://www.vipach.at/galeria",
+        "https://www.vipach.at/kapcsolat",
+        "https://www.vipach.at/kapcsolat/impresszum",
+        "https://www.vipach.at/kapcsolat/jogi-nyilatkozat",
+        "https://www.vipach.at/media-megjelenesek",
+        "https://www.vipach.at/photostudio"
+      ],
+      "width": 201,
+      "height": 201,
+      "bytes": 2228,
+      "sha256": "0849ef75c2f926031e3a60c8923f942f9515a4faba78a5a87c3e3232bf7bd053"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/11062b_dddc4f38b4d0473c98be1489c5a83f30~mv2.png",
+      "localPath": "/images/wix-mirror/11062b_dddc4f38b4d0473c98be1489c5a83f30-mv2-420a28a912.webp",
+      "sourcePages": [
+        "https://www.vipach.at/blog",
+        "https://www.vipach.at/blog/categories/foto-t%C3%B6rt%C3%A9nelem",
+        "https://www.vipach.at/blog/categories/klubtal%C3%A1lkoz%C3%B3ink",
+        "https://www.vipach.at/blog/categories/projects",
+        "https://www.vipach.at/blog/categories/tippek-tr%C3%BCkk%C3%B6k"
+      ],
+      "width": 200,
+      "height": 200,
+      "bytes": 2038,
+      "sha256": "b286fbc843d53491cfc35bd45eacb468c8bdd444e8cafde69183a0c49f8b2d06"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/11062b_f4e3e7f537ff4762a1914aa14e3e36b9~mv2.png",
+      "localPath": "/images/wix-mirror/11062b_f4e3e7f537ff4762a1914aa14e3e36b9-mv2-36e8c98325.webp",
+      "sourcePages": [
+        "http://www.vipach.at/",
+        "https://www.vipach.at/",
+        "https://www.vipach.at/ajanlatkeres",
+        "https://www.vipach.at/artist/adamski",
+        "https://www.vipach.at/artist/andreawettstein",
+        "https://www.vipach.at/artist/anettelek",
+        "https://www.vipach.at/artist/bella",
+        "https://www.vipach.at/artist/bodoviktoria",
+        "https://www.vipach.at/artist/denisetrajkovska",
+        "https://www.vipach.at/artist/ecaterina",
+        "https://www.vipach.at/artist/editgaertner",
+        "https://www.vipach.at/artist/eszter",
+        "https://www.vipach.at/artist/farkastamas",
+        "https://www.vipach.at/artist/ficho",
+        "https://www.vipach.at/artist/hajnika",
+        "https://www.vipach.at/artist/isa",
+        "https://www.vipach.at/artist/jowantrajkovski",
+        "https://www.vipach.at/artist/jupiter",
+        "https://www.vipach.at/artist/kmd",
+        "https://www.vipach.at/artist/lenaerdos",
+        "https://www.vipach.at/artist/liz",
+        "https://www.vipach.at/artist/loksi67",
+        "https://www.vipach.at/artist/manototh",
+        "https://www.vipach.at/artist/mariannvisual",
+        "https://www.vipach.at/artist/matefidalma",
+        "https://www.vipach.at/artist/nagymarton",
+        "https://www.vipach.at/artist/nativepictures",
+        "https://www.vipach.at/artist/naylivart",
+        "https://www.vipach.at/artist/nina",
+        "https://www.vipach.at/artist/norbertbanhalmi",
+        "https://www.vipach.at/artist/speierviko",
+        "https://www.vipach.at/artist/tamaspfundt",
+        "https://www.vipach.at/artist/vikiphotoart",
+        "https://www.vipach.at/artist/zoltankondits",
+        "https://www.vipach.at/artist/zz",
+        "https://www.vipach.at/asilikeit",
+        "https://www.vipach.at/asilikeit-gallery",
+        "https://www.vipach.at/bemutatkozas",
+        "https://www.vipach.at/csapatepites",
+        "https://www.vipach.at/eletemkepe",
+        "https://www.vipach.at/eletemkepe-gallery",
+        "https://www.vipach.at/event-details/asilikeit",
+        "https://www.vipach.at/event-details/eletem-kepe-kozossegi-fotokiallitas",
+        "https://www.vipach.at/event-list",
+        "https://www.vipach.at/fotokiallitasok",
+        "https://www.vipach.at/fotokiallitasok/enano",
+        "https://www.vipach.at/fotokiallitasok/femmefatale",
+        "https://www.vipach.at/fotokiallitasok/touch",
+        "https://www.vipach.at/galeria",
+        "https://www.vipach.at/kapcsolat",
+        "https://www.vipach.at/kapcsolat/impresszum",
+        "https://www.vipach.at/kapcsolat/jogi-nyilatkozat",
+        "https://www.vipach.at/media-megjelenesek",
+        "https://www.vipach.at/photostudio"
+      ],
+      "width": 201,
+      "height": 200,
+      "bytes": 1302,
+      "sha256": "1e8a3477fcd2ec334a4f5fc5cf949c3ae82970333c0a577717bb7f45a1089966"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/6ea5b4a88f0b4f91945b40499aa0af00.png",
+      "localPath": "/images/wix-mirror/6ea5b4a88f0b4f91945b40499aa0af00-c4a5f9c990.webp",
+      "sourcePages": [
+        "http://www.vipach.at/",
+        "https://www.vipach.at/",
+        "https://www.vipach.at/ajanlatkeres",
+        "https://www.vipach.at/artist/adamski",
+        "https://www.vipach.at/artist/andreawettstein",
+        "https://www.vipach.at/artist/anettelek",
+        "https://www.vipach.at/artist/bella",
+        "https://www.vipach.at/artist/bodoviktoria",
+        "https://www.vipach.at/artist/denisetrajkovska",
+        "https://www.vipach.at/artist/ecaterina",
+        "https://www.vipach.at/artist/editgaertner",
+        "https://www.vipach.at/artist/eszter",
+        "https://www.vipach.at/artist/farkastamas",
+        "https://www.vipach.at/artist/ficho",
+        "https://www.vipach.at/artist/hajnika",
+        "https://www.vipach.at/artist/isa",
+        "https://www.vipach.at/artist/jowantrajkovski",
+        "https://www.vipach.at/artist/jupiter",
+        "https://www.vipach.at/artist/kmd",
+        "https://www.vipach.at/artist/lenaerdos",
+        "https://www.vipach.at/artist/liz",
+        "https://www.vipach.at/artist/loksi67",
+        "https://www.vipach.at/artist/manototh",
+        "https://www.vipach.at/artist/mariannvisual",
+        "https://www.vipach.at/artist/matefidalma",
+        "https://www.vipach.at/artist/nagymarton",
+        "https://www.vipach.at/artist/nativepictures",
+        "https://www.vipach.at/artist/naylivart",
+        "https://www.vipach.at/artist/nina",
+        "https://www.vipach.at/artist/norbertbanhalmi",
+        "https://www.vipach.at/artist/speierviko",
+        "https://www.vipach.at/artist/tamaspfundt",
+        "https://www.vipach.at/artist/vikiphotoart",
+        "https://www.vipach.at/artist/zoltankondits",
+        "https://www.vipach.at/artist/zz",
+        "https://www.vipach.at/asilikeit",
+        "https://www.vipach.at/asilikeit-gallery",
+        "https://www.vipach.at/bemutatkozas",
+        "https://www.vipach.at/csapatepites",
+        "https://www.vipach.at/eletemkepe",
+        "https://www.vipach.at/eletemkepe-gallery",
+        "https://www.vipach.at/event-details/asilikeit",
+        "https://www.vipach.at/event-details/eletem-kepe-kozossegi-fotokiallitas",
+        "https://www.vipach.at/event-list",
+        "https://www.vipach.at/fotokiallitasok",
+        "https://www.vipach.at/fotokiallitasok/enano",
+        "https://www.vipach.at/fotokiallitasok/femmefatale",
+        "https://www.vipach.at/fotokiallitasok/touch",
+        "https://www.vipach.at/galeria",
+        "https://www.vipach.at/kapcsolat",
+        "https://www.vipach.at/kapcsolat/impresszum",
+        "https://www.vipach.at/kapcsolat/jogi-nyilatkozat",
+        "https://www.vipach.at/media-megjelenesek",
+        "https://www.vipach.at/photostudio"
+      ],
+      "width": 200,
+      "height": 200,
+      "bytes": 600,
+      "sha256": "6a3a9b3bd624a6717133490bdbc7b5939c327319c70210748d8a1c803a9824ba"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/78aa2057f0cb42fbbaffcbc36280a64a.png",
+      "localPath": "/images/wix-mirror/78aa2057f0cb42fbbaffcbc36280a64a-49f7933ee7.webp",
+      "sourcePages": [
+        "http://www.vipach.at/",
+        "https://www.vipach.at/",
+        "https://www.vipach.at/ajanlatkeres",
+        "https://www.vipach.at/artist/adamski",
+        "https://www.vipach.at/artist/andreawettstein",
+        "https://www.vipach.at/artist/anettelek",
+        "https://www.vipach.at/artist/bella",
+        "https://www.vipach.at/artist/bodoviktoria",
+        "https://www.vipach.at/artist/denisetrajkovska",
+        "https://www.vipach.at/artist/ecaterina",
+        "https://www.vipach.at/artist/editgaertner",
+        "https://www.vipach.at/artist/eszter",
+        "https://www.vipach.at/artist/farkastamas",
+        "https://www.vipach.at/artist/ficho",
+        "https://www.vipach.at/artist/hajnika",
+        "https://www.vipach.at/artist/isa",
+        "https://www.vipach.at/artist/jowantrajkovski",
+        "https://www.vipach.at/artist/jupiter",
+        "https://www.vipach.at/artist/kmd",
+        "https://www.vipach.at/artist/lenaerdos",
+        "https://www.vipach.at/artist/liz",
+        "https://www.vipach.at/artist/loksi67",
+        "https://www.vipach.at/artist/manototh",
+        "https://www.vipach.at/artist/mariannvisual",
+        "https://www.vipach.at/artist/matefidalma",
+        "https://www.vipach.at/artist/nagymarton",
+        "https://www.vipach.at/artist/nativepictures",
+        "https://www.vipach.at/artist/naylivart",
+        "https://www.vipach.at/artist/nina",
+        "https://www.vipach.at/artist/norbertbanhalmi",
+        "https://www.vipach.at/artist/speierviko",
+        "https://www.vipach.at/artist/tamaspfundt",
+        "https://www.vipach.at/artist/vikiphotoart",
+        "https://www.vipach.at/artist/zoltankondits",
+        "https://www.vipach.at/artist/zz",
+        "https://www.vipach.at/asilikeit",
+        "https://www.vipach.at/asilikeit-gallery",
+        "https://www.vipach.at/bemutatkozas",
+        "https://www.vipach.at/csapatepites",
+        "https://www.vipach.at/eletemkepe",
+        "https://www.vipach.at/eletemkepe-gallery",
+        "https://www.vipach.at/event-details/asilikeit",
+        "https://www.vipach.at/event-details/eletem-kepe-kozossegi-fotokiallitas",
+        "https://www.vipach.at/event-list",
+        "https://www.vipach.at/fotokiallitasok",
+        "https://www.vipach.at/fotokiallitasok/enano",
+        "https://www.vipach.at/fotokiallitasok/femmefatale",
+        "https://www.vipach.at/fotokiallitasok/touch",
+        "https://www.vipach.at/galeria",
+        "https://www.vipach.at/kapcsolat",
+        "https://www.vipach.at/kapcsolat/impresszum",
+        "https://www.vipach.at/kapcsolat/jogi-nyilatkozat",
+        "https://www.vipach.at/media-megjelenesek",
+        "https://www.vipach.at/photostudio"
+      ],
+      "width": 200,
+      "height": 200,
+      "bytes": 764,
+      "sha256": "2c5352991a92ff6bd27a4e297c4d268268037bdc59d38c28a89e1973caab07fa"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_03473af450e34cd690c79ffb05038392~mv2.png",
+      "localPath": "/images/wix-mirror/b0aee1_03473af450e34cd690c79ffb05038392-mv2-ea698f4285.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/denisetrajkovska",
+        "https://www.vipach.at/asilikeit",
+        "https://www.vipach.at/eletemkepe"
+      ],
+      "width": 1512,
+      "height": 1512,
+      "bytes": 119408,
+      "sha256": "479c3bac7081705456c2efa51fc95eef094617975c8f38f1837324f41c99be0b"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_0526d809e6954e6d988c25faaff4a1bb~mv2.png",
+      "localPath": "/images/wix-mirror/b0aee1_0526d809e6954e6d988c25faaff4a1bb-mv2-5e7c7784f6.webp",
+      "sourcePages": [
+        "https://www.vipach.at/asilikeit",
+        "https://www.vipach.at/eletemkepe"
+      ],
+      "width": 1920,
+      "height": 1200,
+      "bytes": 113552,
+      "sha256": "2720dc81c052cbbd5114ca484608ea740c7204e18f64eb760d88ba7209d1f315"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_061dc11584184662b365d3590a2133fc~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_061dc11584184662b365d3590a2133fc-mv2-cc699af011.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/touch"
+      ],
+      "width": 1920,
+      "height": 1440,
+      "bytes": 165774,
+      "sha256": "8d46679c9ac4e200c35752f6201a5cf2d274798e2248fe166eec1933d15c279b"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_092d7fe94d3d46bc997fc8d7cb2f5424~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_092d7fe94d3d46bc997fc8d7cb2f5424-mv2-290f3384bb.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/nativepictures"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 71002,
+      "sha256": "536837c7eb6bae13c21fe3124025fb10fc47e3d0fea9cc521a20ca960e439148"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_0c227cd5558144b083ffc13a679d851a~mv2.png",
+      "localPath": "/images/wix-mirror/b0aee1_0c227cd5558144b083ffc13a679d851a-mv2-058b59bf93.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/enano"
+      ],
+      "width": 368,
+      "height": 330,
+      "bytes": 4130,
+      "sha256": "7dbde39067a5e7ccb0c86bbc3b722317b03e4deb082a3350d3bbb4c11cbcb0d0"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_0d637ce927d84c29825ba6a914025064~mv2.png",
+      "localPath": "/images/wix-mirror/b0aee1_0d637ce927d84c29825ba6a914025064-mv2-078d072bb1.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/manototh",
+        "https://www.vipach.at/asilikeit"
+      ],
+      "width": 1488,
+      "height": 1494,
+      "bytes": 94848,
+      "sha256": "f7b35986054b634dcaa999f1ec2dd7537c0ed282cfec26bbc788d4ca05ccd123"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_0fd6add270b9489484999cad09297aba~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_0fd6add270b9489484999cad09297aba-mv2-ebb1085e6c.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/tamaspfundt",
+        "https://www.vipach.at/asilikeit-gallery"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 160548,
+      "sha256": "da0aa75aab64f63c2784e8f93fb66d1e01ada50a29e91b8b3db6542eac49c5d6"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_111cc949dd4f468a94dbe304ea1f097f~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_111cc949dd4f468a94dbe304ea1f097f-mv2-1cbe188c8d.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/kmd",
+        "https://www.vipach.at/eletemkepe-gallery"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 63990,
+      "sha256": "719c1f37ef39f5f7d533ba1d4cd951990d5db125e924d2b67776845085281bcd"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_1c207ac1a73841199a3b161ff6c04e0e~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_1c207ac1a73841199a3b161ff6c04e0e-mv2-38741cbb8c.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/hajnika",
+        "https://www.vipach.at/eletemkepe"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 211396,
+      "sha256": "e4c8eb833a8ec7af022940dfb07edba500757740dd9d30808015ea04c94a175a"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_1f384ad1f13a48ef82cc8ca83adcb5b6~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_1f384ad1f13a48ef82cc8ca83adcb5b6-mv2-6f1f273e75.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/loksi67",
+        "https://www.vipach.at/eletemkepe-gallery"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 396868,
+      "sha256": "7083c6460bb5885103a8706d2c2366ba39d41e28c1faf57fd903118361a8a6db"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_21639ffd310d4f1baf85e7c98fa3e780~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_21639ffd310d4f1baf85e7c98fa3e780-mv2-c6be10657d.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/liz",
+        "https://www.vipach.at/asilikeit"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 231658,
+      "sha256": "0f2a5841afc4f192f3060ab21232ef107bf466ef3c3788935fa9a30ac1ffa79e"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_217fff58dd934de18aba6e4804fbdbde~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_217fff58dd934de18aba6e4804fbdbde-mv2-324af8435e.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/nina",
+        "https://www.vipach.at/asilikeit-gallery"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 159874,
+      "sha256": "ce5b826f4ae3ac942874e03c8e8f473d46f3ea8d4c3be09b4fa30f3293dd1bd4"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_21cf5cf8b14b4d03b8a596365bd8416f~mv2.png",
+      "localPath": "/images/wix-mirror/b0aee1_21cf5cf8b14b4d03b8a596365bd8416f-mv2-735e3101a5.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/andreawettstein",
+        "https://www.vipach.at/asilikeit"
+      ],
+      "width": 1080,
+      "height": 1080,
+      "bytes": 57926,
+      "sha256": "f27c96bf08bdb41e94ac1b93df730b4b77babca594b1967ca9d81e58395f5a00"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_2239212c15a74440bfa4a939d1531d5d~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_2239212c15a74440bfa4a939d1531d5d-mv2-d0ef48a6a4.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/mariannvisual",
+        "https://www.vipach.at/eletemkepe-gallery"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 158262,
+      "sha256": "e6ef2f123b3bf7af42cf581d2e721aaef7c2ca0aa00f9c6ce9177d82d1d1fa14"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_239eecdcc97a4736a089563bc1c74c96~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_239eecdcc97a4736a089563bc1c74c96-mv2-3cf345c97c.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/zoltankondits",
+        "https://www.vipach.at/asilikeit-gallery"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 177906,
+      "sha256": "e863ff3082b8a32666166b999c30a1d848a2c8ab5e5a4a9c2c05771876466d56"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_24467de4b7a94976b1ca297f853884ce~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_24467de4b7a94976b1ca297f853884ce-mv2-695bc13331.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/jupiter",
+        "https://www.vipach.at/asilikeit-gallery"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 551826,
+      "sha256": "844936de3dd5cef41d79c573622f6f42f5a98f8c8d271f812833920a94bb092d"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_244c80992b324e5d920744869d1f3478~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_244c80992b324e5d920744869d1f3478-mv2-059bfe362f.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/andreawettstein",
+        "https://www.vipach.at/asilikeit-gallery"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 210648,
+      "sha256": "4789a7c2c1f09f59f823e8fb818481d96a1b78d1bdd900cbdebcc91ede503c59"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_253f15160e224051ba52019156eab958~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_253f15160e224051ba52019156eab958-mv2-a40a3fd7a1.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/femmefatale"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 118220,
+      "sha256": "ea53950d314f5a8ed5dc3a214dacc05e3df5ab0320ecc6d792078c1edd80cc6a"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_2549cd77613749a48b120389408514ab~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_2549cd77613749a48b120389408514ab-mv2-6591bc601d.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/vikiphotoart",
+        "https://www.vipach.at/eletemkepe"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 165186,
+      "sha256": "56cada855967c23889d9142e45114b3167ed66add59a432b7568eee5d5d25bb2"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_2560b40a4d0d4dda9eedcaaee3ef3f0b~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_2560b40a4d0d4dda9eedcaaee3ef3f0b-mv2-5ca8560bd3.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/eszter",
+        "https://www.vipach.at/asilikeit"
+      ],
+      "width": 1512,
+      "height": 1512,
+      "bytes": 32844,
+      "sha256": "224850b21fc874c6a4a3254cbb1ef78ca6603619f724cf64f8bf059d140bd3e0"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_2691e4203f3c4e25971b3bb401479555~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_2691e4203f3c4e25971b3bb401479555-mv2-debfe71d9e.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/femmefatale"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 165628,
+      "sha256": "c297098e33156047cff82d97d2f42ca88a39327115c1cf2a53394c65518812b7"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_28366e7a79fc41558c6660834cb25c4c~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_28366e7a79fc41558c6660834cb25c4c-mv2-6a1c99d459.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/touch"
+      ],
+      "width": 1920,
+      "height": 1440,
+      "bytes": 201128,
+      "sha256": "144e3ff04a58907d08f1dc2748e6a611ffbde910597ccb207155e8769e71608b"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_2904475802a947f7ba08434a7439ab63~mv2.png",
+      "localPath": "/images/wix-mirror/b0aee1_2904475802a947f7ba08434a7439ab63-mv2-3d491fe777.webp",
+      "sourcePages": [
+        "http://www.vipach.at/",
+        "https://www.vipach.at/",
+        "https://www.vipach.at/ajanlatkeres",
+        "https://www.vipach.at/artist/adamski",
+        "https://www.vipach.at/artist/andreawettstein",
+        "https://www.vipach.at/artist/anettelek",
+        "https://www.vipach.at/artist/bella",
+        "https://www.vipach.at/artist/bodoviktoria",
+        "https://www.vipach.at/artist/denisetrajkovska",
+        "https://www.vipach.at/artist/ecaterina",
+        "https://www.vipach.at/artist/editgaertner",
+        "https://www.vipach.at/artist/eszter",
+        "https://www.vipach.at/artist/farkastamas",
+        "https://www.vipach.at/artist/ficho",
+        "https://www.vipach.at/artist/hajnika",
+        "https://www.vipach.at/artist/isa",
+        "https://www.vipach.at/artist/jowantrajkovski",
+        "https://www.vipach.at/artist/jupiter",
+        "https://www.vipach.at/artist/kmd",
+        "https://www.vipach.at/artist/lenaerdos",
+        "https://www.vipach.at/artist/liz",
+        "https://www.vipach.at/artist/loksi67",
+        "https://www.vipach.at/artist/manototh",
+        "https://www.vipach.at/artist/mariannvisual",
+        "https://www.vipach.at/artist/matefidalma",
+        "https://www.vipach.at/artist/nagymarton",
+        "https://www.vipach.at/artist/nativepictures",
+        "https://www.vipach.at/artist/naylivart",
+        "https://www.vipach.at/artist/nina",
+        "https://www.vipach.at/artist/norbertbanhalmi",
+        "https://www.vipach.at/artist/speierviko",
+        "https://www.vipach.at/artist/tamaspfundt",
+        "https://www.vipach.at/artist/vikiphotoart",
+        "https://www.vipach.at/artist/zoltankondits",
+        "https://www.vipach.at/artist/zz",
+        "https://www.vipach.at/asilikeit",
+        "https://www.vipach.at/asilikeit-gallery",
+        "https://www.vipach.at/bemutatkozas",
+        "https://www.vipach.at/csapatepites",
+        "https://www.vipach.at/eletemkepe",
+        "https://www.vipach.at/eletemkepe-gallery",
+        "https://www.vipach.at/event-details/asilikeit",
+        "https://www.vipach.at/event-details/eletem-kepe-kozossegi-fotokiallitas",
+        "https://www.vipach.at/event-list",
+        "https://www.vipach.at/fotokiallitasok",
+        "https://www.vipach.at/fotokiallitasok/enano",
+        "https://www.vipach.at/fotokiallitasok/femmefatale",
+        "https://www.vipach.at/fotokiallitasok/touch",
+        "https://www.vipach.at/galeria",
+        "https://www.vipach.at/kapcsolat",
+        "https://www.vipach.at/kapcsolat/impresszum",
+        "https://www.vipach.at/kapcsolat/jogi-nyilatkozat",
+        "https://www.vipach.at/media-megjelenesek",
+        "https://www.vipach.at/photostudio"
+      ],
+      "width": 640,
+      "height": 118,
+      "bytes": 8388,
+      "sha256": "1dec3f63f2549871e10bdc87510c01d069e84a9053a294915776c07835ca73bd"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_29341e20e89a487283c319e04c5ffb16~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_29341e20e89a487283c319e04c5ffb16-mv2-0559b919c1.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/denisetrajkovska"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 193138,
+      "sha256": "b42dab2d7343557f589a6970d7bbb3e4eeef31b02a03a093dcc808e8c286e700"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_297bb856177547f283b616bf4b72221e~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_297bb856177547f283b616bf4b72221e-mv2-bcd46d775b.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/enano"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 198292,
+      "sha256": "0a8cfc9b394ace88be2b15de5c157a829e081fbb66d09c7948d719e6f545e637"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_2a714c68794e427b9b92b1f4e6dfd779~mv2.jpeg",
+      "localPath": "/images/wix-mirror/b0aee1_2a714c68794e427b9b92b1f4e6dfd779-mv2-da68c9b202.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/zoltankondits",
+        "https://www.vipach.at/asilikeit"
+      ],
+      "width": 1080,
+      "height": 1080,
+      "bytes": 28984,
+      "sha256": "19afe3fdd7cb8e36f9781c5720ba32fe3c098261756e2709dc0bbf56c9b9836f"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_2ce5ff7f2f1542a087c6805995ae5f85~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_2ce5ff7f2f1542a087c6805995ae5f85-mv2-c2e8ee24ec.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/femmefatale"
+      ],
+      "width": 858,
+      "height": 643,
+      "bytes": 19476,
+      "sha256": "4eb54314059e886fbf18d23d5338834095f58edc8911184c83449be38cdb5dac"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_2d864df9203742a9b7c4bbd441388b37~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_2d864df9203742a9b7c4bbd441388b37-mv2-ab670a86a5.webp",
+      "sourcePages": [
+        "https://www.vipach.at/blog",
+        "https://www.vipach.at/blog/categories/foto-t%C3%B6rt%C3%A9nelem",
+        "https://www.vipach.at/blog/categories/klubtal%C3%A1lkoz%C3%B3ink",
+        "https://www.vipach.at/blog/categories/projects",
+        "https://www.vipach.at/blog/categories/tippek-tr%C3%BCkk%C3%B6k"
+      ],
+      "width": 599,
+      "height": 475,
+      "bytes": 33278,
+      "sha256": "a68360459b413370635053d83c21024d651fac1e194e80492ae50878e6cdc53f"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_2f5a75fb0a39477f8010df220dfefd50~mv2.png",
+      "localPath": "/images/wix-mirror/b0aee1_2f5a75fb0a39477f8010df220dfefd50-mv2-b1ab7a024d.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/nina",
+        "https://www.vipach.at/asilikeit"
+      ],
+      "width": 1512,
+      "height": 1512,
+      "bytes": 62888,
+      "sha256": "1b4b1d1f2080f46b5973f6f5320d1e87a4cce2135b90b8c0e4415d74175f88ec"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_2f708f17a0324299a1604b6b1fba185c~mv2.png",
+      "localPath": "/images/wix-mirror/b0aee1_2f708f17a0324299a1604b6b1fba185c-mv2-d5deafd8c8.webp",
+      "sourcePages": [
+        "http://www.vipach.at/",
+        "https://www.vipach.at/",
+        "https://www.vipach.at/ajanlatkeres",
+        "https://www.vipach.at/artist/adamski",
+        "https://www.vipach.at/artist/andreawettstein",
+        "https://www.vipach.at/artist/anettelek",
+        "https://www.vipach.at/artist/bella",
+        "https://www.vipach.at/artist/bodoviktoria",
+        "https://www.vipach.at/artist/denisetrajkovska",
+        "https://www.vipach.at/artist/ecaterina",
+        "https://www.vipach.at/artist/editgaertner",
+        "https://www.vipach.at/artist/eszter",
+        "https://www.vipach.at/artist/farkastamas",
+        "https://www.vipach.at/artist/ficho",
+        "https://www.vipach.at/artist/hajnika",
+        "https://www.vipach.at/artist/isa",
+        "https://www.vipach.at/artist/jowantrajkovski",
+        "https://www.vipach.at/artist/jupiter",
+        "https://www.vipach.at/artist/kmd",
+        "https://www.vipach.at/artist/lenaerdos",
+        "https://www.vipach.at/artist/liz",
+        "https://www.vipach.at/artist/loksi67",
+        "https://www.vipach.at/artist/manototh",
+        "https://www.vipach.at/artist/mariannvisual",
+        "https://www.vipach.at/artist/matefidalma",
+        "https://www.vipach.at/artist/nagymarton",
+        "https://www.vipach.at/artist/nativepictures",
+        "https://www.vipach.at/artist/naylivart",
+        "https://www.vipach.at/artist/nina",
+        "https://www.vipach.at/artist/norbertbanhalmi",
+        "https://www.vipach.at/artist/speierviko",
+        "https://www.vipach.at/artist/tamaspfundt",
+        "https://www.vipach.at/artist/vikiphotoart",
+        "https://www.vipach.at/artist/zoltankondits",
+        "https://www.vipach.at/artist/zz",
+        "https://www.vipach.at/asilikeit",
+        "https://www.vipach.at/asilikeit-gallery",
+        "https://www.vipach.at/bemutatkozas",
+        "https://www.vipach.at/csapatepites",
+        "https://www.vipach.at/eletemkepe",
+        "https://www.vipach.at/eletemkepe-gallery",
+        "https://www.vipach.at/event-details/asilikeit",
+        "https://www.vipach.at/event-details/eletem-kepe-kozossegi-fotokiallitas",
+        "https://www.vipach.at/event-list",
+        "https://www.vipach.at/fotokiallitasok",
+        "https://www.vipach.at/fotokiallitasok/enano",
+        "https://www.vipach.at/fotokiallitasok/femmefatale",
+        "https://www.vipach.at/fotokiallitasok/touch",
+        "https://www.vipach.at/galeria",
+        "https://www.vipach.at/kapcsolat",
+        "https://www.vipach.at/kapcsolat/impresszum",
+        "https://www.vipach.at/kapcsolat/jogi-nyilatkozat",
+        "https://www.vipach.at/media-megjelenesek",
+        "https://www.vipach.at/photostudio"
+      ],
+      "width": 1398,
+      "height": 744,
+      "bytes": 25888,
+      "sha256": "2c3cfd3056130829bcf704d697e85f63e88ed3dba1e82631ba555da2bbedd265"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_321fc00094b44cca9bf20ed3ddf0510a~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_321fc00094b44cca9bf20ed3ddf0510a-mv2-76cb6a6002.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/farkastamas",
+        "https://www.vipach.at/eletemkepe-gallery"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 79226,
+      "sha256": "371e50673e2254a2bf527b7dd6ce44d48f90f1c096e620df890d92fbb6a93ace"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_37f1a6b0b3d04c94aaa3ace6178c3a5c~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_37f1a6b0b3d04c94aaa3ace6178c3a5c-mv2-c9929efb4c.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/ecaterina",
+        "https://www.vipach.at/eletemkepe-gallery"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 119292,
+      "sha256": "f3bbb75370d85118ddd420a68804f961e3ee0199df5a9cc9aa1a0c1bf08343d5"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_387d12aa16a64c6aa69f894dd6bba257~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_387d12aa16a64c6aa69f894dd6bba257-mv2-d8cb562973.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/norbertbanhalmi",
+        "https://www.vipach.at/asilikeit",
+        "https://www.vipach.at/eletemkepe"
+      ],
+      "width": 1024,
+      "height": 1024,
+      "bytes": 38454,
+      "sha256": "7c55f9a1d986ada0c624292209b05c8eb9eade899d4c4b5599f02af3734fddbd"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_392da882c6b94ecf96f3c2e1efdbb5ff~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_392da882c6b94ecf96f3c2e1efdbb5ff-mv2-4c963c6c3f.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/vikiphotoart",
+        "https://www.vipach.at/eletemkepe-gallery"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 144494,
+      "sha256": "5ba6a68d187631374c12a1cc0cd55786aa02748b896847011af4e26b0ed77e81"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_392fc272831f4b158ea4908fe640319b~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_392fc272831f4b158ea4908fe640319b-mv2-f65999bc32.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/zz",
+        "https://www.vipach.at/asilikeit-gallery"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 156900,
+      "sha256": "5020371540fb414eaa930a4cf37ff7adcd290ea582d62d7e19cab1e64fb7c4df"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_39666890bdf14e63a631282afec56b5e~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_39666890bdf14e63a631282afec56b5e-mv2-18b05ae3a9.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/loksi67",
+        "https://www.vipach.at/eletemkepe"
+      ],
+      "width": 1270,
+      "height": 1270,
+      "bytes": 440922,
+      "sha256": "88770d90827a039958c2b8c254a4afd3066d6d5585108e76420c789a81d35287"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_398db158643045429609c4ef26df903a~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_398db158643045429609c4ef26df903a-mv2-a5770886ce.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/enano"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 65384,
+      "sha256": "6c1e0e0d9a235608fca59b18f6ef8e16633348d9c68bf64f10a6fb7d04bd7ca0"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_3d0da884d68c42b88286263d295ba843~mv2.png",
+      "localPath": "/images/wix-mirror/b0aee1_3d0da884d68c42b88286263d295ba843-mv2-d392900b30.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/enano"
+      ],
+      "width": 764,
+      "height": 365,
+      "bytes": 17032,
+      "sha256": "6b21cb9fa7e45c1b55054524ce7779740655bd32eae01d8449cb4e4ccfbb7d09"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_3e6294bd21bd4a27ab4b8814b02da2ae~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_3e6294bd21bd4a27ab4b8814b02da2ae-mv2-d18ab2646e.webp",
+      "sourcePages": [
+        "https://www.vipach.at/event-details/eletem-kepe-kozossegi-fotokiallitas",
+        "https://www.vipach.at/event-list"
+      ],
+      "width": 1216,
+      "height": 1080,
+      "bytes": 20746,
+      "sha256": "c57f118a9d8f5ed401c5c1621374bbc7ac8bd7855a30c13fba3c60f20b20b233"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_3e85916c187c4f9a952ee43e96d31bd7~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_3e85916c187c4f9a952ee43e96d31bd7-mv2-fc27a82673.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/matefidalma",
+        "https://www.vipach.at/eletemkepe"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 56696,
+      "sha256": "c59170f414ca6fb4ef65c7f98d36e2366884e3517ed993b03045a7a774f8f352"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_4120a47019d5443d8f7304ec120ab843~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_4120a47019d5443d8f7304ec120ab843-mv2-dbc907abd2.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/enano"
+      ],
+      "width": 1920,
+      "height": 1076,
+      "bytes": 184208,
+      "sha256": "a4cac0f6671bc7cb35d9c35fbcf213b0d6dbeb2a9b407c7f624f8eb3df171e67"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_430d6ce0e7f748dd8eabc9497c3a0779~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_430d6ce0e7f748dd8eabc9497c3a0779-mv2-b930dd3c32.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/naylivart"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 95082,
+      "sha256": "947bc1763d9a290a2ae5843d6a511672fba8fb127921c04c93b395cfc928d4cc"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_447c2aa48900497283335cec808c0557-mv2-f43fe44703.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/adamski",
+        "https://www.vipach.at/artist/andreawettstein",
+        "https://www.vipach.at/artist/anettelek",
+        "https://www.vipach.at/artist/bella",
+        "https://www.vipach.at/artist/bodoviktoria",
+        "https://www.vipach.at/artist/ecaterina",
+        "https://www.vipach.at/artist/editgaertner",
+        "https://www.vipach.at/artist/eszter",
+        "https://www.vipach.at/artist/ficho",
+        "https://www.vipach.at/artist/isa",
+        "https://www.vipach.at/artist/jowantrajkovski",
+        "https://www.vipach.at/artist/jupiter",
+        "https://www.vipach.at/artist/kmd",
+        "https://www.vipach.at/artist/liz",
+        "https://www.vipach.at/artist/mariannvisual",
+        "https://www.vipach.at/artist/matefidalma",
+        "https://www.vipach.at/artist/nagymarton",
+        "https://www.vipach.at/artist/nina",
+        "https://www.vipach.at/artist/norbertbanhalmi",
+        "https://www.vipach.at/artist/speierviko",
+        "https://www.vipach.at/artist/tamaspfundt",
+        "https://www.vipach.at/artist/zoltankondits",
+        "https://www.vipach.at/artist/zz",
+        "https://www.vipach.at/event-details/asilikeit",
+        "https://www.vipach.at/event-list"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 208536,
+      "sha256": "e38702b618393fd4c00d4cf42a4ddc2830e78f439595e79be031edf262a44118"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_479cfc4cc3644a22a3008fe3cd580fc3~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_479cfc4cc3644a22a3008fe3cd580fc3-mv2-fcbe3ba268.webp",
+      "sourcePages": [
+        "https://www.vipach.at/asilikeit"
+      ],
+      "width": 1920,
+      "height": 1080,
+      "bytes": 110324,
+      "sha256": "2c332ef022ba5bb555827995623342fbf8ea130df48f0b807cd7d533c99a2dfd"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_4bb3b5871b9749f6bb0fea108b497d1f~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_4bb3b5871b9749f6bb0fea108b497d1f-mv2-6d50f59a17.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/enano"
+      ],
+      "width": 502,
+      "height": 502,
+      "bytes": 19118,
+      "sha256": "1cc20b92e704aa41e9c9d0084eda3ac8008bffcfed889c8d6e76af3d53130862"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_4cc27e6d2cb94a6682db9588502929c3~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_4cc27e6d2cb94a6682db9588502929c3-mv2-bda9d46247.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/enano"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 64204,
+      "sha256": "85105962e9dcbf8076435f2ff2cba592a96cb85431a092aea2c0515fb8145e8c"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_4f85a78784cc4c3eb1d110b78a39c0bd~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_4f85a78784cc4c3eb1d110b78a39c0bd-mv2-f44b25158e.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/enano"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 81634,
+      "sha256": "992aed4059edec67e2e33e4b64b2a5f2ea381b9b3eed5b816c6bf02203b94fee"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_4f9b320e35884f95940ee47791dcd0e7~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_4f9b320e35884f95940ee47791dcd0e7-mv2-a704eaadec.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/enano"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 109502,
+      "sha256": "2119334b8e574e789b7b74695f6bb12da9376ca588ce4d2081cd06c707e2c137"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_506e478e39ce41f8ac77ae5ed4230ae8~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_506e478e39ce41f8ac77ae5ed4230ae8-mv2-d586a32d57.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok"
+      ],
+      "width": 1080,
+      "height": 1080,
+      "bytes": 11276,
+      "sha256": "4e85715f86abb272a0c2df405432a2d683670c460c2c0f8b9f018b459b72ad1f"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_514011b67ae3450e870bc7b404aae8a5~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_514011b67ae3450e870bc7b404aae8a5-mv2-3352056d46.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/speierviko",
+        "https://www.vipach.at/eletemkepe"
+      ],
+      "width": 1914,
+      "height": 1914,
+      "bytes": 181452,
+      "sha256": "0992d531753628feec097815448c59316f54fa65482e826222e837ca2c10273f"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_51ba8e980dfd4f81b75f75792f771dbb~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_51ba8e980dfd4f81b75f75792f771dbb-mv2-56c43ccbf1.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/anettelek",
+        "https://www.vipach.at/asilikeit"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 327216,
+      "sha256": "02cc3c6ccae824de8c21e189ff675d68dbfffef4d26d4dafb3c1b5fba060adf2"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_5334429e44a44ee2a028121b01658274~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_5334429e44a44ee2a028121b01658274-mv2-ca2f524e3f.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/enano"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 87402,
+      "sha256": "202535ab426cbbc05c21b9fb3f606d8c1bb55c645e5ee79f83b663d93062d3e5"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_587915ec45ce4ce7b50c8c4214a4aec3~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_587915ec45ce4ce7b50c8c4214a4aec3-mv2-688aa542a1.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/tamaspfundt",
+        "https://www.vipach.at/asilikeit"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 287594,
+      "sha256": "80e711319a226c2149fcc052262bcce0809e678dc236f29bf49cb97af5ec6669"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_5c87c01a199e44298646ad8e7ed195af~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_5c87c01a199e44298646ad8e7ed195af-mv2-e28ee1e48e.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/touch"
+      ],
+      "width": 1920,
+      "height": 1440,
+      "bytes": 352524,
+      "sha256": "bc0b9bec3d1582a8171a3ac381378583fb55ce0e77e39778c174d7b6a37a02c4"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_5cc2486649384838b674c5c0198e7f07~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_5cc2486649384838b674c5c0198e7f07-mv2-f64a356809.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/eszter",
+        "https://www.vipach.at/asilikeit-gallery"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 169200,
+      "sha256": "a1e2cb005f07f2df9db790908fba489c02f043930a8da3d0fed8f85c14e58d9c"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_5f4e836c7a3047a589cc42ff86fe4720~mv2.png",
+      "localPath": "/images/wix-mirror/b0aee1_5f4e836c7a3047a589cc42ff86fe4720-mv2-d9e655fde6.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/femmefatale"
+      ],
+      "width": 1920,
+      "height": 1291,
+      "bytes": 90946,
+      "sha256": "66fdfe69115506b2d575c1fd65d267deb5ad99ffe1a654bf13423c204c01631f"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_61d0997c34cb4b5e837c2b05d5b6463f~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_61d0997c34cb4b5e837c2b05d5b6463f-mv2-88f2c91a65.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/lenaerdos",
+        "https://www.vipach.at/eletemkepe"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 138656,
+      "sha256": "439c0aa157831e14eb46d5ab42b09add1c63dcdbc0fad9c5c6cf7bfe2037f722"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_62e9deaf34154e71a8eb9bc11143fd79~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_62e9deaf34154e71a8eb9bc11143fd79-mv2-2f339884bd.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/denisetrajkovska",
+        "https://www.vipach.at/asilikeit-gallery"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 222678,
+      "sha256": "8e955fa88e160de261e2adc85939cd03f08038ccc6b367c9a4319bf2b6bd79ad"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_6534f682e96348c3984bbc88c42b7834~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_6534f682e96348c3984bbc88c42b7834-mv2-8e198b62a3.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/enano"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 72310,
+      "sha256": "bc2ce95789e991162dc8d8080b106324817ae54a7d682d5899868d052e0f62a7"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_6589ab077b2a430d99fde4f5270c542d~mv2.png",
+      "localPath": "/images/wix-mirror/b0aee1_6589ab077b2a430d99fde4f5270c542d-mv2-07193683a3.webp",
+      "sourcePages": [
+        "https://www.vipach.at/blog",
+        "https://www.vipach.at/blog/categories/foto-t%C3%B6rt%C3%A9nelem",
+        "https://www.vipach.at/blog/categories/klubtal%C3%A1lkoz%C3%B3ink",
+        "https://www.vipach.at/blog/categories/projects",
+        "https://www.vipach.at/blog/categories/tippek-tr%C3%BCkk%C3%B6k"
+      ],
+      "width": 770,
+      "height": 598,
+      "bytes": 51502,
+      "sha256": "703f6bc5ab747aa87735279a0fdbac4992c7df1c86faf93b6db442828eb33c74"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_66c46500982746aa8bb5be9ab5287de5~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_66c46500982746aa8bb5be9ab5287de5-mv2-369227d016.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/speierviko",
+        "https://www.vipach.at/eletemkepe-gallery"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 15228,
+      "sha256": "c90ec4d760c2562663244177d16159cdc3251e9060c77b8731df38297f9bd837"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_679069af0e684840800f7324778e8024~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_679069af0e684840800f7324778e8024-mv2-dbf27cae55.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/femmefatale"
+      ],
+      "width": 1080,
+      "height": 1080,
+      "bytes": 74352,
+      "sha256": "062f170bf029fc2c1ae059233dbe1039d6d562bbdf7afe3136487f06b6bdc094"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_68beca266986455182c3fd8889a3a9f1~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_68beca266986455182c3fd8889a3a9f1-mv2-69c820ce95.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/farkastamas",
+        "https://www.vipach.at/eletemkepe"
+      ],
+      "width": 1666,
+      "height": 1666,
+      "bytes": 243482,
+      "sha256": "a54e96ee91b9dfebf4662961029c28b4e0828425347966a9cd30c83350ee84d4"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_69f13c706db14be08154b027df97613f~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_69f13c706db14be08154b027df97613f-mv2-b8cede61bc.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/manototh"
+      ],
+      "width": 1500,
+      "height": 1500,
+      "bytes": 48160,
+      "sha256": "59bae9cf02663e20dd565faaf8a5a6860ed2ee12cb603714b0e45290e33361e8"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_69ff1c41836d48bf975c3fec04d555bb~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_69ff1c41836d48bf975c3fec04d555bb-mv2-adf36c2171.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok"
+      ],
+      "width": 1632,
+      "height": 1632,
+      "bytes": 150944,
+      "sha256": "0af3ee233f7f10045623e773c57959fb64718bd353ca84e0bada0f89c7294059"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_6b9be3441587481f9a2d9419ac006d23~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_6b9be3441587481f9a2d9419ac006d23-mv2-89c7b4b7c9.webp",
+      "sourcePages": [
+        "https://www.vipach.at/asilikeit-gallery"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 95026,
+      "sha256": "3c51b19aa027a2833ec4be7a070d9da45c693414c3ee9b1e2ae500840d5a0d96"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_6eb5aaee2b5b42e382275ba7802881f4~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_6eb5aaee2b5b42e382275ba7802881f4-mv2-cdbf60a5a6.webp",
+      "sourcePages": [
+        "https://www.vipach.at/eletemkepe-gallery"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 248690,
+      "sha256": "6a0485e910a1e166a8de569998a348589c4c90e40cbdfd750b78b1ee043d1a4f"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_6eccced647034571bddd643b9e3a90a4~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_6eccced647034571bddd643b9e3a90a4-mv2-1198b91c85.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/femmefatale"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 100862,
+      "sha256": "e8825b076b4f2ef6e688a5668e12bafb5966636f73abec8434b8584f30488740"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_6f9d761437eb4d9f95c11c953276defd~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_6f9d761437eb4d9f95c11c953276defd-mv2-708f3ffb1a.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/enano"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 67334,
+      "sha256": "692dbfe3ca0a706862eaf33f9a96e9faa860b49d2740d9f2f71e77f7945d02c7"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_70a78a6dc75a4c6aa1d7ee3a43b20c41~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_70a78a6dc75a4c6aa1d7ee3a43b20c41-mv2-205ef2b6cc.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok"
+      ],
+      "width": 1080,
+      "height": 1080,
+      "bytes": 51600,
+      "sha256": "6eb452ebc02dbf1e54f1567f342b98af4a0dcf1d2ff6460b807a559b022cf7f0"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_724641a3f65d4455b465044f33c28012~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_724641a3f65d4455b465044f33c28012-mv2-1684952b30.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/enano"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 84638,
+      "sha256": "981d81323ebfd62540f00bbfcd421e0b5bb0d03dc9d25376d0d3381db3fe0634"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_73921231a3114c9992f7caeb3f70e7c4~mv2.jpeg",
+      "localPath": "/images/wix-mirror/b0aee1_73921231a3114c9992f7caeb3f70e7c4-mv2-04530e098f.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/enano"
+      ],
+      "width": 1180,
+      "height": 850,
+      "bytes": 8828,
+      "sha256": "f264017e76ec8cb76f18ae52ff6a55c9d8ed4cbed0cba90db29d94d643e46a87"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_75e83c8e82ba47e59d471ea7c22b7569~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_75e83c8e82ba47e59d471ea7c22b7569-mv2-386c5294cb.webp",
+      "sourcePages": [
+        "http://www.vipach.at/",
+        "https://www.vipach.at/"
+      ],
+      "width": 1920,
+      "height": 1280,
+      "bytes": 198812,
+      "sha256": "5e3ea6ebad6b9365df349b7b60382dabe31cc01c7703a087a5ad0a333db3f655"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_76634c2e477643fdbe030f099b206f3d~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_76634c2e477643fdbe030f099b206f3d-mv2-0bd8041f1f.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/enano"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 87170,
+      "sha256": "077e0ac1ca1e77ca5c5f02b033acc569cd9bc1f12cb92dcd428827aaaf4f47e1"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_783a62701ff14772a9beca952f111023~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_783a62701ff14772a9beca952f111023-mv2-688f615533.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/adamski",
+        "https://www.vipach.at/artist/andreawettstein",
+        "https://www.vipach.at/artist/anettelek",
+        "https://www.vipach.at/artist/bella",
+        "https://www.vipach.at/artist/bodoviktoria",
+        "https://www.vipach.at/artist/denisetrajkovska",
+        "https://www.vipach.at/artist/ecaterina",
+        "https://www.vipach.at/artist/editgaertner",
+        "https://www.vipach.at/artist/eszter",
+        "https://www.vipach.at/artist/farkastamas",
+        "https://www.vipach.at/artist/ficho",
+        "https://www.vipach.at/artist/hajnika",
+        "https://www.vipach.at/artist/isa",
+        "https://www.vipach.at/artist/jowantrajkovski",
+        "https://www.vipach.at/artist/jupiter",
+        "https://www.vipach.at/artist/kmd",
+        "https://www.vipach.at/artist/lenaerdos",
+        "https://www.vipach.at/artist/liz",
+        "https://www.vipach.at/artist/loksi67",
+        "https://www.vipach.at/artist/manototh",
+        "https://www.vipach.at/artist/mariannvisual",
+        "https://www.vipach.at/artist/matefidalma",
+        "https://www.vipach.at/artist/nagymarton",
+        "https://www.vipach.at/artist/nativepictures",
+        "https://www.vipach.at/artist/naylivart",
+        "https://www.vipach.at/artist/nina",
+        "https://www.vipach.at/artist/norbertbanhalmi",
+        "https://www.vipach.at/artist/speierviko",
+        "https://www.vipach.at/artist/tamaspfundt",
+        "https://www.vipach.at/artist/vikiphotoart",
+        "https://www.vipach.at/artist/zoltankondits",
+        "https://www.vipach.at/artist/zz"
+      ],
+      "width": 1920,
+      "height": 1080,
+      "bytes": 42384,
+      "sha256": "d1ac7af13f46579181c88a2df76ad995175f3bf5c580ad4618f8c2d9c6d65d0e"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_791d61c2fd7c4d30ae666de84db7fd70~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_791d61c2fd7c4d30ae666de84db7fd70-mv2-e4d1c3fc8d.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/enano"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 166424,
+      "sha256": "fc2366f0b185dc8dd962e5dd18ec8ba10bf4da1328212b985c1758c9941a1100"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_79d58c3381074d6f92b0a5edfe3f2c91~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_79d58c3381074d6f92b0a5edfe3f2c91-mv2-4257cbdc32.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/hajnika",
+        "https://www.vipach.at/eletemkepe-gallery"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 92210,
+      "sha256": "3b5ba24c02efe6e350f96d76ae09bea7a30de253d95d20b3cf52bde38908578f"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_7a70cc7b022148fcb95323f68e0f2f88~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_7a70cc7b022148fcb95323f68e0f2f88-mv2-c7d3ef2e4d.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/nagymarton",
+        "https://www.vipach.at/asilikeit-gallery"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 138948,
+      "sha256": "f5ce806637187ea3b4187d5ad763ce62321c18072011d24b2ffc03b8a729df21"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_7ab1fcc4af8f4ff1a72b0836170c2885~mv2.webp",
+      "localPath": "/images/wix-mirror/b0aee1_7ab1fcc4af8f4ff1a72b0836170c2885-mv2-3dbe569e15.webp",
+      "sourcePages": [
+        "https://www.vipach.at/blog",
+        "https://www.vipach.at/blog/categories/foto-t%C3%B6rt%C3%A9nelem",
+        "https://www.vipach.at/blog/categories/klubtal%C3%A1lkoz%C3%B3ink",
+        "https://www.vipach.at/blog/categories/projects",
+        "https://www.vipach.at/blog/categories/tippek-tr%C3%BCkk%C3%B6k"
+      ],
+      "width": 1920,
+      "height": 894,
+      "bytes": 37440,
+      "sha256": "8547327d2ada5b55f59ae36f007e8627a80d663457932e76598ed236e0e4f953"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_7aca959ac33e4a04ba1c8a40737ad34f~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_7aca959ac33e4a04ba1c8a40737ad34f-mv2-64c94bc31a.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/femmefatale"
+      ],
+      "width": 1080,
+      "height": 1080,
+      "bytes": 46730,
+      "sha256": "c9a0203458f3dc6095315eb361bba3de08fb8b514481c8929317fd2f2bc82785"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_7c211c3f97f74cdbb6d8a433cc981152~mv2.png",
+      "localPath": "/images/wix-mirror/b0aee1_7c211c3f97f74cdbb6d8a433cc981152-mv2-8728d92dd2.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/touch"
+      ],
+      "width": 1920,
+      "height": 1490,
+      "bytes": 99222,
+      "sha256": "216977c0a30eddbe5af10f72933966ce5faca97675c94bfca06a96d0ffbe656c"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_7c644e8fbdc741e6bf7cb4c867925cf3~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_7c644e8fbdc741e6bf7cb4c867925cf3-mv2-79aea1ed7c.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/enano"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 183800,
+      "sha256": "87128a5416521737a8080d0689caed3ded6f517099c063c8d1b19b9747f088d8"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_7c9ec5aaac4543748fc495c69068bf1c~mv2.png",
+      "localPath": "/images/wix-mirror/b0aee1_7c9ec5aaac4543748fc495c69068bf1c-mv2-9950df8916.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/femmefatale"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 145298,
+      "sha256": "eed8f1d703a61b470f70e349322d9034c5a8649010ec6ff595aaf1390c3e2672"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_7cfbc41107f34f05b49d24f8d7516389~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_7cfbc41107f34f05b49d24f8d7516389-mv2-dec2c45ed0.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/naylivart",
+        "https://www.vipach.at/asilikeit-gallery"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 266394,
+      "sha256": "7f10b8f4873107db996b1a0ac86fc5edb36c10ac0a95bb6a7ee05ec51a3d7b47"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_7f4ba3034c9941dc82d88952e93a1116~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_7f4ba3034c9941dc82d88952e93a1116-mv2-2d33d33bc1.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/ficho",
+        "https://www.vipach.at/eletemkepe"
+      ],
+      "width": 1920,
+      "height": 1796,
+      "bytes": 237134,
+      "sha256": "909be28c33e61112c6d8b5d304c34af045c2be71f159a20080f4210b33dd0f39"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_7fb6c2cb57d549a89e290e66c32eaff4~mv2.png",
+      "localPath": "/images/wix-mirror/b0aee1_7fb6c2cb57d549a89e290e66c32eaff4-mv2-842b8acbf7.webp",
+      "sourcePages": [
+        "https://www.vipach.at/blog",
+        "https://www.vipach.at/blog/categories/foto-t%C3%B6rt%C3%A9nelem",
+        "https://www.vipach.at/blog/categories/klubtal%C3%A1lkoz%C3%B3ink",
+        "https://www.vipach.at/blog/categories/projects",
+        "https://www.vipach.at/blog/categories/tippek-tr%C3%BCkk%C3%B6k"
+      ],
+      "width": 463,
+      "height": 440,
+      "bytes": 17492,
+      "sha256": "d87541e3c59a458ead6eb0460b8f9843e901dac80cdb71152c79ae29522f612c"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_806d370dbb7446069f8c80e8cead44c4%7Emv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_806d370dbb7446069f8c80e8cead44c4-7Emv2-f82dc07533.webp",
+      "sourcePages": [
+        "https://www.vipach.at/blog",
+        "https://www.vipach.at/blog/categories/klubtal%C3%A1lkoz%C3%B3ink",
+        "https://www.vipach.at/blog/categories/projects",
+        "https://www.vipach.at/blog/categories/tippek-tr%C3%BCkk%C3%B6k"
+      ],
+      "width": 481,
+      "height": 481,
+      "bytes": 6466,
+      "sha256": "0adc5410d8fb8d75fae80bde40db001ba11d96aa3be202121ac112db8bdd2c20"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_845843c2a6a94a09aa971114cc408951~mv2.png",
+      "localPath": "/images/wix-mirror/b0aee1_845843c2a6a94a09aa971114cc408951-mv2-df93ba09e6.webp",
+      "sourcePages": [
+        "https://www.vipach.at/blog",
+        "https://www.vipach.at/blog/categories/foto-t%C3%B6rt%C3%A9nelem",
+        "https://www.vipach.at/blog/categories/klubtal%C3%A1lkoz%C3%B3ink",
+        "https://www.vipach.at/blog/categories/projects",
+        "https://www.vipach.at/blog/categories/tippek-tr%C3%BCkk%C3%B6k"
+      ],
+      "width": 1536,
+      "height": 1024,
+      "bytes": 283352,
+      "sha256": "1695259f9dae174897576949b9f119c78bb95d29556f665b3eb9b74e38707fad"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_8544b8c7e4744ed28e2cd0ce8f41f0e0~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_8544b8c7e4744ed28e2cd0ce8f41f0e0-mv2-0380d93a33.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/enano"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 28444,
+      "sha256": "19bd8d854b3d3ce36997b6a7f5cd9f3b7778d12d4d72265ac6867afd2cdcce3a"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_8563b4e159a94c1d954a6ac1934915d5~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_8563b4e159a94c1d954a6ac1934915d5-mv2-28cea393d7.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/touch"
+      ],
+      "width": 1920,
+      "height": 1440,
+      "bytes": 586036,
+      "sha256": "481f55c4129a4a3a2cda3f23bebfa3afa97335a4670d6247b8f72ff70f7e6824"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_85f6dfecbf2c492aa7703d7ad16b88e9~mv2.jpeg",
+      "localPath": "/images/wix-mirror/b0aee1_85f6dfecbf2c492aa7703d7ad16b88e9-mv2-c817c2e8fe.webp",
+      "sourcePages": [
+        "https://www.vipach.at/blog",
+        "https://www.vipach.at/blog/categories/foto-t%C3%B6rt%C3%A9nelem",
+        "https://www.vipach.at/blog/categories/klubtal%C3%A1lkoz%C3%B3ink",
+        "https://www.vipach.at/blog/categories/projects",
+        "https://www.vipach.at/blog/categories/tippek-tr%C3%BCkk%C3%B6k"
+      ],
+      "width": 1920,
+      "height": 1178,
+      "bytes": 151338,
+      "sha256": "4ca6d012be3d6a34e597d6468e301f4d71e1ce3916277f8bdbab9ed9f2cafc81"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_86e92b4005b74707bf57085de6c7c1f0~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_86e92b4005b74707bf57085de6c7c1f0-mv2-78cbdfca04.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/adamski",
+        "https://www.vipach.at/artist/andreawettstein",
+        "https://www.vipach.at/artist/anettelek",
+        "https://www.vipach.at/artist/bella",
+        "https://www.vipach.at/artist/bodoviktoria",
+        "https://www.vipach.at/artist/denisetrajkovska",
+        "https://www.vipach.at/artist/ecaterina",
+        "https://www.vipach.at/artist/editgaertner",
+        "https://www.vipach.at/artist/eszter",
+        "https://www.vipach.at/artist/farkastamas",
+        "https://www.vipach.at/artist/ficho",
+        "https://www.vipach.at/artist/hajnika",
+        "https://www.vipach.at/artist/isa",
+        "https://www.vipach.at/artist/jowantrajkovski",
+        "https://www.vipach.at/artist/jupiter",
+        "https://www.vipach.at/artist/kmd",
+        "https://www.vipach.at/artist/lenaerdos",
+        "https://www.vipach.at/artist/liz",
+        "https://www.vipach.at/artist/loksi67",
+        "https://www.vipach.at/artist/manototh",
+        "https://www.vipach.at/artist/mariannvisual",
+        "https://www.vipach.at/artist/matefidalma",
+        "https://www.vipach.at/artist/nagymarton",
+        "https://www.vipach.at/artist/nativepictures",
+        "https://www.vipach.at/artist/naylivart",
+        "https://www.vipach.at/artist/nina",
+        "https://www.vipach.at/artist/norbertbanhalmi",
+        "https://www.vipach.at/artist/speierviko",
+        "https://www.vipach.at/artist/tamaspfundt",
+        "https://www.vipach.at/artist/vikiphotoart",
+        "https://www.vipach.at/artist/zoltankondits",
+        "https://www.vipach.at/artist/zz"
+      ],
+      "width": 1920,
+      "height": 1047,
+      "bytes": 542362,
+      "sha256": "288fffb479467c4b9ab4ca521f5079387debb43c7833829b7f4ea01651bb7681"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_87c9bdf8092c4f7da0ffc55b6ffffb89~mv2.png",
+      "localPath": "/images/wix-mirror/b0aee1_87c9bdf8092c4f7da0ffc55b6ffffb89-mv2-9761c50a12.webp",
+      "sourcePages": [
+        "https://www.vipach.at/blog",
+        "https://www.vipach.at/blog/categories/foto-t%C3%B6rt%C3%A9nelem",
+        "https://www.vipach.at/blog/categories/klubtal%C3%A1lkoz%C3%B3ink",
+        "https://www.vipach.at/blog/categories/projects",
+        "https://www.vipach.at/blog/categories/tippek-tr%C3%BCkk%C3%B6k"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 133344,
+      "sha256": "3692b2946b91b1bf30c60eac79a2f14e1a016fad4691ff0d59eca435bc69b0ab"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_87e101e9c83e43bbaf453cf3f0192c94~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_87e101e9c83e43bbaf453cf3f0192c94-mv2-1dd333d36f.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/enano"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 128362,
+      "sha256": "62be953749bb4d0a532363f1ff9e880d03c1db0edef6d9a8a26372b34c486143"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_87f8ee7c75134cc2ae051ecab00f87c4~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_87f8ee7c75134cc2ae051ecab00f87c4-mv2-d37fd4410b.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/touch"
+      ],
+      "width": 1440,
+      "height": 1920,
+      "bytes": 308674,
+      "sha256": "437a0c348806237f44bf679dc46d595d54ca2764f4dd70d34b56a4483e31db65"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_88b3e30f28c64798a99ba73d0decdc05~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_88b3e30f28c64798a99ba73d0decdc05-mv2-f3f72ee45f.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/ecaterina",
+        "https://www.vipach.at/eletemkepe"
+      ],
+      "width": 1200,
+      "height": 1200,
+      "bytes": 171036,
+      "sha256": "50f1484ad03af14036c2c479939bfe9551e2ad6aef1522c0fba3685ef3a72d20"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_89e63d8e9ef34eb6963a2219503c0aed~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_89e63d8e9ef34eb6963a2219503c0aed-mv2-35f632777b.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/bella",
+        "https://www.vipach.at/asilikeit-gallery"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 147928,
+      "sha256": "89a64ca4313e1e8c7a0fd8ebc9c9c19b95a1db2cf13c181b80fc72b78b658ed0"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_8b3ed3fee3b34b5b8ef810043796757f~mv2.png",
+      "localPath": "/images/wix-mirror/b0aee1_8b3ed3fee3b34b5b8ef810043796757f-mv2-f7be938d73.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/kmd",
+        "https://www.vipach.at/eletemkepe"
+      ],
+      "width": 1512,
+      "height": 1512,
+      "bytes": 182316,
+      "sha256": "2522becd01c1aa4176ab16b004e53d4f51d813520f19091dc7b11474039911c7"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_8bf50dcd5ad74832a3f2a583a5958175~mv2.png",
+      "localPath": "/images/wix-mirror/b0aee1_8bf50dcd5ad74832a3f2a583a5958175-mv2-263336d650.webp",
+      "sourcePages": [
+        "https://www.vipach.at/asilikeit",
+        "https://www.vipach.at/eletemkepe"
+      ],
+      "width": 640,
+      "height": 118,
+      "bytes": 10112,
+      "sha256": "595577d937351eb3c5f5867b77021ff715bb4d7ec8ef24f07e8ffdbc83dbf47c"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_8c280ea5df954daab61ebc3d32487757~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_8c280ea5df954daab61ebc3d32487757-mv2-17164f7f7b.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/femmefatale"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 115056,
+      "sha256": "e83efb0057827588d693d70bb3da1c0c9fc00e0dba5877891e57762ff1b043f7"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_8d66c00d87e1477f99edf8fff7bca9ff%7Emv2.png",
+      "localPath": "/images/wix-mirror/b0aee1_8d66c00d87e1477f99edf8fff7bca9ff-7Emv2-887d98d69d.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/bodoviktoria",
+        "https://www.vipach.at/artist/hajnika",
+        "https://www.vipach.at/artist/loksi67",
+        "https://www.vipach.at/artist/manototh",
+        "https://www.vipach.at/artist/zz",
+        "https://www.vipach.at/bemutatkozas",
+        "https://www.vipach.at/eletemkepe",
+        "https://www.vipach.at/fotokiallitasok",
+        "https://www.vipach.at/fotokiallitasok/enano",
+        "https://www.vipach.at/kapcsolat/impresszum",
+        "https://www.vipach.at/media-megjelenesek"
+      ],
+      "width": 1512,
+      "height": 1512,
+      "bytes": 143510,
+      "sha256": "ae81cfa4fed759d794dfc97a9d938c1afd6b5d93aa76b68b7fa85fd9a4708d48"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_8d96c1daef8645c88b5df22a174333cc~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_8d96c1daef8645c88b5df22a174333cc-mv2-25421c1851.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/matefidalma",
+        "https://www.vipach.at/eletemkepe-gallery"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 140708,
+      "sha256": "1692a0e34a539fe433bf8c88d59d5d80995e0df0ef8bf8f0b4393327333935e2"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_8ed1c9ecc7bf490e974a6ad683cb359c~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_8ed1c9ecc7bf490e974a6ad683cb359c-mv2-6df159633c.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/lenaerdos",
+        "https://www.vipach.at/eletemkepe-gallery"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 318718,
+      "sha256": "eed07d33a4a9e89174b74d518913a0d04754d6be63875c5bccdd54ac2f7e9aad"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_923933be664e4169900c3851cfce5af2~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_923933be664e4169900c3851cfce5af2-mv2-89140540f7.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/femmefatale"
+      ],
+      "width": 1920,
+      "height": 1035,
+      "bytes": 205854,
+      "sha256": "c48528630a25fb6c8ac4d10be1e51116b94c06d445eeb8fc4489aeb0af74677b"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_93771fdecaee47349305ae28ca0def14~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_93771fdecaee47349305ae28ca0def14-mv2-92767d3ccc.webp",
+      "sourcePages": [
+        "https://www.vipach.at/blog",
+        "https://www.vipach.at/blog/categories/foto-t%C3%B6rt%C3%A9nelem",
+        "https://www.vipach.at/blog/categories/klubtal%C3%A1lkoz%C3%B3ink",
+        "https://www.vipach.at/blog/categories/projects",
+        "https://www.vipach.at/blog/categories/tippek-tr%C3%BCkk%C3%B6k"
+      ],
+      "width": 1920,
+      "height": 1280,
+      "bytes": 88966,
+      "sha256": "bd7ce6570aae4015a2cecc4a765af42ac2b10f9b0adbed44ff2816aa784c60ab"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_951a60b67f5a4eaea7fffcff5c140e9e~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_951a60b67f5a4eaea7fffcff5c140e9e-mv2-eb4e55c8a0.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/enano"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 200586,
+      "sha256": "43dd6af23153658c5d9dbd852051538e75a29f3e822aad5b4f0623903a1eb897"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_993992034f9e40b2947021958653e03a~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_993992034f9e40b2947021958653e03a-mv2-0f46937fc3.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/enano"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 112498,
+      "sha256": "8be577bc69739ab9b8176a2d3d77fc21b53bfb65aecc4ec3b5a394f9122a9562"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_9980840cbc604f648e14c4d2fbd60b7c~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_9980840cbc604f648e14c4d2fbd60b7c-mv2-cf7488234c.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/norbertbanhalmi",
+        "https://www.vipach.at/asilikeit-gallery"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 112482,
+      "sha256": "accee5c39590c5174c7177d6954d1713bf7b9a182919c1171486559ec63b2b96"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_9a5e76f49f404e0cb87924dd56c14d1c~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_9a5e76f49f404e0cb87924dd56c14d1c-mv2-1383d4a1ab.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/enano"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 107454,
+      "sha256": "731383afe06d651c3ee5ac1650ce74a2904acf5748996c085ceb16c93ba92c34"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_9b58ea367d804edd98cf1e87b80019e3f000.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_9b58ea367d804edd98cf1e87b80019e3f000-9886610caa.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/touch"
+      ],
+      "width": 1920,
+      "height": 1080,
+      "bytes": 29216,
+      "sha256": "57065368f7adfc918369597730068d763cc702b5643f9fc129720b36e95a121a"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_9c13ad951ca541c586c7126e570279f9~mv2.png",
+      "localPath": "/images/wix-mirror/b0aee1_9c13ad951ca541c586c7126e570279f9-mv2-d0f5c2bf67.webp",
+      "sourcePages": [
+        "http://www.vipach.at/",
+        "https://www.vipach.at/",
+        "https://www.vipach.at/ajanlatkeres",
+        "https://www.vipach.at/artist/adamski",
+        "https://www.vipach.at/artist/andreawettstein",
+        "https://www.vipach.at/artist/anettelek",
+        "https://www.vipach.at/artist/bella",
+        "https://www.vipach.at/artist/bodoviktoria",
+        "https://www.vipach.at/artist/denisetrajkovska",
+        "https://www.vipach.at/artist/ecaterina",
+        "https://www.vipach.at/artist/editgaertner",
+        "https://www.vipach.at/artist/eszter",
+        "https://www.vipach.at/artist/farkastamas",
+        "https://www.vipach.at/artist/ficho",
+        "https://www.vipach.at/artist/hajnika",
+        "https://www.vipach.at/artist/isa",
+        "https://www.vipach.at/artist/jowantrajkovski",
+        "https://www.vipach.at/artist/jupiter",
+        "https://www.vipach.at/artist/kmd",
+        "https://www.vipach.at/artist/lenaerdos",
+        "https://www.vipach.at/artist/liz",
+        "https://www.vipach.at/artist/loksi67",
+        "https://www.vipach.at/artist/manototh",
+        "https://www.vipach.at/artist/mariannvisual",
+        "https://www.vipach.at/artist/matefidalma",
+        "https://www.vipach.at/artist/nagymarton",
+        "https://www.vipach.at/artist/nativepictures",
+        "https://www.vipach.at/artist/naylivart",
+        "https://www.vipach.at/artist/nina",
+        "https://www.vipach.at/artist/norbertbanhalmi",
+        "https://www.vipach.at/artist/speierviko",
+        "https://www.vipach.at/artist/tamaspfundt",
+        "https://www.vipach.at/artist/vikiphotoart",
+        "https://www.vipach.at/artist/zoltankondits",
+        "https://www.vipach.at/artist/zz",
+        "https://www.vipach.at/asilikeit",
+        "https://www.vipach.at/asilikeit-gallery",
+        "https://www.vipach.at/bemutatkozas",
+        "https://www.vipach.at/csapatepites",
+        "https://www.vipach.at/eletemkepe",
+        "https://www.vipach.at/eletemkepe-gallery",
+        "https://www.vipach.at/event-details/asilikeit",
+        "https://www.vipach.at/event-details/eletem-kepe-kozossegi-fotokiallitas",
+        "https://www.vipach.at/event-list",
+        "https://www.vipach.at/fotokiallitasok",
+        "https://www.vipach.at/fotokiallitasok/enano",
+        "https://www.vipach.at/fotokiallitasok/femmefatale",
+        "https://www.vipach.at/fotokiallitasok/touch",
+        "https://www.vipach.at/galeria",
+        "https://www.vipach.at/kapcsolat",
+        "https://www.vipach.at/kapcsolat/impresszum",
+        "https://www.vipach.at/kapcsolat/jogi-nyilatkozat",
+        "https://www.vipach.at/media-megjelenesek",
+        "https://www.vipach.at/photostudio"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 609562,
+      "sha256": "4cbd0fe10eb3ad0e1a08d80cef0aa5e7b5f2f8f33877c080feb4c7b44828b797"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_9ccb7a1b95634b2d80b25ec33e815ba1~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_9ccb7a1b95634b2d80b25ec33e815ba1-mv2-a25fbb9e13.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/farkastamas",
+        "https://www.vipach.at/eletemkepe-gallery"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 156688,
+      "sha256": "ba9b1dccdc28eab1daa53339b43f78eea216d6a79f42534afe82bb37e9731324"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_9d22cfc2731f41c9b67a7bde4415319b~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_9d22cfc2731f41c9b67a7bde4415319b-mv2-d7f2017c21.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/adamski",
+        "https://www.vipach.at/asilikeit"
+      ],
+      "width": 1083,
+      "height": 1094,
+      "bytes": 84670,
+      "sha256": "d72791576c66188418bbfcfb00ce241a5eebf2bb556c8094213e87365c8d530d"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_9e4d7f731383486c83bd4f844cf6147b~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_9e4d7f731383486c83bd4f844cf6147b-mv2-98768b794b.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/nativepictures",
+        "https://www.vipach.at/asilikeit"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 512258,
+      "sha256": "5c447dda41cc183087c3275fc60fc367b1f27a7b2fab9761db6c9dce342ed44e"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_9e5e0dda785e4ea690c54da00c83bb1e~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_9e5e0dda785e4ea690c54da00c83bb1e-mv2-28a98dc8b7.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/zz",
+        "https://www.vipach.at/asilikeit"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 197286,
+      "sha256": "17a450e7aba9c68558713596bc2b5040e03d000c054a46b2c041afb1cc030e2d"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_9f8999e1929346d89d600eadf40cbbe0~mv2.png",
+      "localPath": "/images/wix-mirror/b0aee1_9f8999e1929346d89d600eadf40cbbe0-mv2-965579d9e1.webp",
+      "sourcePages": [
+        "https://www.vipach.at/blog",
+        "https://www.vipach.at/blog/categories/foto-t%C3%B6rt%C3%A9nelem",
+        "https://www.vipach.at/blog/categories/klubtal%C3%A1lkoz%C3%B3ink",
+        "https://www.vipach.at/blog/categories/projects",
+        "https://www.vipach.at/blog/categories/tippek-tr%C3%BCkk%C3%B6k"
+      ],
+      "width": 165,
+      "height": 146,
+      "bytes": 590,
+      "sha256": "59a3ee2b62416e6f6145359aed6dd0a9bb3dc1e381bee5b504e477c88e3fe368"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_9fb0a5b7b8a946748e367cdf42bf6b08~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_9fb0a5b7b8a946748e367cdf42bf6b08-mv2-45ea2615b7.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/adamski",
+        "https://www.vipach.at/asilikeit-gallery"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 65008,
+      "sha256": "844abe713397f0b45bda1e4760476160e17984b58ddd12e10a8b3cc64a524eb8"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_a0d69e2c8e074423b662799e3133f879~mv2.png",
+      "localPath": "/images/wix-mirror/b0aee1_a0d69e2c8e074423b662799e3133f879-mv2-1aa6e4155b.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/enano"
+      ],
+      "width": 425,
+      "height": 350,
+      "bytes": 7432,
+      "sha256": "858f0e674f15820d599d042824334ce2d09d370e97c020b80296736d6b2c9d0c"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_a0ea8df30bdc4c01b1169cf56486220c~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_a0ea8df30bdc4c01b1169cf56486220c-mv2-bdc331ab9e.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/touch"
+      ],
+      "width": 1208,
+      "height": 1746,
+      "bytes": 228382,
+      "sha256": "9e6f1df83396170cf1abe6700414255f3c0ac092b172ba325f6d6233181a38f0"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_a22b4837bed345ce9e17185cd2ee1de6~mv2.png",
+      "localPath": "/images/wix-mirror/b0aee1_a22b4837bed345ce9e17185cd2ee1de6-mv2-f96230b8f6.webp",
+      "sourcePages": [
+        "http://www.vipach.at/",
+        "https://www.vipach.at/"
+      ],
+      "width": 1672,
+      "height": 941,
+      "bytes": 123940,
+      "sha256": "60816324a58c867ae5e1fdc19f9e00a964ae92ddb16979471970c2d99326d818"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_a2f10e2484364583a003fe346aa8c9d8~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_a2f10e2484364583a003fe346aa8c9d8-mv2-743e298714.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/touch"
+      ],
+      "width": 1027,
+      "height": 1579,
+      "bytes": 62716,
+      "sha256": "6850d9f82c279775ae3aa94cfbc034ad3f116827001228cbf0c2a429b4162600"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_a7b71a456e114666bda150d1a580e71c~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_a7b71a456e114666bda150d1a580e71c-mv2-44d1a6e91d.webp",
+      "sourcePages": [
+        "https://www.vipach.at/eletemkepe"
+      ],
+      "width": 1851,
+      "height": 754,
+      "bytes": 24288,
+      "sha256": "04757b137a24bc52003fe02617768bd7734c576e7f776181dcd24968cda0f951"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_a9bd75113a5f4b6f83e9277795cec481~mv2.png",
+      "localPath": "/images/wix-mirror/b0aee1_a9bd75113a5f4b6f83e9277795cec481-mv2-1297d32a4b.webp",
+      "sourcePages": [
+        "http://www.vipach.at/",
+        "https://www.vipach.at/",
+        "https://www.vipach.at/ajanlatkeres",
+        "https://www.vipach.at/artist/adamski",
+        "https://www.vipach.at/artist/andreawettstein",
+        "https://www.vipach.at/artist/anettelek",
+        "https://www.vipach.at/artist/bella",
+        "https://www.vipach.at/artist/bodoviktoria",
+        "https://www.vipach.at/artist/denisetrajkovska",
+        "https://www.vipach.at/artist/ecaterina",
+        "https://www.vipach.at/artist/editgaertner",
+        "https://www.vipach.at/artist/eszter",
+        "https://www.vipach.at/artist/farkastamas",
+        "https://www.vipach.at/artist/ficho",
+        "https://www.vipach.at/artist/hajnika",
+        "https://www.vipach.at/artist/isa",
+        "https://www.vipach.at/artist/jowantrajkovski",
+        "https://www.vipach.at/artist/jupiter",
+        "https://www.vipach.at/artist/kmd",
+        "https://www.vipach.at/artist/lenaerdos",
+        "https://www.vipach.at/artist/liz",
+        "https://www.vipach.at/artist/loksi67",
+        "https://www.vipach.at/artist/manototh",
+        "https://www.vipach.at/artist/mariannvisual",
+        "https://www.vipach.at/artist/matefidalma",
+        "https://www.vipach.at/artist/nagymarton",
+        "https://www.vipach.at/artist/nativepictures",
+        "https://www.vipach.at/artist/naylivart",
+        "https://www.vipach.at/artist/nina",
+        "https://www.vipach.at/artist/norbertbanhalmi",
+        "https://www.vipach.at/artist/speierviko",
+        "https://www.vipach.at/artist/tamaspfundt",
+        "https://www.vipach.at/artist/vikiphotoart",
+        "https://www.vipach.at/artist/zoltankondits",
+        "https://www.vipach.at/artist/zz",
+        "https://www.vipach.at/asilikeit",
+        "https://www.vipach.at/asilikeit-gallery",
+        "https://www.vipach.at/bemutatkozas",
+        "https://www.vipach.at/csapatepites",
+        "https://www.vipach.at/eletemkepe",
+        "https://www.vipach.at/eletemkepe-gallery",
+        "https://www.vipach.at/event-details/asilikeit",
+        "https://www.vipach.at/event-details/eletem-kepe-kozossegi-fotokiallitas",
+        "https://www.vipach.at/event-list",
+        "https://www.vipach.at/fotokiallitasok",
+        "https://www.vipach.at/fotokiallitasok/enano",
+        "https://www.vipach.at/fotokiallitasok/femmefatale",
+        "https://www.vipach.at/fotokiallitasok/touch",
+        "https://www.vipach.at/galeria",
+        "https://www.vipach.at/kapcsolat",
+        "https://www.vipach.at/kapcsolat/impresszum",
+        "https://www.vipach.at/kapcsolat/jogi-nyilatkozat",
+        "https://www.vipach.at/media-megjelenesek",
+        "https://www.vipach.at/photostudio"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 291544,
+      "sha256": "2121f81da7214329993f8fa1b48f08d3b0c847bbda1bca8712f2fe26e13e6130"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_ad91877f287b4f9594ecf0e1776b38fb~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_ad91877f287b4f9594ecf0e1776b38fb-mv2-3417768d05.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/isa",
+        "https://www.vipach.at/asilikeit-gallery"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 229622,
+      "sha256": "f34e5c36d713d2f26cfd093467be7a8e391181e14d839ecabd2202385c16a618"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_af72fc110a424ba9a47ae0884ea3e7d6~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_af72fc110a424ba9a47ae0884ea3e7d6-mv2-552d891e0f.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/enano"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 195218,
+      "sha256": "5d55f2783bca4c393f6cb9c2f27f61b5b4c293533498c996303e62758a273d87"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_b0b852d43bbd4ddf894777104ff9c902~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_b0b852d43bbd4ddf894777104ff9c902-mv2-130a3ffd3b.webp",
+      "sourcePages": [
+        "https://www.vipach.at/eletemkepe-gallery"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 107168,
+      "sha256": "ac4f36f8a01da9f6b94f89c24f471d8e5c7a7071a7f3b6516d5d7dc97c65fac7"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_b282bc8649ba43fda0401e3bd0bf6d81~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_b282bc8649ba43fda0401e3bd0bf6d81-mv2-963075eed0.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/jowantrajkovski",
+        "https://www.vipach.at/asilikeit"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 74090,
+      "sha256": "c9f54044aae0830c4a9fbcb4cfd9cbb96ad5b8ecf1aa9e39928f4801210c3cf4"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_b2c30c3cb7d846eaa65d8fe8fe9e0968~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_b2c30c3cb7d846eaa65d8fe8fe9e0968-mv2-ac7259bbff.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/femmefatale"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 157294,
+      "sha256": "be5a269386071ff2098e3f1fbc2a0c80247022f1557191f2b0894d463519c2e5"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_b3d53d44dca24d05a2d03e64293c7d30~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_b3d53d44dca24d05a2d03e64293c7d30-mv2-19086f1f80.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/jowantrajkovski",
+        "https://www.vipach.at/asilikeit-gallery"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 95504,
+      "sha256": "c90dce593fd21ab0028c978a57189e2927e960617059f0b6b4d5242994d55fff"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_b44fe1d7e1e74d28a7a5af955eb42b1c~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_b44fe1d7e1e74d28a7a5af955eb42b1c-mv2-34c2c74818.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/hajnika",
+        "https://www.vipach.at/eletemkepe-gallery"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 214384,
+      "sha256": "5ac35f5278097b5af314d8520a11657e66d2763aa7dc44a35204b8025123d5a2"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_b53c155886c54d3da5e80cba5a0e5d55~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_b53c155886c54d3da5e80cba5a0e5d55-mv2-32961b4d4f.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/enano"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 73714,
+      "sha256": "8249633f590cb4c49b4a104a0797f52a53dad4ff7175bdd6b1511e0a8cfd694e"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_b5c5ed94485f4e23af28b4cea4979887~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_b5c5ed94485f4e23af28b4cea4979887-mv2-38b42d3859.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/enano"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 168598,
+      "sha256": "68749df4ce31fe8abc595e9d7a20b6e6e1851f60b4aca68fe6d1100ff41a7b27"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_b666757075be4b71afd6d459297f2226~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_b666757075be4b71afd6d459297f2226-mv2-cde8f36c37.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/bodoviktoria",
+        "https://www.vipach.at/eletemkepe-gallery"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 188604,
+      "sha256": "c9ead27cf0d9b55f25d8d48565a0bb587d7a1514f47e3cd0f6c71eb3a983f831"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_b78e0312209f43be8bbe5e224040c177~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_b78e0312209f43be8bbe5e224040c177-mv2-9609166895.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/bodoviktoria",
+        "https://www.vipach.at/eletemkepe"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 223816,
+      "sha256": "b3ac062609330cf5219d4ea7df6c0641e67efa8ee021c328fa8f7041f48c9567"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_b7a158d99379402ebd7384482be664d2~mv2.png",
+      "localPath": "/images/wix-mirror/b0aee1_b7a158d99379402ebd7384482be664d2-mv2-6295b32a8c.webp",
+      "sourcePages": [
+        "https://www.vipach.at/event-list"
+      ],
+      "width": 1024,
+      "height": 1024,
+      "bytes": 99298,
+      "sha256": "93dfa0cefffbad59fb2b39b48b8cc5aa77d4862868a36b75c20b1f669668ef0a"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_bcb3111c98144296a3fc50d47948ceb5~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_bcb3111c98144296a3fc50d47948ceb5-mv2-ce85ef118f.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/touch"
+      ],
+      "width": 1920,
+      "height": 1440,
+      "bytes": 344660,
+      "sha256": "35ff0ef069ca880ed96c1b97e155509b4c9781a0dc60c6ae5a0b8f9f26f8bf12"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_bd3bda4684cb4d98be6d84f4e2bc70e5~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_bd3bda4684cb4d98be6d84f4e2bc70e5-mv2-7e472fa460.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/enano"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 97234,
+      "sha256": "be84b88320c7460e607aa809e9daa4add59e0a0739757df8ffd7870ef2df3d1b"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_c271a623dbd5457cada4bb982f20d7a6~mv2.png",
+      "localPath": "/images/wix-mirror/b0aee1_c271a623dbd5457cada4bb982f20d7a6-mv2-ec92cd0b5a.webp",
+      "sourcePages": [
+        "https://www.vipach.at/asilikeit",
+        "https://www.vipach.at/eletemkepe"
+      ],
+      "width": 848,
+      "height": 848,
+      "bytes": 26854,
+      "sha256": "71106be7913f34f14e388389bd7ff97bc0c3cb45e9062eb21df22a3f4da8b232"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_c404f41962d746ee929a5de964e82a31~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_c404f41962d746ee929a5de964e82a31-mv2-f250bbbb78.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/femmefatale"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 64228,
+      "sha256": "7b712049e02d8d444404cc46d50b80e6676b7d4a6bc11bd1cb5133f438a443a6"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_c65a9765151a4765a80b96ec50e45363~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_c65a9765151a4765a80b96ec50e45363-mv2-f38538304c.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/ficho",
+        "https://www.vipach.at/eletemkepe-gallery"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 206500,
+      "sha256": "1c7fe16a4194c483504190d14245acd33b31a399f7711d12cc310deacd82e221"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_c78dcca4edb94919821ec2d47f3898fd~mv2.png",
+      "localPath": "/images/wix-mirror/b0aee1_c78dcca4edb94919821ec2d47f3898fd-mv2-23cda61171.webp",
+      "sourcePages": [
+        "https://www.vipach.at/blog",
+        "https://www.vipach.at/blog/categories/foto-t%C3%B6rt%C3%A9nelem",
+        "https://www.vipach.at/blog/categories/klubtal%C3%A1lkoz%C3%B3ink",
+        "https://www.vipach.at/blog/categories/projects",
+        "https://www.vipach.at/blog/categories/tippek-tr%C3%BCkk%C3%B6k"
+      ],
+      "width": 1024,
+      "height": 1024,
+      "bytes": 111560,
+      "sha256": "c42060d88735baea570fecfdef1a01b6b2e5e6cc0f30229ab74c394710c4c28b"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_cdb09b4108c64c3bbb884a83654e8d29~mv2.png",
+      "localPath": "/images/wix-mirror/b0aee1_cdb09b4108c64c3bbb884a83654e8d29-mv2-5411bc2e74.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/jupiter",
+        "https://www.vipach.at/asilikeit"
+      ],
+      "width": 1512,
+      "height": 1512,
+      "bytes": 89800,
+      "sha256": "6868c854c8aa1e010e6d5ebcb565164754b3a466f490a7826fff2d4a96e5d5af"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_cddbc9bb66db45db9bac607823523667~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_cddbc9bb66db45db9bac607823523667-mv2-b06314905e.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/manototh",
+        "https://www.vipach.at/asilikeit-gallery"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 131082,
+      "sha256": "474a405f62e099fc77b933c146cc52268ba92fd9fd6b2d57f7c44b65a800191f"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_ce5768154fca4690a368dbba39d44c12~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_ce5768154fca4690a368dbba39d44c12-mv2-185e6f1b77.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/enano"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 99502,
+      "sha256": "bb60bc66382a42b0d6bdeb22fd6c0368453240979d4f99026e2e0f805de7cecc"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_cfc33325333f472e92c44110c3be5440~mv2.png",
+      "localPath": "/images/wix-mirror/b0aee1_cfc33325333f472e92c44110c3be5440-mv2-ae78dc6445.webp",
+      "sourcePages": [
+        "https://www.vipach.at/blog",
+        "https://www.vipach.at/blog/categories/foto-t%C3%B6rt%C3%A9nelem",
+        "https://www.vipach.at/blog/categories/klubtal%C3%A1lkoz%C3%B3ink",
+        "https://www.vipach.at/blog/categories/projects",
+        "https://www.vipach.at/blog/categories/tippek-tr%C3%BCkk%C3%B6k"
+      ],
+      "width": 236,
+      "height": 76,
+      "bytes": 3996,
+      "sha256": "210651cfec65c69bd390059c7175a355de7f32bfcea5fb6aa8f83d306f859519"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_d27a29eada734b63b5d9aa841e40b3cb~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_d27a29eada734b63b5d9aa841e40b3cb-mv2-a82365d79f.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 216500,
+      "sha256": "a9e2c41029b10885842beb1920d9bd55abc86bd129b89864de0e5daa44d12b69"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_d3be0b59826e4d0e9b535acc13dbb8e3~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_d3be0b59826e4d0e9b535acc13dbb8e3-mv2-d59ff437b3.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/enano"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 242932,
+      "sha256": "69b052c2c2aed65f8a16731afe3406f2bfb3a50af4e8086532e7d89c231cb779"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_d4e7bfe647e147c3bb3aa349b887a3dd~mv2.png",
+      "localPath": "/images/wix-mirror/b0aee1_d4e7bfe647e147c3bb3aa349b887a3dd-mv2-8e89e199f4.webp",
+      "sourcePages": [
+        "https://www.vipach.at/blog",
+        "https://www.vipach.at/blog/categories/foto-t%C3%B6rt%C3%A9nelem",
+        "https://www.vipach.at/blog/categories/klubtal%C3%A1lkoz%C3%B3ink",
+        "https://www.vipach.at/blog/categories/projects",
+        "https://www.vipach.at/blog/categories/tippek-tr%C3%BCkk%C3%B6k"
+      ],
+      "width": 1868,
+      "height": 1034,
+      "bytes": 195880,
+      "sha256": "558d40d268f3fda4bb89716c2b2e822f941a3534d538a697244ba05802454410"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_d4e94f72f492472c9b8f7f660b03d26a~mv2.png",
+      "localPath": "/images/wix-mirror/b0aee1_d4e94f72f492472c9b8f7f660b03d26a-mv2-2ce8c09355.webp",
+      "sourcePages": [
+        "https://www.vipach.at/blog",
+        "https://www.vipach.at/blog/categories/foto-t%C3%B6rt%C3%A9nelem",
+        "https://www.vipach.at/blog/categories/klubtal%C3%A1lkoz%C3%B3ink",
+        "https://www.vipach.at/blog/categories/projects",
+        "https://www.vipach.at/blog/categories/tippek-tr%C3%BCkk%C3%B6k"
+      ],
+      "width": 1512,
+      "height": 1512,
+      "bytes": 206552,
+      "sha256": "d2a6723745341b63b72e75789646b0c84e9ef5eddb2890c3e08f823a479f84e7"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_d84da93eff1446d39249fb122f154dab~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_d84da93eff1446d39249fb122f154dab-mv2-1ac05b1a8c.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/femmefatale"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 228202,
+      "sha256": "5b1eb4f0303ec2fc7209e736694d72e7da719ae172b0d79074968438f3859058"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_d88b93e91d404850b3b4ad9d5322fbfd~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_d88b93e91d404850b3b4ad9d5322fbfd-mv2-a2f47eea92.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/vikiphotoart",
+        "https://www.vipach.at/eletemkepe-gallery"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 313528,
+      "sha256": "eac1bee30ec299427f010f1cd0132b7f407cbc08b549067028de268d2ff2216c"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_d8f54aa97bd84d518c943c93e631350c~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_d8f54aa97bd84d518c943c93e631350c-mv2-e7ebd9cdcf.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/loksi67",
+        "https://www.vipach.at/eletemkepe-gallery"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 116404,
+      "sha256": "8479f727a9efaff3e13678563b1822a56fce1f430c599594eaea3516aeb847fb"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_d962eea6d5bc491298260cda2a0f3735~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_d962eea6d5bc491298260cda2a0f3735-mv2-4d188c9041.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/nagymarton",
+        "https://www.vipach.at/asilikeit"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 45332,
+      "sha256": "a33bb4fb38358eaf56eff9df3edfd9760c971f45f6b63e1473fa6a706957b335"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_da1d56d486b14031bdaf7573b2826062~mv2.png",
+      "localPath": "/images/wix-mirror/b0aee1_da1d56d486b14031bdaf7573b2826062-mv2-9d328d8fe2.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/isa",
+        "https://www.vipach.at/asilikeit"
+      ],
+      "width": 1512,
+      "height": 1512,
+      "bytes": 197880,
+      "sha256": "6978a5cce003c7a7e42931641b796aacf4c03a26f93f5cc30701a07d74d3b8c5"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_dae3edb80b164c21a16f1fde35d0ea3df000.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_dae3edb80b164c21a16f1fde35d0ea3df000-06de66ed80.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/touch"
+      ],
+      "width": 1920,
+      "height": 1080,
+      "bytes": 48080,
+      "sha256": "f912ce94a7d2d1461523cf0799d01e4b552393bbdd6475702586b9b1b454ef30"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_de6bdf41434946b2a0b1c07d73f5069f~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_de6bdf41434946b2a0b1c07d73f5069f-mv2-f2d92f933d.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/editgaertner",
+        "https://www.vipach.at/eletemkepe-gallery"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 248438,
+      "sha256": "3bbefc05118c0d952afa8e92649f7ec7fd9b4598578e9ed773704d8e8245308e"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_e2622e5ac50b4a5d9555041aeb333a09~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_e2622e5ac50b4a5d9555041aeb333a09-mv2-6678c04cfe.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/enano"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 56386,
+      "sha256": "c816a62cce0036607aadbfadca42d27450ebf420f632696f34902045cc2438bd"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_e26330a222f142fe9ef93dcf0b3da68a~mv2.png",
+      "localPath": "/images/wix-mirror/b0aee1_e26330a222f142fe9ef93dcf0b3da68a-mv2-9e4f446654.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/editgaertner",
+        "https://www.vipach.at/eletemkepe"
+      ],
+      "width": 1512,
+      "height": 1512,
+      "bytes": 95218,
+      "sha256": "8fe35540191f77c5e4e476f9b49ed55fbaf88ec072880d4d13db14ee368e6b35"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_e3261a5ab7d84511b5348ea82ed49f79~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_e3261a5ab7d84511b5348ea82ed49f79-mv2-e0f4bc9cca.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/lenaerdos",
+        "https://www.vipach.at/eletemkepe-gallery"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 390268,
+      "sha256": "003afe8992fd6f06adb66d5891ef7ecb7cf3eaf7f285fa0b46fec3a0ca1d68af"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_e38c10c7a51e4ef58611b48fd221f844~mv2.png",
+      "localPath": "/images/wix-mirror/b0aee1_e38c10c7a51e4ef58611b48fd221f844-mv2-faaed908f6.webp",
+      "sourcePages": [
+        "https://www.vipach.at/blog",
+        "https://www.vipach.at/blog/categories/foto-t%C3%B6rt%C3%A9nelem",
+        "https://www.vipach.at/blog/categories/klubtal%C3%A1lkoz%C3%B3ink",
+        "https://www.vipach.at/blog/categories/projects",
+        "https://www.vipach.at/blog/categories/tippek-tr%C3%BCkk%C3%B6k"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 144410,
+      "sha256": "c919adcee865e98c085c5cf4c76e10b96f33b96347854b8cb21d3e57c20379d2"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_e4f8f7437a7d4c459c67fc39e7649678~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_e4f8f7437a7d4c459c67fc39e7649678-mv2-5bc99532dd.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/touch"
+      ],
+      "width": 1066,
+      "height": 1600,
+      "bytes": 78752,
+      "sha256": "a89c70cec8bf949167759a289519250a0f613df8697642e4c21adf811c1f7a90"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_e81d4f35908b4a708995e5e774b0d4a1~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_e81d4f35908b4a708995e5e774b0d4a1-mv2-95cd5d5534.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/mariannvisual",
+        "https://www.vipach.at/eletemkepe"
+      ],
+      "width": 960,
+      "height": 960,
+      "bytes": 66292,
+      "sha256": "71af23799bdf8ad4c79eb2094d161677caa2e43b4efe5670126a3146a7c42218"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_e8a2079317ad4035a123e13d1e8e6c81~mv2.png",
+      "localPath": "/images/wix-mirror/b0aee1_e8a2079317ad4035a123e13d1e8e6c81-mv2-0c68271da9.webp",
+      "sourcePages": [
+        "https://www.vipach.at/blog",
+        "https://www.vipach.at/blog/categories/foto-t%C3%B6rt%C3%A9nelem",
+        "https://www.vipach.at/blog/categories/klubtal%C3%A1lkoz%C3%B3ink",
+        "https://www.vipach.at/blog/categories/projects",
+        "https://www.vipach.at/blog/categories/tippek-tr%C3%BCkk%C3%B6k"
+      ],
+      "width": 910,
+      "height": 1058,
+      "bytes": 28290,
+      "sha256": "d1c0795094a6c8176f7fa7e5843ccf933a439a75ca7793dfa9c86201c2c1bcde"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_e8ede06599fb4bbdbf0939b5c396c5f8~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_e8ede06599fb4bbdbf0939b5c396c5f8-mv2-320b7f8102.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/anettelek",
+        "https://www.vipach.at/asilikeit-gallery"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 412422,
+      "sha256": "e4aba83b9917a3c4ddfdfa1bb25c6f248c8136f8d0dd922152ed70e085f8866b"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_eaf81ebd967844528fb1c2ef2231269e~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_eaf81ebd967844528fb1c2ef2231269e-mv2-d038d7af48.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/nativepictures",
+        "https://www.vipach.at/asilikeit-gallery"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 153154,
+      "sha256": "1ad77d482128fe1f1588906bf3272c97de55b05097fa83158e0ed7841dcb3d34"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_f2acc2778b5d4c6a9993b38798ecf0a7~mv2.png",
+      "localPath": "/images/wix-mirror/b0aee1_f2acc2778b5d4c6a9993b38798ecf0a7-mv2-e26ec112aa.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/bella",
+        "https://www.vipach.at/asilikeit"
+      ],
+      "width": 1512,
+      "height": 1512,
+      "bytes": 96436,
+      "sha256": "5ba8158d4277e77d45176799fccce86352fdc0a8d3bca168a051e0ca86943ab7"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_f3a38b0380c24d10b840b6b7a27aee67~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_f3a38b0380c24d10b840b6b7a27aee67-mv2-975e56a52f.webp",
+      "sourcePages": [
+        "https://www.vipach.at/event-list"
+      ],
+      "width": 720,
+      "height": 720,
+      "bytes": 41720,
+      "sha256": "5b27c06f0add12b12abcc3ecd1404ddf70e8064a09efce8ee3bc9dc06dbcdb72"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_f5f33eab5b924a16959063a8e5b77525~mv2.webp",
+      "localPath": "/images/wix-mirror/b0aee1_f5f33eab5b924a16959063a8e5b77525-mv2-10424b6362.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/enano"
+      ],
+      "width": 328,
+      "height": 404,
+      "bytes": 40920,
+      "sha256": "f16eed8043a471a9137d382ca8f43b9b15d052477cadc41fce2e6f67a7ab8bdf"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_f70a80a44f164556b6b5c8820738cc27~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_f70a80a44f164556b6b5c8820738cc27-mv2-bdab60cfbb.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/liz",
+        "https://www.vipach.at/asilikeit-gallery"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 250646,
+      "sha256": "ad326a449763eb7a9ba26397c970af16f1ae463c48c49bcc44a1f359db17f89a"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_f73857bfa54944d8b2f7b9294be94817~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_f73857bfa54944d8b2f7b9294be94817-mv2-f41f847e42.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/enano"
+      ],
+      "width": 300,
+      "height": 150,
+      "bytes": 5264,
+      "sha256": "5c86e854344c44e82f4ab1e98461c59c56be2bcec2b31fa2796cf4506dd1da9b"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_f997f59788f24bb7898d1377e25b1b0a~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_f997f59788f24bb7898d1377e25b1b0a-mv2-30a6becf06.webp",
+      "sourcePages": [
+        "https://www.vipach.at/artist/naylivart",
+        "https://www.vipach.at/asilikeit"
+      ],
+      "width": 1806,
+      "height": 1920,
+      "bytes": 174916,
+      "sha256": "0be8af946137674cc25684526642e382dc2bb73a035873f21623dc7be1781da8"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_fa235af0a4ea490fb9606f4e57206dfb~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_fa235af0a4ea490fb9606f4e57206dfb-mv2-842049d4fb.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/enano"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 237452,
+      "sha256": "38a21da56f714fb65a9548327d1e09c5297cdcc334d8fef117b0c94e3f4a3907"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_fa871d0a0c3a438f8fb248e5c9c10ae5~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_fa871d0a0c3a438f8fb248e5c9c10ae5-mv2-723a0cdd62.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok/femmefatale"
+      ],
+      "width": 1920,
+      "height": 1920,
+      "bytes": 153640,
+      "sha256": "429e66e884864ed63e4a67cc306ae9f9c1542b2b0996f42e0ad300f790687d75"
+    },
+    {
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_fc0b51b5f0dc4ad9ba02785286d8e7e2~mv2.jpg",
+      "localPath": "/images/wix-mirror/b0aee1_fc0b51b5f0dc4ad9ba02785286d8e7e2-mv2-274265c1e1.webp",
+      "sourcePages": [
+        "https://www.vipach.at/fotokiallitasok"
+      ],
+      "width": 928,
+      "height": 884,
+      "bytes": 17518,
+      "sha256": "ae0c82d231db003695e4aecbdc23060c84ba7e0a746898dcdf150f85e3d6c650"
+    }
+  ],
+  "crawlWarnings": [],
+  "downloadFailures": []
+}
