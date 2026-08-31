@@ -13,6 +13,7 @@ function internalPage(raw, base = BASE) {
     const u = new URL(raw, base);
     if (!['http:', 'https:'].includes(u.protocol) || !HOSTS.has(u.hostname)) return null;
     if (u.pathname === '/post' || u.pathname.startsWith('/post/')) return null;
+    if (/\.xml$/i.test(u.pathname)) return null;
     if (/\.(?:jpe?g|png|webp|gif|svg|avif|pdf|zip|mp4|mov|mp3|woff2?|ttf|ico)$/i.test(u.pathname)) return null;
     u.hash = '';
     u.hostname = 'www.vipach.at';
@@ -34,11 +35,11 @@ async function sitemapSeeds(url, seen = new Set()) {
   if (seen.has(url) || seen.size > 30) return [];
   seen.add(url);
   try {
-    const r = await fetch(url, { headers: { 'user-agent': 'VIPACH-cutover-image-mirror/3.0' } });
+    const r = await fetch(url, { headers: { 'user-agent': 'VIPACH-cutover-image-mirror/3.1' } });
     if (!r.ok) return [];
     const xml = await r.text();
     const locs = [...xml.matchAll(/<loc>(.*?)<\/loc>/gsi)].map(m => m[1].trim().replaceAll('&amp;', '&'));
-    const pages = locs.map(x => internalPage(x)).filter(Boolean);
+    const pages = locs.filter(x => !/sitemap.*\.xml(?:\?|$)/i.test(x)).map(x => internalPage(x)).filter(Boolean);
     for (const n of locs.filter(x => /sitemap.*\.xml(?:\?|$)/i.test(x))) pages.push(...await sitemapSeeds(n, seen));
     return pages;
   } catch { return []; }
@@ -57,58 +58,63 @@ const context = await browser.newContext({
   viewport: { width: 1440, height: 1100 },
   deviceScaleFactor: 1,
   locale: 'hu-HU',
-  userAgent: 'Mozilla/5.0 VIPACH-cutover-image-mirror/3.0',
+  userAgent: 'Mozilla/5.0 VIPACH-cutover-image-mirror/3.1',
 });
 
 async function crawlOne(url) {
-  const page = await context.newPage();
-  const responseImages = new Set();
-  page.on('response', res => {
-    const m = wixMedia(res.url());
-    if (m) responseImages.add(m);
-  });
-  try {
-    const res = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 35000 });
-    if (!res || res.status() >= 400) throw new Error(`HTTP ${res?.status() ?? 'no-response'}`);
-    await page.waitForTimeout(350);
-    await page.evaluate(async () => {
-      const h = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
-      const step = Math.max(800, Math.floor(innerHeight * 0.9));
-      for (let y = 0; y < h; y += step) {
-        scrollTo(0, y);
-        await new Promise(r => setTimeout(r, 70));
-      }
-      scrollTo(0, 0);
+  let lastError = null;
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    const page = await context.newPage();
+    const responseImages = new Set();
+    page.on('response', res => {
+      const m = wixMedia(res.url());
+      if (m) responseImages.add(m);
     });
-    await page.waitForTimeout(300);
-    const payload = await page.evaluate(() => {
-      const images = new Set();
-      for (const img of document.querySelectorAll('img')) {
-        for (const v of [img.currentSrc, img.src]) if (v) images.add(v);
-        for (const part of (img.getAttribute('srcset') || '').split(',')) {
-          const v = part.trim().split(/\s+/)[0]; if (v) images.add(v);
+    try {
+      const res = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: attempt === 1 ? 35000 : 60000 });
+      if (!res || res.status() >= 400) throw new Error(`HTTP ${res?.status() ?? 'no-response'}`);
+      await page.waitForTimeout(350);
+      await page.evaluate(async () => {
+        const h = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+        const step = Math.max(800, Math.floor(innerHeight * 0.9));
+        for (let y = 0; y < h; y += step) {
+          scrollTo(0, y);
+          await new Promise(r => setTimeout(r, 70));
         }
-      }
-      for (const source of document.querySelectorAll('source[srcset]')) {
-        for (const part of source.srcset.split(',')) {
-          const v = part.trim().split(/\s+/)[0]; if (v) images.add(v);
+        scrollTo(0, 0);
+      });
+      await page.waitForTimeout(300);
+      const payload = await page.evaluate(() => {
+        const images = new Set();
+        for (const img of document.querySelectorAll('img')) {
+          for (const v of [img.currentSrc, img.src]) if (v) images.add(v);
+          for (const part of (img.getAttribute('srcset') || '').split(',')) {
+            const v = part.trim().split(/\s+/)[0]; if (v) images.add(v);
+          }
         }
-      }
-      for (const el of document.querySelectorAll('body *')) {
-        const bg = getComputedStyle(el).backgroundImage;
-        if (!bg || bg === 'none') continue;
-        for (const m of bg.matchAll(/url\(["']?(.*?)["']?\)/g)) if (m[1]) images.add(m[1]);
-      }
-      return { images: [...images], links: [...document.querySelectorAll('a[href]')].map(a => a.href) };
-    });
-    const media = new Set(responseImages);
-    for (const raw of payload.images) { const m = wixMedia(raw); if (m) media.add(m); }
-    return { url, media: [...media], links: payload.links, warning: null };
-  } catch (e) {
-    return { url, media: [...responseImages], links: [], warning: `PAGE ${url}: ${e.message}` };
-  } finally {
-    await page.close();
+        for (const source of document.querySelectorAll('source[srcset]')) {
+          for (const part of source.srcset.split(',')) {
+            const v = part.trim().split(/\s+/)[0]; if (v) images.add(v);
+          }
+        }
+        for (const el of document.querySelectorAll('body *')) {
+          const bg = getComputedStyle(el).backgroundImage;
+          if (!bg || bg === 'none') continue;
+          for (const m of bg.matchAll(/url\(["']?(.*?)["']?\)/g)) if (m[1]) images.add(m[1]);
+        }
+        return { images: [...images], links: [...document.querySelectorAll('a[href]')].map(a => a.href) };
+      });
+      const media = new Set(responseImages);
+      for (const raw of payload.images) { const m = wixMedia(raw); if (m) media.add(m); }
+      await page.close();
+      return { url, media: [...media], links: payload.links, warning: null };
+    } catch (e) {
+      lastError = e;
+      await page.close();
+      if (attempt < 2) await new Promise(r => setTimeout(r, 1200));
+    }
   }
+  return { url, media: [], links: [], warning: `PAGE ${url}: ${lastError?.message || 'unknown crawl failure'} after retry` };
 }
 
 const initial = [BASE, ...(await sitemapSeeds(new URL('/sitemap.xml', BASE).href))];
