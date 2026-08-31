@@ -1,0 +1,54 @@
+name: Mirror published VIPACH Wix images
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install image-mirror dependencies
+        run: python -m pip install --disable-pip-version-check requests beautifulsoup4 pillow
+      - name: Crawl published VIPACH and mirror every rendered Wix image
+        run: python tools/mirror_wix_images.py
+      - name: Validate mirror integrity
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path('.')
+          m=json.loads((root/'images/wix-mirror/manifest.json').read_text(encoding='utf-8'))
+          assert m['imageCount'] > 0, 'no mirrored images'
+          assert not m['downloadFailures'], m['downloadFailures']
+          assert not m['crawlWarnings'], m['crawlWarnings']
+          for item in m['images']:
+              p=root/item['localPath'].lstrip('/')
+              assert p.exists() and p.stat().st_size == item['bytes'], p
+          print(f"Mirror integrity OK: {m['imageCount']} images")
+          PY
+      - name: Enforce no Wix CDN dependency in static public source
+        run: |
+          if grep -R -n -E 'static\.wixstatic\.com|wix:image://' \
+            --include='*.html' --include='*.css' --include='*.js' \
+            --exclude-dir='.git' --exclude-dir='images/wix-mirror' .; then
+            echo 'Direct Wix image dependency remains in static public source.' >&2
+            exit 1
+          fi
+      - name: Commit mirrored image assets
+        run: |
+          if git diff --quiet -- images/wix-mirror; then
+            echo 'Published image mirror already current.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add images/wix-mirror
+          git commit -m 'Mirror published VIPACH Wix images locally'
+          git push
