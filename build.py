@@ -23,7 +23,7 @@ NAV = """
         <a href="bemutatkozas.html" class="top-link {a_bemutatkozas}">Mi a VIPACH Fotóklub? ▾</a>
         <div class="sub-menu">
           <a href="bemutatkozas.html">Bemutatkozás</a>
-          <a href="blog.html">Hírek / beszámolók</a>
+          <a href="https://blog.banhalmi.art" target="_blank" rel="noopener">Hírek / beszámolók</a>
           <a href="fotokiallitasok.html">Kiállításaink</a>
           <a href="media-megjelenesek.html">Sajtómegjelenések</a>
         </div>
@@ -35,8 +35,8 @@ NAV = """
         <button class="top-link" type="button" aria-expanded="false">Projektek 25/26 ▾</button>
         <div class="sub-menu">
           <a href="post/56-a-jovo-szemevel/">'56 a Jövő Szemével | 2026</a>
-          <a href="eletemkepe.html">Életem képe | 2025</a>
-          <a href="asilikeit.html">As I Like It Austria | 2025</a>
+          <a href="/eletemkepe/">Életem képe | 2025</a>
+          <a href="/asilikeit/">As I Like It Austria | 2025</a>
           <a href="https://www.magyariskola.at" target="_blank" rel="noopener">Iskolafelújítás | 2025</a>
           <a href="https://www.magyariskola.at" target="_blank" rel="noopener">Zongora kampány | 2025</a>
         </div>
@@ -213,7 +213,7 @@ index_body = f"""
       <div class="stat"><h3>300+</h3><p>Tagunk Bécsben</p></div>
       <div class="stat"><h3>50+</h3><p>Profi fotós &amp; videós szakember</p></div>
       <div class="stat"><h3>2024</h3><p>Alapítva a BMI-ben</p></div>
-      <div class="stat"><h3>5+</h3><p>Kiállítás Bécsben</p></div>
+      <div class="stat"><h3>2</h3><p>Dokumentált kiállítási projekt</p></div>
     </div>
   </div>
 </section>
