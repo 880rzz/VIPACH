@@ -14,23 +14,49 @@ NAV = """
 <header class="site-header">
   <div class="wrap nav-bar">
     <a href="index.html" class="brand">
-      <img src="{img}logo.png" alt="VIPACH logo">
+      <span class="brand-mark" aria-hidden="true">V</span>
       V I P A C H
     </a>
-    <button class="menu-toggle" aria-label="Menü">&#9776;</button>
-    <nav class="nav-links">
+    <button class="menu-toggle" type="button" aria-label="Menü megnyitása" aria-expanded="false" aria-controls="site-nav">&#9776;</button>
+    <nav class="nav-links" id="site-nav" aria-label="Fő navigáció">
       <div class="has-sub">
         <a href="bemutatkozas.html" class="top-link {a_bemutatkozas}">Mi a VIPACH Fotóklub? ▾</a>
         <div class="sub-menu">
           <a href="bemutatkozas.html">Bemutatkozás</a>
+          <a href="blog.html">Hírek / beszámolók</a>
           <a href="fotokiallitasok.html">Kiállításaink</a>
           <a href="media-megjelenesek.html">Sajtómegjelenések</a>
         </div>
       </div>
       <a href="photostudio.html" class="top-link {a_photostudio}">Fotószerkesztő app</a>
       <a href="events.html" class="top-link {a_events}">Eseményeink</a>
+      <a href="fotoklub.html" class="top-link">Heti Fotóklub</a>
       <div class="has-sub">
-        <a href="#" class="top-link">Szolgáltatásaink ▾</a>
+        <button class="top-link" type="button" aria-expanded="false">Projektek 25/26 ▾</button>
+        <div class="sub-menu">
+          <a href="post/56-a-jovo-szemevel/">'56 a Jövő Szemével | 2026</a>
+          <a href="eletemkepe.html">Életem képe | 2025</a>
+          <a href="asilikeit.html">As I Like It Austria | 2025</a>
+          <a href="https://www.magyariskola.at" target="_blank" rel="noopener">Iskolafelújítás | 2025</a>
+          <a href="https://www.magyariskola.at" target="_blank" rel="noopener">Zongora kampány | 2025</a>
+        </div>
+      </div>
+      <div class="has-sub">
+        <button class="top-link" type="button" aria-expanded="false">Művészeti képzéseink ▾</button>
+        <div class="sub-menu">
+          <a href="https://www.magyariskola.at" target="_blank" rel="noopener">10–18 éveseknek</a>
+          <a href="https://www.magyariskola.at" target="_blank" rel="noopener">Felnőtteknek</a>
+        </div>
+      </div>
+      <div class="has-sub">
+        <button class="top-link" type="button" aria-expanded="false">Közösségünk ▾</button>
+        <div class="sub-menu">
+          <a href="https://www.facebook.com/groups/vipach" target="_blank" rel="noopener">Nemzetközi Facebook csoport</a>
+          <a href="https://chat.whatsapp.com/J5c9XmB0TF86ScXZJMOX2V" target="_blank" rel="noopener">Bécsi WhatsApp csoport</a>
+        </div>
+      </div>
+      <div class="has-sub">
+        <button class="top-link" type="button" aria-expanded="false">Szolgáltatásaink ▾</button>
         <div class="sub-menu">
           <a href="ajanlatkeres.html">Fotózás</a>
           <a href="galeria.html">Esemény fotózás</a>
@@ -39,6 +65,14 @@ NAV = """
         </div>
       </div>
       <a href="kapcsolat.html" class="top-link {a_kapcsolat}">Kapcsolat</a>
+      <div class="has-sub language-switcher">
+        <button class="top-link" type="button" aria-expanded="false" aria-label="Nyelvválasztó">HU ▾</button>
+        <div class="sub-menu">
+          <a href="index.html" lang="hu" hreflang="hu">Magyar</a>
+          <a href="en/" lang="en" hreflang="en">English</a>
+          <a href="de/" lang="de" hreflang="de">Deutsch</a>
+        </div>
+      </div>
       <div class="nav-cta">
         <a href="https://photostudio.vipach.at" target="_blank" rel="noopener" class="btn btn-outline">PHOTOSTUDIO v.7</a>
         <a href="ajanlatkeres.html" class="btn btn-solid">Ajánlatkérés</a>
@@ -117,6 +151,7 @@ HEAD = """<!DOCTYPE html>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Ugrás a tartalomhoz</a>
 """
 
 TAIL = """
@@ -145,7 +180,9 @@ def page(filename, title, description, current, body):
     html = (
         HEAD.format(title=title, description=description, img=IMG, canonical=canonical)
         + nav(current)
+        + '<main id="main">'
         + body
+        + '</main>'
         + FOOTER
         + TAIL
     )
@@ -159,7 +196,6 @@ def page(filename, title, description, current, body):
 # ---------------------------------------------------------------------------
 index_body = f"""
 <section class="hero">
-  <div class="hero-bg" style="background-image:url('{IMG}hero-home.jpg')"></div>
   <div class="wrap hero-content">
     <span class="eyebrow">Vienna Photo Art &amp; Creative Hub</span>
     <h1>Hozd elő magadból a Művészt!</h1>
@@ -204,7 +240,7 @@ index_body = f"""
     </div>
     <div class="grid grid-3">
       <div class="card">
-        <img src="{IMG}exhibit-eletemkepe.jpg" alt="Életem képe kiállítás">
+        <img src="{IMG}exhibit-eletemkepe.jpg" alt="Életem képe kiállítás" loading="lazy" decoding="async">
         <div class="card-body">
           <span class="card-tag">2025 december</span>
           <h3>Életem képe</h3>
@@ -212,7 +248,7 @@ index_body = f"""
         </div>
       </div>
       <div class="card">
-        <img src="{IMG}exhibit-asilikeit.jpg" alt="As I Like It Austria kiállítás">
+        <img src="{IMG}exhibit-asilikeit.jpg" alt="As I Like It Austria kiállítás" loading="lazy" decoding="async">
         <div class="card-body">
           <span class="card-tag">2025 december</span>
           <h3>As I Like It Austria</h3>
@@ -220,7 +256,7 @@ index_body = f"""
         </div>
       </div>
       <div class="card">
-        <img src="{IMG}exhibit-femmefatale.jpg" alt="Femme Fatale kiállítás">
+        <img src="{IMG}exhibit-femmefatale.jpg" alt="Femme Fatale kiállítás" loading="lazy" decoding="async">
         <div class="card-body">
           <span class="card-tag">2025</span>
           <h3>Femme Fatale</h3>
@@ -297,7 +333,6 @@ page(
 # ---------------------------------------------------------------------------
 bemutatkozas_body = f"""
 <section class="hero" style="min-height:44vh;">
-  <div class="hero-bg" style="background-image:url('{IMG}hero-about.jpg')"></div>
   <div class="wrap hero-content">
     <span class="eyebrow">Kik vagyunk mi?</span>
     <h1>A VIPACH története</h1>
@@ -368,14 +403,13 @@ exhibits = [
 ]
 exhibit_cards = "\n".join(
     f"""      <div class="card">
-        <img src="{IMG}{img}" alt="{title}">
+        <img src="{IMG}{img}" alt="{title}" loading="lazy" decoding="async">
         <div class="card-body"><h3>{title}</h3><p>{loc}</p></div>
       </div>"""
     for img, title, loc in exhibits
 )
 kiallitasok_body = f"""
 <section class="hero" style="min-height:38vh;">
-  <div class="hero-bg" style="background-image:url('{IMG}hero-exhibitions.jpg')"></div>
   <div class="wrap hero-content">
     <span class="eyebrow">Kiállításaink</span>
     <h1>Öt kiállítás, egy közös látásmód</h1>
@@ -402,7 +436,6 @@ page(
 # ---------------------------------------------------------------------------
 media_body = f"""
 <section class="hero" style="min-height:38vh;">
-  <div class="hero-bg" style="background-image:url('{IMG}hero-media.jpg')"></div>
   <div class="wrap hero-content">
     <span class="eyebrow">Sajtómegjelenések</span>
     <h1>VIPACH a médiában</h1>
@@ -430,7 +463,6 @@ page(
 # ---------------------------------------------------------------------------
 photostudio_body = f"""
 <section class="hero" style="min-height:52vh;">
-  <div class="hero-bg" style="background-image:url('{IMG}hero-photostudio.jpg')"></div>
   <div class="wrap hero-content">
     <span class="eyebrow">Ingyenes eszköz minden alkotónak</span>
     <h1>VIPACH PHOTOSTUDIO v.7</h1>
@@ -474,7 +506,6 @@ events_items = "\n".join(
 )
 events_body = f"""
 <section class="hero" style="min-height:38vh;">
-  <div class="hero-bg" style="background-image:url('{IMG}hero-events.jpg')"></div>
   <div class="wrap hero-content">
     <span class="eyebrow">Naptár</span>
     <h1>Eseményeink</h1>
@@ -503,7 +534,6 @@ page(
 # ---------------------------------------------------------------------------
 ajanlatkeres_body = f"""
 <section class="hero" style="min-height:44vh;">
-  <div class="hero-bg" style="background-image:url('{IMG}hero-photography.jpg')"></div>
   <div class="wrap hero-content">
     <span class="eyebrow">Szolgáltatásaink · Fotózás</span>
     <h1>Találja meg álmai fotósát vagy videósát</h1>
@@ -581,7 +611,6 @@ page(
 # ---------------------------------------------------------------------------
 galeria_body = f"""
 <section class="hero" style="min-height:44vh;">
-  <div class="hero-bg" style="background-image:url('{IMG}hero-gallery.jpg')"></div>
   <div class="wrap hero-content">
     <span class="eyebrow">Szolgáltatásaink · Esemény fotózás</span>
     <h1>Vásznunk a valóság, de az alkotásunk egy lélegző történet</h1>
@@ -612,7 +641,6 @@ page(
 # ---------------------------------------------------------------------------
 csapatepites_body = f"""
 <section class="hero" style="min-height:48vh;">
-  <div class="hero-bg" style="background-image:url('{IMG}hero-teambuilding.jpg')"></div>
   <div class="wrap hero-content">
     <span class="eyebrow">Szolgáltatásaink · Csapatépítés</span>
     <h1>Hozd elő magadból a Művészt</h1>
@@ -685,7 +713,6 @@ page(
 # ---------------------------------------------------------------------------
 kapcsolat_body = f"""
 <section class="hero" style="min-height:36vh;">
-  <div class="hero-bg" style="background-image:url('{IMG}hero-contact.jpg')"></div>
   <div class="wrap hero-content">
     <span class="eyebrow">Kapcsolat</span>
     <h1>Írjon nekünk bizalommal</h1>
