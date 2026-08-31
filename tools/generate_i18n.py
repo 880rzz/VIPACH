@@ -138,7 +138,7 @@ def alt_url(lang, filename): return page_url(lang, filename)
 
 def nav(lang):
     c=COMMON[lang]; p=prefix(lang)
-    local=lambda f: p+f if lang != "hu" else f
+    local=lambda f: f
     home = "./" if lang != "hu" else "index.html"
     return f'''<header class="site-header"><div class="wrap nav-bar">
 <a class="brand" href="{home}"><span class="brand-mark" aria-hidden="true">V</span>V I P A C H</a>
