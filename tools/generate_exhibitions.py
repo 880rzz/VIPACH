@@ -1,0 +1,113 @@
+#!/usr/bin/env python3
+from pathlib import Path
+from html import escape
+import json
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = json.loads((ROOT / 'data/exhibitions.json').read_text(encoding='utf-8'))['exhibitions']
+BASE = 'https://www.vipach.at'
+LANGS = {'hu':('', 'Magyar'), 'en':('en', 'English'), 'de':('de', 'Deutsch')}
+LABELS = {
+ 'hu': {'archive':'Kiállításaink','artists':'Kiállító művészek','details':'Kiállítás részletei','domains':'Kapcsolódó domainek és forrásoldalak','curator':'Kurátor','organizer':'Szervező','venue':'Helyszín','date':'Időpont','admission':'Részvétel','profile':'Művészprofil','website':'Saját weboldal','back':'Vissza a kiállításokhoz','works':'kiállított mű','legacy':'Korábbi projekt URL-ek'},
+ 'en': {'archive':'Exhibitions','artists':'Exhibiting artists','details':'Exhibition details','domains':'Related domains and source pages','curator':'Curator','organizer':'Organiser','venue':'Venue','date':'Dates','admission':'Admission','profile':'Artist profile','website':'Website','back':'Back to exhibitions','works':'works exhibited','legacy':'Legacy project URLs'},
+ 'de': {'archive':'Ausstellungen','artists':'Ausstellende Künstler:innen','details':'Ausstellungsdetails','domains':'Verknüpfte Domains und Quellseiten','curator':'Kurator','organizer':'Organisation','venue':'Ort','date':'Zeitraum','admission':'Eintritt','profile':'Künstlerprofil','website':'Webseite','back':'Zurück zu den Ausstellungen','works':'ausgestellte Werke','legacy':'Frühere Projekt-URLs'}
+}
+
+def rel_prefix(lang): return '../' if lang in ('en','de') else ''
+
+def nav(lang, depth=0):
+    p = '../' * depth
+    home = p + ('index.html' if lang=='hu' else f'{lang}/index.html' if depth==0 else 'index.html')
+    # detail pages live inside /slug/, /en/slug/, /de/slug/
+    if depth:
+        home = '../index.html'
+        archive = '../fotokiallitasok.html'
+    else:
+        archive = 'fotokiallitasok.html'
+    switches=[]
+    for code,(folder,label) in LANGS.items():
+        if depth:
+            target = '../../' + ('' if code=='hu' else code + '/')
+        else:
+            target = ('index.html' if code=='hu' else f'../{code}/index.html' if lang!='hu' else f'{code}/index.html')
+        switches.append(f'<a href="{target}" hreflang="{code}">{label}</a>')
+    return f'''<header class="site-header"><div class="wrap nav-bar"><a class="brand" href="{home}"><span class="brand-mark" aria-hidden="true">V</span> V I P A C H</a><nav class="nav-links" aria-label="Primary"><a class="top-link" href="{archive}">{LABELS[lang]['archive']}</a><a class="top-link" href="{p}fotoklub.html">Fotóklub</a><a class="top-link" href="{p}kapcsolat.html">Contact</a><div class="language-links">{' · '.join(switches)}</div></nav></div></header>'''
+
+def head(lang,title,desc,canonical,alts):
+    return f'''<!doctype html><html lang="{'de-AT' if lang=='de' else lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)}</title><meta name="description" content="{escape(desc)}"><meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large"><link rel="canonical" href="{canonical}">{''.join(f'<link rel="alternate" hreflang="{c}" href="{u}">' for c,u in alts.items())}<meta property="og:type" content="article"><meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}"><meta property="og:url" content="{canonical}"><meta property="og:site_name" content="VIPACH – Vienna Photo Art & Creative Hub"><meta name="twitter:card" content="summary"><link rel="stylesheet" href="{'../' if '/en/' in canonical or '/de/' in canonical else ''}css/style.css"></head><body><a class="skip-link" href="#main">Skip to content</a>'''
+
+def exhibition_schema(ex, lang, canonical):
+    c=ex['copy'][lang]
+    obj={
+      '@context':'https://schema.org','@type':'ExhibitionEvent','@id':canonical+'#event','name':c['title'],
+      'description':c['lead'],'startDate':ex['dateStart'],'endDate':ex['dateEnd'],'eventStatus':'https://schema.org/EventCompleted',
+      'location':{'@type':'Place','name':ex['venue'],'address':{'@type':'PostalAddress','streetAddress':'Mahlerstraße 11','postalCode':'1010','addressLocality':'Wien','addressCountry':'AT'}},
+      'organizer':{'@type':'Organization','name':'VIPACH – Vienna Photo Art & Creative Hub','url':BASE},
+      'performer':[{'@type':'Person','name':a['name'],'url':a['profile']} for a in ex['artists']],
+      'url':canonical
+    }
+    return '<script type="application/ld+json">'+json.dumps(obj,ensure_ascii=False,separators=(',',':'))+'</script>'
+
+def page(ex,lang):
+    c=ex['copy'][lang]; L=LABELS[lang]; slug=ex['slug']
+    path = f'{lang}/{slug}/index.html' if lang!='hu' else f'{slug}/index.html'
+    canonical = BASE + (f'/{lang}/{slug}/' if lang!='hu' else f'/{slug}/')
+    alts={code: BASE+(f'/{code}/{slug}/' if code!='hu' else f'/{slug}/') for code in LANGS}
+    artist_cards=[]
+    for a in ex['artists']:
+        links=[f'<a href="{escape(a["profile"])}" target="_blank" rel="noopener">{L["profile"]}</a>']
+        if a.get('website'): links.append(f'<a href="{escape(a["website"])}" target="_blank" rel="noopener">{L["website"]}: {escape(a["website"].split("//",1)[-1].split("/",1)[0])}</a>')
+        artist_cards.append(f'<article class="person"><span class="name">{escape(a["name"])}</span><p>{" · ".join(links)}</p></article>')
+    domains=''.join(f'<li><a href="{escape(d["url"])}" target="_blank" rel="noopener">{escape(d["label"])} — {escape(d["url"].split("//",1)[-1].split("/",1)[0])}</a></li>' for d in ex['domains'])
+    legacy=''.join(f'<li><code>{escape(u)}</code></li>' for u in ex['legacyUrls'])
+    body=''.join(f'<p>{escape(p)}</p>' for p in c['body'])
+    date=f'{ex["dateStart"]} – {ex["dateEnd"]}'
+    works=f'<p><strong>{ex["works"]}</strong> {L["works"]}</p>' if ex.get('works') else ''
+    html=head(lang,f'{c["title"]} | VIPACH',c['lead'],canonical,alts)+nav(lang,1)+f'''<main id="main"><section class="hero" style="min-height:34vh"><div class="wrap hero-content"><span class="eyebrow">{escape(L['archive'])} · 2025</span><h1>{escape(c['title'])}</h1><p class="lead">{escape(c['subtitle'])}</p></div></section><section><div class="wrap"><div class="prose"><p class="lead">{escape(c['lead'])}</p>{body}<h2>{escape(L['details'])}</h2><dl class="contact-info"><dt>{L['date']}</dt><dd>{date}</dd><dt>{L['venue']}</dt><dd>{escape(ex['venue'])}<br>{escape(ex['address'])}</dd><dt>{L['curator']}</dt><dd>{escape(ex['curator'])} — {escape(ex['curatorRole'])}</dd><dt>{L['organizer']}</dt><dd>{escape(ex['organizer'])}</dd><dt>{L['admission']}</dt><dd>{escape(ex['admission'])}</dd></dl>{works}<h2>{escape(L['artists'])}</h2></div><div class="people">{''.join(artist_cards)}</div><div class="prose"><h2>{escape(L['domains'])}</h2><ul>{domains}</ul><h3>{escape(L['legacy'])}</h3><ul>{legacy}</ul><p><a href="../fotokiallitasok.html">← {escape(L['back'])}</a></p></div></div></section></main>{exhibition_schema(ex,lang,canonical)}<script src="../js/main.js"></script></body></html>'''
+    out=ROOT/path; out.parent.mkdir(parents=True,exist_ok=True); out.write_text(html,encoding='utf-8')
+
+def listing(lang):
+    prefix='' if lang=='hu' else f'{lang}/'; L=LABELS[lang]
+    canonical=BASE+(f'/{lang}/fotokiallitasok.html' if lang!='hu' else '/fotokiallitasok.html')
+    alts={code:BASE+(f'/{code}/fotokiallitasok.html' if code!='hu' else '/fotokiallitasok.html') for code in LANGS}
+    cards=[]
+    for ex in DATA:
+        c=ex['copy'][lang]; href=f'{ex["slug"]}/'
+        cards.append(f'<article class="card"><div class="card-body"><span class="card-tag">2025 · CITYgalleryVIENNA</span><h2 style="font-size:1.45rem"><a href="{href}">{escape(c["title"])}</a></h2><p>{escape(c["lead"])}</p><a href="{href}">{escape(c["subtitle"])} →</a></div></article>')
+    desc={'hu':'A VIPACH két dokumentált 2025-ös közösségi fotókiállítása: Életem képe és As I Like It Austria. Részletes leírások, kiállítók és kapcsolódó domainek.', 'en':'VIPACH’s two documented 2025 community photography exhibitions: The Image of My Life and As I Like It Austria, with full descriptions, exhibitors and related domains.', 'de':'Die zwei dokumentierten VIPACH-Gemeinschaftsausstellungen 2025: Das Bild meines Lebens und As I Like It Austria – mit Beschreibungen, Ausstellenden und verknüpften Domains.'}[lang]
+    title={'hu':'Kiállításaink','en':'Our exhibitions','de':'Unsere Ausstellungen'}[lang]
+    html=head(lang,f'{title} | VIPACH',desc,canonical,alts)+nav(lang,0)+f'''<main id="main"><section class="hero" style="min-height:34vh"><div class="wrap hero-content"><span class="eyebrow">VIPACH · 2025</span><h1>{title}</h1><p class="lead">{escape(desc)}</p></div></section><section><div class="wrap"><div class="grid grid-2">{''.join(cards)}</div></div></section></main><script src="{'../' if lang!='hu' else ''}js/main.js"></script></body></html>'''
+    out=ROOT/(prefix+'fotokiallitasok.html'); out.parent.mkdir(parents=True,exist_ok=True); out.write_text(html,encoding='utf-8')
+
+def redirects():
+    # .html compatibility pages redirect to clean, legacy-compatible project paths.
+    for ex in DATA:
+      for lang in LANGS:
+        base=(ROOT/lang) if lang!='hu' else ROOT
+        target=f'/{lang}/{ex["slug"]}/' if lang!='hu' else f'/{ex["slug"]}/'
+        p=base/f'{ex["slug"]}.html'; p.parent.mkdir(parents=True,exist_ok=True)
+        p.write_text(f'<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="{BASE}{target}"><meta http-equiv="refresh" content="0;url={target}"><title>Redirect</title></head><body><a href="{target}">Continue</a></body></html>',encoding='utf-8')
+
+def sitemap():
+    urls=[]
+    # keep existing primary pages and add detailed exhibition routes.
+    base_pages=['','bemutatkozas.html','fotokiallitasok.html','media-megjelenesek.html','photostudio.html','events.html','fotoklub.html','ajanlatkeres.html','galeria.html','csapatepites.html','kapcsolat.html','impresszum.html']
+    for p in base_pages:
+      for lang in LANGS:
+        path=(f'{lang}/{p}' if lang!='hu' else p)
+        loc=BASE+'/'+path
+        alts=''.join(f'<xhtml:link rel="alternate" hreflang="{c}" href="{BASE}/'+(f'{c}/{p}' if c!='hu' else p)+'"/>' for c in LANGS)
+        urls.append(f'<url><loc>{loc}</loc>{alts}</url>')
+    for ex in DATA:
+      for lang in LANGS:
+        path=(f'{lang}/{ex["slug"]}/' if lang!='hu' else f'{ex["slug"]}/')
+        loc=BASE+'/'+path
+        alts=''.join(f'<xhtml:link rel="alternate" hreflang="{c}" href="{BASE}/'+(f'{c}/{ex["slug"]}/' if c!='hu' else f'{ex["slug"]}/')+'"/>' for c in LANGS)
+        urls.append(f'<url><loc>{loc}</loc>{alts}</url>')
+    (ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+'\n'.join(urls)+'\n</urlset>\n',encoding='utf-8')
+
+for lang in LANGS:
+    listing(lang)
+    for ex in DATA: page(ex,lang)
+redirects(); sitemap()
+print('Generated two-exhibition archive in HU/EN/DE with artists, domains and legacy URLs.')
