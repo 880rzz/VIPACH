@@ -19,5 +19,29 @@ jobs:
           node-version: '22'
       - name: Install Lighthouse CI
         run: npm install --global @lhci/cli@0.15.1
-      - name: Audit HU EN DE and exhibition routes
-        run: lhci autorun --config=./lighthouserc.json
+      - name: Collect HU EN DE and exhibition audits
+        run: lhci collect --config=./lighthouserc.json
+      - name: Print weighted failing audits
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          cats=('performance','accessibility','best-practices','seo')
+          for p in sorted(Path('.lighthouseci').glob('*.json')):
+              try: d=json.loads(p.read_text(encoding='utf-8'))
+              except Exception: continue
+              if 'categories' not in d or 'audits' not in d: continue
+              print('\nURL:',d.get('finalUrl') or d.get('requestedUrl'))
+              for cat in cats:
+                  c=d['categories'].get(cat)
+                  if not c: continue
+                  print(f'  {cat}: {c.get("score")}')
+                  for ref in c.get('auditRefs',[]):
+                      if not ref.get('weight'): continue
+                      a=d['audits'].get(ref['id'],{})
+                      score=a.get('score')
+                      if score is not None and score < 1:
+                          print(f'    FAIL {ref["id"]}: score={score} — {a.get("title","")}')
+          PY
+      - name: Enforce exact 100 scores
+        run: lhci assert --config=./lighthouserc.json
