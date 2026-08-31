@@ -4,6 +4,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 BLOG = 'https://blog.banhalmi.art'
+# Re-runnable final cutover normalizer; this file is the workflow trigger surface.
 
 # Durable source generators: remove legacy blog-migration wording and legacy exhibition references.
 for rel in ('build.py','tools/generate_i18n.py'):
