@@ -1,4 +1,4 @@
-import { chromium } from 'playwright';
+import { chromium } from 'playwright-core';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -6,6 +6,7 @@ const BASE = 'https://www.vipach.at/';
 const HOSTS = new Set(['www.vipach.at', 'vipach.at']);
 const OUT = path.resolve('images/wix-mirror/rendered-inventory.json');
 const MAX_PAGES = 400;
+const CONCURRENCY = 6;
 
 function internalPage(raw, base = BASE) {
   try {
@@ -25,67 +26,61 @@ function wixMedia(raw) {
     const s = raw.replaceAll('\\/', '/').replaceAll('&amp;', '&');
     const u = new URL(s, BASE);
     if (u.hostname !== 'static.wixstatic.com' || !u.pathname.startsWith('/media/')) return null;
-    const media = u.pathname.split('/v1/')[0];
-    return `https://static.wixstatic.com${media}`;
+    return `https://static.wixstatic.com${u.pathname.split('/v1/')[0]}`;
   } catch { return null; }
 }
 
 async function sitemapSeeds(url, seen = new Set()) {
-  if (seen.has(url) || seen.size > 20) return [];
+  if (seen.has(url) || seen.size > 30) return [];
   seen.add(url);
   try {
-    const r = await fetch(url, { headers: { 'user-agent': 'VIPACH-cutover-image-mirror/2.0' } });
+    const r = await fetch(url, { headers: { 'user-agent': 'VIPACH-cutover-image-mirror/3.0' } });
     if (!r.ok) return [];
     const xml = await r.text();
     const locs = [...xml.matchAll(/<loc>(.*?)<\/loc>/gsi)].map(m => m[1].trim().replaceAll('&amp;', '&'));
-    const nested = locs.filter(x => /sitemap.*\.xml(?:\?|$)/i.test(x));
     const pages = locs.map(x => internalPage(x)).filter(Boolean);
-    for (const n of nested) pages.push(...await sitemapSeeds(n, seen));
+    for (const n of locs.filter(x => /sitemap.*\.xml(?:\?|$)/i.test(x))) pages.push(...await sitemapSeeds(n, seen));
     return pages;
   } catch { return []; }
 }
 
-const browser = await chromium.launch({ headless: true });
+async function systemChrome() {
+  const candidates = [process.env.CHROME_PATH, '/usr/bin/google-chrome-stable', '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser'].filter(Boolean);
+  for (const c of candidates) {
+    try { await fs.access(c); return c; } catch {}
+  }
+  throw new Error(`No system Chrome/Chromium found; checked ${candidates.join(', ')}`);
+}
+
+const browser = await chromium.launch({ headless: true, executablePath: await systemChrome(), args: ['--no-sandbox', '--disable-dev-shm-usage'] });
 const context = await browser.newContext({
   viewport: { width: 1440, height: 1100 },
   deviceScaleFactor: 1,
   locale: 'hu-HU',
-  userAgent: 'Mozilla/5.0 VIPACH-cutover-image-mirror/2.0',
+  userAgent: 'Mozilla/5.0 VIPACH-cutover-image-mirror/3.0',
 });
 
-const initial = [BASE, ...(await sitemapSeeds(new URL('/sitemap.xml', BASE).href))];
-const queue = [...new Set(initial.map(x => internalPage(x)).filter(Boolean))];
-const seen = new Set();
-const byImage = new Map();
-const warnings = [];
-
-while (queue.length && seen.size < MAX_PAGES) {
-  const url = queue.shift();
-  if (!url || seen.has(url)) continue;
-  seen.add(url);
+async function crawlOne(url) {
   const page = await context.newPage();
   const responseImages = new Set();
   page.on('response', res => {
     const m = wixMedia(res.url());
-    const ct = res.headers()['content-type'] || '';
-    if (m && (ct.startsWith('image/') || res.url().includes('wixstatic.com/media/'))) responseImages.add(m);
+    if (m) responseImages.add(m);
   });
   try {
-    const res = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
+    const res = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 35000 });
     if (!res || res.status() >= 400) throw new Error(`HTTP ${res?.status() ?? 'no-response'}`);
-    await page.waitForTimeout(1000);
-    // Trigger Wix lazy-loading without holding the page open indefinitely.
+    await page.waitForTimeout(350);
     await page.evaluate(async () => {
       const h = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
-      const step = Math.max(700, Math.floor(innerHeight * 0.85));
+      const step = Math.max(800, Math.floor(innerHeight * 0.9));
       for (let y = 0; y < h; y += step) {
         scrollTo(0, y);
-        await new Promise(r => setTimeout(r, 120));
+        await new Promise(r => setTimeout(r, 70));
       }
       scrollTo(0, 0);
     });
-    await page.waitForTimeout(600);
-
+    await page.waitForTimeout(300);
     const payload = await page.evaluate(() => {
       const images = new Set();
       for (const img of document.querySelectorAll('img')) {
@@ -104,36 +99,49 @@ while (queue.length && seen.size < MAX_PAGES) {
         if (!bg || bg === 'none') continue;
         for (const m of bg.matchAll(/url\(["']?(.*?)["']?\)/g)) if (m[1]) images.add(m[1]);
       }
-      return {
-        images: [...images],
-        links: [...document.querySelectorAll('a[href]')].map(a => a.href),
-      };
+      return { images: [...images], links: [...document.querySelectorAll('a[href]')].map(a => a.href) };
     });
-
     const media = new Set(responseImages);
-    for (const raw of payload.images) {
-      const m = wixMedia(raw); if (m) media.add(m);
-    }
-    for (const m of media) {
-      if (!byImage.has(m)) byImage.set(m, new Set());
-      byImage.get(m).add(url);
-    }
-    for (const raw of payload.links) {
-      const n = internalPage(raw, url);
-      if (n && !seen.has(n) && !queue.includes(n)) queue.push(n);
-    }
-    console.log(`${seen.size}/${Math.min(MAX_PAGES, seen.size + queue.length)} ${url} -> ${media.size} Wix images`);
+    for (const raw of payload.images) { const m = wixMedia(raw); if (m) media.add(m); }
+    return { url, media: [...media], links: payload.links, warning: null };
   } catch (e) {
-    warnings.push(`PAGE ${url}: ${e.message}`);
-    console.error(warnings.at(-1));
+    return { url, media: [...responseImages], links: [], warning: `PAGE ${url}: ${e.message}` };
   } finally {
     await page.close();
   }
 }
 
+const initial = [BASE, ...(await sitemapSeeds(new URL('/sitemap.xml', BASE).href))];
+const queue = [...new Set(initial.map(x => internalPage(x)).filter(Boolean))];
+const queued = new Set(queue);
+const seen = new Set();
+const byImage = new Map();
+const warnings = [];
+
+while (queue.length && seen.size < MAX_PAGES) {
+  const batch = [];
+  while (queue.length && batch.length < CONCURRENCY && seen.size + batch.length < MAX_PAGES) {
+    const u = queue.shift(); queued.delete(u);
+    if (u && !seen.has(u)) batch.push(u);
+  }
+  const results = await Promise.all(batch.map(crawlOne));
+  for (const result of results) {
+    seen.add(result.url);
+    if (result.warning) { warnings.push(result.warning); console.error(result.warning); }
+    for (const m of result.media) {
+      if (!byImage.has(m)) byImage.set(m, new Set());
+      byImage.get(m).add(result.url);
+    }
+    for (const raw of result.links) {
+      const n = internalPage(raw, result.url);
+      if (n && !seen.has(n) && !queued.has(n)) { queue.push(n); queued.add(n); }
+    }
+    console.log(`${seen.size}/${Math.min(MAX_PAGES, seen.size + queue.length)} ${result.url} -> ${result.media.length} Wix images`);
+  }
+}
+
 if (queue.length) warnings.push(`CRAWL_LIMIT reached at ${MAX_PAGES}; ${queue.length} URLs remained`);
 await browser.close();
-
 await fs.mkdir(path.dirname(OUT), { recursive: true });
 const inventory = {
   sourceSite: BASE,
