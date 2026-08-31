@@ -1,0 +1,51 @@
+name: Wix static migration
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - tools/wix_clone_migrate.py
+      - .github/workflows/wix-static-migration.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vipach-wix-static-migration
+  cancel-in-progress: true
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply deterministic Wix-to-static migration
+        run: python3 tools/wix_clone_migrate.py
+      - name: Validate generated HTML
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          pages=list(Path('.').glob('*.html'))
+          assert pages, 'No HTML pages generated'
+          for p in pages:
+              s=p.read_text(encoding='utf-8')
+              assert s.count('<h1') == 1, f'{p}: expected one H1'
+              assert 'id="main"' in s, f'{p}: missing main landmark'
+              assert 'class="skip-link"' in s, f'{p}: missing skip link'
+              assert 'class="hero-bg"' not in s, f'{p}: heavyweight hero remains'
+              assert 'images/logo.png' not in s, f'{p}: heavyweight global logo remains'
+          print(f'validated {len(pages)} pages')
+          PY
+      - name: Commit durable source and regenerated pages
+        run: |
+          if git diff --quiet; then
+            echo "No generated changes required"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add build.py '*.html'
+          git commit -m "Mirror Wix navigation and accessibility structure"
+          git push
