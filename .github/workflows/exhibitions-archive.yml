@@ -1,0 +1,61 @@
+name: Exhibition archive migration
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - data/exhibitions.json
+      - tools/generate_exhibitions.py
+      - .github/workflows/exhibitions-archive.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vipach-exhibition-archive
+  cancel-in-progress: true
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate HU EN DE exhibition archive
+        run: python3 tools/generate_exhibitions.py
+      - name: Validate exhibition scope and output
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          data=json.loads(Path('data/exhibitions.json').read_text(encoding='utf-8'))['exhibitions']
+          assert [x['slug'] for x in data] == ['eletemkepe','asilikeit']
+          assert len(data[0]['artists']) == 15
+          assert len(data[1]['artists']) == 19
+          for lang in ('','en/','de/'):
+              listing=Path(lang+'fotokiallitasok.html').read_text(encoding='utf-8')
+              assert 'Femme Fatale' not in listing and 'Touch 2.0' not in listing and 'Én a NŐ' not in listing
+              for slug in ('eletemkepe','asilikeit'):
+                  p=Path(lang+slug+'/index.html')
+                  assert p.exists(), p
+                  s=p.read_text(encoding='utf-8')
+                  assert s.count('<h1') == 1
+                  assert 'publicartists.online' in s
+                  assert 'magyariskola.at' in s
+                  assert 'kozpontiszovetseg.at' in s
+          s=Path('sitemap.xml').read_text(encoding='utf-8')
+          for url in ('/eletemkepe/','/asilikeit/','/en/eletemkepe/','/en/asilikeit/','/de/eletemkepe/','/de/asilikeit/'):
+              assert url in s, url
+          print('Exhibition archive validation OK')
+          PY
+      - name: Commit generated exhibition pages
+        run: |
+          if git diff --quiet; then
+            echo "No generated changes required"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fotokiallitasok.html eletemkepe.html asilikeit.html eletemkepe/index.html asilikeit/index.html en/fotokiallitasok.html en/eletemkepe.html en/asilikeit.html en/eletemkepe/index.html en/asilikeit/index.html de/fotokiallitasok.html de/eletemkepe.html de/asilikeit.html de/eletemkepe/index.html de/asilikeit/index.html sitemap.xml
+          git commit -m "Publish complete two-exhibition archive"
+          git push
