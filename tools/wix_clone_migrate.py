@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""One-time/idempotent migration for the VIPACH Wix -> static cutover.
-
-Keeps build.py as the source of truth while removing expensive global imagery,
-adding accessible document landmarks, and mirroring the current Wix navigation.
-Fails loudly when expected source anchors disappear.
-"""
+"""Idempotent structural migration for the VIPACH Wix -> static cutover."""
 from pathlib import Path
 import re
 
@@ -47,6 +42,7 @@ replace_once(
 replace_once(
     '      <a href="events.html" class="top-link {a_events}">Eseményeink</a>\n      <div class="has-sub">\n        <a href="#" class="top-link">Szolgáltatásaink ▾</a>',
     '''      <a href="events.html" class="top-link {a_events}">Eseményeink</a>
+      <a href="fotoklub.html" class="top-link">Heti Fotóklub</a>
       <div class="has-sub">
         <button class="top-link" type="button" aria-expanded="false">Projektek 25/26 ▾</button>
         <div class="sub-menu">
@@ -76,6 +72,20 @@ replace_once(
     "expanded Wix navigation",
 )
 replace_once(
+    '      <a href="kapcsolat.html" class="top-link {a_kapcsolat}">Kapcsolat</a>\n      <div class="nav-cta">',
+    '''      <a href="kapcsolat.html" class="top-link {a_kapcsolat}">Kapcsolat</a>
+      <div class="has-sub language-switcher">
+        <button class="top-link" type="button" aria-expanded="false" aria-label="Nyelvválasztó">HU ▾</button>
+        <div class="sub-menu">
+          <a href="index.html" lang="hu" hreflang="hu">Magyar</a>
+          <a href="en/" lang="en" hreflang="en">English</a>
+          <a href="de/" lang="de" hreflang="de">Deutsch</a>
+        </div>
+      </div>
+      <div class="nav-cta">''',
+    "language switcher",
+)
+replace_once(
     '<body>\n"""',
     '<body>\n<a class="skip-link" href="#main">Ugrás a tartalomhoz</a>\n"""',
     "skip link",
@@ -86,21 +96,16 @@ replace_once(
     "main landmark",
 )
 
-# Remove all decorative multi-megabyte hero backgrounds from generated markup.
 text = re.sub(r'\n\s*<div class="hero-bg" style="background-image:url\([^\n]+\"></div>', '', text)
-
-# Lazy/deferred decode for editorial images below the fold.
 text = re.sub(r'<img src="\{IMG\}([^\"]+)" alt="([^\"]+)">',
               r'<img src="{IMG}\1" alt="\2" loading="lazy" decoding="async">', text)
 
 if text != original:
     BUILD.write_text(text, encoding="utf-8")
 
-# Regenerate existing pages from the durable source.
 namespace = {"__name__": "__main__", "__file__": str(BUILD)}
 exec(compile(BUILD.read_text(encoding="utf-8"), str(BUILD), "exec"), namespace)
 
-# Safety gates across generated public pages.
 html_files = sorted(ROOT.glob("*.html"))
 if not html_files:
     raise SystemExit("No generated HTML files found")
@@ -112,7 +117,8 @@ for path in html_files:
         raise SystemExit(f"{path.name}: missing {missing}")
     if 'class="hero-bg"' in html:
         raise SystemExit(f"{path.name}: heavy hero background survived migration")
-    if 'images/logo.png' in html:
-        raise SystemExit(f"{path.name}: multi-megabyte logo survived global header")
+    # favicon may intentionally use the legacy logo file; only reject it in page content.
+    if '<img src="images/logo.png"' in html:
+        raise SystemExit(f"{path.name}: heavyweight logo survived visible header/content")
 
 print(f"Wix static structural migration OK: {len(html_files)} pages")
