@@ -2,6 +2,11 @@ name: Mirror published VIPACH Wix images
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - tools/mirror_wix_images.py
+      - .github/workflows/mirror-wix-images.yml
 
 permissions:
   contents: write
