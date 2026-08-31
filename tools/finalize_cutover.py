@@ -19,9 +19,8 @@ for rel in ('build.py','tools/generate_i18n.py'):
     s = s.replace('Die 40 veröffentlichten Beiträge des bisherigen Wix-Blogs werden in einer eigenen Inhaltsschicht URL-treu migriert.', 'Artikel rund um VIPACH und Fotogeschichte erscheinen auf blog.banhalmi.art.')
 
     # Only the two explicitly retained exhibition projects remain public in the VIPACH archive.
-    s = s.replace('(\"Femme Fatale · Én a NŐ · Touch 2.0\", \"A VIPACH és elődközösségének korábbi kiállítási projektjei Bécsben és Münchenben.\"),\n', '')
-    s = s.replace('(\"Femme Fatale · Én a NŐ · Touch 2.0\", \"Earlier exhibition projects of VIPACH and its predecessor community in Vienna and Munich.\"),\n', '')
-    s = s.replace('(\"Femme Fatale · Én a NŐ · Touch 2.0\", \"Frühere Ausstellungsprojekte von VIPACH und seiner Vorgänger-Community in Wien und München.\"),\n', '')
+    # Remove the whole source line regardless of quote/spacing representation.
+    s = re.sub(r'^.*Femme Fatale · Én a NŐ · Touch 2\.0.*\n?', '', s, flags=re.M)
 
     # Main HU build legacy counters/cards.
     s = s.replace('<div class="stat"><h3>5+</h3><p>Kiállítás Bécsben</p></div>', '<div class="stat"><h3>2</h3><p>Dokumentált kiállítási projekt</p></div>')
