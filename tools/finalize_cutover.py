@@ -17,10 +17,10 @@ for rel in ('build.py','tools/generate_i18n.py'):
     s = s.replace('The legacy Wix blog contains 40 published articles whose original URLs are being preserved during the migration.', 'VIPACH-related articles and photography-history features are published at blog.banhalmi.art.')
     s = s.replace('Die 40 veröffentlichten Beiträge des bisherigen Wix-Blogs werden in einer eigenen Inhaltsschicht URL-treu migriert.', 'Artikel rund um VIPACH und Fotogeschichte erscheinen auf blog.banhalmi.art.')
 
-    # Keep only Életem képe and As I Like It Austria in the active i18n exhibition data.
+    # Remove only the legacy exhibition tuple; preserve the surrounding Python list closure.
     s = re.sub(
-        r',\n\("Femme Fatale · Én a NŐ · Touch 2\.0",\s*"[^"]*"\)\]\),',
-        ']),',
+        r'\("Femme Fatale · Én a NŐ · Touch 2\.0",\s*"[^"]*"\)',
+        '',
         s,
     )
 
