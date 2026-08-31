@@ -42,6 +42,10 @@ jobs:
                       score=a.get('score')
                       if score is not None and score < 1:
                           print(f'    FAIL {ref["id"]}: score={score} — {a.get("title","")}')
+                          details=a.get('details') or {}
+                          items=details.get('items') or []
+                          for item in items[:12]:
+                              print('      DETAIL', json.dumps(item, ensure_ascii=False, sort_keys=True))
           PY
       - name: Enforce exact 100 scores
         run: lhci assert --config=./lighthouserc.json
