@@ -13,12 +13,13 @@ LABELS = {
  'de': {'archive':'Ausstellungen','artists':'Ausstellende Künstler:innen','details':'Ausstellungsdetails','domains':'Verknüpfte Domains und Quellseiten','curator':'Kurator','organizer':'Organisation','venue':'Ort','date':'Zeitraum','admission':'Eintritt','profile':'Künstlerprofil','website':'Webseite','back':'Zurück zu den Ausstellungen','works':'ausgestellte Werke','legacy':'Frühere Projekt-URLs'}
 }
 
+FAVICON = '<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%2216%22 fill=%22%231d1d1f%22/><text x=%2216%22 y=%2222%22 text-anchor=%22middle%22 font-size=%2218%22 fill=%22white%22>V</text></svg>">'
+
 def rel_prefix(lang): return '../' if lang in ('en','de') else ''
 
 def nav(lang, depth=0):
     p = '../' * depth
     home = p + ('index.html' if lang=='hu' else f'{lang}/index.html' if depth==0 else 'index.html')
-    # detail pages live inside /slug/, /en/slug/, /de/slug/
     if depth:
         home = '../index.html'
         archive = '../fotokiallitasok.html'
@@ -34,7 +35,7 @@ def nav(lang, depth=0):
     return f'''<header class="site-header"><div class="wrap nav-bar"><a class="brand" href="{home}"><span class="brand-mark" aria-hidden="true">V</span> V I P A C H</a><nav class="nav-links" aria-label="Primary"><a class="top-link" href="{archive}">{LABELS[lang]['archive']}</a><a class="top-link" href="{p}fotoklub.html">Fotóklub</a><a class="top-link" href="{p}kapcsolat.html">Contact</a><div class="language-links">{' · '.join(switches)}</div></nav></div></header>'''
 
 def head(lang,title,desc,canonical,alts):
-    return f'''<!doctype html><html lang="{'de-AT' if lang=='de' else lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)}</title><meta name="description" content="{escape(desc)}"><meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large"><link rel="canonical" href="{canonical}">{''.join(f'<link rel="alternate" hreflang="{c}" href="{u}">' for c,u in alts.items())}<meta property="og:type" content="article"><meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}"><meta property="og:url" content="{canonical}"><meta property="og:site_name" content="VIPACH – Vienna Photo Art & Creative Hub"><meta name="twitter:card" content="summary"><link rel="stylesheet" href="{'../' if '/en/' in canonical or '/de/' in canonical else ''}css/style.css"></head><body><a class="skip-link" href="#main">Skip to content</a>'''
+    return f'''<!doctype html><html lang="{'de-AT' if lang=='de' else lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)}</title><meta name="description" content="{escape(desc)}"><meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large"><link rel="canonical" href="{canonical}">{''.join(f'<link rel="alternate" hreflang="{c}" href="{u}">' for c,u in alts.items())}<meta property="og:type" content="article"><meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}"><meta property="og:url" content="{canonical}"><meta property="og:site_name" content="VIPACH – Vienna Photo Art & Creative Hub"><meta name="twitter:card" content="summary">{FAVICON}<link rel="stylesheet" href="{'../' if '/en/' in canonical or '/de/' in canonical else ''}css/style.css"></head><body><a class="skip-link" href="#main">Skip to content</a>'''
 
 def exhibition_schema(ex, lang, canonical):
     c=ex['copy'][lang]
@@ -80,17 +81,15 @@ def listing(lang):
     out=ROOT/(prefix+'fotokiallitasok.html'); out.parent.mkdir(parents=True,exist_ok=True); out.write_text(html,encoding='utf-8')
 
 def redirects():
-    # .html compatibility pages redirect to clean, legacy-compatible project paths.
     for ex in DATA:
       for lang in LANGS:
         base=(ROOT/lang) if lang!='hu' else ROOT
         target=f'/{lang}/{ex["slug"]}/' if lang!='hu' else f'/{ex["slug"]}/'
         p=base/f'{ex["slug"]}.html'; p.parent.mkdir(parents=True,exist_ok=True)
-        p.write_text(f'<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="{BASE}{target}"><meta http-equiv="refresh" content="0;url={target}"><title>Redirect</title></head><body><a href="{target}">Continue</a></body></html>',encoding='utf-8')
+        p.write_text(f'<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="{BASE}{target}"><meta http-equiv="refresh" content="0;url={target}"><title>Redirect</title>{FAVICON}</head><body><a href="{target}">Continue</a></body></html>',encoding='utf-8')
 
 def sitemap():
     urls=[]
-    # keep existing primary pages and add detailed exhibition routes.
     base_pages=['','bemutatkozas.html','fotokiallitasok.html','media-megjelenesek.html','photostudio.html','events.html','fotoklub.html','ajanlatkeres.html','galeria.html','csapatepites.html','kapcsolat.html','impresszum.html']
     for p in base_pages:
       for lang in LANGS:
