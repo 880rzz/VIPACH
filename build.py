@@ -104,6 +104,15 @@ HEAD = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{description}">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="{canonical}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VIPACH – Vienna Photo Art &amp; Creative Hub">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{description}">
+<meta property="og:url" content="{canonical}">
+<meta property="og:image" content="https://www.vipach.at/images/hero-home.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{img}logo.png">
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -132,8 +141,9 @@ def nav(current):
 
 
 def page(filename, title, description, current, body):
+    canonical = "https://www.vipach.at/" if filename == "index.html" else f"https://www.vipach.at/{filename}"
     html = (
-        HEAD.format(title=title, description=description, img=IMG)
+        HEAD.format(title=title, description=description, img=IMG, canonical=canonical)
         + nav(current)
         + body
         + FOOTER
