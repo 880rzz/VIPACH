@@ -1,5 +1,5 @@
 {
-  "synced_at": "2026-08-24T04:36:01Z",
+  "synced_at": "2026-08-31T10:16:42Z",
   "targets": {
     "logo.png": {
       "source": "https://static.wixstatic.com/media/b0aee1_9c13ad951ca541c586c7126e570279f9~mv2.png",
@@ -70,6 +70,12 @@
       "bytes": 1846718
     },
     {
+      "file": "source/b0aee1_8d66c00d87e1477f99edf8fff7bca9ff.png",
+      "source": "https://static.wixstatic.com/media/b0aee1_8d66c00d87e1477f99edf8fff7bca9ff~mv2.png",
+      "alt": "",
+      "bytes": 3581685
+    },
+    {
       "file": "source/vipach-youtube.png",
       "source": "https://static.wixstatic.com/media/11062b_7268d2bd4cf9497b997234c7cb71f24b~mv2.png",
       "alt": "VIPACH YouTube",
@@ -122,12 +128,6 @@
       "source": "https://static.wixstatic.com/media/b0aee1_2904475802a947f7ba08434a7439ab63~mv2.png",
       "alt": "OM System logo",
       "bytes": 16265
-    },
-    {
-      "file": "source/b0aee1_8d66c00d87e1477f99edf8fff7bca9ff.png",
-      "source": "https://static.wixstatic.com/media/b0aee1_8d66c00d87e1477f99edf8fff7bca9ff~mv2.png",
-      "alt": "",
-      "bytes": 3581685
     }
   ]
 }
