@@ -6,6 +6,7 @@ on:
     paths:
       - data/exhibitions.json
       - tools/generate_exhibitions.py
+      - tools/exhibition_postprocess.py
       - .github/workflows/exhibitions-archive.yml
   workflow_dispatch:
 
@@ -23,6 +24,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Generate HU EN DE exhibition archive
         run: python3 tools/generate_exhibitions.py
+      - name: Normalize cutover paths and legacy artist links
+        run: python3 tools/exhibition_postprocess.py
       - name: Validate exhibition scope and output
         run: |
           python3 - <<'PY'
@@ -43,6 +46,10 @@ jobs:
                   assert 'publicartists.online' in s
                   assert 'magyariskola.at' in s
                   assert 'kozpontiszovetseg.at' in s
+                  assert 'Femme Fatale' not in s and 'Touch 2.0' not in s and 'Én a NŐ' not in s
+          assert 'href="../css/style.css"' in Path('eletemkepe/index.html').read_text(encoding='utf-8')
+          assert 'href="../../css/style.css"' in Path('en/eletemkepe/index.html').read_text(encoding='utf-8')
+          assert 'src="../../js/main.js"' in Path('de/asilikeit/index.html').read_text(encoding='utf-8')
           s=Path('sitemap.xml').read_text(encoding='utf-8')
           for url in ('/eletemkepe/','/asilikeit/','/en/eletemkepe/','/en/asilikeit/','/de/eletemkepe/','/de/asilikeit/'):
               assert url in s, url
