@@ -32,8 +32,14 @@ jobs:
               if not url.startswith('https://www.vipach.at/'):
                   raise SystemExit(f'Unexpected sitemap host: {url}')
               path = url.removeprefix('https://www.vipach.at/')
-              if path and not (root/path).is_file():
-                  raise SystemExit(f'Sitemap target missing in repository: {path}')
+              if not path:
+                  target = root/'index.html'
+              elif path.endswith('/'):
+                  target = root/path/'index.html'
+              else:
+                  target = root/path
+              if not target.is_file():
+                  raise SystemExit(f'Sitemap target missing in repository: {path} -> {target}')
           robots = (root/'robots.txt').read_text(encoding='utf-8')
           if 'Sitemap: https://www.vipach.at/sitemap.xml' not in robots:
               raise SystemExit('robots.txt sitemap directive missing')
