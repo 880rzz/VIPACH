@@ -34,12 +34,12 @@ jobs:
         run: python tools/mirror_wix_images.py
       - name: Commit mirrored image assets and diagnostics
         run: |
-          if git diff --quiet -- images/wix-mirror; then
+          git add -f images/wix-mirror
+          if git diff --cached --quiet -- images/wix-mirror; then
             echo 'Published image mirror already current.'
           else
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add images/wix-mirror
             git commit -m 'Mirror published VIPACH Wix images locally'
             git push
           fi
