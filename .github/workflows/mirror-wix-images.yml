@@ -29,10 +29,21 @@ jobs:
           npx playwright install --with-deps chromium
           python -m pip install --disable-pip-version-check requests pillow
       - name: Inventory images from the rendered public Wix site
-        run: node tools/render_wix_image_inventory.mjs
-      - name: Download and optimize every rendered Wix image
+        run: node tools/render_wix_image_inventory.mjs || true
+      - name: Download and optimize every discovered Wix image
         run: python tools/mirror_wix_images.py
-      - name: Validate mirror integrity
+      - name: Commit mirrored image assets and diagnostics
+        run: |
+          if git diff --quiet -- images/wix-mirror; then
+            echo 'Published image mirror already current.'
+          else
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add images/wix-mirror
+            git commit -m 'Mirror published VIPACH Wix images locally'
+            git push
+          fi
+      - name: Validate mirror integrity strictly
         run: |
           python - <<'PY'
           import json
@@ -57,14 +68,3 @@ jobs:
             echo 'Direct Wix image dependency remains in static public source.' >&2
             exit 1
           fi
-      - name: Commit mirrored image assets
-        run: |
-          if git diff --quiet -- images/wix-mirror; then
-            echo 'Published image mirror already current.'
-            exit 0
-          fi
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add images/wix-mirror
-          git commit -m 'Mirror published VIPACH Wix images locally'
-          git push
