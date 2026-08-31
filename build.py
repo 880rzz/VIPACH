@@ -255,14 +255,6 @@ index_body = f"""
           <p>CITYgalleryVIENNA, Wien</p>
         </div>
       </div>
-      <div class="card">
-        <img src="{IMG}exhibit-femmefatale.jpg" alt="Femme Fatale kiállítás" loading="lazy" decoding="async">
-        <div class="card-body">
-          <span class="card-tag">2025</span>
-          <h3>Femme Fatale</h3>
-          <p>CITYgalleryVIENNA, Wien</p>
-        </div>
-      </div>
     </div>
     <p class="tac" style="margin-top:36px;"><a href="fotokiallitasok.html" class="btn btn-outline">Összes kiállítás megtekintése</a></p>
   </div>
