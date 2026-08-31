@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Machine-readable project context
+# https://www.vipach.at/llms.txt
+# https://www.vipach.at/ai.txt
+# https://www.vipach.at/entity.jsonld
+
+Sitemap: https://www.vipach.at/sitemap.xml
