@@ -1,0 +1,58 @@
+name: Final VIPACH cutover normalization
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - tools/finalize_cutover.py
+      - .github/workflows/final-cutover.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  normalize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Normalize durable sources and generated pages
+        run: python3 tools/finalize_cutover.py
+      - name: Regenerate multilingual site
+        run: python3 tools/generate_i18n.py
+      - name: Regenerate two-exhibition archive
+        run: |
+          python3 tools/generate_exhibitions.py
+          python3 tools/exhibition_postprocess.py
+          python3 tools/finalize_cutover.py
+      - name: Validate cutover scope
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          BLOG='https://blog.banhalmi.art'
+          pages=[*Path('.').glob('*.html'),*Path('en').glob('*.html'),*Path('de').glob('*.html')]
+          assert pages
+          for p in pages:
+              s=p.read_text(encoding='utf-8')
+              assert 'href="blog.html"' not in s, p
+              assert '40 published articles' not in s and '40 publikált bejegyzés' not in s, p
+              assert s.count('<h1') == 1, p
+          for p in (Path('index.html'),Path('en/index.html'),Path('de/index.html')):
+              assert BLOG in p.read_text(encoding='utf-8'), p
+          for p in (Path('fotokiallitasok.html'),Path('en/fotokiallitasok.html'),Path('de/fotokiallitasok.html')):
+              s=p.read_text(encoding='utf-8')
+              assert 'Femme Fatale' not in s and 'Touch 2.0' not in s and 'Én a NŐ' not in s, p
+              assert 'As I Like It Austria' in s and ('Életem képe' in s or 'Image of My Life' in s or 'Bild meines Lebens' in s), p
+          print(f'Cutover validation OK across {len(pages)} generated pages')
+          PY
+      - name: Commit normalized source and output
+        run: |
+          if git diff --quiet; then
+            echo "No changes required"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add build.py tools/generate_i18n.py '*.html' en de sitemap.xml
+          git commit -m "Finalize VIPACH content cutover"
+          git push
