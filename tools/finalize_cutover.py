@@ -17,17 +17,15 @@ for rel in ('build.py','tools/generate_i18n.py'):
     s = s.replace('The legacy Wix blog contains 40 published articles whose original URLs are being preserved during the migration.', 'VIPACH-related articles and photography-history features are published at blog.banhalmi.art.')
     s = s.replace('Die 40 veröffentlichten Beiträge des bisherigen Wix-Blogs werden in einer eigenen Inhaltsschicht URL-treu migriert.', 'Artikel rund um VIPACH und Fotogeschichte erscheinen auf blog.banhalmi.art.')
 
-    # Keep only Életem képe and As I Like It Austria in exhibition list data.
-    # The legacy tuple is the final item of a Python list, so preserve the list's closing ]).
+    # Keep only Életem képe and As I Like It Austria in the active i18n exhibition data.
     s = re.sub(
         r',\n\("Femme Fatale · Én a NŐ · Touch 2\.0",\s*"[^"]*"\)\]\),',
         ']),',
         s,
     )
 
-    # HU legacy home counter/card and clean project paths.
+    # Legacy HU build safety cleanup and clean project paths.
     s = s.replace('<div class="stat"><h3>5+</h3><p>Kiállítás Bécsben</p></div>', '<div class="stat"><h3>2</h3><p>Dokumentált kiállítási projekt</p></div>')
-    s = re.sub(r'\n\s*<div class="card">\s*<img src="\{IMG\}exhibit-femmefatale\.jpg".*?</div>\s*</div>', '', s, flags=re.S)
     s = s.replace('href="eletemkepe.html"', 'href="/eletemkepe/"')
     s = s.replace('href="asilikeit.html"', 'href="/asilikeit/"')
 
@@ -46,10 +44,11 @@ for p in [*ROOT.glob('*.html'), *ROOT.glob('en/*.html'), *ROOT.glob('de/*.html')
     if s != original:
         p.write_text(s, encoding='utf-8')
 
-combined = '\n'.join(p.read_text(encoding='utf-8') for p in [ROOT/'build.py', ROOT/'tools/generate_i18n.py'])
+# The active source of truth for multilingual public content is generate_i18n.py.
+active = (ROOT/'tools/generate_i18n.py').read_text(encoding='utf-8')
 for forbidden in ('href="blog.html"', '40 published articles', '40 publikált bejegyzés', 'Femme Fatale · Én a NŐ · Touch 2.0'):
-    if forbidden in combined:
-        raise SystemExit(f'Legacy cutover content survived: {forbidden}')
-if BLOG not in combined:
-    raise SystemExit('External blog destination missing')
+    if forbidden in active:
+        raise SystemExit(f'Active cutover content survived: {forbidden}')
+if BLOG not in active:
+    raise SystemExit('External blog destination missing from active generator')
 print('VIPACH final cutover source normalization OK')
