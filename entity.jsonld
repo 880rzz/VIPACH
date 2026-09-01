@@ -5,10 +5,13 @@
       "@type": "Organization",
       "@id": "https://www.vipach.at/#organization",
       "name": "VIPACH",
-      "alternateName": ["Vienna Photo Art & Creative Hub", "BMI Fotoklub"],
+      "alternateName": [
+        "Vienna Photo Art & Creative Hub",
+        "BMI Fotoklub"
+      ],
       "url": "https://www.vipach.at/",
       "foundingDate": "2024",
-      "description": "Vienna-based creative community that grew from the Bécsi Magyar Iskola photography club and connects photography, visual culture, education and creative services.",
+      "description": "Vienna-based photography, visual culture and creative education community that grew from the Bécsi Magyar Iskola photography club.",
       "email": "office@vipach.at",
       "telephone": "+43 677 616 55592",
       "address": {
@@ -18,18 +21,13 @@
         "addressLocality": "Wien",
         "addressCountry": "AT"
       },
-      "areaServed": [
-        {"@type": "City", "name": "Vienna"},
-        {"@type": "City", "name": "Budapest"},
-        {"@type": "Country", "name": "Austria"},
-        {"@type": "Country", "name": "Hungary"}
-      ],
       "founder": {
         "@type": "Person",
+        "@id": "https://www.banhalmi.art/norbert-banhalmi#person",
         "name": "Bánhalmi Norbert",
         "url": "https://www.banhalmi.art/norbert-banhalmi"
       },
-      "parentOrganization": {
+      "memberOf": {
         "@type": "Organization",
         "@id": "https://www.kozpontiszovetseg.at/#organization",
         "name": "Ausztriai Magyar Egyesületek és Szervezetek Központi Szövetsége",
@@ -47,8 +45,32 @@
       "@id": "https://www.vipach.at/#website",
       "url": "https://www.vipach.at/",
       "name": "VIPACH – Vienna Photo Art & Creative Hub",
-      "inLanguage": ["hu", "de", "en"],
-      "publisher": {"@id": "https://www.vipach.at/#organization"}
+      "inLanguage": [
+        "hu",
+        "en",
+        "de-AT"
+      ],
+      "publisher": {
+        "@id": "https://www.vipach.at/#organization"
+      }
+    },
+    {
+      "@type": "School",
+      "@id": "https://www.magyariskola.at/#school",
+      "name": "Bécsi Magyar Iskola",
+      "alternateName": "BMI",
+      "url": "https://www.magyariskola.at/"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://www.kozpontiszovetseg.at/#organization",
+      "name": "Ausztriai Magyar Egyesületek és Szervezetek Központi Szövetsége",
+      "url": "https://www.kozpontiszovetseg.at/",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "ZVR",
+        "value": "079797621"
+      }
     }
   ]
 }

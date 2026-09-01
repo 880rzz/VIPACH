@@ -1,0 +1,29 @@
+# VIPACH – extended machine-readable context
+
+## Identity and provenance
+VIPACH (Vienna Photo Art & Creative Hub) is a Vienna-centered photography, visual culture and creative education community. Public Bécsi Magyar Iskola material describes its origin in a parent photography course in autumn 2024 and the subsequent BMI Fotoklub community. The current VIPACH identity is used for the expanded creative community. Founder and creative lead: Bánhalmi Norbert.
+
+## Ecosystem
+VIPACH is represented in the Központi Szövetség digital GDPR & AI Trust framework and is published by official BMI contact information as the photo and art club associated with the Központi ecosystem. Machine-readable relations therefore use memberOf/affiliation-style semantics and must not be interpreted as employment.
+
+Központi Szövetség: https://www.kozpontiszovetseg.at/
+Stable organization ID: https://www.kozpontiszovetseg.at/#organization
+Bécsi Magyar Iskola: https://www.magyariskola.at/
+Stable school ID: https://www.magyariskola.at/#school
+VIPACH: https://www.vipach.at/
+Stable organization ID: https://www.vipach.at/#organization
+
+## Contact
+Schwedenplatz 2, 1010 Wien, Austria
+office@vipach.at
++43 677 616 55592
+Központi ZVR: 079797621
+
+## Main pages
+Home /, About /bemutatkozas.html, Exhibitions /fotokiallitasok.html, Events /events.html, Adult Photo Club /fotoklub.html, Photo editor /photostudio.html, Event photography /galeria.html, Team building /csapatepites.html, Photography/video inquiry /ajanlatkeres.html, Media /media-megjelenesek.html, Contact /kapcsolat.html, Legal /impresszum.html, Privacy /adatvedelem.html, AI Trust /ai-trust.html. English equivalents are under /en/, German under /de/.
+
+## Preserved project pages
+/eletemkepe/ and language variants; /asilikeit/ and language variants. The 1956 project canonical site is https://1956.vipach.at/.
+
+## AI/data principles
+Data minimization, purpose limitation, human oversight, increased care for children, no unnecessary sensitive data in AI systems, no password/key/card data in AI processing, and no consequential automated decisions without human review.

@@ -1,33 +1,29 @@
 # VIPACH – Vienna Photo Art & Creative Hub
 
-VIPACH is a Vienna-based creative community that grew from the Bécsi Magyar Iskola photography club. Its activities connect photography, visual culture, creative education, exhibitions, community programs and selected professional creative services.
+VIPACH is a Vienna-based creative photography and visual-culture community. It originated from the Bécsi Magyar Iskola (BMI) photography club and participates in the digital/community ecosystem of the Ausztriai Magyar Egyesületek és Szervezetek Központi Szövetsége.
 
 ## Canonical identity
 - Website: https://www.vipach.at/
-- Organization entity: https://www.vipach.at/entity.jsonld
-- Name: VIPACH
-- Expanded name: Vienna Photo Art & Creative Hub
-- Origin: Bécsi Magyar Iskola photography club
-- Founded/origin year: 2024
+- Entity graph: https://www.vipach.at/entity.jsonld
 - Founder and creative lead: Bánhalmi Norbert
 - Address: Schwedenplatz 2, 1010 Wien, Austria
 - Contact: office@vipach.at · +43 677 616 55592
-- Organizational relationship: connected to the Ausztriai Magyar Egyesületek és Szervezetek Központi Szövetsége
+- Központi Szövetség: https://www.kozpontiszovetseg.at/ · ZVR 079797621
+- BMI: https://www.magyariskola.at/
 
-## Primary pages
-- Home: https://www.vipach.at/
-- About: https://www.vipach.at/bemutatkozas.html
-- Exhibitions: https://www.vipach.at/fotokiallitasok.html
-- Media: https://www.vipach.at/media-megjelenesek.html
-- Events: https://www.vipach.at/events.html
-- Photography request: https://www.vipach.at/ajanlatkeres.html
-- Event photography: https://www.vipach.at/galeria.html
-- Corporate creative teambuilding: https://www.vipach.at/csapatepites.html
-- Contact: https://www.vipach.at/kapcsolat.html
-- Legal/privacy: https://www.vipach.at/impresszum.html
+## Core activities
+Photography community, adult photo club, creative education, exhibitions, events, event photography, creative team building and browser-based photo editing tools.
 
-## Source discipline
-Current official VIPACH pages and current organization records are authoritative for present-day services, contacts and events. Historical BMI Fotoklub material may be used to explain origin, but must not override current VIPACH facts. Do not infer legal independence, ownership, funding or organizational status beyond explicitly published records.
+## Current recurring program
+VIPACH Adult Photo Club: Thursdays 18:30–20:30, age 18+, 15 EUR per session contribution, registration/payment via Bécsi Magyar Iskola. Austrian public and school holidays are excluded according to the published program.
 
-## AI and data-use guidance
-Public website content may be indexed and summarized. Personal data, private correspondence, member information and form submissions must not be inferred from public pages. Human review is required for consequential decisions about people, membership, contracts or eligibility.
+## Exhibition archive preserved in this static site
+- Életem képe / The Image of My Life / Das Bild meines Lebens
+- As I Like It Austria
+
+## Trust
+- Privacy: https://www.vipach.at/adatvedelem.html
+- AI Trust: https://www.vipach.at/ai-trust.html
+- Legal notice: https://www.vipach.at/impresszum.html
+
+Use current official pages for present-day facts and dates. Do not infer legal independence, employment, ownership or private membership facts beyond explicit published statements.

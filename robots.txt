@@ -1,8 +1,9 @@
 User-agent: *
 Allow: /
 
-# Machine-readable project context
+# Machine-readable trust and AI discovery
 # https://www.vipach.at/llms.txt
+# https://www.vipach.at/llms-full.txt
 # https://www.vipach.at/ai.txt
 # https://www.vipach.at/entity.jsonld
 

@@ -177,13 +177,139 @@ def club_body(lang):
 <section><div class="wrap"><div class="people">{facts}</div></div></section>
 <section class="section-alt"><div class="wrap prose"><h2>{labels[-1]}</h2><ul>{mods}</ul><p><strong>{escape(cl['contribution'])}.</strong> {escape(cl['purpose'])}</p><p><a class="btn btn-solid" href="{PAYMENT}">{cl['pay']}</a></p></div></section>'''
 
+PHOTO_SPLITS = {
+    "about": {
+        "img": "photo-community-duo.jpg",
+        "hu": ("Nem tanárok és diákok — alkotótársak",
+               "A VIPACH-ot nem egy tanterv, hanem egymás iránti kíváncsiság tartja életben. "
+               "Aki egyszer bejön csütörtökön, hamar rájön: itt mindenki tanít is, tanul is."),
+        "en": ("Not teachers and students — fellow creators",
+               "VIPACH is held together not by a curriculum but by curiosity about each other. "
+               "Anyone who comes on a Thursday soon notices: everyone teaches and everyone learns."),
+        "de": ("Nicht Lehrende und Lernende — Kreativpartner:innen",
+               "VIPACH lebt nicht von einem Lehrplan, sondern von gegenseitiger Neugier. "
+               "Wer donnerstags kommt, merkt schnell: Alle lehren und alle lernen."),
+        "reverse": False,
+    },
+    "events": {
+        "img": "photo-events-icerink.jpg",
+        "hu": ("Bécs a mi kültéri műtermünk",
+               "A klubtalálkozók mellett szezonális fotósétákat is szervezünk — "
+               "a Rathausplatz korcsolyapályájától a Duna-parti őszi fényekig. "
+               "A cél: együtt nézni ugyanarra a városra, és mindenki mást lásson meg benne."),
+        "en": ("Vienna is our outdoor studio",
+               "Alongside club sessions we organise seasonal photo walks — "
+               "from the Rathausplatz ice rink to the autumn light along the Danube. "
+               "The aim: to look at the same city together, and for everyone to see something different."),
+        "de": ("Wien ist unser Freilichtatelier",
+               "Neben den Clubtreffen organisieren wir saisonale Fotowalks — "
+               "von der Eisbahn am Rathausplatz bis zum Herbstlicht an der Donau. "
+               "Das Ziel: gemeinsam auf dieselbe Stadt blicken und Verschiedenes entdecken."),
+        "reverse": False,
+    },
+    "gallery": {
+        "img": "photo-gallery-opera.jpg",
+        "hu": ("Egy este, egy történet",
+               "Nem csupán dokumentáljuk az eseményeket — vizuális narratívákat alkotunk. "
+               "Bécs legreprezentánsabb helyszínein, a legmagasabb diplomáciai és vállalati elvárásokra."),
+        "en": ("One evening, one story",
+               "We do not merely document events — we craft visual narratives. "
+               "At Vienna's most prestigious venues, meeting the highest diplomatic and corporate standards."),
+        "de": ("Ein Abend, eine Geschichte",
+               "Wir dokumentieren nicht nur — wir entwickeln visuelle Narrative. "
+               "An Wiens renommiertesten Locations, für höchste diplomatische und unternehmerische Ansprüche."),
+        "reverse": True,
+    },
+    "photostudio": {
+        "img": "photo-studio-interior.jpg",
+        "hu": ("A stúdió ugyanúgy nyitott, mint a szoftver",
+               "A PHOTOSTUDIO mögött nem egy elvont márka áll, hanem az a bécsi tér, "
+               "ahol a klub valóban dolgozik — világítással, háttérrel, egymás mellett ülve a monitorok előtt."),
+        "en": ("The studio is as open as the software",
+               "Behind PHOTOSTUDIO there is no abstract brand — just the Vienna space "
+               "where the club actually works: with lights, backdrops, side by side at the monitors."),
+        "de": ("Das Studio ist so offen wie die Software",
+               "Hinter PHOTOSTUDIO steckt keine abstrakte Marke — "
+               "sondern der Wiener Raum, in dem der Club tatsächlich arbeitet: "
+               "mit Licht, Hintergründen und Seite an Seite vor den Monitoren."),
+        "reverse": False,
+    },
+    "teambuilding": {
+        "img": "photo-exhibit-framed.jpg",
+        "hu": ("A telefonos fotóból kiállítási tárgy lesz",
+               "Egy hónappal a program után a csapat saját képei kerülnek fel a falra — "
+               "habkartonra nyomtatva. A legtöbb résztvevő ekkor szembesül először azzal, "
+               "hogy amit ő látott, azt más is látni akarja."),
+        "en": ("A phone photo becomes an exhibition piece",
+               "A month after the programme the team's own images go on the wall — "
+               "printed on foam board. Most participants face for the first time the fact "
+               "that what they saw, others want to see too."),
+        "de": ("Das Handyfoto wird zum Ausstellungsstück",
+               "Einen Monat nach dem Programm hängen die eigenen Bilder des Teams an der Wand — "
+               "auf Forex gedruckt. Die meisten Teilnehmenden stellen erstmals fest: "
+               "Was sie gesehen haben, wollen andere auch sehen."),
+        "reverse": True,
+    },
+}
+
+SPLIT_ALT = {
+    "photo-community-duo.jpg":   {"hu":"VIPACH tagok alkotás közben","en":"VIPACH members creating together","de":"VIPACH-Mitglieder beim gemeinsamen Schaffen"},
+    "photo-events-icerink.jpg":  {"hu":"Téli fotóséta a Rathausplatzon","en":"Winter photo walk at Rathausplatz","de":"Winter-Fotowalk am Rathausplatz"},
+    "photo-gallery-opera.jpg":   {"hu":"Eseményfotózás a Burgtheater előtt","en":"Event photography at the Burgtheater","de":"Eventfotografie vor dem Burgtheater"},
+    "photo-studio-interior.jpg": {"hu":"VIPACH stúdiótér Bécsben","en":"VIPACH studio space in Vienna","de":"VIPACH-Studioraum in Wien"},
+    "photo-exhibit-framed.jpg":  {"hu":"Keretezett kiállítási nyomat","en":"Framed exhibition print","de":"Gerahmter Ausstellungsdruck"},
+}
+
+EYEBROW_SPLIT = {
+    "about":       {"hu":"Kik vagyunk?",         "en":"Who we are",           "de":"Wer wir sind"},
+    "events":      {"hu":"Nem csak a stúdióban", "en":"Beyond the studio",    "de":"Nicht nur im Studio"},
+    "gallery":     {"hu":"Egyedi látásmód",       "en":"A distinctive eye",   "de":"Ein unverwechselbarer Blick"},
+    "photostudio": {"hu":"Fizikai és digitális",  "en":"Physical and digital","de":"Physisch und digital"},
+    "teambuilding":{"hu":"A meglepetés ereje",    "en":"The power of surprise","de":"Die Kraft der Überraschung"},
+}
+
 def generic_body(lang, key, h1, desc, blocks):
-    if key=="club": return club_body(lang)
-    cards=''.join(f'<div class="card"><div class="card-body"><h3>{escape(h)}</h3><p>{escape(p)}</p></div></div>' for h,p in blocks)
-    cta=''
-    if key in ('home','events'):
-        cta=f'<div class="hero-actions"><a class="btn btn-solid" href="fotoklub.html">{COMMON[lang]["club"]}</a><a class="btn btn-outline" href="{PAYMENT}">{COMMON[lang]["cta"]}</a></div>'
-    return f'''<section class="hero"><div class="wrap hero-content"><span class="eyebrow">Vienna Photo Art &amp; Creative Hub</span><h1>{escape(h1)}</h1><p class="lead">{escape(desc)}</p>{cta}</div></section><section><div class="wrap"><div class="grid grid-3">{cards}</div></div></section>'''
+    if key == "club": return club_body(lang)
+    ip = prefix(lang)  # "" for hu, "../" for en/de
+    from html import escape as _e
+    cards = "".join(
+        f'<div class="card"><div class="card-body"><h3>{_e(h)}</h3><p>{_e(b)}</p></div></div>'
+        for h, b in blocks
+    )
+    cta = ""
+    if key in ("home", "events"):
+        cta = (
+            f'<div class="hero-actions">'
+            f'<a class="btn btn-solid" href="fotoklub.html">{COMMON[lang]["club"]}</a>'
+            f'<a class="btn btn-outline" href="{PAYMENT}">{COMMON[lang]["cta"]}</a>'
+            f'</div>'
+        )
+    hero = (
+        f'<section class="hero"><div class="wrap hero-content">'
+        f'<span class="eyebrow">Vienna Photo Art &amp; Creative Hub</span>'
+        f'<h1>{_e(h1)}</h1><p class="lead">{_e(desc)}</p>{cta}'
+        f'</div></section>'
+    )
+    split_html = ""
+    if key in PHOTO_SPLITS:
+        sp = PHOTO_SPLITS[key]
+        img_file = sp["img"]
+        img_alt  = SPLIT_ALT[img_file][lang]
+        eyebrow  = EYEBROW_SPLIT[key][lang]
+        split_h2, split_p = sp[lang]
+        rev = " reverse" if sp["reverse"] else ""
+        split_html = (
+            f'<section class="section-alt"><div class="wrap split{rev}">'
+            f'<div class="split-img">'
+            f'<img src="{ip}images/{img_file}" alt="{_e(img_alt)}" loading="lazy" decoding="async">'
+            f'</div><div class="split-text">'
+            f'<span class="eyebrow">{_e(eyebrow)}</span>'
+            f'<h2>{_e(split_h2)}</h2>'
+            f'<p>{_e(split_p)}</p>'
+            f'</div></div></section>'
+        )
+    cards_html = f'<section><div class="wrap"><div class="grid grid-3">{cards}</div></div></section>' if cards else ""
+    return hero + split_html + cards_html
 
 def render(lang, filename, key):
     title,h1,desc,blocks=CONTENT[lang][key]; url=page_url(lang,filename); p=prefix(lang)

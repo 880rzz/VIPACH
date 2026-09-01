@@ -210,24 +210,26 @@ index_body = f"""
 <section>
   <div class="wrap">
     <div class="stats">
-      <div class="stat"><h3>300+</h3><p>Tagunk Bécsben</p></div>
-      <div class="stat"><h3>50+</h3><p>Profi fotós &amp; videós szakember</p></div>
-      <div class="stat"><h3>2024</h3><p>Alapítva a BMI-ben</p></div>
-      <div class="stat"><h3>2</h3><p>Dokumentált kiállítási projekt</p></div>
+      <div class="stat"><h2>300+</h2><p>Tagunk Bécsben</p></div>
+      <div class="stat"><h2>50+</h2><p>Profi fotós &amp; videós szakember</p></div>
+      <div class="stat"><h2>2024</h2><p>Alapítva a BMI-ben</p></div>
+      <div class="stat"><h2>2</h2><p>Dokumentált kiállítási projekt</p></div>
     </div>
   </div>
 </section>
 
 <section class="section-alt">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">Bemutatkozás</span>
-      <h2>A BMI Fotoklub örökségétől a globális kreatív közösségig</h2>
-      <p>Üdvözöljük a VIPACH világában! Ami egykor a Bécsi Magyar Iskola (BMI) lelkes Fotóklubjaként indult, mára egy határokon átívelő, globális ambíciókkal rendelkező művészeti mozgalommá nőtte ki magát. Alapítója és vezetője Bánhalmi Norbert fotóművész.</p>
+  <div class="wrap split">
+    <div class="split-img">
+      <img src="{IMG}hero-home.jpg" alt="VIPACH közösségi kiállításmegnyitó a CITYgalleryVIENNA-ban" loading="lazy" decoding="async">
     </div>
-    <div class="quote-block">„A fotózás több, mint a pillanat megörökítése; ez egy út az önismerethez.”</div>
-    <p style="color:var(--text-dim); max-width:720px;">Hiszünk abban, hogy a közös alkotás erejével nemcsak művészetet, hanem valódi társadalmi értéket is teremtünk. Küldetésünk: „Hozd elő magadból a Művészt!”</p>
-    <a href="bemutatkozas.html" class="btn btn-outline" style="margin-top:20px;">A teljes történetünk</a>
+    <div class="split-text">
+      <span class="eyebrow">Bemutatkozás</span>
+      <h2>Egy tanteremből indultunk</h2>
+      <p>A Bécsi Magyar Iskola Fotóklubjaként kezdtük 2024-ben. Ma már határokon átívelő kreatív közösség vagyunk Bécs és Budapest között — Bánhalmi Norbert fotóművész vezetésével, tanulással és közös alkotással.</p>
+      <div class="quote-block">„A fotózás több, mint a pillanat megörökítése — ez egy út az önismerethez.”</div>
+      <a href="bemutatkozas.html" class="btn btn-outline" style="margin-top:8px;">A teljes történetünk</a>
+    </div>
   </div>
 </section>
 
@@ -236,9 +238,9 @@ index_body = f"""
     <div class="section-head">
       <span class="eyebrow">Legutóbbi kiállításaink</span>
       <h2>Kortárs fotóművészet Bécs szívében</h2>
-      <p>Digitális ujjlenyomattal (NFC) hitelesített, egyedi kiállítási sorozataink a CITYgalleryVIENNA-ban és partnergalériáinkban.</p>
+      <p>NFC-vel hitelesített kiállítási sorozataink a CITYgalleryVIENNA-ban és partnergalériáinkban.</p>
     </div>
-    <div class="grid grid-3">
+    <div class="spotlight">
       <div class="card">
         <img src="{IMG}exhibit-eletemkepe.jpg" alt="Életem képe kiállítás" loading="lazy" decoding="async">
         <div class="card-body">
@@ -271,7 +273,7 @@ index_body = f"""
       <div class="card">
         <div class="card-body">
           <h3>Fotózás</h3>
-          <p>Esküvő, portré, rendezvény, termékfotózás — találja meg álmai fotósát vagy videósát.</p>
+          <p>Esküvő, portré, rendezvény, termékfotózás — 50 fős hálózatunkból válassza ki a stílusához illő fotóst vagy videóst.</p>
           <a href="ajanlatkeres.html" class="btn btn-outline">Ajánlatot kérek</a>
         </div>
       </div>
@@ -338,6 +340,24 @@ bemutatkozas_body = f"""
     <p>Minden 2024 őszén kezdődött. Eredetileg nem világmegváltó tervekkel, csupán egy egyszerű vággyal gyűltünk össze a Bécsi Magyar Iskola (BMI) falai között: 5 szülő, aki szeretett volna jobb fotókat készíteni. De hamar rájöttünk, hogy a közös alkotásban sokkal több erő van, mint gondoltuk.</p>
     <p>A lelkesedésünk lavinát indított el. A kis szülői körből 2025 áprilisára megalakult a BMI Fotoklub Wien, és alig egy év alatt egy több mint 300 fős, nyüzsgő, alkotó családdá nőttünk. Otthonunkat az Ausztriai Magyar Egyesületek és Szervezetek Központi Szövetsége adja Bécs szívében, a Schwedenplatzon.</p>
     <p>Működésünk a kezdetektől fogva önfenntartó és közösségi. Mi, a tagok dobjuk össze, amire szükség van. Két közösségi finanszírozási művészeti kampányt is életre hívtunk, aminek eredményeként az iskola helyiségeit klimatizálni tudtuk, és egy új digitális zongorát is beszereztünk a gyerekeknek.</p>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap split reverse">
+    <div class="split-img">
+      <img src="{IMG}photo-community-duo.jpg" alt="VIPACH tagok a közösségben" loading="lazy" decoding="async">
+    </div>
+    <div class="split-text">
+      <span class="eyebrow">Kik tartják mozgásban a klubot?</span>
+      <h2>Nem tanárok és diákok — alkotótársak</h2>
+      <p>A VIPACH-ot nem egy tanterv, hanem egymás iránti kíváncsiság tartja életben. Aki egyszer bejön csütörtökön, hamar rájön: itt mindenki tanít is, tanul is — a kezdő ugyanúgy hozzátesz a beszélgetéshez, mint a márkanagykövet.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap prose">
 
     <h2>Új név, ősi jelentés: megszületett a VIPACH</h2>
     <p>Ahogy a közösségünk túlnőtt a helyi kereteken, éreztük, hogy új identitásra van szükségünk. Így 2026. január 1-től felvesszük a VIPACH (Vienna Photo Art &amp; Creative Hub) nevet.</p>
@@ -471,6 +491,19 @@ photostudio_body = f"""
     <p>A tréningjeinken és a csapatépítő programjainkon résztvevők a Gemini &bdquo;Nano Banana&rdquo; nevű díjmentes AI képszerkesztő alkalmazást is megismerhetik, amivel professzionális szintre emelhetik vizuális kifejezésmódjukat.</p>
   </div>
 </section>
+
+<section class="section-alt">
+  <div class="wrap split">
+    <div class="split-img">
+      <img src="{IMG}photo-studio-interior.jpg" alt="VIPACH stúdiótér Bécsben" loading="lazy" decoding="async">
+    </div>
+    <div class="split-text">
+      <span class="eyebrow">Fizikai és digitális tér</span>
+      <h2>A stúdiónk ugyanúgy nyitott, mint a szoftverünk</h2>
+      <p>A PHOTOSTUDIO mögött nem egy elvont márka áll, hanem az a bécsi tér, ahol a klub ténylegesen dolgozik — világítással, háttérrel, egymás mellett ülve a monitorok előtt.</p>
+    </div>
+  </div>
+</section>
 """
 page(
     "photostudio.html",
@@ -504,7 +537,21 @@ events_body = f"""
     <p class="lead">Kiállítás-megnyitók, workshopok és webináriumok Bécsben és online.</p>
   </div>
 </section>
+
 <section>
+  <div class="wrap split">
+    <div class="split-img">
+      <img src="{IMG}photo-events-icerink.jpg" alt="Téli program a bécsi Rathausplatzon" loading="lazy" decoding="async">
+    </div>
+    <div class="split-text">
+      <span class="eyebrow">Nem csak a stúdióban</span>
+      <h2>Bécs a mi kültéri műtermünk</h2>
+      <p>A klubtalálkozók mellett szezonális fotósétákat is szervezünk — a Rathausplatz korcsolyapályájától a Duna-parti őszi fényekig. A cél mindig ugyanaz: együtt nézni ugyanarra a városra, és mindenki mást lásson meg benne.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
   <div class="wrap">
     <div class="timeline">
 {events_items}
@@ -608,9 +655,22 @@ galeria_body = f"""
     <h1>Vásznunk a valóság, de az alkotásunk egy lélegző történet</h1>
   </div>
 </section>
+
 <section>
+  <div class="wrap split reverse">
+    <div class="split-img">
+      <img src="{IMG}photo-gallery-opera.jpg" alt="Esemény fotózás a Bécsi Állami Operaház előtt" loading="lazy" decoding="async">
+    </div>
+    <div class="split-text">
+      <span class="eyebrow">Egy este, egy történet</span>
+      <h2>A pillanat, ami a jelentés miatt marad meg</h2>
+      <p>Nem csupán dokumentáljuk az eseményeket, hanem vizuális narratívákat alkotunk. Ha Ön professzionális magyar fotóst keres Bécsben, a VIPACH alkotói közössége a legmagasabb vállalati és diplomáciai (C-level) elvárásokra kínál megoldást.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
   <div class="wrap prose">
-    <p>Nem csupán dokumentáljuk az eseményeket, hanem vizuális narratívákat alkotunk. Ha Ön professzionális magyar fotóst keres Bécsben, a VIPACH alkotói közössége a legmagasabb vállalati és diplomáciai (C-level) elvárásokra kínál megoldást.</p>
     <p><a href="https://www.norbertbanhalmi.com" target="_blank" rel="noopener">Bánhalmi Norbert fotóművész</a> szakmai iránymutatásával azon dolgozunk, hogy a kiemelt rendezvényeket ne csupán megörökítsük, hanem elegáns képek formájában el is meséljük azok történetét. Bécsi székhelyű, de magyar kiválóságokból álló prémium fotós kollektívánk több mint 50 magasan képzett szakembert foglal magában — garantálva, hogy minden egyedi megrendelői vízióhoz pontosan azt a specialistát delegáljuk, aki tökéletesen rezonál az Ön elképzeléseivel.</p>
     <p>
       <a href="https://www.flickr.com/photos/vipach/albums/" target="_blank" rel="noopener" class="btn btn-outline">Referencia galéria (Flickr)</a>
@@ -644,7 +704,24 @@ csapatepites_body = f"""
   <div class="wrap prose">
     <h2>Több mint fotózás</h2>
     <p>A legtöbben feszengünk, ha fényképezőgép elé kell állnunk. A rossz emlékek, a berögzült gátlások vagy az önmagunkkal való elégedetlenség miatt a fotózás sokak számára inkább stresszforrás, mint öröm. Programunk pontosan ezt a gátat használja kiindulópontként, hogy valami sokkal mélyebbet hozzon a felszínre: egy belső utazást, ahol a mobiltelefon kamerája csupán eszköz a valódi célhoz — megtanulni újra látni.</p>
+  </div>
+</section>
 
+<section class="section-alt">
+  <div class="wrap split reverse">
+    <div class="split-img">
+      <img src="{IMG}photo-exhibit-framed.jpg" alt="Habkartonra nyomtatott kiállítási kép" loading="lazy" decoding="async">
+    </div>
+    <div class="split-text">
+      <span class="eyebrow">A meglepetés ereje</span>
+      <h2>A telefonos fotóból kiállítási tárgy lesz</h2>
+      <p>Egy hónappal a program után a csapat saját képei kerülnek fel a falra — habkartonra nyomtatva, kiállítás-minőségben. A legtöbb résztvevő ekkor néz szembe először azzal, hogy amit ő látott, azt más is látni akarja.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap prose">
     <h3>A Művész szemével: a módszer lényege</h3>
     <p>A tréninget Bánhalmi Norbert fotóművész, az OM System világmárka nagykövete vezeti, akinek célja nem az, hogy fotósokat képezzen, hanem hogy felébressze a mindenkiben ott rejlő művészt. A résztvevők fókusza megváltozik:</p>
     <ul>
