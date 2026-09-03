@@ -15,7 +15,8 @@
       "founder": {"@type":"Person","@id":"https://www.banhalmi.art/norbert-banhalmi#person","name":"Bánhalmi Norbert","url":"https://www.banhalmi.art/norbert-banhalmi"},
       "memberOf": {"@id":"https://www.kozpontiszovetseg.at/#organization"},
       "isPartOf": {"@id":"https://www.magyariskola.at/#school"},
-      "sameAs": ["https://www.linkedin.com/company/vipach","https://www.instagram.com/vipachaustria","https://www.facebook.com/groups/vipach","https://www.youtube.com/@vipachaustria"]
+      "sameAs": ["https://www.linkedin.com/company/vipach","https://www.instagram.com/vipachaustria","https://www.facebook.com/groups/vipach","https://www.youtube.com/@vipachaustria"],
+      "subjectOf": {"@id":"https://okoszisztema.kozpontiszovetseg.at/#website"}
     },
     {
       "@type": "WebSite",
@@ -24,8 +25,18 @@
       "name": "VIPACH – Vienna Photo Art & Creative Hub",
       "inLanguage": ["hu","en","de-AT"],
       "publisher": {"@id":"https://www.vipach.at/#organization"},
-      "about": {"@id":"https://www.magyariskola.at/#school"},
-      "relatedLink": ["https://programvalaszto.magyariskola.at/","https://programvalaszto.magyariskola.at/programs.json","https://tanarok.magyariskola.at/"]
+      "about": {"@id":"https://www.vipach.at/#organization"},
+      "isPartOf": {"@id":"https://okoszisztema.kozpontiszovetseg.at/#website"},
+      "relatedLink": [
+        "https://okoszisztema.kozpontiszovetseg.at/",
+        "https://www.kozpontiszovetseg.at/",
+        "https://www.magyariskola.at/",
+        "https://www.becsinaplo.at/",
+        "https://www.musicaltarsulat.at/",
+        "https://programvalaszto.magyariskola.at/",
+        "https://programvalaszto.magyariskola.at/programs.json",
+        "https://tanarok.magyariskola.at/"
+      ]
     },
     {
       "@type": ["EducationalOrganization","School"],
@@ -36,14 +47,43 @@
       "foundingDate": "1987",
       "description": "A Bécsi Magyar Iskolát 1987-ben alapították Bécsben; 2027-ben ünnepli fennállásának 40. évfordulóját.",
       "sameAs": ["https://hu.wikipedia.org/wiki/Bécsi_Magyar_Iskola"],
-      "parentOrganization": {"@id":"https://www.kozpontiszovetseg.at/#organization"}
+      "parentOrganization": {"@id":"https://www.kozpontiszovetseg.at/#organization"},
+      "subOrganization": [
+        {"@id":"https://www.vipach.at/#organization"},
+        {"@id":"https://www.musicaltarsulat.at/#organization"}
+      ]
     },
     {
       "@type": "Organization",
       "@id": "https://www.kozpontiszovetseg.at/#organization",
       "name": "Ausztriai Magyar Egyesületek és Szervezetek Központi Szövetsége",
       "url": "https://www.kozpontiszovetseg.at/",
-      "identifier": {"@type":"PropertyValue","propertyID":"ZVR","value":"079797621"}
+      "identifier": {"@type":"PropertyValue","propertyID":"ZVR","value":"079797621"},
+      "subOrganization": [
+        {"@id":"https://www.magyariskola.at/#school"},
+        {"@id":"https://www.becsinaplo.at/#organization"}
+      ]
+    },
+    {
+      "@type": ["Organization","NewsMediaOrganization"],
+      "@id": "https://www.becsinaplo.at/#organization",
+      "name": "Bécsi Napló",
+      "url": "https://www.becsinaplo.at/",
+      "parentOrganization": {"@id":"https://www.kozpontiszovetseg.at/#organization"}
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://www.musicaltarsulat.at/#organization",
+      "name": "Bécsi Magyar Musical Társulat",
+      "url": "https://www.musicaltarsulat.at/",
+      "isPartOf": {"@id":"https://www.magyariskola.at/#school"}
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://okoszisztema.kozpontiszovetseg.at/#website",
+      "url": "https://okoszisztema.kozpontiszovetseg.at/",
+      "name": "Központi Szövetség · Online ökoszisztéma",
+      "about": {"@id":"https://www.kozpontiszovetseg.at/#organization"}
     }
   ]
 }
