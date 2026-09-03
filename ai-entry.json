@@ -1,8 +1,9 @@
 {
-  "version": "1.0",
+  "version": "1.1",
   "canonical": "https://www.vipach.at/",
   "name": "VIPACH – Vienna Photo Art & Creative Hub",
   "entity": "https://www.vipach.at/entity.jsonld",
+  "machine_manifest": "https://www.vipach.at/machine-manifest.json",
   "llms": "https://www.vipach.at/llms.txt",
   "llms_full": "https://www.vipach.at/llms-full.txt",
   "ai_policy": "https://www.vipach.at/ai.txt",
@@ -10,11 +11,15 @@
   "sitemap": "https://www.vipach.at/sitemap.xml",
   "robots": "https://www.vipach.at/robots.txt",
   "languages": ["hu", "en", "de-AT"],
+  "country": "AT",
   "organization_id": "https://www.vipach.at/#organization",
   "website_id": "https://www.vipach.at/#website",
   "ecosystem": {
+    "overview": "https://okoszisztema.kozpontiszovetseg.at/",
     "parent": "https://www.kozpontiszovetseg.at/#organization",
     "school": "https://www.magyariskola.at/#school",
+    "press": "https://www.becsinaplo.at/",
+    "musical": "https://www.musicaltarsulat.at/",
     "founder": "https://www.banhalmi.art/norbert-banhalmi#person"
   }
 }
