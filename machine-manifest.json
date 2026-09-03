@@ -1,0 +1,27 @@
+{
+  "version": "1.0",
+  "canonical": "https://www.vipach.at/",
+  "entity": "https://www.vipach.at/entity.jsonld",
+  "aiEntry": "https://www.vipach.at/ai-entry.json",
+  "llms": "https://www.vipach.at/llms.txt",
+  "llmsFull": "https://www.vipach.at/llms-full.txt",
+  "aiPolicy": "https://www.vipach.at/ai.txt",
+  "aiTrust": "https://www.vipach.at/ai-trust.html",
+  "robots": "https://www.vipach.at/robots.txt",
+  "sitemap": "https://www.vipach.at/sitemap.xml",
+  "ecosystem": {
+    "overview": "https://okoszisztema.kozpontiszovetseg.at/",
+    "federation": "https://www.kozpontiszovetseg.at/",
+    "school": "https://www.magyariskola.at/",
+    "press": "https://www.becsinaplo.at/",
+    "musical": "https://www.musicaltarsulat.at/"
+  },
+  "relationships": {
+    "isPartOf": "https://www.magyariskola.at/#school",
+    "memberOf": "https://www.kozpontiszovetseg.at/#organization",
+    "founder": "https://www.banhalmi.art/norbert-banhalmi#person"
+  },
+  "languages": ["hu", "en", "de-AT"],
+  "country": "AT",
+  "lastReviewed": "2026-09-03"
+}
