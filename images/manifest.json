@@ -1,5 +1,5 @@
 {
-  "synced_at": "2026-08-31T10:16:42Z",
+  "synced_at": "2026-09-07T08:45:36Z",
   "targets": {
     "logo.png": {
       "source": "https://static.wixstatic.com/media/b0aee1_9c13ad951ca541c586c7126e570279f9~mv2.png",
@@ -56,6 +56,31 @@
       "alt": "Abstract Blue Gradient",
       "bytes": 8848860
     },
+    "exhibit-eletemkepe.jpg": {
+      "source": "https://static.wixstatic.com/media/b0aee1_3e6294bd21bd4a27ab4b8814b02da2ae~mv2.jpg",
+      "alt": "Életem képe | Közösségi fotókiállítás megnyitó",
+      "bytes": 518223
+    },
+    "exhibit-asilikeit.jpg": {
+      "source": "https://static.wixstatic.com/media/b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg",
+      "alt": "&quot;As I Like It Austria&quot; | Közösségi fotókiállítás megnyitó",
+      "bytes": 1819953
+    },
+    "exhibit-femmefatale.jpg": {
+      "source": "https://static.wixstatic.com/media/b0aee1_fc0b51b5f0dc4ad9ba02785286d8e7e2~mv2.jpg",
+      "alt": "4. | Famme Fatale",
+      "bytes": 247201
+    },
+    "exhibit-en-a-no.jpg": {
+      "source": "https://static.wixstatic.com/media/b0aee1_69ff1c41836d48bf975c3fec04d555bb~mv2.jpg",
+      "alt": "2. | Én a NŐ",
+      "bytes": 1398877
+    },
+    "exhibit-touch.jpg": {
+      "source": "https://static.wixstatic.com/media/b0aee1_70a78a6dc75a4c6aa1d7ee3a43b20c41~mv2.jpg",
+      "alt": "1. | Touch 2.0",
+      "bytes": 481806
+    },
     "hero-home.jpg": {
       "source": "https://static.wixstatic.com/media/b0aee1_75e83c8e82ba47e59d471ea7c22b7569~mv2.jpg",
       "alt": "",
@@ -80,12 +105,6 @@
       "source": "https://static.wixstatic.com/media/11062b_7268d2bd4cf9497b997234c7cb71f24b~mv2.png",
       "alt": "VIPACH YouTube",
       "bytes": 4267
-    },
-    {
-      "file": "source/vipach-for-business-digitális-és-vizuális-pozicionálás-magyar-vállalkozóknak-ausztriában.png",
-      "source": "https://static.wixstatic.com/media/b0aee1_a22b4837bed345ce9e17185cd2ee1de6~mv2.png",
-      "alt": "VIPACH for Business: digitális és vizuális pozicionálás magyar vállalkozóknak Ausztriában",
-      "bytes": 2126547
     },
     {
       "file": "source/vipach---vienna-photo-art-amp-creative-hub---facebook-group.png",
@@ -128,6 +147,54 @@
       "source": "https://static.wixstatic.com/media/b0aee1_2904475802a947f7ba08434a7439ab63~mv2.png",
       "alt": "OM System logo",
       "bytes": 16265
+    },
+    {
+      "file": "source/b0aee1_a578e4f469ac4dff842ee2985faacaec.jpg",
+      "source": "https://static.wixstatic.com/media/b0aee1_a578e4f469ac4dff842ee2985faacaec~mv2.jpg",
+      "alt": "",
+      "bytes": 121561
+    },
+    {
+      "file": "source/b0aee1_a958f412fbaf412b812889a0d5fdcf89.jpg",
+      "source": "https://static.wixstatic.com/media/b0aee1_a958f412fbaf412b812889a0d5fdcf89~mv2.jpg",
+      "alt": "",
+      "bytes": 800432
+    },
+    {
+      "file": "source/b0aee1_46fde32c8a8444ecab23cad63c65a6f0.jpg",
+      "source": "https://static.wixstatic.com/media/b0aee1_46fde32c8a8444ecab23cad63c65a6f0~mv2.jpg",
+      "alt": "",
+      "bytes": 1359837
+    },
+    {
+      "file": "source/vipach-felnőtt-fotóklub-202627.jpg",
+      "source": "https://static.wixstatic.com/media/b0aee1_36fe659b4cf44a7d976a276a620fff54~mv2.jpg",
+      "alt": "VIPACH Felnőtt Fotóklub 2026/27",
+      "bytes": 3509462
+    },
+    {
+      "file": "source/mesterséges-intelligencia-alapozó-játékosan-felnőtteknek---online-kurzus.png",
+      "source": "https://static.wixstatic.com/media/b0aee1_b7a158d99379402ebd7384482be664d2~mv2.png",
+      "alt": "Mesterséges Intelligencia alapozó játékosan, Felnőtteknek ☺️ - Online kurzus",
+      "bytes": 1519426
+    },
+    {
+      "file": "source/fényképezés-a-képzelet-határán-man-ray-a-szürrealizmus-látnoka.jpg",
+      "source": "https://static.wixstatic.com/media/b0aee1_f3a38b0380c24d10b840b6b7a27aee67~mv2.jpg",
+      "alt": "Fényképezés a Képzelet Határán: Man Ray, a Szürrealizmus Látnoka",
+      "bytes": 279957
+    },
+    {
+      "file": "source/b0aee1_783a62701ff14772a9beca952f111023.jpg",
+      "source": "https://static.wixstatic.com/media/b0aee1_783a62701ff14772a9beca952f111023~mv2.jpg",
+      "alt": "",
+      "bytes": 526013
+    },
+    {
+      "file": "source/b0aee1_479cfc4cc3644a22a3008fe3cd580fc3.jpg",
+      "source": "https://static.wixstatic.com/media/b0aee1_479cfc4cc3644a22a3008fe3cd580fc3~mv2.jpg",
+      "alt": "",
+      "bytes": 2538994
     }
   ]
 }
