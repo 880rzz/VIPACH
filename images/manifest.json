@@ -1,5 +1,5 @@
 {
-  "synced_at": "2026-11-02T11:51:16Z",
+  "synced_at": "2026-11-09T12:20:58Z",
   "targets": {
     "logo.png": {
       "source": "https://static.wixstatic.com/media/b0aee1_9c13ad951ca541c586c7126e570279f9~mv2.png",
@@ -161,16 +161,16 @@
       "bytes": 800432
     },
     {
-      "file": "source/b0aee1_46fde32c8a8444ecab23cad63c65a6f0.jpg",
-      "source": "https://static.wixstatic.com/media/b0aee1_46fde32c8a8444ecab23cad63c65a6f0~mv2.jpg",
-      "alt": "",
-      "bytes": 1359837
-    },
-    {
       "file": "source/vipach-felnőtt-fotóklub-202627.jpg",
       "source": "https://static.wixstatic.com/media/b0aee1_36fe659b4cf44a7d976a276a620fff54~mv2.jpg",
       "alt": "VIPACH Felnőtt Fotóklub 2026/27",
       "bytes": 3509462
+    },
+    {
+      "file": "source/spontán-vipach-fotókiállítás-2026.png",
+      "source": "https://static.wixstatic.com/media/b0aee1_4a059d3770694e2f9ba4effb0a39905e~mv2.png",
+      "alt": "SPONTÁN | VIPACH fotókiállítás 2026",
+      "bytes": 1310477
     },
     {
       "file": "source/mesterséges-intelligencia-alapozó-játékosan-felnőtteknek---online-kurzus.png",
