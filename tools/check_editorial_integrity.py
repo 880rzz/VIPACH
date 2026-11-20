@@ -166,6 +166,32 @@ for folder in LANGS:
             if f'href="{target}"' not in data:
                 errors.append(f"{p}: language switch should preserve exhibition {target}")
 
+# The 2025 exhibition inventory is provenance-first. It is not approved for release.
+works_catalog = json.loads((ROOT / "data/exhibition-works-2025.json").read_text(encoding="utf-8"))
+if works_catalog.get("publicReleaseApproved") is not False:
+    errors.append("The work catalogue must remain unreleased until copyright review")
+if len(works_catalog.get("exhibitions", [])) != 2:
+    errors.append("Expected both historical exhibition galleries")
+for exhibition in works_catalog.get("exhibitions", []):
+    if exhibition.get("candidateWorkCount") != 20 or len(exhibition.get("works", [])) != 20:
+        errors.append(f"{exhibition.get('exhibitionId')}: expected 20 gallery-specific images")
+    if exhibition.get("commonSiteImagesExcluded") != 14:
+        errors.append(f"{exhibition.get('exhibitionId')}: shared site images not filtered")
+    for work in exhibition.get("works", []):
+        local = ROOT / work["image"]["path"].lstrip("/")
+        if not local.is_file() or local.stat().st_size != work["image"]["bytes"]:
+            errors.append(f"Mirror image unavailable: {local}")
+        if work["rights"]["status"] != "verification-required":
+            errors.append(f"Unexpected automatic rights approval: {work['id']}")
+for folder in LANGS:
+    preview = ROOT / folder / "review/index.html"
+    if not preview.is_file():
+        errors.append(f"Missing trilingual curatorial preview: {preview}")
+        continue
+    body = preview.read_text(encoding="utf-8")
+    if 'noindex,nofollow' not in body or '/js/exhibition-review.js' not in body:
+        errors.append(f"{preview}: gallery preview not properly gated")
+
 archive = json.loads((ROOT / "data/exhibitions.json").read_text(encoding="utf-8"))
 roster = json.loads((ROOT / "data/artist-roster-2025.json").read_text(encoding="utf-8"))
 assert len(archive["exhibitions"]) == 2
@@ -209,4 +235,4 @@ for folder in LANGS:
 if errors:
     print("\n".join(errors))
     raise SystemExit(1)
-print("PASS: multilingual pages, source-verified Commons logo across 30 pages, 39 sitemap URLs and 34 artist profiles")
+print("PASS: three-language editorial/site navigation, 40 curated image candidates, 39 sitemap URLs and authentic Commons logo")
