@@ -97,7 +97,7 @@ def redirects():
 
 def sitemap():
     urls=[]
-    base_pages=['','bemutatkozas.html','fotokiallitasok.html','media-megjelenesek.html','photostudio.html','events.html','fotoklub.html','ajanlatkeres.html','galeria.html','csapatepites.html','kapcsolat.html','impresszum.html']
+    base_pages=['','bemutatkozas.html','fotokiallitasok.html','media-megjelenesek.html','photostudio.html','events.html','fotoklub.html','kapcsolat.html','impresszum.html']
     for p in base_pages:
       for lang in LANGS:
         path=(f'{lang}/{p}' if lang!='hu' else p)
