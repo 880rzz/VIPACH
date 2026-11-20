@@ -92,8 +92,8 @@ for folder in LANGS:
             errors.append(f"{p}: mobile navigation button or target missing")
         if 'js/main.js' not in content:
             errors.append(f"{p}: mobile navigation handler missing")
-        header = re.search(r"<header\\b[\\s\\S]*?</header>", content)
-        footer = re.search(r"<footer\\b[\\s\\S]*?</footer>", content)
+        header = re.search('<header[^>]*>.*?</header>', content, re.S)
+        footer = re.search('<footer[^>]*>.*?</footer>', content, re.S)
         for area in (header, footer):
             if not area or COMMERCIAL.search(area.group()):
                 errors.append(f"{p}: missing or commercial site chrome")
