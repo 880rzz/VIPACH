@@ -25,6 +25,7 @@ button,input,textarea,select{font:inherit}
 .brand{display:inline-flex;align-items:center;gap:10px;color:var(--text);font-size:.78rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;text-decoration:none}
 .brand:hover{text-decoration:none}
 .brand img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+.brand img.brand-logo{width:44px;height:44px;border-radius:0;object-fit:contain;flex:none}
 .brand-mark{width:28px;height:28px;display:inline-grid;place-items:center;border:1px solid var(--line);border-radius:50%;font-size:.7rem;letter-spacing:0;font-weight:700;background:var(--text);color:#fff}
 .nav-links{display:flex;align-items:center;gap:20px}
 .nav-links>.has-sub{position:relative}
