@@ -7,7 +7,7 @@ VIPACH is a Hungarian-founded, internationally open photography club operating i
 - `data/exhibitions.json` contains **Életem képe / The Image of My Life** and **As I Like It Austria** (2025), each with HU/EN/DE texts, dates, curatorial attribution, venue and artists.
 - `tools/generate_exhibitions.py` generates three-language project detail and exhibition index pages.
 - Életem képe: 15 artist records; 20 works claimed. 2025-12-07 to 2025-12-13.
-- As I Like It Austria: 19 artist records; the published Rólunk.at report refers to 18 photographers. Resolve this difference against the original catalogue before displaying artist totals.
+- As I Like It Austria: **19 artist profiles are confirmed on the original VIPACH Wix exhibition page, with Norbert Bánhalmi listed last**, while the independently published Rólunk.at report refers to **18 exhibiting photographers**. Both counts have distinct source meanings: a published artist-profile roster versus a reported exhibition headcount. Preserve all 19 profiles; do not assert that all 19 had exhibited works without checking installation photographs and work records. Sources: https://www.vipach.at/asilikeit and https://rolunk.at/kultura/egyeves-a-bmi-fotoklub-hogyan-teremt-kozosseget-a-muveszet/ .
 - Both projects: CITYgalleryVIENNA, Mahlerstraße 11, 1010 Wien; curator Dávid Balogh.
 - Current records include artist-page URLs but **not** a complete rights-cleared work registry or individual image metadata.
 
