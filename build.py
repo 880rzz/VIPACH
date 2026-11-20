@@ -462,13 +462,9 @@ media_body = f"""
   </div>
 </section>
 """
-page(
-    "media-megjelenesek.html",
-    "Sajtómegjelenések | VIPACH – Médiában rólunk",
-    "A VIPACH — Vienna Photo Art & Creative Hub sajtómegjelenései és médiaanyagai.",
-    "media-megjelenesek",
-    media_body,
-)
+# The multilingual editorial press pages are maintained as independent,
+# evidence-checked pages. Do not overwrite them via this legacy generator.
+# See media-megjelenesek.html, en/media-megjelenesek.html and de/media-megjelenesek.html.
 
 # ---------------------------------------------------------------------------
 # PHOTOSTUDIO
