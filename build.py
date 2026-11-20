@@ -178,7 +178,7 @@ def nav(current):
 def page(filename, title, description, current, body):
     # Editorial home/about/press pages have their own HU/EN/DE source of truth.
     # Never overwrite them with the retired commercial-site generator.
-    if filename in ("index.html", "bemutatkozas.html", "media-megjelenesek.html", "fotokiallitasok.html", "ajanlatkeres.html", "galeria.html", "csapatepites.html"):
+    if filename in ("index.html", "bemutatkozas.html", "media-megjelenesek.html", "fotokiallitasok.html", "events.html", "fotoklub.html", "photostudio.html", "kapcsolat.html", "ajanlatkeres.html", "galeria.html", "csapatepites.html"):
         print("preserved editorial:", filename)
         return
     canonical = "https://www.vipach.at/" if filename == "index.html" else f"https://www.vipach.at/{filename}"
