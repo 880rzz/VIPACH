@@ -104,3 +104,16 @@ section{padding:clamp(56px,7vw,88px) 0}
 @media(max-width:460px){body{font-size:15.5px}.hero h1{font-size:clamp(1.9rem,10vw,2.55rem)}.section-head h2{font-size:1.65rem}.stats{grid-template-columns:1fr 1fr}.form-card{padding:18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.nav-links,.sub-menu,.btn{transition:none}.btn:hover{transform:none}}
 @media(prefers-contrast:more){:root{--muted:#3f3f43;--line:rgba(0,0,0,.22);--accent-hover:#4d3706}}
+
+/* VIPACH cultural partner acknowledgment — distinct from exhibition sponsorship */
+.partner-section{padding:clamp(40px,7vw,84px) 0;background:var(--bg-alt);border-top:1px solid var(--line)}
+.partner-layout{display:grid;grid-template-columns:minmax(0,1fr) 136px;align-items:center;gap:clamp(24px,5vw,60px)}
+.partner-copy{max-width:760px}
+.partner-copy h2{font-size:clamp(1.65rem,3.1vw,2.45rem);line-height:1.2;margin:.25rem 0 1.1rem;letter-spacing:-.035em}
+.partner-copy p:not(.eyebrow){line-height:1.7;margin:.55rem 0 1rem}
+.partner-evidence{color:var(--muted);font-size:.92rem}
+.partner-links{display:flex;flex-wrap:wrap;gap:10px 24px;font-size:.91rem}
+.partner-links a{display:inline-flex;align-items:center;min-height:44px}
+.partner-mark{display:grid;place-items:center;width:136px;min-height:136px;background:#fff;border:1px solid var(--line);border-radius:16px}
+.partner-mark img{width:104px;height:104px;object-fit:contain}
+@media(max-width:600px){.partner-layout{grid-template-columns:1fr}.partner-mark{width:120px;min-height:120px}.partner-mark img{width:92px;height:92px}}
