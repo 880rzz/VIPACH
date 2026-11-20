@@ -61,6 +61,25 @@ for folder in LANGS:
         if 'noindex,follow' not in s or 'http-equiv="refresh"' not in s:
             errors.append(f"{p}: unsafe legacy landing page")
 
+# The sitemap must be language-complete and must exclude retired commercial routes.
+import xml.etree.ElementTree as ET
+sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+if any(("/" + old) in sitemap for old in LEGACY):
+    errors.append("Sitemap still contains retired services")
+try:
+    tree = ET.fromstring(sitemap)
+    ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9",
+          "x": "http://www.w3.org/1999/xhtml"}
+    records = tree.findall("s:url", ns)
+    if len(records) != 39:
+        errors.append(f"Sitemap expected 39 live language URLs, got {len(records)}")
+    for rec in records:
+        codes = {x.attrib.get("hreflang") for x in rec.findall("x:link", ns)}
+        if not {"hu", "en", "de-AT", "x-default"} <= codes:
+            errors.append("Sitemap missing required hreflang alternates")
+except ET.ParseError as e:
+    errors.append(f"Invalid sitemap XML: {e}")
+
 archive = json.loads((ROOT / "data/exhibitions.json").read_text(encoding="utf-8"))
 roster = json.loads((ROOT / "data/artist-roster-2025.json").read_text(encoding="utf-8"))
 assert len(archive["exhibitions"]) == 2
