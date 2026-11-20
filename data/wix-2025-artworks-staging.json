@@ -41,7 +41,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_9980840cbc604f648e14c4d2fbd60b7c~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         },
         {
           "slot": "artwork-2",
@@ -56,7 +58,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 23,
+          "placeholderCandidate": true
         },
         {
           "slot": "artist-portrait",
@@ -71,7 +75,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_387d12aa16a64c6aa69f894dd6bba257~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         }
       ],
       "artworkDescriptionExportStatus": "pending-safe-text-extraction",
@@ -99,7 +105,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_0fd6add270b9489484999cad09297aba~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         },
         {
           "slot": "artwork-2",
@@ -114,7 +122,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 23,
+          "placeholderCandidate": true
         },
         {
           "slot": "artist-portrait",
@@ -129,7 +139,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_587915ec45ce4ce7b50c8c4214a4aec3~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         }
       ],
       "artworkDescriptionExportStatus": "pending-safe-text-extraction",
@@ -157,7 +169,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_c65a9765151a4765a80b96ec50e45363~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         },
         {
           "slot": "artwork-2",
@@ -172,7 +186,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 23,
+          "placeholderCandidate": true
         },
         {
           "slot": "artist-portrait",
@@ -187,7 +203,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_7f4ba3034c9941dc82d88952e93a1116~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         }
       ],
       "artworkDescriptionExportStatus": "pending-safe-text-extraction",
@@ -215,7 +233,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_e8ede06599fb4bbdbf0939b5c396c5f8~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         },
         {
           "slot": "artwork-2",
@@ -230,7 +250,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 23,
+          "placeholderCandidate": true
         },
         {
           "slot": "artist-portrait",
@@ -245,7 +267,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_51ba8e980dfd4f81b75f75792f771dbb~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         }
       ],
       "artworkDescriptionExportStatus": "pending-safe-text-extraction",
@@ -273,7 +297,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_5cc2486649384838b674c5c0198e7f07~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         },
         {
           "slot": "artwork-2",
@@ -288,7 +314,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 23,
+          "placeholderCandidate": true
         },
         {
           "slot": "artist-portrait",
@@ -303,7 +331,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_2560b40a4d0d4dda9eedcaaee3ef3f0b~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         }
       ],
       "artworkDescriptionExportStatus": "pending-safe-text-extraction",
@@ -331,7 +361,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_7a70cc7b022148fcb95323f68e0f2f88~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         },
         {
           "slot": "artwork-2",
@@ -346,7 +378,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 23,
+          "placeholderCandidate": true
         },
         {
           "slot": "artist-portrait",
@@ -361,7 +395,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_d962eea6d5bc491298260cda2a0f3735~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         }
       ],
       "artworkDescriptionExportStatus": "pending-safe-text-extraction",
@@ -389,7 +425,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_24467de4b7a94976b1ca297f853884ce~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         },
         {
           "slot": "artwork-2",
@@ -404,7 +442,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 23,
+          "placeholderCandidate": true
         },
         {
           "slot": "artist-portrait",
@@ -419,7 +459,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_cdb09b4108c64c3bbb884a83654e8d29~mv2.png",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         }
       ],
       "artworkDescriptionExportStatus": "pending-safe-text-extraction",
@@ -447,7 +489,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_de6bdf41434946b2a0b1c07d73f5069f~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         },
         {
           "slot": "artwork-2",
@@ -462,7 +506,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 23,
+          "placeholderCandidate": true
         },
         {
           "slot": "artist-portrait",
@@ -477,7 +523,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_e26330a222f142fe9ef93dcf0b3da68a~mv2.png",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         }
       ],
       "artworkDescriptionExportStatus": "pending-safe-text-extraction",
@@ -505,7 +553,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_b3d53d44dca24d05a2d03e64293c7d30~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         },
         {
           "slot": "artwork-2",
@@ -520,7 +570,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 23,
+          "placeholderCandidate": true
         },
         {
           "slot": "artist-portrait",
@@ -535,7 +587,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_b282bc8649ba43fda0401e3bd0bf6d81~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         }
       ],
       "artworkDescriptionExportStatus": "pending-safe-text-extraction",
@@ -563,7 +617,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_62e9deaf34154e71a8eb9bc11143fd79~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         },
         {
           "slot": "artwork-2",
@@ -578,7 +634,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_29341e20e89a487283c319e04c5ffb16~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         },
         {
           "slot": "artist-portrait",
@@ -593,7 +651,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_03473af450e34cd690c79ffb05038392~mv2.png",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         }
       ],
       "artworkDescriptionExportStatus": "pending-safe-text-extraction",
@@ -621,7 +681,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_9fb0a5b7b8a946748e367cdf42bf6b08~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         },
         {
           "slot": "artwork-2",
@@ -636,7 +698,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 23,
+          "placeholderCandidate": true
         },
         {
           "slot": "artist-portrait",
@@ -651,7 +715,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_9d22cfc2731f41c9b67a7bde4415319b~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         }
       ],
       "artworkDescriptionExportStatus": "pending-safe-text-extraction",
@@ -679,7 +745,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_7cfbc41107f34f05b49d24f8d7516389~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         },
         {
           "slot": "artwork-2",
@@ -694,7 +762,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_430d6ce0e7f748dd8eabc9497c3a0779~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         },
         {
           "slot": "artist-portrait",
@@ -709,7 +779,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_f997f59788f24bb7898d1377e25b1b0a~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         }
       ],
       "artworkDescriptionExportStatus": "pending-safe-text-extraction",
@@ -737,7 +809,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_ad91877f287b4f9594ecf0e1776b38fb~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         },
         {
           "slot": "artwork-2",
@@ -752,7 +826,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 23,
+          "placeholderCandidate": true
         },
         {
           "slot": "artist-portrait",
@@ -767,7 +843,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_da1d56d486b14031bdaf7573b2826062~mv2.png",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         }
       ],
       "artworkDescriptionExportStatus": "pending-safe-text-extraction",
@@ -795,7 +873,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_89e63d8e9ef34eb6963a2219503c0aed~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         },
         {
           "slot": "artwork-2",
@@ -810,7 +890,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 23,
+          "placeholderCandidate": true
         },
         {
           "slot": "artist-portrait",
@@ -825,7 +907,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_f2acc2778b5d4c6a9993b38798ecf0a7~mv2.png",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         }
       ],
       "artworkDescriptionExportStatus": "pending-safe-text-extraction",
@@ -853,7 +937,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_217fff58dd934de18aba6e4804fbdbde~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         },
         {
           "slot": "artwork-2",
@@ -868,7 +954,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 23,
+          "placeholderCandidate": true
         },
         {
           "slot": "artist-portrait",
@@ -883,7 +971,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_2f5a75fb0a39477f8010df220dfefd50~mv2.png",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         }
       ],
       "artworkDescriptionExportStatus": "pending-safe-text-extraction",
@@ -911,7 +1001,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_239eecdcc97a4736a089563bc1c74c96~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         },
         {
           "slot": "artwork-2",
@@ -926,7 +1018,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 23,
+          "placeholderCandidate": true
         },
         {
           "slot": "artist-portrait",
@@ -941,7 +1035,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_2a714c68794e427b9b92b1f4e6dfd779~mv2.jpeg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         }
       ],
       "artworkDescriptionExportStatus": "pending-safe-text-extraction",
@@ -969,7 +1065,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_392fc272831f4b158ea4908fe640319b~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         },
         {
           "slot": "artwork-2",
@@ -984,7 +1082,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 23,
+          "placeholderCandidate": true
         },
         {
           "slot": "artist-portrait",
@@ -999,7 +1099,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_9e5e0dda785e4ea690c54da00c83bb1e~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         }
       ],
       "artworkDescriptionExportStatus": "pending-safe-text-extraction",
@@ -1027,7 +1129,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_cddbc9bb66db45db9bac607823523667~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         },
         {
           "slot": "artwork-2",
@@ -1042,7 +1146,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_69f13c706db14be08154b027df97613f~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         },
         {
           "slot": "artist-portrait",
@@ -1057,7 +1163,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_0d637ce927d84c29825ba6a914025064~mv2.png",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         }
       ],
       "artworkDescriptionExportStatus": "pending-safe-text-extraction",
@@ -1085,7 +1193,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_244c80992b324e5d920744869d1f3478~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         },
         {
           "slot": "artwork-2",
@@ -1100,7 +1210,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 23,
+          "placeholderCandidate": true
         },
         {
           "slot": "artist-portrait",
@@ -1115,7 +1227,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_21cf5cf8b14b4d03b8a596365bd8416f~mv2.png",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         }
       ],
       "artworkDescriptionExportStatus": "pending-safe-text-extraction",
@@ -1143,7 +1257,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_f70a80a44f164556b6b5c8820738cc27~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         },
         {
           "slot": "artwork-2",
@@ -1158,7 +1274,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 23,
+          "placeholderCandidate": true
         },
         {
           "slot": "artist-portrait",
@@ -1173,7 +1291,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_21639ffd310d4f1baf85e7c98fa3e780~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         }
       ],
       "artworkDescriptionExportStatus": "pending-safe-text-extraction",
@@ -1201,7 +1321,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_eaf81ebd967844528fb1c2ef2231269e~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         },
         {
           "slot": "artwork-2",
@@ -1216,7 +1338,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_092d7fe94d3d46bc997fc8d7cb2f5424~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         },
         {
           "slot": "artist-portrait",
@@ -1231,7 +1355,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_9e4d7f731383486c83bd4f844cf6147b~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         }
       ],
       "artworkDescriptionExportStatus": "pending-safe-text-extraction",
@@ -1259,7 +1385,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_2239212c15a74440bfa4a939d1531d5d~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         },
         {
           "slot": "artwork-2",
@@ -1274,7 +1402,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 23,
+          "placeholderCandidate": true
         },
         {
           "slot": "artist-portrait",
@@ -1289,7 +1419,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_e81d4f35908b4a708995e5e774b0d4a1~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         }
       ],
       "artworkDescriptionExportStatus": "pending-safe-text-extraction",
@@ -1317,7 +1449,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_8ed1c9ecc7bf490e974a6ad683cb359c~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         },
         {
           "slot": "artwork-2",
@@ -1332,7 +1466,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_e3261a5ab7d84511b5348ea82ed49f79~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         },
         {
           "slot": "artist-portrait",
@@ -1347,7 +1483,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_61d0997c34cb4b5e837c2b05d5b6463f~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         }
       ],
       "artworkDescriptionExportStatus": "pending-safe-text-extraction",
@@ -1375,7 +1513,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_b666757075be4b71afd6d459297f2226~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         },
         {
           "slot": "artwork-2",
@@ -1390,7 +1530,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 23,
+          "placeholderCandidate": true
         },
         {
           "slot": "artist-portrait",
@@ -1405,7 +1547,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_b78e0312209f43be8bbe5e224040c177~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         }
       ],
       "artworkDescriptionExportStatus": "pending-safe-text-extraction",
@@ -1433,7 +1577,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_111cc949dd4f468a94dbe304ea1f097f~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         },
         {
           "slot": "artwork-2",
@@ -1448,7 +1594,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 23,
+          "placeholderCandidate": true
         },
         {
           "slot": "artist-portrait",
@@ -1463,7 +1611,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_8b3ed3fee3b34b5b8ef810043796757f~mv2.png",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         }
       ],
       "artworkDescriptionExportStatus": "pending-safe-text-extraction",
@@ -1491,7 +1641,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_392da882c6b94ecf96f3c2e1efdbb5ff~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         },
         {
           "slot": "artwork-2",
@@ -1506,7 +1658,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_d88b93e91d404850b3b4ad9d5322fbfd~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         },
         {
           "slot": "artist-portrait",
@@ -1521,7 +1675,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_2549cd77613749a48b120389408514ab~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         }
       ],
       "artworkDescriptionExportStatus": "pending-safe-text-extraction",
@@ -1549,7 +1705,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_321fc00094b44cca9bf20ed3ddf0510a~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         },
         {
           "slot": "artwork-2",
@@ -1564,7 +1722,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_9ccb7a1b95634b2d80b25ec33e815ba1~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         },
         {
           "slot": "artist-portrait",
@@ -1579,7 +1739,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_68beca266986455182c3fd8889a3a9f1~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         }
       ],
       "artworkDescriptionExportStatus": "pending-safe-text-extraction",
@@ -1607,7 +1769,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_66c46500982746aa8bb5be9ab5287de5~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         },
         {
           "slot": "artwork-2",
@@ -1622,7 +1786,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 23,
+          "placeholderCandidate": true
         },
         {
           "slot": "artist-portrait",
@@ -1637,7 +1803,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_514011b67ae3450e870bc7b404aae8a5~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         }
       ],
       "artworkDescriptionExportStatus": "pending-safe-text-extraction",
@@ -1665,7 +1833,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_37f1a6b0b3d04c94aaa3ace6178c3a5c~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         },
         {
           "slot": "artwork-2",
@@ -1680,7 +1850,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 23,
+          "placeholderCandidate": true
         },
         {
           "slot": "artist-portrait",
@@ -1695,7 +1867,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_88b3e30f28c64798a99ba73d0decdc05~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         }
       ],
       "artworkDescriptionExportStatus": "pending-safe-text-extraction",
@@ -1723,7 +1897,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_8d96c1daef8645c88b5df22a174333cc~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         },
         {
           "slot": "artwork-2",
@@ -1738,7 +1914,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 23,
+          "placeholderCandidate": true
         },
         {
           "slot": "artist-portrait",
@@ -1753,7 +1931,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_3e85916c187c4f9a952ee43e96d31bd7~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         }
       ],
       "artworkDescriptionExportStatus": "pending-safe-text-extraction",
@@ -1781,7 +1961,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_b44fe1d7e1e74d28a7a5af955eb42b1c~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         },
         {
           "slot": "artwork-2",
@@ -1796,7 +1978,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_79d58c3381074d6f92b0a5edfe3f2c91~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         },
         {
           "slot": "artist-portrait",
@@ -1811,7 +1995,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_1c207ac1a73841199a3b161ff6c04e0e~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 2,
+          "placeholderCandidate": false
         }
       ],
       "artworkDescriptionExportStatus": "pending-safe-text-extraction",
@@ -1839,7 +2025,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_1f384ad1f13a48ef82cc8ca83adcb5b6~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         },
         {
           "slot": "artwork-2",
@@ -1854,7 +2042,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_d8f54aa97bd84d518c943c93e631350c~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         },
         {
           "slot": "artist-portrait",
@@ -1869,7 +2059,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_39666890bdf14e63a631282afec56b5e~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 2,
+          "placeholderCandidate": false
         }
       ],
       "artworkDescriptionExportStatus": "pending-safe-text-extraction",
@@ -1897,7 +2089,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_caaa54a114f44088b82447bbcd66e297~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         },
         {
           "slot": "artwork-2",
@@ -1912,7 +2106,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_c4840fc39349447e9e19136a4b1e0611~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         },
         {
           "slot": "artist-portrait",
@@ -1927,7 +2123,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_1c207ac1a73841199a3b161ff6c04e0e~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 2,
+          "placeholderCandidate": false
         }
       ],
       "artworkDescriptionExportStatus": "pending-safe-text-extraction",
@@ -1955,7 +2153,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_eda2cd41fdeb4ee6ab407395ddc2732c~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         },
         {
           "slot": "artwork-2",
@@ -1970,7 +2170,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_e4db3fe11f1f4c74b722fac31e03ba74~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 1,
+          "placeholderCandidate": false
         },
         {
           "slot": "artist-portrait",
@@ -1985,7 +2187,9 @@
           "publicMediaUrl": "https://static.wixstatic.com/media/b0aee1_39666890bdf14e63a631282afec56b5e~mv2.jpg",
           "contentType": "IMAGE",
           "isPrivate": false,
-          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation"
+          "publicDisplayStatus": "withheld pending rights and artist-work reconciliation",
+          "repeatedMediaCount": 2,
+          "placeholderCandidate": false
         }
       ],
       "artworkDescriptionExportStatus": "pending-safe-text-extraction",
@@ -1998,5 +2202,11 @@
     "verified": 78,
     "invalid": []
   },
-  "publicationPolicy": "Do not render until copyright and exhibition assignment evidence reviewed; verified media URL only confirms file availability."
+  "publicationPolicy": "Do not render until copyright and exhibition assignment evidence reviewed; verified media URL only confirms file availability.",
+  "detectedSharedPlaceholder": {
+    "mediaId": "b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg",
+    "count": 23,
+    "filename": "asilikeit11.jpg",
+    "status": "excluded-from-artwork-candidates"
+  }
 }
