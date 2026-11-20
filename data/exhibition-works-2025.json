@@ -46,7 +46,23 @@
             "license": null,
             "permissionEvidence": null
           },
-          "displayOrder": null
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_111cc949dd4f468a94dbe304ea1f097f~mv2.jpg",
+            "wixRecordId": "57492be2-49b0-4b70-be4d-3f8564823a59",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "eletemkepe",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "data/2025-artwork-text-staging.json",
+              "recordId": "57492be2-49b0-4b70-be4d-3f8564823a59",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          }
         },
         {
           "id": "eletemkepe-7083c6460bb5",
@@ -79,7 +95,23 @@
             "license": null,
             "permissionEvidence": null
           },
-          "displayOrder": null
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_1f384ad1f13a48ef82cc8ca83adcb5b6~mv2.jpg",
+            "wixRecordId": "db723f2c-02e0-4b42-94b7-62b9a4ae58d7",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "eletemkepe",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "data/2025-artwork-text-staging.json",
+              "recordId": "db723f2c-02e0-4b42-94b7-62b9a4ae58d7",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          }
         },
         {
           "id": "eletemkepe-e6ef2f123b3b",
@@ -112,7 +144,23 @@
             "license": null,
             "permissionEvidence": null
           },
-          "displayOrder": null
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_2239212c15a74440bfa4a939d1531d5d~mv2.jpg",
+            "wixRecordId": "471fcddd-4b38-4113-9112-47af1d0294c0",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "eletemkepe",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "data/2025-artwork-text-staging.json",
+              "recordId": "471fcddd-4b38-4113-9112-47af1d0294c0",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          }
         },
         {
           "id": "eletemkepe-371e50673e22",
@@ -145,7 +193,23 @@
             "license": null,
             "permissionEvidence": null
           },
-          "displayOrder": null
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_321fc00094b44cca9bf20ed3ddf0510a~mv2.jpg",
+            "wixRecordId": "26bf46aa-80fc-4de9-a112-054eea1eda26",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "eletemkepe",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "data/2025-artwork-text-staging.json",
+              "recordId": "26bf46aa-80fc-4de9-a112-054eea1eda26",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          }
         },
         {
           "id": "eletemkepe-f3bbb75370d8",
@@ -178,7 +242,23 @@
             "license": null,
             "permissionEvidence": null
           },
-          "displayOrder": null
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_37f1a6b0b3d04c94aaa3ace6178c3a5c~mv2.jpg",
+            "wixRecordId": "e857f201-2214-4fde-91bb-6fa61d2d9306",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "eletemkepe",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "data/2025-artwork-text-staging.json",
+              "recordId": "e857f201-2214-4fde-91bb-6fa61d2d9306",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          }
         },
         {
           "id": "eletemkepe-5ba6a68d1876",
@@ -211,7 +291,23 @@
             "license": null,
             "permissionEvidence": null
           },
-          "displayOrder": null
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_392da882c6b94ecf96f3c2e1efdbb5ff~mv2.jpg",
+            "wixRecordId": "94bc9eb6-6c48-4559-aaa6-bc149cddbf6f",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "eletemkepe",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "data/2025-artwork-text-staging.json",
+              "recordId": "94bc9eb6-6c48-4559-aaa6-bc149cddbf6f",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          }
         },
         {
           "id": "eletemkepe-c90ec4d760c2",
@@ -244,7 +340,23 @@
             "license": null,
             "permissionEvidence": null
           },
-          "displayOrder": null
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_66c46500982746aa8bb5be9ab5287de5~mv2.jpg",
+            "wixRecordId": "dffd1e1a-1410-4722-9652-8f001932c614",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "eletemkepe",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "data/2025-artwork-text-staging.json",
+              "recordId": "dffd1e1a-1410-4722-9652-8f001932c614",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          }
         },
         {
           "id": "eletemkepe-6a0485e910a1",
@@ -275,7 +387,12 @@
             "license": null,
             "permissionEvidence": null
           },
-          "displayOrder": null
+          "displayOrder": null,
+          "cmsProvenance": {
+            "status": "gallery-only; no source CMS record match",
+            "sourceImageId": "b0aee1_6eb5aaee2b5b42e382275ba7802881f4~mv2.jpg",
+            "curatorReview": "required"
+          }
         },
         {
           "id": "eletemkepe-3b5ba24c02ef",
@@ -308,7 +425,23 @@
             "license": null,
             "permissionEvidence": null
           },
-          "displayOrder": null
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_79d58c3381074d6f92b0a5edfe3f2c91~mv2.jpg",
+            "wixRecordId": "b07ea181-e937-4b7d-8851-292f689b7de0",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-2",
+            "sourceExhibitionId": "eletemkepe",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "data/2025-artwork-text-staging.json",
+              "recordId": "b07ea181-e937-4b7d-8851-292f689b7de0",
+              "field": "secondArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          }
         },
         {
           "id": "eletemkepe-1692a0e34a53",
@@ -341,7 +474,23 @@
             "license": null,
             "permissionEvidence": null
           },
-          "displayOrder": null
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_8d96c1daef8645c88b5df22a174333cc~mv2.jpg",
+            "wixRecordId": "92d4fe6d-862f-403e-a208-c74e729d16ea",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "eletemkepe",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "data/2025-artwork-text-staging.json",
+              "recordId": "92d4fe6d-862f-403e-a208-c74e729d16ea",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          }
         },
         {
           "id": "eletemkepe-eed07d33a4a9",
@@ -374,7 +523,23 @@
             "license": null,
             "permissionEvidence": null
           },
-          "displayOrder": null
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_8ed1c9ecc7bf490e974a6ad683cb359c~mv2.jpg",
+            "wixRecordId": "29c74b22-14fd-4b6c-b03a-79bcf53cbd03",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "eletemkepe",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "data/2025-artwork-text-staging.json",
+              "recordId": "29c74b22-14fd-4b6c-b03a-79bcf53cbd03",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          }
         },
         {
           "id": "eletemkepe-ba9b1dccdc28",
@@ -407,7 +572,23 @@
             "license": null,
             "permissionEvidence": null
           },
-          "displayOrder": null
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_9ccb7a1b95634b2d80b25ec33e815ba1~mv2.jpg",
+            "wixRecordId": "26bf46aa-80fc-4de9-a112-054eea1eda26",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-2",
+            "sourceExhibitionId": "eletemkepe",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "data/2025-artwork-text-staging.json",
+              "recordId": "26bf46aa-80fc-4de9-a112-054eea1eda26",
+              "field": "secondArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          }
         },
         {
           "id": "eletemkepe-ac4f36f8a01d",
@@ -438,7 +619,12 @@
             "license": null,
             "permissionEvidence": null
           },
-          "displayOrder": null
+          "displayOrder": null,
+          "cmsProvenance": {
+            "status": "gallery-only; no source CMS record match",
+            "sourceImageId": "b0aee1_b0b852d43bbd4ddf894777104ff9c902~mv2.jpg",
+            "curatorReview": "required"
+          }
         },
         {
           "id": "eletemkepe-5ac35f527809",
@@ -471,7 +657,23 @@
             "license": null,
             "permissionEvidence": null
           },
-          "displayOrder": null
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_b44fe1d7e1e74d28a7a5af955eb42b1c~mv2.jpg",
+            "wixRecordId": "b07ea181-e937-4b7d-8851-292f689b7de0",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "eletemkepe",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "data/2025-artwork-text-staging.json",
+              "recordId": "b07ea181-e937-4b7d-8851-292f689b7de0",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          }
         },
         {
           "id": "eletemkepe-c9ead27cf0d9",
@@ -504,7 +706,23 @@
             "license": null,
             "permissionEvidence": null
           },
-          "displayOrder": null
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_b666757075be4b71afd6d459297f2226~mv2.jpg",
+            "wixRecordId": "d923de72-88ad-4e56-b6a7-33bf991a5025",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "eletemkepe",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "data/2025-artwork-text-staging.json",
+              "recordId": "d923de72-88ad-4e56-b6a7-33bf991a5025",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          }
         },
         {
           "id": "eletemkepe-1c7fe16a4194",
@@ -537,7 +755,23 @@
             "license": null,
             "permissionEvidence": null
           },
-          "displayOrder": null
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_c65a9765151a4765a80b96ec50e45363~mv2.jpg",
+            "wixRecordId": "17b3c8fd-ed18-4795-ba04-2e6dee7d21d9",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "eletemkepe",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "data/2025-artwork-text-staging.json",
+              "recordId": "17b3c8fd-ed18-4795-ba04-2e6dee7d21d9",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          }
         },
         {
           "id": "eletemkepe-eac1bee30ec2",
@@ -570,7 +804,23 @@
             "license": null,
             "permissionEvidence": null
           },
-          "displayOrder": null
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_d88b93e91d404850b3b4ad9d5322fbfd~mv2.jpg",
+            "wixRecordId": "94bc9eb6-6c48-4559-aaa6-bc149cddbf6f",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-2",
+            "sourceExhibitionId": "eletemkepe",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "data/2025-artwork-text-staging.json",
+              "recordId": "94bc9eb6-6c48-4559-aaa6-bc149cddbf6f",
+              "field": "secondArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          }
         },
         {
           "id": "eletemkepe-8479f727a9ef",
@@ -603,7 +853,23 @@
             "license": null,
             "permissionEvidence": null
           },
-          "displayOrder": null
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_d8f54aa97bd84d518c943c93e631350c~mv2.jpg",
+            "wixRecordId": "db723f2c-02e0-4b42-94b7-62b9a4ae58d7",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-2",
+            "sourceExhibitionId": "eletemkepe",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "data/2025-artwork-text-staging.json",
+              "recordId": "db723f2c-02e0-4b42-94b7-62b9a4ae58d7",
+              "field": "secondArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          }
         },
         {
           "id": "eletemkepe-3bbefc05118c",
@@ -636,7 +902,23 @@
             "license": null,
             "permissionEvidence": null
           },
-          "displayOrder": null
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_de6bdf41434946b2a0b1c07d73f5069f~mv2.jpg",
+            "wixRecordId": "a2414bc4-8fb3-401a-bb3f-e920f5d4e239",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "asilikeit",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": false,
+            "descriptionReference": {
+              "file": "data/2025-artwork-text-staging.json",
+              "recordId": "a2414bc4-8fb3-401a-bb3f-e920f5d4e239",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "cross-exhibition or credit review required"
+          }
         },
         {
           "id": "eletemkepe-003afe8992fd",
@@ -669,7 +951,23 @@
             "license": null,
             "permissionEvidence": null
           },
-          "displayOrder": null
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_e3261a5ab7d84511b5348ea82ed49f79~mv2.jpg",
+            "wixRecordId": "29c74b22-14fd-4b6c-b03a-79bcf53cbd03",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-2",
+            "sourceExhibitionId": "eletemkepe",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "data/2025-artwork-text-staging.json",
+              "recordId": "29c74b22-14fd-4b6c-b03a-79bcf53cbd03",
+              "field": "secondArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          }
         }
       ]
     },
@@ -713,7 +1011,23 @@
             "license": null,
             "permissionEvidence": null
           },
-          "displayOrder": null
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_0fd6add270b9489484999cad09297aba~mv2.jpg",
+            "wixRecordId": "a15eb83b-4358-446a-a772-427b26d0f131",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "asilikeit",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "data/2025-artwork-text-staging.json",
+              "recordId": "a15eb83b-4358-446a-a772-427b26d0f131",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          }
         },
         {
           "id": "asilikeit-ce5b826f4ae3",
@@ -746,7 +1060,23 @@
             "license": null,
             "permissionEvidence": null
           },
-          "displayOrder": null
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_217fff58dd934de18aba6e4804fbdbde~mv2.jpg",
+            "wixRecordId": "0e891812-1b50-4352-8327-4c0ac911ce53",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "asilikeit",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "data/2025-artwork-text-staging.json",
+              "recordId": "0e891812-1b50-4352-8327-4c0ac911ce53",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          }
         },
         {
           "id": "asilikeit-e863ff3082b8",
@@ -779,7 +1109,23 @@
             "license": null,
             "permissionEvidence": null
           },
-          "displayOrder": null
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_239eecdcc97a4736a089563bc1c74c96~mv2.jpg",
+            "wixRecordId": "15ed1153-d7d2-48fd-afd6-e5a74651af50",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "asilikeit",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "data/2025-artwork-text-staging.json",
+              "recordId": "15ed1153-d7d2-48fd-afd6-e5a74651af50",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          }
         },
         {
           "id": "asilikeit-844936de3dd5",
@@ -812,7 +1158,23 @@
             "license": null,
             "permissionEvidence": null
           },
-          "displayOrder": null
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_24467de4b7a94976b1ca297f853884ce~mv2.jpg",
+            "wixRecordId": "68d4d8b6-3469-4e4b-af71-1d1caa6c4ff4",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "asilikeit",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "data/2025-artwork-text-staging.json",
+              "recordId": "68d4d8b6-3469-4e4b-af71-1d1caa6c4ff4",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          }
         },
         {
           "id": "asilikeit-4789a7c2c1f0",
@@ -845,7 +1207,23 @@
             "license": null,
             "permissionEvidence": null
           },
-          "displayOrder": null
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_244c80992b324e5d920744869d1f3478~mv2.jpg",
+            "wixRecordId": "391a95cf-c7e4-4d07-8aed-ed7beb73151a",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "asilikeit",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "data/2025-artwork-text-staging.json",
+              "recordId": "391a95cf-c7e4-4d07-8aed-ed7beb73151a",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          }
         },
         {
           "id": "asilikeit-5020371540fb",
@@ -878,7 +1256,23 @@
             "license": null,
             "permissionEvidence": null
           },
-          "displayOrder": null
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_392fc272831f4b158ea4908fe640319b~mv2.jpg",
+            "wixRecordId": "6ca63939-6a2b-4368-8ec1-64590a5b3526",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "asilikeit",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "data/2025-artwork-text-staging.json",
+              "recordId": "6ca63939-6a2b-4368-8ec1-64590a5b3526",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          }
         },
         {
           "id": "asilikeit-a1e2cb005f07",
@@ -911,7 +1305,23 @@
             "license": null,
             "permissionEvidence": null
           },
-          "displayOrder": null
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_5cc2486649384838b674c5c0198e7f07~mv2.jpg",
+            "wixRecordId": "b46adf2e-c651-412d-bcbf-46fc2e65c905",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "asilikeit",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "data/2025-artwork-text-staging.json",
+              "recordId": "b46adf2e-c651-412d-bcbf-46fc2e65c905",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          }
         },
         {
           "id": "asilikeit-8e955fa88e16",
@@ -944,7 +1354,23 @@
             "license": null,
             "permissionEvidence": null
           },
-          "displayOrder": null
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_62e9deaf34154e71a8eb9bc11143fd79~mv2.jpg",
+            "wixRecordId": "04cd99c4-1704-4ee6-a350-097e5c4b2dbb",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "asilikeit",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "data/2025-artwork-text-staging.json",
+              "recordId": "04cd99c4-1704-4ee6-a350-097e5c4b2dbb",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          }
         },
         {
           "id": "asilikeit-3c51b19aa027",
@@ -975,7 +1401,12 @@
             "license": null,
             "permissionEvidence": null
           },
-          "displayOrder": null
+          "displayOrder": null,
+          "cmsProvenance": {
+            "status": "gallery-only; no source CMS record match",
+            "sourceImageId": "b0aee1_6b9be3441587481f9a2d9419ac006d23~mv2.jpg",
+            "curatorReview": "required"
+          }
         },
         {
           "id": "asilikeit-f5ce80663718",
@@ -1008,7 +1439,23 @@
             "license": null,
             "permissionEvidence": null
           },
-          "displayOrder": null
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_7a70cc7b022148fcb95323f68e0f2f88~mv2.jpg",
+            "wixRecordId": "0cc463bd-9a69-480d-b7a8-79b9705e7650",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "asilikeit",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "data/2025-artwork-text-staging.json",
+              "recordId": "0cc463bd-9a69-480d-b7a8-79b9705e7650",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          }
         },
         {
           "id": "asilikeit-7f10b8f48731",
@@ -1041,7 +1488,23 @@
             "license": null,
             "permissionEvidence": null
           },
-          "displayOrder": null
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_7cfbc41107f34f05b49d24f8d7516389~mv2.jpg",
+            "wixRecordId": "bd5fe81e-baef-495f-abde-41e359807c32",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "asilikeit",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "data/2025-artwork-text-staging.json",
+              "recordId": "bd5fe81e-baef-495f-abde-41e359807c32",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          }
         },
         {
           "id": "asilikeit-89a64ca4313e",
@@ -1074,7 +1537,23 @@
             "license": null,
             "permissionEvidence": null
           },
-          "displayOrder": null
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_89e63d8e9ef34eb6963a2219503c0aed~mv2.jpg",
+            "wixRecordId": "0b9cca44-6041-48f5-9861-2bbb856d47f8",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "asilikeit",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "data/2025-artwork-text-staging.json",
+              "recordId": "0b9cca44-6041-48f5-9861-2bbb856d47f8",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          }
         },
         {
           "id": "asilikeit-accee5c39590",
@@ -1107,7 +1586,23 @@
             "license": null,
             "permissionEvidence": null
           },
-          "displayOrder": null
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_9980840cbc604f648e14c4d2fbd60b7c~mv2.jpg",
+            "wixRecordId": "d19aff1f-5a3c-43a1-9130-d48c34cddd16",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "asilikeit",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "data/2025-artwork-text-staging.json",
+              "recordId": "d19aff1f-5a3c-43a1-9130-d48c34cddd16",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          }
         },
         {
           "id": "asilikeit-844abe713397",
@@ -1140,7 +1635,23 @@
             "license": null,
             "permissionEvidence": null
           },
-          "displayOrder": null
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_9fb0a5b7b8a946748e367cdf42bf6b08~mv2.jpg",
+            "wixRecordId": "42d9cca4-1831-4a5d-b3e1-822f5b224605",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "asilikeit",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "data/2025-artwork-text-staging.json",
+              "recordId": "42d9cca4-1831-4a5d-b3e1-822f5b224605",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          }
         },
         {
           "id": "asilikeit-f34e5c36d713",
@@ -1173,7 +1684,23 @@
             "license": null,
             "permissionEvidence": null
           },
-          "displayOrder": null
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_ad91877f287b4f9594ecf0e1776b38fb~mv2.jpg",
+            "wixRecordId": "15679777-257d-4ea8-82b8-1c949256cecd",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "asilikeit",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "data/2025-artwork-text-staging.json",
+              "recordId": "15679777-257d-4ea8-82b8-1c949256cecd",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          }
         },
         {
           "id": "asilikeit-c90dce593fd2",
@@ -1206,7 +1733,23 @@
             "license": null,
             "permissionEvidence": null
           },
-          "displayOrder": null
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_b3d53d44dca24d05a2d03e64293c7d30~mv2.jpg",
+            "wixRecordId": "6e727e27-0fc8-41ec-920a-a848cd8fb19d",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "asilikeit",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "data/2025-artwork-text-staging.json",
+              "recordId": "6e727e27-0fc8-41ec-920a-a848cd8fb19d",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          }
         },
         {
           "id": "asilikeit-474a405f62e0",
@@ -1239,7 +1782,23 @@
             "license": null,
             "permissionEvidence": null
           },
-          "displayOrder": null
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_cddbc9bb66db45db9bac607823523667~mv2.jpg",
+            "wixRecordId": "b4115f24-7a26-4bc2-b987-66d23672335a",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "asilikeit",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "data/2025-artwork-text-staging.json",
+              "recordId": "b4115f24-7a26-4bc2-b987-66d23672335a",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          }
         },
         {
           "id": "asilikeit-e4aba83b9917",
@@ -1272,7 +1831,23 @@
             "license": null,
             "permissionEvidence": null
           },
-          "displayOrder": null
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_e8ede06599fb4bbdbf0939b5c396c5f8~mv2.jpg",
+            "wixRecordId": "44a0bd7f-5ab4-4710-90fc-ed08fc02e35f",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "asilikeit",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "data/2025-artwork-text-staging.json",
+              "recordId": "44a0bd7f-5ab4-4710-90fc-ed08fc02e35f",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          }
         },
         {
           "id": "asilikeit-1ad77d482128",
@@ -1305,7 +1880,23 @@
             "license": null,
             "permissionEvidence": null
           },
-          "displayOrder": null
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_eaf81ebd967844528fb1c2ef2231269e~mv2.jpg",
+            "wixRecordId": "a64b57c9-3201-46b3-95a3-990e927329d7",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "asilikeit",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "data/2025-artwork-text-staging.json",
+              "recordId": "a64b57c9-3201-46b3-95a3-990e927329d7",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          }
         },
         {
           "id": "asilikeit-ad326a449763",
@@ -1338,9 +1929,67 @@
             "license": null,
             "permissionEvidence": null
           },
-          "displayOrder": null
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_f70a80a44f164556b6b5c8820738cc27~mv2.jpg",
+            "wixRecordId": "80357add-64d3-4e8d-84a6-277b4565ca94",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "asilikeit",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "data/2025-artwork-text-staging.json",
+              "recordId": "80357add-64d3-4e8d-84a6-277b4565ca94",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          }
         }
       ]
     }
-  ]
+  ],
+  "cmsReconciliation": {
+    "updatedAt": "2026-11-20",
+    "source": "Published VIPACH Wix CMS records, local source-verified gallery image manifest",
+    "sourceTextFile": "data/2025-artwork-text-staging.json",
+    "descriptionPolicy": "Source descriptions are staged, not directly exposed to visitors; editorial translation and copyright review required",
+    "audit": {
+      "sourceGalleryImages": 40,
+      "mediaMatchedToCms": 37,
+      "missingCmsMediaMatch": 3,
+      "matchingCredit": 37,
+      "exhibitionMismatch": 1,
+      "withSourceDescription": 37,
+      "unmatchedMedia": [
+        {
+          "exhibitionId": "eletemkepe",
+          "id": "eletemkepe-6a0485e910a1",
+          "imageMediaId": "b0aee1_6eb5aaee2b5b42e382275ba7802881f4~mv2.jpg",
+          "artistName": null
+        },
+        {
+          "exhibitionId": "eletemkepe",
+          "id": "eletemkepe-ac4f36f8a01d",
+          "imageMediaId": "b0aee1_b0b852d43bbd4ddf894777104ff9c902~mv2.jpg",
+          "artistName": null
+        },
+        {
+          "exhibitionId": "asilikeit",
+          "id": "asilikeit-3c51b19aa027",
+          "imageMediaId": "b0aee1_6b9be3441587481f9a2d9419ac006d23~mv2.jpg",
+          "artistName": null
+        }
+      ],
+      "crossExhibition": [
+        {
+          "exhibitionId": "eletemkepe",
+          "artist": "Edit Gärtner",
+          "wixRecordId": "a2414bc4-8fb3-401a-bb3f-e920f5d4e239",
+          "originalWixCategory": "asilikeit"
+        }
+      ]
+    }
+  }
 }
