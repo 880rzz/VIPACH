@@ -98,7 +98,7 @@ except ET.ParseError as e:
 # Navigation must remain usable on narrow screens: the stylesheet hides .nav-links
 # below 780px until the existing menu-toggle JavaScript opens it.
 for folder in LANGS:
-    for filename in ("index.html", "bemutatkozas.html", "events.html", "photostudio.html", "fotoklub.html", "kapcsolat.html"):
+    for filename in ("index.html", "bemutatkozas.html", "events.html", "photostudio.html", "fotoklub.html", "kapcsolat.html", "impresszum.html", "adatvedelem.html", "ai-trust.html"):
         p = ROOT / folder / filename
         content = p.read_text(encoding="utf-8")
         t = CheckHTML()
@@ -141,7 +141,7 @@ if not optimized.exists() or optimized.stat().st_size != provenance.get("web_ima
     errors.append("WebP logo derivative missing or does not match provenance")
 for folder in LANGS:
     for filename in ("index.html", "bemutatkozas.html", "events.html", "fotoklub.html",
-                     "photostudio.html", "kapcsolat.html", "media-megjelenesek.html", "fotokiallitasok.html"):
+                     "photostudio.html", "kapcsolat.html", "media-megjelenesek.html", "fotokiallitasok.html", "impresszum.html", "adatvedelem.html", "ai-trust.html"):
         p = ROOT / folder / filename
         data = p.read_text(encoding="utf-8")
         images = re.findall(r'<img[^>]+src="([^"]*logo-wikimedia[.]webp)"', data)
