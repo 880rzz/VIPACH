@@ -144,7 +144,7 @@ for folder in LANGS:
                      "photostudio.html", "kapcsolat.html", "media-megjelenesek.html", "fotokiallitasok.html"):
         p = ROOT / folder / filename
         data = p.read_text(encoding="utf-8")
-        images = re.findall(r'<img[^>]+src="([^"]*logo-wikimedia\\.webp)"', data)
+        images = re.findall(r'<img[^>]+src="([^"]*logo-wikimedia[.]webp)"', data)
         if len(images) != 1:
             errors.append(f"{p}: expected exactly one first-party Commons logo, got {len(images)}")
         for img in images:
@@ -153,7 +153,7 @@ for folder in LANGS:
     for slug in ("eletemkepe", "asilikeit"):
         p = ROOT / folder / slug / "index.html"
         data = p.read_text(encoding="utf-8")
-        images = re.findall(r'<img[^>]+src="([^"]*logo-wikimedia\\.webp)"', data)
+        images = re.findall(r'<img[^>]+src="([^"]*logo-wikimedia[.]webp)"', data)
         if len(images) != 1:
             errors.append(f"{p}: expected one official logo image")
         for img in images:
