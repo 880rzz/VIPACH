@@ -43,12 +43,29 @@ try:
     target = Path("images/logo-wikimedia.jpg")
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(data)
+    # Keep the unmodified archival JPEG but serve a much smaller first-party WebP.
+    from io import BytesIO
+    from PIL import Image, ImageOps
+    with Image.open(BytesIO(data)) as source:
+        transformed = ImageOps.exif_transpose(source).convert("RGB")
+        original_dimensions = {"width": transformed.width, "height": transformed.height}
+        transformed.thumbnail((480, 480), Image.Resampling.LANCZOS)
+        optimized = Path("images/logo-wikimedia.webp")
+        transformed.save(optimized, "WEBP", quality=84, method=6)
+        optimized_dimensions = {"width": transformed.width, "height": transformed.height}
+        optimized_bytes = optimized.stat().st_size
+        if optimized_bytes >= len(data):
+            raise ValueError("WebP optimization did not reduce file size")
     provenance = {
         "source_page": BASE + "/wiki/File:VIPACH-logo.jpg",
         "original_title": TITLE,
         "license": license_name,
         "source_url": url,
         "source_bytes": len(data),
+        "source_dimensions": original_dimensions,
+        "web_image": "images/logo-wikimedia.webp",
+        "web_image_bytes": optimized_bytes,
+        "web_image_dimensions": optimized_dimensions,
         "sha256": hashlib.sha256(data).hexdigest(),
         "purpose": "Authentic archival VIPACH logo for cultural website"
     }
