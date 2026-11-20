@@ -92,6 +92,19 @@ for folder in LANGS:
             errors.append(f"{p}: mobile navigation button or target missing")
         if 'js/main.js' not in content:
             errors.append(f"{p}: mobile navigation handler missing")
+        # Every site-owned navigation URL must resolve inside the static repository.
+        from urllib.parse import urlsplit
+        for href in t.links:
+            if href.startswith(("http:", "https:", "mailto:", "tel:", "data:", "#", "javascript:")):
+                continue
+            location = urlsplit(href).path
+            if not location:
+                continue
+            resolved = (ROOT / location.lstrip("/")) if location.startswith("/") else (p.parent / location)
+            if location.endswith("/"):
+                resolved = resolved / "index.html"
+            if not resolved.exists():
+                errors.append(f"{p}: broken local link {href}")
         header = re.search('<header[^>]*>.*?</header>', content, re.S)
         footer = re.search('<footer[^>]*>.*?</footer>', content, re.S)
         for area in (header, footer):
