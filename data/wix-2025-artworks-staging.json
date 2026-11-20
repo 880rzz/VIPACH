@@ -1,0 +1,1587 @@
+{
+  "schemaVersion": "1.0",
+  "exportDate": "2026-11-20",
+  "origin": "VIPACH Wix CMS; authenticated site owner read",
+  "collections": [
+    "EletemKepe",
+    "EletemKepeKozossegiKiallitas"
+  ],
+  "stage": "UNRENDERED, source-only",
+  "privacy": "No personal contact fields, CMS owner IDs, private form data or submitted contact details were exported",
+  "policy": "Source CMS media IDs and artist names are preserved as factual data, not proof of work ownership or right to republish. Rights and web URL review required before public use.",
+  "summary": {
+    "records": 34,
+    "exhibitionHints": {
+      "asilikeit": 20,
+      "eletemkepe": 14
+    },
+    "imageRefs": 102,
+    "uniqueMediaIds": 78
+  },
+  "records": [
+    {
+      "recordId": "d19aff1f-5a3c-43a1-9130-d48c34cddd16",
+      "sourceCollection": "EletemKepe",
+      "exhibitionHint": "asilikeit",
+      "artistName": "Norbert Banhalmi",
+      "sourceTitle": "As I Like It Austria 2025 | Norbert Banhalmi",
+      "sourceArtistPath": "/artist/norbertbanhalmi",
+      "publishedInWix": true,
+      "images": [
+        {
+          "slot": "artwork-1",
+          "wixMediaId": "b0aee1_9980840cbc604f648e14c4d2fbd60b7c~mv2.jpg",
+          "originalFilename": "24.jpg",
+          "originWidth": 2048,
+          "originHeight": 2048,
+          "sourceUri": "wix:image://v1/b0aee1_9980840cbc604f648e14c4d2fbd60b7c~mv2.jpg/24.jpg#originWidth=2048&originHeight=2048",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": true
+        },
+        {
+          "slot": "artwork-2",
+          "wixMediaId": "b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg",
+          "originalFilename": "asilikeit11.jpg",
+          "originWidth": 2099,
+          "originHeight": 2099,
+          "sourceUri": "wix:image://v1/b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg/asilikeit11.jpg#originWidth=2099&originHeight=2099",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        },
+        {
+          "slot": "artist-portrait",
+          "wixMediaId": "b0aee1_387d12aa16a64c6aa69f894dd6bba257~mv2.jpg",
+          "originalFilename": "IMG_1580.JPG",
+          "originWidth": 1024,
+          "originHeight": 1024,
+          "sourceUri": "wix:image://v1/b0aee1_387d12aa16a64c6aa69f894dd6bba257~mv2.jpg/IMG_1580.JPG#originWidth=1024&originHeight=1024",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        }
+      ],
+      "artworkDescriptionExportStatus": "pending-safe-text-extraction",
+      "publicDisplayStatus": "not-published"
+    },
+    {
+      "recordId": "a15eb83b-4358-446a-a772-427b26d0f131",
+      "sourceCollection": "EletemKepe",
+      "exhibitionHint": "asilikeit",
+      "artistName": "Tamás Pfundt",
+      "sourceTitle": "As I Like It Austria 2025 | Tamás Pfundt",
+      "sourceArtistPath": "/artist/tamaspfundt",
+      "publishedInWix": true,
+      "images": [
+        {
+          "slot": "artwork-1",
+          "wixMediaId": "b0aee1_0fd6add270b9489484999cad09297aba~mv2.jpg",
+          "originalFilename": "22.jpg",
+          "originWidth": 2048,
+          "originHeight": 2048,
+          "sourceUri": "wix:image://v1/b0aee1_0fd6add270b9489484999cad09297aba~mv2.jpg/22.jpg#originWidth=2048&originHeight=2048",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": true
+        },
+        {
+          "slot": "artwork-2",
+          "wixMediaId": "b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg",
+          "originalFilename": "asilikeit11.jpg",
+          "originWidth": 2099,
+          "originHeight": 2099,
+          "sourceUri": "wix:image://v1/b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg/asilikeit11.jpg#originWidth=2099&originHeight=2099",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        },
+        {
+          "slot": "artist-portrait",
+          "wixMediaId": "b0aee1_587915ec45ce4ce7b50c8c4214a4aec3~mv2.jpg",
+          "originalFilename": "TPfundt_edited.jpg",
+          "originWidth": 2343,
+          "originHeight": 2343,
+          "sourceUri": "wix:image://v1/b0aee1_587915ec45ce4ce7b50c8c4214a4aec3~mv2.jpg/TPfundt_edited.jpg#originWidth=2343&originHeight=2343",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        }
+      ],
+      "artworkDescriptionExportStatus": "pending-safe-text-extraction",
+      "publicDisplayStatus": "not-published"
+    },
+    {
+      "recordId": "17b3c8fd-ed18-4795-ba04-2e6dee7d21d9",
+      "sourceCollection": "EletemKepe",
+      "exhibitionHint": "eletemkepe",
+      "artistName": "Ficho",
+      "sourceTitle": "Életem képe 2025 | Ficho",
+      "sourceArtistPath": "/artist/ficho",
+      "publishedInWix": true,
+      "images": [
+        {
+          "slot": "artwork-1",
+          "wixMediaId": "b0aee1_c65a9765151a4765a80b96ec50e45363~mv2.jpg",
+          "originalFilename": "18.jpg",
+          "originWidth": 2048,
+          "originHeight": 2048,
+          "sourceUri": "wix:image://v1/b0aee1_c65a9765151a4765a80b96ec50e45363~mv2.jpg/18.jpg#originWidth=2048&originHeight=2048",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": true
+        },
+        {
+          "slot": "artwork-2",
+          "wixMediaId": "b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg",
+          "originalFilename": "asilikeit11.jpg",
+          "originWidth": 2099,
+          "originHeight": 2099,
+          "sourceUri": "wix:image://v1/b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg/asilikeit11.jpg#originWidth=2099&originHeight=2099",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        },
+        {
+          "slot": "artist-portrait",
+          "wixMediaId": "b0aee1_7f4ba3034c9941dc82d88952e93a1116~mv2.jpg",
+          "originalFilename": "1000162058.jpg",
+          "originWidth": 2305,
+          "originHeight": 2156,
+          "sourceUri": "wix:image://v1/b0aee1_7f4ba3034c9941dc82d88952e93a1116~mv2.jpg/1000162058.jpg#originWidth=2305&originHeight=2156",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        }
+      ],
+      "artworkDescriptionExportStatus": "pending-safe-text-extraction",
+      "publicDisplayStatus": "not-published"
+    },
+    {
+      "recordId": "44a0bd7f-5ab4-4710-90fc-ed08fc02e35f",
+      "sourceCollection": "EletemKepe",
+      "exhibitionHint": "asilikeit",
+      "artistName": "Anett Elek",
+      "sourceTitle": "As I Like It Austria 2025 | Anett Elek",
+      "sourceArtistPath": "/artist/anettelek",
+      "publishedInWix": true,
+      "images": [
+        {
+          "slot": "artwork-1",
+          "wixMediaId": "b0aee1_e8ede06599fb4bbdbf0939b5c396c5f8~mv2.jpg",
+          "originalFilename": "23.jpg",
+          "originWidth": 2048,
+          "originHeight": 2048,
+          "sourceUri": "wix:image://v1/b0aee1_e8ede06599fb4bbdbf0939b5c396c5f8~mv2.jpg/23.jpg#originWidth=2048&originHeight=2048",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": true
+        },
+        {
+          "slot": "artwork-2",
+          "wixMediaId": "b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg",
+          "originalFilename": "asilikeit11.jpg",
+          "originWidth": 2099,
+          "originHeight": 2099,
+          "sourceUri": "wix:image://v1/b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg/asilikeit11.jpg#originWidth=2099&originHeight=2099",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        },
+        {
+          "slot": "artist-portrait",
+          "wixMediaId": "b0aee1_51ba8e980dfd4f81b75f75792f771dbb~mv2.jpg",
+          "originalFilename": "Anett Elek_edited.jpg",
+          "originWidth": 2000,
+          "originHeight": 2000,
+          "sourceUri": "wix:image://v1/b0aee1_51ba8e980dfd4f81b75f75792f771dbb~mv2.jpg/Anett%20Elek_edited.jpg#originWidth=2000&originHeight=2000",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        }
+      ],
+      "artworkDescriptionExportStatus": "pending-safe-text-extraction",
+      "publicDisplayStatus": "not-published"
+    },
+    {
+      "recordId": "b46adf2e-c651-412d-bcbf-46fc2e65c905",
+      "sourceCollection": "EletemKepe",
+      "exhibitionHint": "asilikeit",
+      "artistName": "Eszter",
+      "sourceTitle": "As I Like It Austria 2025 | Eszter",
+      "sourceArtistPath": "/artist/eszter",
+      "publishedInWix": true,
+      "images": [
+        {
+          "slot": "artwork-1",
+          "wixMediaId": "b0aee1_5cc2486649384838b674c5c0198e7f07~mv2.jpg",
+          "originalFilename": "17.jpg",
+          "originWidth": 2048,
+          "originHeight": 2048,
+          "sourceUri": "wix:image://v1/b0aee1_5cc2486649384838b674c5c0198e7f07~mv2.jpg/17.jpg#originWidth=2048&originHeight=2048",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": true
+        },
+        {
+          "slot": "artwork-2",
+          "wixMediaId": "b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg",
+          "originalFilename": "asilikeit11.jpg",
+          "originWidth": 2099,
+          "originHeight": 2099,
+          "sourceUri": "wix:image://v1/b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg/asilikeit11.jpg#originWidth=2099&originHeight=2099",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        },
+        {
+          "slot": "artist-portrait",
+          "wixMediaId": "b0aee1_2560b40a4d0d4dda9eedcaaee3ef3f0b~mv2.jpg",
+          "originalFilename": "Facetune_06-11-2025-07-38-20.jpg",
+          "originWidth": 1512,
+          "originHeight": 1512,
+          "sourceUri": "wix:image://v1/b0aee1_2560b40a4d0d4dda9eedcaaee3ef3f0b~mv2.jpg/Facetune_06-11-2025-07-38-20.jpg#originWidth=1512&originHeight=1512",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        }
+      ],
+      "artworkDescriptionExportStatus": "pending-safe-text-extraction",
+      "publicDisplayStatus": "not-published"
+    },
+    {
+      "recordId": "0cc463bd-9a69-480d-b7a8-79b9705e7650",
+      "sourceCollection": "EletemKepe",
+      "exhibitionHint": "asilikeit",
+      "artistName": "Nagy Márton",
+      "sourceTitle": "As I Like It Austria 2025 | Nagy Márton",
+      "sourceArtistPath": "/artist/nagymarton",
+      "publishedInWix": true,
+      "images": [
+        {
+          "slot": "artwork-1",
+          "wixMediaId": "b0aee1_7a70cc7b022148fcb95323f68e0f2f88~mv2.jpg",
+          "originalFilename": "14.jpg",
+          "originWidth": 2048,
+          "originHeight": 2048,
+          "sourceUri": "wix:image://v1/b0aee1_7a70cc7b022148fcb95323f68e0f2f88~mv2.jpg/14.jpg#originWidth=2048&originHeight=2048",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": true
+        },
+        {
+          "slot": "artwork-2",
+          "wixMediaId": "b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg",
+          "originalFilename": "asilikeit11.jpg",
+          "originWidth": 2099,
+          "originHeight": 2099,
+          "sourceUri": "wix:image://v1/b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg/asilikeit11.jpg#originWidth=2099&originHeight=2099",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        },
+        {
+          "slot": "artist-portrait",
+          "wixMediaId": "b0aee1_d962eea6d5bc491298260cda2a0f3735~mv2.jpg",
+          "originalFilename": "Photoroom_20251104_213545.jpg",
+          "originWidth": 4536,
+          "originHeight": 4536,
+          "sourceUri": "wix:image://v1/b0aee1_d962eea6d5bc491298260cda2a0f3735~mv2.jpg/Photoroom_20251104_213545.jpg#originWidth=4536&originHeight=4536",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        }
+      ],
+      "artworkDescriptionExportStatus": "pending-safe-text-extraction",
+      "publicDisplayStatus": "not-published"
+    },
+    {
+      "recordId": "68d4d8b6-3469-4e4b-af71-1d1caa6c4ff4",
+      "sourceCollection": "EletemKepe",
+      "exhibitionHint": "asilikeit",
+      "artistName": "Jupiter",
+      "sourceTitle": "As I Like It Austria 2025 | Jupiter",
+      "sourceArtistPath": "/artist/jupiter",
+      "publishedInWix": true,
+      "images": [
+        {
+          "slot": "artwork-1",
+          "wixMediaId": "b0aee1_24467de4b7a94976b1ca297f853884ce~mv2.jpg",
+          "originalFilename": "15.jpg",
+          "originWidth": 2048,
+          "originHeight": 2048,
+          "sourceUri": "wix:image://v1/b0aee1_24467de4b7a94976b1ca297f853884ce~mv2.jpg/15.jpg#originWidth=2048&originHeight=2048",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": true
+        },
+        {
+          "slot": "artwork-2",
+          "wixMediaId": "b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg",
+          "originalFilename": "asilikeit11.jpg",
+          "originWidth": 2099,
+          "originHeight": 2099,
+          "sourceUri": "wix:image://v1/b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg/asilikeit11.jpg#originWidth=2099&originHeight=2099",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        },
+        {
+          "slot": "artist-portrait",
+          "wixMediaId": "b0aee1_cdb09b4108c64c3bbb884a83654e8d29~mv2.png",
+          "originalFilename": "Photoroom_20251104_105439.PNG",
+          "originWidth": 1512,
+          "originHeight": 1512,
+          "sourceUri": "wix:image://v1/b0aee1_cdb09b4108c64c3bbb884a83654e8d29~mv2.png/Photoroom_20251104_105439.PNG#originWidth=1512&originHeight=1512",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        }
+      ],
+      "artworkDescriptionExportStatus": "pending-safe-text-extraction",
+      "publicDisplayStatus": "not-published"
+    },
+    {
+      "recordId": "a2414bc4-8fb3-401a-bb3f-e920f5d4e239",
+      "sourceCollection": "EletemKepe",
+      "exhibitionHint": "asilikeit",
+      "artistName": "Edit Gärtner",
+      "sourceTitle": "As I Like It Austria 2025 | Edit Gärtner",
+      "sourceArtistPath": "/artist/editgaertner",
+      "publishedInWix": true,
+      "images": [
+        {
+          "slot": "artwork-1",
+          "wixMediaId": "b0aee1_de6bdf41434946b2a0b1c07d73f5069f~mv2.jpg",
+          "originalFilename": "14.jpg",
+          "originWidth": 2048,
+          "originHeight": 2048,
+          "sourceUri": "wix:image://v1/b0aee1_de6bdf41434946b2a0b1c07d73f5069f~mv2.jpg/14.jpg#originWidth=2048&originHeight=2048",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": true
+        },
+        {
+          "slot": "artwork-2",
+          "wixMediaId": "b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg",
+          "originalFilename": "asilikeit11.jpg",
+          "originWidth": 2099,
+          "originHeight": 2099,
+          "sourceUri": "wix:image://v1/b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg/asilikeit11.jpg#originWidth=2099&originHeight=2099",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        },
+        {
+          "slot": "artist-portrait",
+          "wixMediaId": "b0aee1_e26330a222f142fe9ef93dcf0b3da68a~mv2.png",
+          "originalFilename": "Photoroom_20251104_125118.PNG",
+          "originWidth": 1512,
+          "originHeight": 1512,
+          "sourceUri": "wix:image://v1/b0aee1_e26330a222f142fe9ef93dcf0b3da68a~mv2.png/Photoroom_20251104_125118.PNG#originWidth=1512&originHeight=1512",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        }
+      ],
+      "artworkDescriptionExportStatus": "pending-safe-text-extraction",
+      "publicDisplayStatus": "not-published"
+    },
+    {
+      "recordId": "6e727e27-0fc8-41ec-920a-a848cd8fb19d",
+      "sourceCollection": "EletemKepe",
+      "exhibitionHint": "asilikeit",
+      "artistName": "Jowan Trajkovski",
+      "sourceTitle": "As I Like It Austria 2025 | Jowan Trajkovski ",
+      "sourceArtistPath": "/artist/jowantrajkovski",
+      "publishedInWix": true,
+      "images": [
+        {
+          "slot": "artwork-1",
+          "wixMediaId": "b0aee1_b3d53d44dca24d05a2d03e64293c7d30~mv2.jpg",
+          "originalFilename": "13.jpg",
+          "originWidth": 2048,
+          "originHeight": 2048,
+          "sourceUri": "wix:image://v1/b0aee1_b3d53d44dca24d05a2d03e64293c7d30~mv2.jpg/13.jpg#originWidth=2048&originHeight=2048",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": true
+        },
+        {
+          "slot": "artwork-2",
+          "wixMediaId": "b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg",
+          "originalFilename": "asilikeit11.jpg",
+          "originWidth": 2099,
+          "originHeight": 2099,
+          "sourceUri": "wix:image://v1/b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg/asilikeit11.jpg#originWidth=2099&originHeight=2099",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        },
+        {
+          "slot": "artist-portrait",
+          "wixMediaId": "b0aee1_b282bc8649ba43fda0401e3bd0bf6d81~mv2.jpg",
+          "originalFilename": "1761839048931 - Denise Trajkovska_edited.jpg",
+          "originWidth": 2338,
+          "originHeight": 2338,
+          "sourceUri": "wix:image://v1/b0aee1_b282bc8649ba43fda0401e3bd0bf6d81~mv2.jpg/1761839048931%20-%20Denise%20Trajkovska_edited.jpg#originWidth=2338&originHeight=2338",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        }
+      ],
+      "artworkDescriptionExportStatus": "pending-safe-text-extraction",
+      "publicDisplayStatus": "not-published"
+    },
+    {
+      "recordId": "04cd99c4-1704-4ee6-a350-097e5c4b2dbb",
+      "sourceCollection": "EletemKepe",
+      "exhibitionHint": "asilikeit",
+      "artistName": "Denise Trajkovska",
+      "sourceTitle": "As I Like It Austria 2025 | Denise Trajkovska ",
+      "sourceArtistPath": "/artist/denisetrajkovska",
+      "publishedInWix": true,
+      "images": [
+        {
+          "slot": "artwork-1",
+          "wixMediaId": "b0aee1_62e9deaf34154e71a8eb9bc11143fd79~mv2.jpg",
+          "originalFilename": "12.jpg",
+          "originWidth": 2048,
+          "originHeight": 2048,
+          "sourceUri": "wix:image://v1/b0aee1_62e9deaf34154e71a8eb9bc11143fd79~mv2.jpg/12.jpg#originWidth=2048&originHeight=2048",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": true
+        },
+        {
+          "slot": "artwork-2",
+          "wixMediaId": "b0aee1_29341e20e89a487283c319e04c5ffb16~mv2.jpg",
+          "originalFilename": "19.jpg",
+          "originWidth": 2048,
+          "originHeight": 2048,
+          "sourceUri": "wix:image://v1/b0aee1_29341e20e89a487283c319e04c5ffb16~mv2.jpg/19.jpg#originWidth=2048&originHeight=2048",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": true
+        },
+        {
+          "slot": "artist-portrait",
+          "wixMediaId": "b0aee1_03473af450e34cd690c79ffb05038392~mv2.png",
+          "originalFilename": "Photoroom_20251104_104500.PNG",
+          "originWidth": 1512,
+          "originHeight": 1512,
+          "sourceUri": "wix:image://v1/b0aee1_03473af450e34cd690c79ffb05038392~mv2.png/Photoroom_20251104_104500.PNG#originWidth=1512&originHeight=1512",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        }
+      ],
+      "artworkDescriptionExportStatus": "pending-safe-text-extraction",
+      "publicDisplayStatus": "not-published"
+    },
+    {
+      "recordId": "42d9cca4-1831-4a5d-b3e1-822f5b224605",
+      "sourceCollection": "EletemKepe",
+      "exhibitionHint": "asilikeit",
+      "artistName": "Adamski",
+      "sourceTitle": "As I Like It Austria 2025 | Adamski",
+      "sourceArtistPath": "/artist/adamski",
+      "publishedInWix": true,
+      "images": [
+        {
+          "slot": "artwork-1",
+          "wixMediaId": "b0aee1_9fb0a5b7b8a946748e367cdf42bf6b08~mv2.jpg",
+          "originalFilename": "10.jpg",
+          "originWidth": 2048,
+          "originHeight": 2048,
+          "sourceUri": "wix:image://v1/b0aee1_9fb0a5b7b8a946748e367cdf42bf6b08~mv2.jpg/10.jpg#originWidth=2048&originHeight=2048",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": true
+        },
+        {
+          "slot": "artwork-2",
+          "wixMediaId": "b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg",
+          "originalFilename": "asilikeit11.jpg",
+          "originWidth": 2099,
+          "originHeight": 2099,
+          "sourceUri": "wix:image://v1/b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg/asilikeit11.jpg#originWidth=2099&originHeight=2099",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        },
+        {
+          "slot": "artist-portrait",
+          "wixMediaId": "b0aee1_9d22cfc2731f41c9b67a7bde4415319b~mv2.jpg",
+          "originalFilename": "Adam Ayadi - Livia Ayadi.jpg",
+          "originWidth": 1083,
+          "originHeight": 1094,
+          "sourceUri": "wix:image://v1/b0aee1_9d22cfc2731f41c9b67a7bde4415319b~mv2.jpg/Adam%20Ayadi%20-%20Livia%20Ayadi.jpg#originWidth=1083&originHeight=1094",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        }
+      ],
+      "artworkDescriptionExportStatus": "pending-safe-text-extraction",
+      "publicDisplayStatus": "not-published"
+    },
+    {
+      "recordId": "bd5fe81e-baef-495f-abde-41e359807c32",
+      "sourceCollection": "EletemKepe",
+      "exhibitionHint": "asilikeit",
+      "artistName": "NaylivArt",
+      "sourceTitle": "As I Like It Austria 2025 | NaylivArt",
+      "sourceArtistPath": "/artist/naylivart",
+      "publishedInWix": true,
+      "images": [
+        {
+          "slot": "artwork-1",
+          "wixMediaId": "b0aee1_7cfbc41107f34f05b49d24f8d7516389~mv2.jpg",
+          "originalFilename": "11.jpg",
+          "originWidth": 2048,
+          "originHeight": 2048,
+          "sourceUri": "wix:image://v1/b0aee1_7cfbc41107f34f05b49d24f8d7516389~mv2.jpg/11.jpg#originWidth=2048&originHeight=2048",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": true
+        },
+        {
+          "slot": "artwork-2",
+          "wixMediaId": "b0aee1_430d6ce0e7f748dd8eabc9497c3a0779~mv2.jpg",
+          "originalFilename": "11_edited.jpg",
+          "originWidth": 2048,
+          "originHeight": 2048,
+          "sourceUri": "wix:image://v1/b0aee1_430d6ce0e7f748dd8eabc9497c3a0779~mv2.jpg/11_edited.jpg#originWidth=2048&originHeight=2048",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": true
+        },
+        {
+          "slot": "artist-portrait",
+          "wixMediaId": "b0aee1_f997f59788f24bb7898d1377e25b1b0a~mv2.jpg",
+          "originalFilename": "Ayadi Livia - NaylivArt - Livia Ayadi.jpg",
+          "originWidth": 3046,
+          "originHeight": 3238,
+          "sourceUri": "wix:image://v1/b0aee1_f997f59788f24bb7898d1377e25b1b0a~mv2.jpg/Ayadi%20Livia%20-%20NaylivArt%20-%20Livia%20Ayadi.jpg#originWidth=3046&originHeight=3238",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        }
+      ],
+      "artworkDescriptionExportStatus": "pending-safe-text-extraction",
+      "publicDisplayStatus": "not-published"
+    },
+    {
+      "recordId": "15679777-257d-4ea8-82b8-1c949256cecd",
+      "sourceCollection": "EletemKepe",
+      "exhibitionHint": "asilikeit",
+      "artistName": "Isa",
+      "sourceTitle": "As I Like It Austria 2025 | Isa",
+      "sourceArtistPath": "/artist/isa",
+      "publishedInWix": true,
+      "images": [
+        {
+          "slot": "artwork-1",
+          "wixMediaId": "b0aee1_ad91877f287b4f9594ecf0e1776b38fb~mv2.jpg",
+          "originalFilename": "9.jpg",
+          "originWidth": 2048,
+          "originHeight": 2048,
+          "sourceUri": "wix:image://v1/b0aee1_ad91877f287b4f9594ecf0e1776b38fb~mv2.jpg/9.jpg#originWidth=2048&originHeight=2048",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": true
+        },
+        {
+          "slot": "artwork-2",
+          "wixMediaId": "b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg",
+          "originalFilename": "asilikeit11.jpg",
+          "originWidth": 2099,
+          "originHeight": 2099,
+          "sourceUri": "wix:image://v1/b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg/asilikeit11.jpg#originWidth=2099&originHeight=2099",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        },
+        {
+          "slot": "artist-portrait",
+          "wixMediaId": "b0aee1_da1d56d486b14031bdaf7573b2826062~mv2.png",
+          "originalFilename": "Photoroom_20251104_103636.PNG",
+          "originWidth": 1512,
+          "originHeight": 1512,
+          "sourceUri": "wix:image://v1/b0aee1_da1d56d486b14031bdaf7573b2826062~mv2.png/Photoroom_20251104_103636.PNG#originWidth=1512&originHeight=1512",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        }
+      ],
+      "artworkDescriptionExportStatus": "pending-safe-text-extraction",
+      "publicDisplayStatus": "not-published"
+    },
+    {
+      "recordId": "0b9cca44-6041-48f5-9861-2bbb856d47f8",
+      "sourceCollection": "EletemKepe",
+      "exhibitionHint": "asilikeit",
+      "artistName": "B.ella",
+      "sourceTitle": "As I Like It Austria 2025 | B.ella",
+      "sourceArtistPath": "/artist/bella",
+      "publishedInWix": true,
+      "images": [
+        {
+          "slot": "artwork-1",
+          "wixMediaId": "b0aee1_89e63d8e9ef34eb6963a2219503c0aed~mv2.jpg",
+          "originalFilename": "8.jpg",
+          "originWidth": 2048,
+          "originHeight": 2048,
+          "sourceUri": "wix:image://v1/b0aee1_89e63d8e9ef34eb6963a2219503c0aed~mv2.jpg/8.jpg#originWidth=2048&originHeight=2048",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": true
+        },
+        {
+          "slot": "artwork-2",
+          "wixMediaId": "b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg",
+          "originalFilename": "asilikeit11.jpg",
+          "originWidth": 2099,
+          "originHeight": 2099,
+          "sourceUri": "wix:image://v1/b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg/asilikeit11.jpg#originWidth=2099&originHeight=2099",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        },
+        {
+          "slot": "artist-portrait",
+          "wixMediaId": "b0aee1_f2acc2778b5d4c6a9993b38798ecf0a7~mv2.png",
+          "originalFilename": "Photoroom_20251104_102612.PNG",
+          "originWidth": 1512,
+          "originHeight": 1512,
+          "sourceUri": "wix:image://v1/b0aee1_f2acc2778b5d4c6a9993b38798ecf0a7~mv2.png/Photoroom_20251104_102612.PNG#originWidth=1512&originHeight=1512",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        }
+      ],
+      "artworkDescriptionExportStatus": "pending-safe-text-extraction",
+      "publicDisplayStatus": "not-published"
+    },
+    {
+      "recordId": "0e891812-1b50-4352-8327-4c0ac911ce53",
+      "sourceCollection": "EletemKepe",
+      "exhibitionHint": "asilikeit",
+      "artistName": "Nina",
+      "sourceTitle": "As I Like It Austria 2025 | Nina",
+      "sourceArtistPath": "/artist/nina",
+      "publishedInWix": true,
+      "images": [
+        {
+          "slot": "artwork-1",
+          "wixMediaId": "b0aee1_217fff58dd934de18aba6e4804fbdbde~mv2.jpg",
+          "originalFilename": "7.jpg",
+          "originWidth": 2048,
+          "originHeight": 2048,
+          "sourceUri": "wix:image://v1/b0aee1_217fff58dd934de18aba6e4804fbdbde~mv2.jpg/7.jpg#originWidth=2048&originHeight=2048",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": true
+        },
+        {
+          "slot": "artwork-2",
+          "wixMediaId": "b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg",
+          "originalFilename": "asilikeit11.jpg",
+          "originWidth": 2099,
+          "originHeight": 2099,
+          "sourceUri": "wix:image://v1/b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg/asilikeit11.jpg#originWidth=2099&originHeight=2099",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        },
+        {
+          "slot": "artist-portrait",
+          "wixMediaId": "b0aee1_2f5a75fb0a39477f8010df220dfefd50~mv2.png",
+          "originalFilename": "Photoroom_20251104_064356.PNG",
+          "originWidth": 1512,
+          "originHeight": 1512,
+          "sourceUri": "wix:image://v1/b0aee1_2f5a75fb0a39477f8010df220dfefd50~mv2.png/Photoroom_20251104_064356.PNG#originWidth=1512&originHeight=1512",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        }
+      ],
+      "artworkDescriptionExportStatus": "pending-safe-text-extraction",
+      "publicDisplayStatus": "not-published"
+    },
+    {
+      "recordId": "15ed1153-d7d2-48fd-afd6-e5a74651af50",
+      "sourceCollection": "EletemKepe",
+      "exhibitionHint": "asilikeit",
+      "artistName": "Zoltan Kondits",
+      "sourceTitle": "As I Like It Austria 2025 | Zoltan Kondits",
+      "sourceArtistPath": "/artist/zoltankondits",
+      "publishedInWix": true,
+      "images": [
+        {
+          "slot": "artwork-1",
+          "wixMediaId": "b0aee1_239eecdcc97a4736a089563bc1c74c96~mv2.jpg",
+          "originalFilename": "6.jpg",
+          "originWidth": 2048,
+          "originHeight": 2048,
+          "sourceUri": "wix:image://v1/b0aee1_239eecdcc97a4736a089563bc1c74c96~mv2.jpg/6.jpg#originWidth=2048&originHeight=2048",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": true
+        },
+        {
+          "slot": "artwork-2",
+          "wixMediaId": "b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg",
+          "originalFilename": "asilikeit11.jpg",
+          "originWidth": 2099,
+          "originHeight": 2099,
+          "sourceUri": "wix:image://v1/b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg/asilikeit11.jpg#originWidth=2099&originHeight=2099",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        },
+        {
+          "slot": "artist-portrait",
+          "wixMediaId": "b0aee1_2a714c68794e427b9b92b1f4e6dfd779~mv2.jpeg",
+          "originalFilename": "IMG_0116 - Zoltán Kondits.jpeg",
+          "originWidth": 1080,
+          "originHeight": 1080,
+          "sourceUri": "wix:image://v1/b0aee1_2a714c68794e427b9b92b1f4e6dfd779~mv2.jpeg/IMG_0116%20-%20Zolt%C3%A1n%20Kondits.jpeg#originWidth=1080&originHeight=1080",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        }
+      ],
+      "artworkDescriptionExportStatus": "pending-safe-text-extraction",
+      "publicDisplayStatus": "not-published"
+    },
+    {
+      "recordId": "6ca63939-6a2b-4368-8ec1-64590a5b3526",
+      "sourceCollection": "EletemKepe",
+      "exhibitionHint": "asilikeit",
+      "artistName": "ZZ",
+      "sourceTitle": "As I Like It Austria 2025 | ZZ",
+      "sourceArtistPath": "/artist/zz",
+      "publishedInWix": true,
+      "images": [
+        {
+          "slot": "artwork-1",
+          "wixMediaId": "b0aee1_392fc272831f4b158ea4908fe640319b~mv2.jpg",
+          "originalFilename": "5.jpg",
+          "originWidth": 2048,
+          "originHeight": 2048,
+          "sourceUri": "wix:image://v1/b0aee1_392fc272831f4b158ea4908fe640319b~mv2.jpg/5.jpg#originWidth=2048&originHeight=2048",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": true
+        },
+        {
+          "slot": "artwork-2",
+          "wixMediaId": "b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg",
+          "originalFilename": "asilikeit11.jpg",
+          "originWidth": 2099,
+          "originHeight": 2099,
+          "sourceUri": "wix:image://v1/b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg/asilikeit11.jpg#originWidth=2099&originHeight=2099",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        },
+        {
+          "slot": "artist-portrait",
+          "wixMediaId": "b0aee1_9e5e0dda785e4ea690c54da00c83bb1e~mv2.jpg",
+          "originalFilename": "Zeberer Zita portré - Zeberer Zita_edited.jpg",
+          "originWidth": 2250,
+          "originHeight": 2250,
+          "sourceUri": "wix:image://v1/b0aee1_9e5e0dda785e4ea690c54da00c83bb1e~mv2.jpg/Zeberer%20Zita%20portr%C3%A9%20-%20Zeberer%20Zita_edited.jpg#originWidth=2250&originHeight=2250",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        }
+      ],
+      "artworkDescriptionExportStatus": "pending-safe-text-extraction",
+      "publicDisplayStatus": "not-published"
+    },
+    {
+      "recordId": "b4115f24-7a26-4bc2-b987-66d23672335a",
+      "sourceCollection": "EletemKepe",
+      "exhibitionHint": "asilikeit",
+      "artistName": "Tóth Manó",
+      "sourceTitle": "As I Like It Austria 2025 | Tóth Manó",
+      "sourceArtistPath": "/artist/manototh",
+      "publishedInWix": true,
+      "images": [
+        {
+          "slot": "artwork-1",
+          "wixMediaId": "b0aee1_cddbc9bb66db45db9bac607823523667~mv2.jpg",
+          "originalFilename": "4.jpg",
+          "originWidth": 2048,
+          "originHeight": 2048,
+          "sourceUri": "wix:image://v1/b0aee1_cddbc9bb66db45db9bac607823523667~mv2.jpg/4.jpg#originWidth=2048&originHeight=2048",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": true
+        },
+        {
+          "slot": "artwork-2",
+          "wixMediaId": "b0aee1_69f13c706db14be08154b027df97613f~mv2.jpg",
+          "originalFilename": "ju.jpg",
+          "originWidth": 1500,
+          "originHeight": 1500,
+          "sourceUri": "wix:image://v1/b0aee1_69f13c706db14be08154b027df97613f~mv2.jpg/ju.jpg#originWidth=1500&originHeight=1500",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": true
+        },
+        {
+          "slot": "artist-portrait",
+          "wixMediaId": "b0aee1_0d637ce927d84c29825ba6a914025064~mv2.png",
+          "originalFilename": "Képernyőfotó 2025-11-05 - 15.52.08.png",
+          "originWidth": 1488,
+          "originHeight": 1494,
+          "sourceUri": "wix:image://v1/b0aee1_0d637ce927d84c29825ba6a914025064~mv2.png/K%C3%A9perny%C5%91fot%C3%B3%202025-11-05%20-%2015.52.08.png#originWidth=1488&originHeight=1494",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        }
+      ],
+      "artworkDescriptionExportStatus": "pending-safe-text-extraction",
+      "publicDisplayStatus": "not-published"
+    },
+    {
+      "recordId": "391a95cf-c7e4-4d07-8aed-ed7beb73151a",
+      "sourceCollection": "EletemKepe",
+      "exhibitionHint": "asilikeit",
+      "artistName": "AndreaWettstein",
+      "sourceTitle": "As I Like It Austria 2025 | AndreaWettstein",
+      "sourceArtistPath": "/artist/andreawettstein",
+      "publishedInWix": true,
+      "images": [
+        {
+          "slot": "artwork-1",
+          "wixMediaId": "b0aee1_244c80992b324e5d920744869d1f3478~mv2.jpg",
+          "originalFilename": "3.jpg",
+          "originWidth": 2048,
+          "originHeight": 2048,
+          "sourceUri": "wix:image://v1/b0aee1_244c80992b324e5d920744869d1f3478~mv2.jpg/3.jpg#originWidth=2048&originHeight=2048",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": true
+        },
+        {
+          "slot": "artwork-2",
+          "wixMediaId": "b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg",
+          "originalFilename": "asilikeit11.jpg",
+          "originWidth": 2099,
+          "originHeight": 2099,
+          "sourceUri": "wix:image://v1/b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg/asilikeit11.jpg#originWidth=2099&originHeight=2099",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        },
+        {
+          "slot": "artist-portrait",
+          "wixMediaId": "b0aee1_21cf5cf8b14b4d03b8a596365bd8416f~mv2.png",
+          "originalFilename": "Photoroom_20250330_113446.png",
+          "originWidth": 1080,
+          "originHeight": 1080,
+          "sourceUri": "wix:image://v1/b0aee1_21cf5cf8b14b4d03b8a596365bd8416f~mv2.png/Photoroom_20250330_113446.png#originWidth=1080&originHeight=1080",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        }
+      ],
+      "artworkDescriptionExportStatus": "pending-safe-text-extraction",
+      "publicDisplayStatus": "not-published"
+    },
+    {
+      "recordId": "80357add-64d3-4e8d-84a6-277b4565ca94",
+      "sourceCollection": "EletemKepe",
+      "exhibitionHint": "asilikeit",
+      "artistName": "Liz",
+      "sourceTitle": "As I Like It Austria 2025 | Liz",
+      "sourceArtistPath": "/artist/liz",
+      "publishedInWix": true,
+      "images": [
+        {
+          "slot": "artwork-1",
+          "wixMediaId": "b0aee1_f70a80a44f164556b6b5c8820738cc27~mv2.jpg",
+          "originalFilename": "2.jpg",
+          "originWidth": 2048,
+          "originHeight": 2048,
+          "sourceUri": "wix:image://v1/b0aee1_f70a80a44f164556b6b5c8820738cc27~mv2.jpg/2.jpg#originWidth=2048&originHeight=2048",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": true
+        },
+        {
+          "slot": "artwork-2",
+          "wixMediaId": "b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg",
+          "originalFilename": "asilikeit11.jpg",
+          "originWidth": 2099,
+          "originHeight": 2099,
+          "sourceUri": "wix:image://v1/b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg/asilikeit11.jpg#originWidth=2099&originHeight=2099",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        },
+        {
+          "slot": "artist-portrait",
+          "wixMediaId": "b0aee1_21639ffd310d4f1baf85e7c98fa3e780~mv2.jpg",
+          "originalFilename": "Wettstein Liza portré - Liza Wettstein_edited.jpg",
+          "originWidth": 2250,
+          "originHeight": 2250,
+          "sourceUri": "wix:image://v1/b0aee1_21639ffd310d4f1baf85e7c98fa3e780~mv2.jpg/Wettstein%20Liza%20portr%C3%A9%20-%20Liza%20Wettstein_edited.jpg#originWidth=2250&originHeight=2250",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        }
+      ],
+      "artworkDescriptionExportStatus": "pending-safe-text-extraction",
+      "publicDisplayStatus": "not-published"
+    },
+    {
+      "recordId": "a64b57c9-3201-46b3-95a3-990e927329d7",
+      "sourceCollection": "EletemKepe",
+      "exhibitionHint": "asilikeit",
+      "artistName": "native pictures",
+      "sourceTitle": "As I Like It Austria 2025 | native pictures",
+      "sourceArtistPath": "/artist/nativepictures",
+      "publishedInWix": true,
+      "images": [
+        {
+          "slot": "artwork-1",
+          "wixMediaId": "b0aee1_eaf81ebd967844528fb1c2ef2231269e~mv2.jpg",
+          "originalFilename": "1.jpg",
+          "originWidth": 2048,
+          "originHeight": 2048,
+          "sourceUri": "wix:image://v1/b0aee1_eaf81ebd967844528fb1c2ef2231269e~mv2.jpg/1.jpg#originWidth=2048&originHeight=2048",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": true
+        },
+        {
+          "slot": "artwork-2",
+          "wixMediaId": "b0aee1_092d7fe94d3d46bc997fc8d7cb2f5424~mv2.jpg",
+          "originalFilename": "hold.jpg",
+          "originWidth": 2048,
+          "originHeight": 2048,
+          "sourceUri": "wix:image://v1/b0aee1_092d7fe94d3d46bc997fc8d7cb2f5424~mv2.jpg/hold.jpg#originWidth=2048&originHeight=2048",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": true
+        },
+        {
+          "slot": "artist-portrait",
+          "wixMediaId": "b0aee1_9e4d7f731383486c83bd4f844cf6147b~mv2.jpg",
+          "originalFilename": "kolpaszkyzsuzsi_portre - na[t]ive pictures_edited.jpg",
+          "originWidth": 2250,
+          "originHeight": 2250,
+          "sourceUri": "wix:image://v1/b0aee1_9e4d7f731383486c83bd4f844cf6147b~mv2.jpg/kolpaszkyzsuzsi_portre%20-%20na%5Bt%5Dive%20pictures_edited.jpg#originWidth=2250&originHeight=2250",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        }
+      ],
+      "artworkDescriptionExportStatus": "pending-safe-text-extraction",
+      "publicDisplayStatus": "not-published"
+    },
+    {
+      "recordId": "471fcddd-4b38-4113-9112-47af1d0294c0",
+      "sourceCollection": "EletemKepe",
+      "exhibitionHint": "eletemkepe",
+      "artistName": "Marianna Visual",
+      "sourceTitle": "Életem képe kiállítás 2025 | Mariann Visual",
+      "sourceArtistPath": "/artist/mariannvisual",
+      "publishedInWix": true,
+      "images": [
+        {
+          "slot": "artwork-1",
+          "wixMediaId": "b0aee1_2239212c15a74440bfa4a939d1531d5d~mv2.jpg",
+          "originalFilename": "1.jpg",
+          "originWidth": 2048,
+          "originHeight": 2048,
+          "sourceUri": "wix:image://v1/b0aee1_2239212c15a74440bfa4a939d1531d5d~mv2.jpg/1.jpg#originWidth=2048&originHeight=2048",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": true
+        },
+        {
+          "slot": "artwork-2",
+          "wixMediaId": "b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg",
+          "originalFilename": "asilikeit11.jpg",
+          "originWidth": 2099,
+          "originHeight": 2099,
+          "sourceUri": "wix:image://v1/b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg/asilikeit11.jpg#originWidth=2099&originHeight=2099",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        },
+        {
+          "slot": "artist-portrait",
+          "wixMediaId": "b0aee1_e81d4f35908b4a708995e5e774b0d4a1~mv2.jpg",
+          "originalFilename": "image_edited.jpg",
+          "originWidth": 960,
+          "originHeight": 960,
+          "sourceUri": "wix:image://v1/b0aee1_e81d4f35908b4a708995e5e774b0d4a1~mv2.jpg/image_edited.jpg#originWidth=960&originHeight=960",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        }
+      ],
+      "artworkDescriptionExportStatus": "pending-safe-text-extraction",
+      "publicDisplayStatus": "not-published"
+    },
+    {
+      "recordId": "29c74b22-14fd-4b6c-b03a-79bcf53cbd03",
+      "sourceCollection": "EletemKepe",
+      "exhibitionHint": "eletemkepe",
+      "artistName": "Léna Erdős",
+      "sourceTitle": "Életem képe kiállítás 2025 | Léna Erdős",
+      "sourceArtistPath": "/artist/lenaerdos",
+      "publishedInWix": true,
+      "images": [
+        {
+          "slot": "artwork-1",
+          "wixMediaId": "b0aee1_8ed1c9ecc7bf490e974a6ad683cb359c~mv2.jpg",
+          "originalFilename": "2.jpg",
+          "originWidth": 2048,
+          "originHeight": 2048,
+          "sourceUri": "wix:image://v1/b0aee1_8ed1c9ecc7bf490e974a6ad683cb359c~mv2.jpg/2.jpg#originWidth=2048&originHeight=2048",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": true
+        },
+        {
+          "slot": "artwork-2",
+          "wixMediaId": "b0aee1_e3261a5ab7d84511b5348ea82ed49f79~mv2.jpg",
+          "originalFilename": "5.jpg",
+          "originWidth": 2048,
+          "originHeight": 2048,
+          "sourceUri": "wix:image://v1/b0aee1_e3261a5ab7d84511b5348ea82ed49f79~mv2.jpg/5.jpg#originWidth=2048&originHeight=2048",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": true
+        },
+        {
+          "slot": "artist-portrait",
+          "wixMediaId": "b0aee1_61d0997c34cb4b5e837c2b05d5b6463f~mv2.jpg",
+          "originalFilename": "Facetune_09-10-2025-12-24-25 - Ágnes Léna Hegedűs_edited.jpg",
+          "originWidth": 2000,
+          "originHeight": 2000,
+          "sourceUri": "wix:image://v1/b0aee1_61d0997c34cb4b5e837c2b05d5b6463f~mv2.jpg/Facetune_09-10-2025-12-24-25%20-%20%C3%81gnes%20L%C3%A9na%20Heged%C5%B1s_edited.jpg#originWidth=2000&originHeight=2000",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        }
+      ],
+      "artworkDescriptionExportStatus": "pending-safe-text-extraction",
+      "publicDisplayStatus": "not-published"
+    },
+    {
+      "recordId": "d923de72-88ad-4e56-b6a7-33bf991a5025",
+      "sourceCollection": "EletemKepe",
+      "exhibitionHint": "eletemkepe",
+      "artistName": "Bödő Viktória",
+      "sourceTitle": "Életem képe kiállítás 2025 | Bödő Viktória",
+      "sourceArtistPath": "/artist/bodoviktoria",
+      "publishedInWix": true,
+      "images": [
+        {
+          "slot": "artwork-1",
+          "wixMediaId": "b0aee1_b666757075be4b71afd6d459297f2226~mv2.jpg",
+          "originalFilename": "6.jpg",
+          "originWidth": 2048,
+          "originHeight": 2048,
+          "sourceUri": "wix:image://v1/b0aee1_b666757075be4b71afd6d459297f2226~mv2.jpg/6.jpg#originWidth=2048&originHeight=2048",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": true
+        },
+        {
+          "slot": "artwork-2",
+          "wixMediaId": "b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg",
+          "originalFilename": "asilikeit11.jpg",
+          "originWidth": 2099,
+          "originHeight": 2099,
+          "sourceUri": "wix:image://v1/b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg/asilikeit11.jpg#originWidth=2099&originHeight=2099",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        },
+        {
+          "slot": "artist-portrait",
+          "wixMediaId": "b0aee1_b78e0312209f43be8bbe5e224040c177~mv2.jpg",
+          "originalFilename": "bödöviktoriaportre - Viktória Bödő_edited.jpg",
+          "originWidth": 2000,
+          "originHeight": 2000,
+          "sourceUri": "wix:image://v1/b0aee1_b78e0312209f43be8bbe5e224040c177~mv2.jpg/b%C3%B6d%C3%B6viktoriaportre%20-%20Vikt%C3%B3ria%20B%C3%B6d%C5%91_edited.jpg#originWidth=2000&originHeight=2000",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        }
+      ],
+      "artworkDescriptionExportStatus": "pending-safe-text-extraction",
+      "publicDisplayStatus": "not-published"
+    },
+    {
+      "recordId": "57492be2-49b0-4b70-be4d-3f8564823a59",
+      "sourceCollection": "EletemKepe",
+      "exhibitionHint": "eletemkepe",
+      "artistName": "Kmd",
+      "sourceTitle": "Életem képe kiállítás 2025 | Kmd",
+      "sourceArtistPath": "/artist/kmd",
+      "publishedInWix": true,
+      "images": [
+        {
+          "slot": "artwork-1",
+          "wixMediaId": "b0aee1_111cc949dd4f468a94dbe304ea1f097f~mv2.jpg",
+          "originalFilename": "4.jpg",
+          "originWidth": 2048,
+          "originHeight": 2048,
+          "sourceUri": "wix:image://v1/b0aee1_111cc949dd4f468a94dbe304ea1f097f~mv2.jpg/4.jpg#originWidth=2048&originHeight=2048",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": true
+        },
+        {
+          "slot": "artwork-2",
+          "wixMediaId": "b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg",
+          "originalFilename": "asilikeit11.jpg",
+          "originWidth": 2099,
+          "originHeight": 2099,
+          "sourceUri": "wix:image://v1/b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg/asilikeit11.jpg#originWidth=2099&originHeight=2099",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        },
+        {
+          "slot": "artist-portrait",
+          "wixMediaId": "b0aee1_8b3ed3fee3b34b5b8ef810043796757f~mv2.png",
+          "originalFilename": "Photoroom_20251031_131937.PNG",
+          "originWidth": 1512,
+          "originHeight": 1512,
+          "sourceUri": "wix:image://v1/b0aee1_8b3ed3fee3b34b5b8ef810043796757f~mv2.png/Photoroom_20251031_131937.PNG#originWidth=1512&originHeight=1512",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        }
+      ],
+      "artworkDescriptionExportStatus": "pending-safe-text-extraction",
+      "publicDisplayStatus": "not-published"
+    },
+    {
+      "recordId": "94bc9eb6-6c48-4559-aaa6-bc149cddbf6f",
+      "sourceCollection": "EletemKepe",
+      "exhibitionHint": "eletemkepe",
+      "artistName": "Viki Photo Art",
+      "sourceTitle": "Életem képe kiállítás 2025 | Viki Photo Art",
+      "sourceArtistPath": "/artist/vikiphotoart",
+      "publishedInWix": true,
+      "images": [
+        {
+          "slot": "artwork-1",
+          "wixMediaId": "b0aee1_392da882c6b94ecf96f3c2e1efdbb5ff~mv2.jpg",
+          "originalFilename": "3.jpg",
+          "originWidth": 2048,
+          "originHeight": 2048,
+          "sourceUri": "wix:image://v1/b0aee1_392da882c6b94ecf96f3c2e1efdbb5ff~mv2.jpg/3.jpg#originWidth=2048&originHeight=2048",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": true
+        },
+        {
+          "slot": "artwork-2",
+          "wixMediaId": "b0aee1_d88b93e91d404850b3b4ad9d5322fbfd~mv2.jpg",
+          "originalFilename": "18.jpg",
+          "originWidth": 2048,
+          "originHeight": 2048,
+          "sourceUri": "wix:image://v1/b0aee1_d88b93e91d404850b3b4ad9d5322fbfd~mv2.jpg/18.jpg#originWidth=2048&originHeight=2048",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": true
+        },
+        {
+          "slot": "artist-portrait",
+          "wixMediaId": "b0aee1_2549cd77613749a48b120389408514ab~mv2.jpg",
+          "originalFilename": "Farkas Viktória portré - Farkas Viktória Viki Photo Art_edited.jpg",
+          "originWidth": 2000,
+          "originHeight": 2000,
+          "sourceUri": "wix:image://v1/b0aee1_2549cd77613749a48b120389408514ab~mv2.jpg/Farkas%20Vikt%C3%B3ria%20portr%C3%A9%20-%20Farkas%20Vikt%C3%B3ria%20Viki%20Photo%20Art_edited.jpg#originWidth=2000&originHeight=2000",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        }
+      ],
+      "artworkDescriptionExportStatus": "pending-safe-text-extraction",
+      "publicDisplayStatus": "not-published"
+    },
+    {
+      "recordId": "26bf46aa-80fc-4de9-a112-054eea1eda26",
+      "sourceCollection": "EletemKepe",
+      "exhibitionHint": "eletemkepe",
+      "artistName": "Farkas Tamás",
+      "sourceTitle": "Életem képe kiállítás 2025 | Farkas Tamás",
+      "sourceArtistPath": "/artist/farkastamas",
+      "publishedInWix": true,
+      "images": [
+        {
+          "slot": "artwork-1",
+          "wixMediaId": "b0aee1_321fc00094b44cca9bf20ed3ddf0510a~mv2.jpg",
+          "originalFilename": "11.jpg",
+          "originWidth": 2048,
+          "originHeight": 2048,
+          "sourceUri": "wix:image://v1/b0aee1_321fc00094b44cca9bf20ed3ddf0510a~mv2.jpg/11.jpg#originWidth=2048&originHeight=2048",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": true
+        },
+        {
+          "slot": "artwork-2",
+          "wixMediaId": "b0aee1_9ccb7a1b95634b2d80b25ec33e815ba1~mv2.jpg",
+          "originalFilename": "7.jpg",
+          "originWidth": 2048,
+          "originHeight": 2048,
+          "sourceUri": "wix:image://v1/b0aee1_9ccb7a1b95634b2d80b25ec33e815ba1~mv2.jpg/7.jpg#originWidth=2048&originHeight=2048",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": true
+        },
+        {
+          "slot": "artist-portrait",
+          "wixMediaId": "b0aee1_68beca266986455182c3fd8889a3a9f1~mv2.jpg",
+          "originalFilename": "Farkas Tamás portré - Farkas Tamás_edited.jpg",
+          "originWidth": 1666,
+          "originHeight": 1666,
+          "sourceUri": "wix:image://v1/b0aee1_68beca266986455182c3fd8889a3a9f1~mv2.jpg/Farkas%20Tam%C3%A1s%20portr%C3%A9%20-%20Farkas%20Tam%C3%A1s_edited.jpg#originWidth=1666&originHeight=1666",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        }
+      ],
+      "artworkDescriptionExportStatus": "pending-safe-text-extraction",
+      "publicDisplayStatus": "not-published"
+    },
+    {
+      "recordId": "dffd1e1a-1410-4722-9652-8f001932c614",
+      "sourceCollection": "EletemKepe",
+      "exhibitionHint": "eletemkepe",
+      "artistName": "Speier Vikó",
+      "sourceTitle": "Életem képe kiállítás 2025 | Speier Vikó",
+      "sourceArtistPath": "/artist/speierviko",
+      "publishedInWix": true,
+      "images": [
+        {
+          "slot": "artwork-1",
+          "wixMediaId": "b0aee1_66c46500982746aa8bb5be9ab5287de5~mv2.jpg",
+          "originalFilename": "12.jpg",
+          "originWidth": 2048,
+          "originHeight": 2048,
+          "sourceUri": "wix:image://v1/b0aee1_66c46500982746aa8bb5be9ab5287de5~mv2.jpg/12.jpg#originWidth=2048&originHeight=2048",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": true
+        },
+        {
+          "slot": "artwork-2",
+          "wixMediaId": "b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg",
+          "originalFilename": "asilikeit11.jpg",
+          "originWidth": 2099,
+          "originHeight": 2099,
+          "sourceUri": "wix:image://v1/b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg/asilikeit11.jpg#originWidth=2099&originHeight=2099",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        },
+        {
+          "slot": "artist-portrait",
+          "wixMediaId": "b0aee1_514011b67ae3450e870bc7b404aae8a5~mv2.jpg",
+          "originalFilename": "Speier Vikó portré_edited.jpg",
+          "originWidth": 1914,
+          "originHeight": 1914,
+          "sourceUri": "wix:image://v1/b0aee1_514011b67ae3450e870bc7b404aae8a5~mv2.jpg/Speier%20Vik%C3%B3%20portr%C3%A9_edited.jpg#originWidth=1914&originHeight=1914",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        }
+      ],
+      "artworkDescriptionExportStatus": "pending-safe-text-extraction",
+      "publicDisplayStatus": "not-published"
+    },
+    {
+      "recordId": "e857f201-2214-4fde-91bb-6fa61d2d9306",
+      "sourceCollection": "EletemKepe",
+      "exhibitionHint": "eletemkepe",
+      "artistName": "Ecaterina",
+      "sourceTitle": "Életem képe kiállítás 2025 | Ecaterina",
+      "sourceArtistPath": "/artist/ecaterina",
+      "publishedInWix": true,
+      "images": [
+        {
+          "slot": "artwork-1",
+          "wixMediaId": "b0aee1_37f1a6b0b3d04c94aaa3ace6178c3a5c~mv2.jpg",
+          "originalFilename": "15.jpg",
+          "originWidth": 2048,
+          "originHeight": 2048,
+          "sourceUri": "wix:image://v1/b0aee1_37f1a6b0b3d04c94aaa3ace6178c3a5c~mv2.jpg/15.jpg#originWidth=2048&originHeight=2048",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": true
+        },
+        {
+          "slot": "artwork-2",
+          "wixMediaId": "b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg",
+          "originalFilename": "asilikeit11.jpg",
+          "originWidth": 2099,
+          "originHeight": 2099,
+          "sourceUri": "wix:image://v1/b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg/asilikeit11.jpg#originWidth=2099&originHeight=2099",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        },
+        {
+          "slot": "artist-portrait",
+          "wixMediaId": "b0aee1_88b3e30f28c64798a99ba73d0decdc05~mv2.jpg",
+          "originalFilename": "Ecaterina Kolozsvári - Potré - Ecaterina Kolozsvári.jpg",
+          "originWidth": 1200,
+          "originHeight": 1200,
+          "sourceUri": "wix:image://v1/b0aee1_88b3e30f28c64798a99ba73d0decdc05~mv2.jpg/Ecaterina%20Kolozsv%C3%A1ri%20-%20Potr%C3%A9%20-%20Ecaterina%20Kolozsv%C3%A1ri.jpg#originWidth=1200&originHeight=1200",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        }
+      ],
+      "artworkDescriptionExportStatus": "pending-safe-text-extraction",
+      "publicDisplayStatus": "not-published"
+    },
+    {
+      "recordId": "92d4fe6d-862f-403e-a208-c74e729d16ea",
+      "sourceCollection": "EletemKepe",
+      "exhibitionHint": "eletemkepe",
+      "artistName": "Mátéfi Dalma",
+      "sourceTitle": "Életem képe kiállítás 2025 | Mátéfi Dalma",
+      "sourceArtistPath": "/artist/matefidalma",
+      "publishedInWix": true,
+      "images": [
+        {
+          "slot": "artwork-1",
+          "wixMediaId": "b0aee1_8d96c1daef8645c88b5df22a174333cc~mv2.jpg",
+          "originalFilename": "8.jpg",
+          "originWidth": 2048,
+          "originHeight": 2048,
+          "sourceUri": "wix:image://v1/b0aee1_8d96c1daef8645c88b5df22a174333cc~mv2.jpg/8.jpg#originWidth=2048&originHeight=2048",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": true
+        },
+        {
+          "slot": "artwork-2",
+          "wixMediaId": "b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg",
+          "originalFilename": "asilikeit11.jpg",
+          "originWidth": 2099,
+          "originHeight": 2099,
+          "sourceUri": "wix:image://v1/b0aee1_447c2aa48900497283335cec808c0557~mv2.jpg/asilikeit11.jpg#originWidth=2099&originHeight=2099",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        },
+        {
+          "slot": "artist-portrait",
+          "wixMediaId": "b0aee1_3e85916c187c4f9a952ee43e96d31bd7~mv2.jpg",
+          "originalFilename": "Mátéfi Dalma- Portré_edited.jpg",
+          "originWidth": 2000,
+          "originHeight": 2000,
+          "sourceUri": "wix:image://v1/b0aee1_3e85916c187c4f9a952ee43e96d31bd7~mv2.jpg/M%C3%A1t%C3%A9fi%20Dalma-%20Portr%C3%A9_edited.jpg#originWidth=2000&originHeight=2000",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        }
+      ],
+      "artworkDescriptionExportStatus": "pending-safe-text-extraction",
+      "publicDisplayStatus": "not-published"
+    },
+    {
+      "recordId": "b07ea181-e937-4b7d-8851-292f689b7de0",
+      "sourceCollection": "EletemKepe",
+      "exhibitionHint": "eletemkepe",
+      "artistName": "HajNika",
+      "sourceTitle": "Életem képe kiállítás 2025 | Hajnika",
+      "sourceArtistPath": "/artist/hajnika",
+      "publishedInWix": true,
+      "images": [
+        {
+          "slot": "artwork-1",
+          "wixMediaId": "b0aee1_b44fe1d7e1e74d28a7a5af955eb42b1c~mv2.jpg",
+          "originalFilename": "9.jpg",
+          "originWidth": 2048,
+          "originHeight": 2048,
+          "sourceUri": "wix:image://v1/b0aee1_b44fe1d7e1e74d28a7a5af955eb42b1c~mv2.jpg/9.jpg#originWidth=2048&originHeight=2048",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": true
+        },
+        {
+          "slot": "artwork-2",
+          "wixMediaId": "b0aee1_79d58c3381074d6f92b0a5edfe3f2c91~mv2.jpg",
+          "originalFilename": "10.jpg",
+          "originWidth": 2048,
+          "originHeight": 2048,
+          "sourceUri": "wix:image://v1/b0aee1_79d58c3381074d6f92b0a5edfe3f2c91~mv2.jpg/10.jpg#originWidth=2048&originHeight=2048",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": true
+        },
+        {
+          "slot": "artist-portrait",
+          "wixMediaId": "b0aee1_1c207ac1a73841199a3b161ff6c04e0e~mv2.jpg",
+          "originalFilename": "Portre_Hobor_Hajnalka - HajNika_edited.jpg",
+          "originWidth": 2250,
+          "originHeight": 2250,
+          "sourceUri": "wix:image://v1/b0aee1_1c207ac1a73841199a3b161ff6c04e0e~mv2.jpg/Portre_Hobor_Hajnalka%20-%20HajNika_edited.jpg#originWidth=2250&originHeight=2250",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        }
+      ],
+      "artworkDescriptionExportStatus": "pending-safe-text-extraction",
+      "publicDisplayStatus": "not-published"
+    },
+    {
+      "recordId": "db723f2c-02e0-4b42-94b7-62b9a4ae58d7",
+      "sourceCollection": "EletemKepe",
+      "exhibitionHint": "eletemkepe",
+      "artistName": "Loksi67",
+      "sourceTitle": "Életem képe kiállítás 2025 | Loksi67",
+      "sourceArtistPath": "/artist/loksi67",
+      "publishedInWix": true,
+      "images": [
+        {
+          "slot": "artwork-1",
+          "wixMediaId": "b0aee1_1f384ad1f13a48ef82cc8ca83adcb5b6~mv2.jpg",
+          "originalFilename": "13.jpg",
+          "originWidth": 2048,
+          "originHeight": 2048,
+          "sourceUri": "wix:image://v1/b0aee1_1f384ad1f13a48ef82cc8ca83adcb5b6~mv2.jpg/13.jpg#originWidth=2048&originHeight=2048",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": true
+        },
+        {
+          "slot": "artwork-2",
+          "wixMediaId": "b0aee1_d8f54aa97bd84d518c943c93e631350c~mv2.jpg",
+          "originalFilename": "14.jpg",
+          "originWidth": 2048,
+          "originHeight": 2048,
+          "sourceUri": "wix:image://v1/b0aee1_d8f54aa97bd84d518c943c93e631350c~mv2.jpg/14.jpg#originWidth=2048&originHeight=2048",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": true
+        },
+        {
+          "slot": "artist-portrait",
+          "wixMediaId": "b0aee1_39666890bdf14e63a631282afec56b5e~mv2.jpg",
+          "originalFilename": "VassZoltan_Portre - Sixseven Loksi.jpg",
+          "originWidth": 1270,
+          "originHeight": 1270,
+          "sourceUri": "wix:image://v1/b0aee1_39666890bdf14e63a631282afec56b5e~mv2.jpg/VassZoltan_Portre%20-%20Sixseven%20Loksi.jpg#originWidth=1270&originHeight=1270",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        }
+      ],
+      "artworkDescriptionExportStatus": "pending-safe-text-extraction",
+      "publicDisplayStatus": "not-published"
+    },
+    {
+      "recordId": "b08e575d-4aed-48f8-872d-171c6f0ea204",
+      "sourceCollection": "EletemKepeKozossegiKiallitas",
+      "exhibitionHint": "eletemkepe",
+      "artistName": "HajNika",
+      "sourceTitle": "Hajnika",
+      "sourceArtistPath": "/eletem-kepe-kozossegi-kiallitas/hajnika",
+      "publishedInWix": true,
+      "images": [
+        {
+          "slot": "artwork-1",
+          "wixMediaId": "b0aee1_caaa54a114f44088b82447bbcd66e297~mv2.jpg",
+          "originalFilename": "IMG-20250613-WA0086 - HajNika.jpg",
+          "originWidth": 1461,
+          "originHeight": 1110,
+          "sourceUri": "wix:image://v1/b0aee1_caaa54a114f44088b82447bbcd66e297~mv2.jpg/IMG-20250613-WA0086%20-%20HajNika.jpg#originWidth=1461&originHeight=1110",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": true
+        },
+        {
+          "slot": "artwork-2",
+          "wixMediaId": "b0aee1_c4840fc39349447e9e19136a4b1e0611~mv2.jpg",
+          "originalFilename": "IMG-20250613-WA0084 - HajNika.jpg",
+          "originWidth": 997,
+          "originHeight": 1600,
+          "sourceUri": "wix:image://v1/b0aee1_c4840fc39349447e9e19136a4b1e0611~mv2.jpg/IMG-20250613-WA0084%20-%20HajNika.jpg#originWidth=997&originHeight=1600",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": true
+        },
+        {
+          "slot": "artist-portrait",
+          "wixMediaId": "b0aee1_1c207ac1a73841199a3b161ff6c04e0e~mv2.jpg",
+          "originalFilename": "Portre_Hobor_Hajnalka - HajNika_edited.jpg",
+          "originWidth": 2250,
+          "originHeight": 2250,
+          "sourceUri": "wix:image://v1/b0aee1_1c207ac1a73841199a3b161ff6c04e0e~mv2.jpg/Portre_Hobor_Hajnalka%20-%20HajNika_edited.jpg#originWidth=2250&originHeight=2250",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        }
+      ],
+      "artworkDescriptionExportStatus": "pending-safe-text-extraction",
+      "publicDisplayStatus": "not-published"
+    },
+    {
+      "recordId": "8df58422-cbb6-4b3e-8c92-7c53eec4396a",
+      "sourceCollection": "EletemKepeKozossegiKiallitas",
+      "exhibitionHint": "eletemkepe",
+      "artistName": "Loksi67",
+      "sourceTitle": "Loksi67",
+      "sourceArtistPath": "/eletem-kepe-kozossegi-kiallitas/loksi67",
+      "publishedInWix": true,
+      "images": [
+        {
+          "slot": "artwork-1",
+          "wixMediaId": "b0aee1_eda2cd41fdeb4ee6ab407395ddc2732c~mv2.jpg",
+          "originalFilename": "VassZoltan_ToscanaDream - Sixseven Loksi.jpg",
+          "originWidth": 2000,
+          "originHeight": 1142,
+          "sourceUri": "wix:image://v1/b0aee1_eda2cd41fdeb4ee6ab407395ddc2732c~mv2.jpg/VassZoltan_ToscanaDream%20-%20Sixseven%20Loksi.jpg#originWidth=2000&originHeight=1142",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": true
+        },
+        {
+          "slot": "artwork-2",
+          "wixMediaId": "b0aee1_e4db3fe11f1f4c74b722fac31e03ba74~mv2.jpg",
+          "originalFilename": "VassZoltan_WildIsTheWind - Sixseven Loksi.jpg",
+          "originWidth": 2000,
+          "originHeight": 1142,
+          "sourceUri": "wix:image://v1/b0aee1_e4db3fe11f1f4c74b722fac31e03ba74~mv2.jpg/VassZoltan_WildIsTheWind%20-%20Sixseven%20Loksi.jpg#originWidth=2000&originHeight=1142",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": true
+        },
+        {
+          "slot": "artist-portrait",
+          "wixMediaId": "b0aee1_39666890bdf14e63a631282afec56b5e~mv2.jpg",
+          "originalFilename": "VassZoltan_Portre - Sixseven Loksi.jpg",
+          "originWidth": 1270,
+          "originHeight": 1270,
+          "sourceUri": "wix:image://v1/b0aee1_39666890bdf14e63a631282afec56b5e~mv2.jpg/VassZoltan_Portre%20-%20Sixseven%20Loksi.jpg#originWidth=1270&originHeight=1270",
+          "mediaStatus": "source-record-confirmed; public-url-not-verified",
+          "rightsStatus": "review-required",
+          "textExists": false
+        }
+      ],
+      "artworkDescriptionExportStatus": "pending-safe-text-extraction",
+      "publicDisplayStatus": "not-published"
+    }
+  ]
+}
