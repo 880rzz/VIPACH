@@ -17,7 +17,7 @@ FAVICON = '<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3
 
 def rel_prefix(lang): return '../' if lang in ('en','de') else ''
 
-def nav(lang, depth=0):
+def nav(lang, depth=0, slug=None):
     p = '../' * depth
     home = p + ('index.html' if lang=='hu' else f'{lang}/index.html' if depth==0 else 'index.html')
     if depth:
@@ -31,8 +31,11 @@ def nav(lang, depth=0):
             target = '../../' + ('' if code=='hu' else code + '/')
         else:
             target = ('index.html' if code=='hu' else f'../{code}/index.html' if lang!='hu' else f'{code}/index.html')
-        switches.append(f'<a href="{target}" hreflang="{code}">{label}</a>')
-    return f'''<header class="site-header"><div class="wrap nav-bar"><a class="brand" href="{home}"><span class="brand-mark" aria-hidden="true">V</span> V I P A C H</a><nav class="nav-links" aria-label="Primary"><a class="top-link" href="{archive}">{LABELS[lang]['archive']}</a><a class="top-link" href="{p}fotoklub.html">Fotóklub</a><a class="top-link" href="{p}kapcsolat.html">Contact</a><div class="language-links">{' · '.join(switches)}</div></nav></div></header>'''
+        if slug:
+            target = '/' + ('' if code=='hu' else code+'/') + slug + '/'
+        switches.append(f'<a href="{target}" hreflang="{("de-AT" if code=="de" else code)}">{label}</a>')
+    logo_src = ("../" if lang == "hu" else "../../") + "images/logo-wikimedia.webp"
+    return f'''<header class="site-header"><div class="wrap nav-bar"><a class="brand" href="{home}"><img class="brand-logo" src="{logo_src}" alt="" width="44" height="44" decoding="async"> V I P A C H</a><button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-nav">☰</button><nav class="nav-links" id="site-nav" aria-label="Primary"><a class="top-link" href="{archive}">{LABELS[lang]['archive']}</a><a class="top-link" href="{p}fotoklub.html">Fotóklub</a><a class="top-link" href="{p}kapcsolat.html">Contact</a><div class="language-links">{' · '.join(switches)}</div></nav></div></header>'''
 
 def head(lang,title,desc,canonical,alts):
     return f'''<!doctype html><html lang="{'de-AT' if lang=='de' else lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)}</title><meta name="description" content="{escape(desc)}"><meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large"><link rel="canonical" href="{canonical}">{''.join(f'<link rel="alternate" hreflang="{c}" href="{u}">' for c,u in alts.items())}<meta property="og:type" content="article"><meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}"><meta property="og:url" content="{canonical}"><meta property="og:site_name" content="VIPACH – Vienna Photo Art & Creative Hub"><meta name="twitter:card" content="summary">{FAVICON}<link rel="stylesheet" href="{'../' if '/en/' in canonical or '/de/' in canonical else ''}css/style.css"></head><body><a class="skip-link" href="#main">Skip to content</a>'''
@@ -71,7 +74,7 @@ def page(ex,lang):
     }
     count_note = ('<p class="source-note">' + escape(notes[lang]) + ' <a href="' + escape(ex['publicReportExhibitorCountSource']) + '" rel="noopener noreferrer" target="_blank">Rólunk.at</a></p>') if ex.get('artistRegistryCount') else ''
 
-    html=head(lang,f'{c["title"]} | VIPACH',c['lead'],canonical,alts)+nav(lang,1)+f'''<main id="main"><section class="hero" style="min-height:34vh"><div class="wrap hero-content"><span class="eyebrow">{escape(L['archive'])} · 2025</span><h1>{escape(c['title'])}</h1><p class="lead">{escape(c['subtitle'])}</p></div></section><section><div class="wrap"><div class="prose"><p class="lead">{escape(c['lead'])}</p>{body}<h2>{escape(L['details'])}</h2><dl class="contact-info"><dt>{L['date']}</dt><dd>{date}</dd><dt>{L['venue']}</dt><dd>{escape(ex['venue'])}<br>{escape(ex['address'])}</dd><dt>{L['curator']}</dt><dd>{escape(ex['curator'])} — {escape(ex['curatorRole'])}</dd><dt>{L['organizer']}</dt><dd>{escape(ex['organizer'])}</dd><dt>{L['admission']}</dt><dd>{escape(ex['admission'])}</dd></dl>{works}<h2>{escape(L['artists'])}</h2>{count_note}</div><div class="people">{''.join(artist_cards)}</div><div class="prose"><h2>{escape(L['domains'])}</h2><ul>{domains}</ul><h3>{escape(L['legacy'])}</h3><ul>{legacy}</ul><p><a href="../fotokiallitasok.html">← {escape(L['back'])}</a></p></div></div></section></main>{exhibition_schema(ex,lang,canonical)}<script src="../js/main.js"></script></body></html>'''
+    html=head(lang,f'{c["title"]} | VIPACH',c['lead'],canonical,alts)+nav(lang,1,slug)+f'''<main id="main"><section class="hero" style="min-height:34vh"><div class="wrap hero-content"><span class="eyebrow">{escape(L['archive'])} · 2025</span><h1>{escape(c['title'])}</h1><p class="lead">{escape(c['subtitle'])}</p></div></section><section><div class="wrap"><div class="prose"><p class="lead">{escape(c['lead'])}</p>{body}<h2>{escape(L['details'])}</h2><dl class="contact-info"><dt>{L['date']}</dt><dd>{date}</dd><dt>{L['venue']}</dt><dd>{escape(ex['venue'])}<br>{escape(ex['address'])}</dd><dt>{L['curator']}</dt><dd>{escape(ex['curator'])} — {escape(ex['curatorRole'])}</dd><dt>{L['organizer']}</dt><dd>{escape(ex['organizer'])}</dd><dt>{L['admission']}</dt><dd>{escape(ex['admission'])}</dd></dl>{works}<h2>{escape(L['artists'])}</h2>{count_note}</div><div class="people">{''.join(artist_cards)}</div><div class="prose"><h2>{escape(L['domains'])}</h2><ul>{domains}</ul><h3>{escape(L['legacy'])}</h3><ul>{legacy}</ul><p><a href="../fotokiallitasok.html">← {escape(L['back'])}</a></p></div></div></section></main>{exhibition_schema(ex,lang,canonical)}<script src="../js/main.js"></script></body></html>'''
     out=ROOT/path; out.parent.mkdir(parents=True,exist_ok=True); out.write_text(html,encoding='utf-8')
 
 def listing(lang):
