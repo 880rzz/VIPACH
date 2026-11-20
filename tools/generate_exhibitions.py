@@ -113,7 +113,11 @@ def sitemap():
     (ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+'\n'.join(urls)+'\n</urlset>\n',encoding='utf-8')
 
 for lang in LANGS:
-    listing(lang)
+    # Preserve the editorial three-language listing, including SPONTÁN.
+    # Legacy generator can only regenerate a missing listing, never replace its newer source.
+    out = ROOT / (f'{lang}/fotokiallitasok.html' if lang != 'hu' else 'fotokiallitasok.html')
+    if not out.exists() or 'ex-grid' not in out.read_text(encoding='utf-8'):
+        listing(lang)
     for ex in DATA: page(ex,lang)
 redirects(); sitemap()
 print('Generated two-exhibition archive in HU/EN/DE with artists, domains and legacy URLs.')
