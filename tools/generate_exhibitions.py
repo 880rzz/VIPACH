@@ -96,21 +96,25 @@ def redirects():
         p.write_text(f'<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="{BASE}{target}"><meta http-equiv="refresh" content="0;url={target}"><title>Redirect</title>{FAVICON}</head><body><a href="{target}">Continue</a></body></html>',encoding='utf-8')
 
 def sitemap():
-    urls=[]
-    base_pages=['','bemutatkozas.html','fotokiallitasok.html','media-megjelenesek.html','photostudio.html','events.html','fotoklub.html','kapcsolat.html','impresszum.html']
-    for p in base_pages:
-      for lang in LANGS:
-        path=(f'{lang}/{p}' if lang!='hu' else p)
-        loc=BASE+'/'+path
-        alts=''.join(f'<xhtml:link rel="alternate" hreflang="{c}" href="{BASE}/'+(f'{c}/{p}' if c!='hu' else p)+'"/>' for c in LANGS)
-        urls.append(f'<url><loc>{loc}</loc>{alts}</url>')
+    # One canonical source: public editorials, event pages, legal pages and documented exhibitions.
+    # Never index the retired service routes.
+    from html import escape as xml_escape
+    pages=['','bemutatkozas.html','fotokiallitasok.html','media-megjelenesek.html','photostudio.html','events.html','fotoklub.html','kapcsolat.html','impresszum.html','adatvedelem.html','ai-trust.html']
+    locs=[]
+    groups=[]
+    for p in pages:
+        group={lang:BASE+'/'+(f'{lang}/{p}' if lang!='hu' else p) for lang in LANGS}
+        groups.append(group)
     for ex in DATA:
-      for lang in LANGS:
-        path=(f'{lang}/{ex["slug"]}/' if lang!='hu' else f'{ex["slug"]}/')
-        loc=BASE+'/'+path
-        alts=''.join(f'<xhtml:link rel="alternate" hreflang="{c}" href="{BASE}/'+(f'{c}/{ex["slug"]}/' if c!='hu' else f'{ex["slug"]}/')+'"/>' for c in LANGS)
-        urls.append(f'<url><loc>{loc}</loc>{alts}</url>')
-    (ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+'\n'.join(urls)+'\n</urlset>\n',encoding='utf-8')
+        group={lang:BASE+'/'+(f'{lang}/{ex["slug"]}/' if lang!='hu' else f'{ex["slug"]}/') for lang in LANGS}
+        groups.append(group)
+    for group in groups:
+        alternatives=''.join(f'<xhtml:link rel="alternate" hreflang="{("de-AT" if lang=="de" else lang)}" href="{xml_escape(url)}"/>' for lang,url in group.items())
+        alternatives+=f'<xhtml:link rel="alternate" hreflang="x-default" href="{xml_escape(group["en"])}"/>'
+        for url in group.values():
+            locs.append(f'<url><loc>{xml_escape(url)}</loc>{alternatives}</url>')
+    xml='<?xml version="1.0" encoding="UTF-8"?>\\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\\n'+'\\n'.join(locs)+'\\n</urlset>\\n'
+    (ROOT/'sitemap.xml').write_text(xml,encoding='utf-8')
 
 for lang in LANGS:
     # Preserve the editorial three-language listing, including SPONTÁN.
