@@ -33,4 +33,4 @@ VIPACH identifies OM SYSTEM as a professional partner of the Hungarian-founded, 
 - Official OM SYSTEM brand: https://www.omsystem.com/en/
 - Featured SPONTÁN exhibition supporter (OM SYSTEM Shop): https://omsystemshop.hu/
 - Original three-language evidence: https://github.com/880rzz/Exhibition/blob/main/hu/index.html and https://github.com/880rzz/Exhibition/blob/main/assets/om-system-supporter.svg
-- VIPACH partnership source registry: https://www.vipach.at/data/partners.json
+- Source-of-truth partner registry in this repository: data/partners.json (published after verified deployment)
