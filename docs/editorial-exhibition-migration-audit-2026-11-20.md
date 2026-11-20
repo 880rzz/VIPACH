@@ -1,0 +1,33 @@
+# VIPACH exhibition catalogue migration — factual audit (2026-11-20)
+
+## Scope and identity
+VIPACH is a Hungarian-founded, internationally open photography club operating in the institutional context of the Vienna Hungarian School and the Central Federation. Do not mix BANHALMI commercial services or corporate team-building with the cultural club.
+
+## Existing data already in this repository
+- `data/exhibitions.json` contains **Életem képe / The Image of My Life** and **As I Like It Austria** (2025), each with HU/EN/DE texts, dates, curatorial attribution, venue and artists.
+- `tools/generate_exhibitions.py` generates three-language project detail and exhibition index pages.
+- Életem képe: 15 artist records; 20 works claimed. 2025-12-07 to 2025-12-13.
+- As I Like It Austria: 19 artist records; the published Rólunk.at report refers to 18 photographers. Resolve this difference against the original catalogue before displaying artist totals.
+- Both projects: CITYgalleryVIENNA, Mahlerstraße 11, 1010 Wien; curator Dávid Balogh.
+- Current records include artist-page URLs but **not** a complete rights-cleared work registry or individual image metadata.
+
+## Required before claiming a full migrated archive
+1. For each artist, establish a canonical artist ID (preserve original credit line and preferred display name).
+2. For every exhibited photo, record `workId`, `artistId`, `exhibitionId`, `title[hu,en,de]`, `year`, `medium`, `image`, `width`, `height`, `alt[hu,en,de]`, `description[hu,en,de]`, `copyright`, `license`, `usagePermissionEvidence`, `sourceURL`, and `sourceVerifiedAt`.
+3. Collect original images without cropping artwork, preserve color profile when possible, create responsive derivatives and license/copyright captions.
+4. Reconcile work and artist counts with installation photographs, posters and artist submissions. Explicitly mark missing facts instead of inventing.
+5. Validate that legacy Wix URLs are alive before linking. Retain non-working URLs solely in internal provenance, not front-end cards.
+6. Use the editorial structure, trilingual language parity and accessibility design from the Exhibition repository; do not copy SPONTÁN's separate image rights or artists onto 2025 shows.
+7. Audit static generator outputs, canonical, hreflang, x-default, sitemap, structured data, responsive images, GDPR and editorial authorship before release.
+
+## Verified independent reference material
+- ORF: https://volksgruppen.orf.at/magyarok/stories/3332313/ — 2025 exhibition and ten-month photographic-history course.
+- Rólunk.at: https://rolunk.at/kultura/egyeves-a-bmi-fotoklub-hogyan-teremt-kozosseget-a-muveszet/ — artists, exhibition and Dávid Balogh's course.
+- Rólunk.at: https://rolunk.at/aktualis/a-fiataloknak-ma-mar-bizonyitek-kell-egy-becsi-kreativ-kozosseg-uj-generaciot-epit/ — 2026 youth involvement.
+- ORF retrospective: https://volksgruppen.orf.at/magyarok/stories/3336654/.
+
+## Logo requirement
+The Wikipedia entry displays `VIPACH-logo.jpg` in Wikimedia Commons. Compare its actual bytes, license and logo variant with the existing `images/logo.png` before replacing assets. Logo source provenance remains open; do not mark it completed.
+
+## Release status
+Only the editorial press pages are implemented in the associated draft PR. Full exhibition work/image ingestion, sitewide removal of commercial navigation and a verified brand asset update remain OPEN. Do not merge as a complete website migration.
