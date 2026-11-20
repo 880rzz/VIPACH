@@ -1,12 +1,8 @@
 name: Wix static migration
 
+# Historical Wix migration is no longer safe to run automatically after the
+# editorial site cutover. Keep it available for explicit manual archival checks.
 on:
-  push:
-    branches: [main]
-    paths:
-      - tools/wix_clone_migrate.py
-      - tools/generate_i18n.py
-      - .github/workflows/wix-static-migration.yml
   workflow_dispatch:
 
 permissions:
