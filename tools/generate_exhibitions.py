@@ -110,7 +110,7 @@ def sitemap():
         groups.append(group)
     for group in groups:
         alternatives=''.join(f'<xhtml:link rel="alternate" hreflang="{("de-AT" if lang=="de" else lang)}" href="{xml_escape(url)}"/>' for lang,url in group.items())
-        alternatives+=f'<xhtml:link rel="alternate" hreflang="x-default" href="{xml_escape(group["en"])}"/>'
+        alternatives+=f'<xhtml:link rel="alternate" hreflang="x-default" href="{xml_escape(group["hu"])}"/>'
         for url in group.values():
             locs.append(f'<url><loc>{xml_escape(url)}</loc>{alternatives}</url>')
     xml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+'\n'.join(locs)+'\n</urlset>\n'
