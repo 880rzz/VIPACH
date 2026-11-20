@@ -321,6 +321,9 @@ def render(lang, filename, key):
 for lang in ('en','de'):
     d=ROOT/lang; d.mkdir(exist_ok=True)
     for filename,key in PAGES:
+        # Preserve hand-edited cultural pages and separately generated exhibition catalogues.
+        if filename in ("index.html", "bemutatkozas.html", "media-megjelenesek.html", "fotokiallitasok.html"):
+            continue
         (d/filename).write_text(render(lang,filename,key),encoding='utf-8')
 
 # Multilingual sitemap with explicit hreflang alternates.
