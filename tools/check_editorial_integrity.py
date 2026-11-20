@@ -192,6 +192,36 @@ for folder in LANGS:
     if 'noindex,nofollow' not in body or '/js/exhibition-review.js' not in body:
         errors.append(f"{preview}: gallery preview not properly gated")
 
+# Validate the authenticated Wix CMS export against the locally mirrored artwork gallery.
+wix_stage = json.loads((ROOT / "data/wix-2025-artworks-staging.json").read_text(encoding="utf-8"))
+wix_text = json.loads((ROOT / "data/2025-artwork-text-staging.json").read_text(encoding="utf-8"))
+wix_candidates = json.loads((ROOT / "data/2025-artwork-candidates.json").read_text(encoding="utf-8"))
+if len(wix_stage.get("records", [])) != 34 or len(wix_text.get("records", [])) != 34:
+    errors.append("Wix published CMS records/texts should both cover 34 records")
+wix_ids = {x["recordId"] for x in wix_stage.get("records", [])}
+if wix_ids != {x["wixItemId"] for x in wix_text.get("records", [])}:
+    errors.append("CMS artwork descriptions and source image records disagree")
+if wix_stage.get("mediaVerification", {}).get("verified") != 78:
+    errors.append("Expected 78 source-file-verified Wix media IDs")
+if wix_stage.get("detectedSharedPlaceholder", {}).get("count") != 23:
+    errors.append("Shared repeated second-image Wix placeholder not excluded")
+bad = [w["artworkCandidateId"] for w in wix_candidates.get("records", [])
+       if w.get("imageFileId") == wix_stage.get("detectedSharedPlaceholder", {}).get("mediaId")]
+if bad:
+    errors.append("Shared Wix placeholder was counted as real artwork: " + ", ".join(bad))
+reconciliation = works_catalog.get("cmsReconciliation", {}).get("audit", {})
+if reconciliation.get("sourceGalleryImages") != 40:
+    errors.append("Expected 40 gallery-specific images in source archival catalogue")
+if reconciliation.get("mediaMatchedToCms", 0) + reconciliation.get("missingCmsMediaMatch", 0) != 40:
+    errors.append("CMS reconciliation no longer covers all 40 gallery images")
+if reconciliation.get("mediaMatchedToCms") != 37:
+    errors.append("CMS-to-gallery source matches have changed; repeat reconciliation audit")
+for exhibition in works_catalog.get("exhibitions", []):
+    for work in exhibition.get("works", []):
+        provenance = work.get("cmsProvenance")
+        if not provenance or not provenance.get("status"):
+            errors.append(f"{work.get('id')}: CMS source reconciliation evidence missing")
+
 archive = json.loads((ROOT / "data/exhibitions.json").read_text(encoding="utf-8"))
 roster = json.loads((ROOT / "data/artist-roster-2025.json").read_text(encoding="utf-8"))
 assert len(archive["exhibitions"]) == 2
