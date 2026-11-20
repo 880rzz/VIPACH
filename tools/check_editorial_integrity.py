@@ -19,7 +19,9 @@ class CheckHTML(HTMLParser):
         self.links = []
         self.lang = None
         self.canonical = False
+        self.canonical_url = None
         self.alts = set()
+        self.alt_urls = {}
         self.noindex = False
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
@@ -27,8 +29,12 @@ class CheckHTML(HTMLParser):
         if tag == "html": self.lang = values.get("lang")
         if tag == "a" and "href" in values: self.links.append(values["href"])
         if tag == "link":
-            if values.get("rel") == "canonical": self.canonical = True
-            if values.get("rel") == "alternate" and "hreflang" in values: self.alts.add(values["hreflang"])
+            if values.get("rel") == "canonical":
+                self.canonical = True
+                self.canonical_url = values.get("href")
+            if values.get("rel") == "alternate" and "hreflang" in values:
+                self.alts.add(values["hreflang"])
+                self.alt_urls[values["hreflang"]] = values.get("href")
         if tag == "meta" and values.get("name") == "robots" and "noindex" in values.get("content", ""):
             self.noindex = True
 
@@ -48,6 +54,12 @@ for folder in LANGS:
             errors.append(f"{p}: retired commercial phrase")
         if not t.canonical or not {"hu", "en", "de-AT"} <= t.alts:
             errors.append(f"{p}: missing canonical/hreflang")
+        expected_hu_url = "https://www.vipach.at/" + ("" if file == "index.html" else file)
+        if t.alt_urls.get("x-default") != expected_hu_url:
+            errors.append(f"{p}: x-default must resolve to the HU canonical: {expected_hu_url}")
+        expected_local = "https://www.vipach.at/" + folder + ("" if file == "index.html" else file)
+        if t.canonical_url != expected_local:
+            errors.append(f"{p}: canonical mismatch: {t.canonical_url} vs {expected_local}")
         if t.noindex:
             errors.append(f"{p}: editorial page noindexed")
         if file == "fotokiallitasok.html":
@@ -77,6 +89,9 @@ try:
         codes = {x.attrib.get("hreflang") for x in rec.findall("x:link", ns)}
         if not {"hu", "en", "de-AT", "x-default"} <= codes:
             errors.append("Sitemap missing required hreflang alternates")
+        alternates = {x.attrib.get("hreflang"): x.attrib.get("href") for x in rec.findall("x:link", ns)}
+        if alternates.get("x-default") != alternates.get("hu"):
+            errors.append("Sitemap x-default must match HU canonical")
 except ET.ParseError as e:
     errors.append(f"Invalid sitemap XML: {e}")
 
