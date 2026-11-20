@@ -317,7 +317,7 @@ def render(lang, filename, key):
     return f'''<!doctype html><html lang="{COMMON[lang]['lang']}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)}</title><meta name="description" content="{escape(desc)}"><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1"><link rel="canonical" href="{url}">{alternates}<meta property="og:type" content="website"><meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}"><meta property="og:url" content="{url}"><meta name="twitter:card" content="summary"><link rel="stylesheet" href="{p}css/style.css">{schemas(lang,key,title,desc)}</head><body><a class="skip-link" href="#main">{COMMON[lang]['skip']}</a>{nav(lang)}<main id="main">{generic_body(lang,key,h1,desc,blocks)}</main>{footer(lang)}<script src="{p}js/main.js" defer></script></body></html>'''
 
 # Hungarian permanent programme page plus full English/German core-site mirrors.
-(ROOT/'fotoklub.html').write_text(render('hu','fotoklub.html','club'),encoding='utf-8')
+# Preserve the canonical Hungarian photo-club page; previous generator output may contain retired navigation.
 for lang in ('en','de'):
     d=ROOT/lang; d.mkdir(exist_ok=True)
     for filename,key in PAGES:
