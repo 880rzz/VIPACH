@@ -20,48 +20,124 @@
         "https://www.vipach.at/eletemkepe-gallery"
       ],
       "domains": [
-        {"label":"VIPACH","url":"https://www.vipach.at/eletemkepe"},
-        {"label":"CITYgalleryVIENNA / publicartists","url":"https://publicartists.online"},
-        {"label":"Bécsi Magyar Iskola","url":"https://www.magyariskola.at"},
-        {"label":"Központi Szövetség","url":"https://www.kozpontiszovetseg.at"},
-        {"label":"Balogh Dávid / Fotinfo","url":"https://fotinfo.hu"},
-        {"label":"Bánhalmi Norbert","url":"https://norbertbanhalmi.com"}
+        {
+          "label": "VIPACH",
+          "url": "https://www.vipach.at/eletemkepe"
+        },
+        {
+          "label": "CITYgalleryVIENNA / publicartists",
+          "url": "https://publicartists.online"
+        },
+        {
+          "label": "Bécsi Magyar Iskola",
+          "url": "https://www.magyariskola.at"
+        },
+        {
+          "label": "Központi Szövetség",
+          "url": "https://www.kozpontiszovetseg.at"
+        },
+        {
+          "label": "Balogh Dávid / Fotinfo",
+          "url": "https://fotinfo.hu"
+        },
+        {
+          "label": "Bánhalmi Norbert",
+          "url": "https://norbertbanhalmi.com"
+        }
       ],
       "artists": [
-        {"name":"Loksi67","profile":"https://www.vipach.at/artist/loksi67"},
-        {"name":"HajNika","profile":"https://www.vipach.at/artist/hajnika"},
-        {"name":"Léna Erdős","profile":"https://www.vipach.at/artist/lenaerdos"},
-        {"name":"Bödő Viktória","profile":"https://www.vipach.at/artist/bodoviktoria"},
-        {"name":"KMD","profile":"https://www.vipach.at/artist/kmd"},
-        {"name":"Viki Photo Art","profile":"https://www.vipach.at/artist/vikiphotoart"},
-        {"name":"Farkas Tamás","profile":"https://www.vipach.at/artist/farkastamas"},
-        {"name":"Speier Vikó","profile":"https://www.vipach.at/artist/speierviko"},
-        {"name":"Ecaterina","profile":"https://www.vipach.at/artist/ecaterina"},
-        {"name":"Marianna Visual","profile":"https://www.vipach.at/artist/mariannavisual"},
-        {"name":"Mátéfi Dalma","profile":"https://www.vipach.at/artist/matefidalma"},
-        {"name":"Ficho","profile":"https://www.vipach.at/artist/ficho"},
-        {"name":"Norbert Bánhalmi","profile":"https://www.vipach.at/artist/norbertbanhalmi","website":"https://norbertbanhalmi.com"},
-        {"name":"Edit Gärtner","profile":"https://www.vipach.at/artist/editgartner"},
-        {"name":"Denise Trajkovska","profile":"https://www.vipach.at/artist/denisetrajkovska"}
+        {
+          "name": "Loksi67",
+          "profile": "https://www.vipach.at/artist/loksi67"
+        },
+        {
+          "name": "HajNika",
+          "profile": "https://www.vipach.at/artist/hajnika"
+        },
+        {
+          "name": "Léna Erdős",
+          "profile": "https://www.vipach.at/artist/lenaerdos"
+        },
+        {
+          "name": "Bödő Viktória",
+          "profile": "https://www.vipach.at/artist/bodoviktoria"
+        },
+        {
+          "name": "KMD",
+          "profile": "https://www.vipach.at/artist/kmd"
+        },
+        {
+          "name": "Viki Photo Art",
+          "profile": "https://www.vipach.at/artist/vikiphotoart"
+        },
+        {
+          "name": "Farkas Tamás",
+          "profile": "https://www.vipach.at/artist/farkastamas"
+        },
+        {
+          "name": "Speier Vikó",
+          "profile": "https://www.vipach.at/artist/speierviko"
+        },
+        {
+          "name": "Ecaterina",
+          "profile": "https://www.vipach.at/artist/ecaterina"
+        },
+        {
+          "name": "Marianna Visual",
+          "profile": "https://www.vipach.at/artist/mariannavisual"
+        },
+        {
+          "name": "Mátéfi Dalma",
+          "profile": "https://www.vipach.at/artist/matefidalma"
+        },
+        {
+          "name": "Ficho",
+          "profile": "https://www.vipach.at/artist/ficho"
+        },
+        {
+          "name": "Norbert Bánhalmi",
+          "profile": "https://www.vipach.at/artist/norbertbanhalmi",
+          "website": "https://norbertbanhalmi.com"
+        },
+        {
+          "name": "Edit Gärtner",
+          "profile": "https://www.vipach.at/artist/editgartner"
+        },
+        {
+          "name": "Denise Trajkovska",
+          "profile": "https://www.vipach.at/artist/denisetrajkovska"
+        }
       ],
       "copy": {
         "hu": {
-          "title":"Életem képe",
-          "subtitle":"Közösségi fotókiállítás",
-          "lead":"Mi történik, ha egy fotóművésznek fel kell tennie a kérdést: melyik az az egyetlen kép, ami leginkább meghatározza őt? Melyik az az alkotás, ami egy egész életutat, egy sorsfordító pillanatot vagy egy örök érvényű felismerést sűrít magába?",
-          "body":["A Bécsi Magyar Iskola (BMI) Fotoklubja 15, a világ különböző pontjain élő magyar fotóművész legszemélyesebb vallomását mutatta be. A CITYgalleryVIENNA by publicartists falain megjelenő 20 alkotás nem pusztán kép a falon, hanem egy-egy ablak az alkotók személyes történetére.","A tárlat a művészet által teremtett híd: összeköti a különböző országokban élő alkotókat, és a képeken keresztül párbeszédre hív a legmélyebb emberi érzelmekről és tapasztalatokról.","A kiállítás arra hívta a látogatót, hogy a képek erején keresztül fedezze fel, mi tesz egy pillanatot felejthetetlenné."]
+          "title": "Életem képe",
+          "subtitle": "Közösségi fotókiállítás",
+          "lead": "Mi történik, ha egy fotóművésznek fel kell tennie a kérdést: melyik az az egyetlen kép, ami leginkább meghatározza őt? Melyik az az alkotás, ami egy egész életutat, egy sorsfordító pillanatot vagy egy örök érvényű felismerést sűrít magába?",
+          "body": [
+            "A Bécsi Magyar Iskola (BMI) Fotoklubja 15, a világ különböző pontjain élő magyar fotóművész legszemélyesebb vallomását mutatta be. A CITYgalleryVIENNA by publicartists falain megjelenő 20 alkotás nem pusztán kép a falon, hanem egy-egy ablak az alkotók személyes történetére.",
+            "A tárlat a művészet által teremtett híd: összeköti a különböző országokban élő alkotókat, és a képeken keresztül párbeszédre hív a legmélyebb emberi érzelmekről és tapasztalatokról.",
+            "A kiállítás arra hívta a látogatót, hogy a képek erején keresztül fedezze fel, mi tesz egy pillanatot felejthetetlenné."
+          ]
         },
         "en": {
-          "title":"The Image of My Life",
-          "subtitle":"Community photography exhibition",
-          "lead":"What happens when a photographic artist has to answer one question: which single image defines them most? Which work can condense a lifetime, a turning point or an enduring insight into one frame?",
-          "body":["The Vienna Hungarian School (BMI) Photo Club presented the most personal visual statements of 15 Hungarian photographic artists living in different parts of the world. Twenty works at CITYgalleryVIENNA by publicartists became windows into the artists’ individual stories rather than simply images on a wall.","The exhibition created a bridge through art, connecting creators across countries and inviting viewers into a dialogue about deeply human emotions and experiences.","Visitors were invited to discover, through the power of photography, what can make a single moment unforgettable."]
+          "title": "The Image of My Life",
+          "subtitle": "Community photography exhibition",
+          "lead": "What happens when a photographic artist has to answer one question: which single image defines them most? Which work can condense a lifetime, a turning point or an enduring insight into one frame?",
+          "body": [
+            "The Vienna Hungarian School (BMI) Photo Club presented the most personal visual statements of 15 Hungarian photographic artists living in different parts of the world. Twenty works at CITYgalleryVIENNA by publicartists became windows into the artists’ individual stories rather than simply images on a wall.",
+            "The exhibition created a bridge through art, connecting creators across countries and inviting viewers into a dialogue about deeply human emotions and experiences.",
+            "Visitors were invited to discover, through the power of photography, what can make a single moment unforgettable."
+          ]
         },
         "de": {
-          "title":"Das Bild meines Lebens",
-          "subtitle":"Gemeinschaftliche Fotoausstellung",
-          "lead":"Was geschieht, wenn sich eine Fotokünstlerin oder ein Fotokünstler fragen muss: Welches einzige Bild prägt mich am stärksten? Welches Werk kann einen Lebensweg, einen Wendepunkt oder eine bleibende Erkenntnis in einem Bild verdichten?",
-          "body":["Der Fotoclub der Ungarischen Schule Wien (BMI) präsentierte die persönlichsten visuellen Aussagen von 15 ungarischen Fotokünstlerinnen und Fotokünstlern aus verschiedenen Teilen der Welt. Die 20 Werke in der CITYgalleryVIENNA by publicartists waren nicht nur Bilder an der Wand, sondern Fenster in individuelle Lebensgeschichten.","Die Ausstellung verstand Kunst als Brücke: Sie verband Kunstschaffende über Ländergrenzen hinweg und lud das Publikum zu einem Dialog über tiefe menschliche Gefühle und Erfahrungen ein.","Die Besucherinnen und Besucher waren eingeladen, durch die Kraft der Fotografie zu entdecken, was einen Augenblick unvergesslich macht."]
+          "title": "Das Bild meines Lebens",
+          "subtitle": "Gemeinschaftliche Fotoausstellung",
+          "lead": "Was geschieht, wenn sich eine Fotokünstlerin oder ein Fotokünstler fragen muss: Welches einzige Bild prägt mich am stärksten? Welches Werk kann einen Lebensweg, einen Wendepunkt oder eine bleibende Erkenntnis in einem Bild verdichten?",
+          "body": [
+            "Der Fotoclub der Ungarischen Schule Wien (BMI) präsentierte die persönlichsten visuellen Aussagen von 15 ungarischen Fotokünstlerinnen und Fotokünstlern aus verschiedenen Teilen der Welt. Die 20 Werke in der CITYgalleryVIENNA by publicartists waren nicht nur Bilder an der Wand, sondern Fenster in individuelle Lebensgeschichten.",
+            "Die Ausstellung verstand Kunst als Brücke: Sie verband Kunstschaffende über Ländergrenzen hinweg und lud das Publikum zu einem Dialog über tiefe menschliche Gefühle und Erfahrungen ein.",
+            "Die Besucherinnen und Besucher waren eingeladen, durch die Kraft der Fotografie zu entdecken, was einen Augenblick unvergesslich macht."
+          ]
         }
       }
     },
@@ -82,55 +158,155 @@
         "https://www.vipach.at/event-details/asilikeit"
       ],
       "domains": [
-        {"label":"VIPACH","url":"https://www.vipach.at/asilikeit"},
-        {"label":"BMI Fotóklub korábbi projekt URL","url":"https://www.bmifotoklub.at/asilikeit"},
-        {"label":"CITYgalleryVIENNA / publicartists","url":"https://publicartists.online"},
-        {"label":"Bécsi Magyar Iskola","url":"https://www.magyariskola.at"},
-        {"label":"Központi Szövetség","url":"https://www.kozpontiszovetseg.at"},
-        {"label":"Balogh Dávid / Fotinfo","url":"https://fotinfo.hu"},
-        {"label":"Bánhalmi Norbert","url":"https://norbertbanhalmi.com"}
+        {
+          "label": "VIPACH",
+          "url": "https://www.vipach.at/asilikeit"
+        },
+        {
+          "label": "BMI Fotóklub korábbi projekt URL",
+          "url": "https://www.bmifotoklub.at/asilikeit"
+        },
+        {
+          "label": "CITYgalleryVIENNA / publicartists",
+          "url": "https://publicartists.online"
+        },
+        {
+          "label": "Bécsi Magyar Iskola",
+          "url": "https://www.magyariskola.at"
+        },
+        {
+          "label": "Központi Szövetség",
+          "url": "https://www.kozpontiszovetseg.at"
+        },
+        {
+          "label": "Balogh Dávid / Fotinfo",
+          "url": "https://fotinfo.hu"
+        },
+        {
+          "label": "Bánhalmi Norbert",
+          "url": "https://norbertbanhalmi.com"
+        }
       ],
       "artists": [
-        {"name":"native pictures","profile":"https://www.vipach.at/artist/nativepictures"},
-        {"name":"Liz","profile":"https://www.vipach.at/artist/liz"},
-        {"name":"AndreaWettstein","profile":"https://www.vipach.at/artist/andreawettstein"},
-        {"name":"Tóth Manó","profile":"https://www.vipach.at/artist/manototh"},
-        {"name":"ZZ","profile":"https://www.vipach.at/artist/zz"},
-        {"name":"Zoltan Kondits","profile":"https://www.vipach.at/artist/zoltankondits"},
-        {"name":"Nina","profile":"https://www.vipach.at/artist/nina"},
-        {"name":"B.ella","profile":"https://www.vipach.at/artist/bella"},
-        {"name":"Isa","profile":"https://www.vipach.at/artist/isa"},
-        {"name":"NaylivArt","profile":"https://www.vipach.at/artist/naylivart"},
-        {"name":"Adamski","profile":"https://www.vipach.at/artist/adamski"},
-        {"name":"Denise Trajkovska","profile":"https://www.vipach.at/artist/denisetrajkovska"},
-        {"name":"Jowan Trajkovski","profile":"https://www.vipach.at/artist/jowantrajkovski"},
-        {"name":"Nagy Márton","profile":"https://www.vipach.at/artist/nagymarton"},
-        {"name":"Jupiter","profile":"https://www.vipach.at/artist/jupiter"},
-        {"name":"Anett Elek","profile":"https://www.vipach.at/artist/anettelek"},
-        {"name":"Eszter","profile":"https://www.vipach.at/artist/eszter"},
-        {"name":"Tamás Pfundt","profile":"https://www.vipach.at/artist/tamaspfundt"},
-        {"name":"Norbert Bánhalmi","profile":"https://www.vipach.at/artist/norbertbanhalmi","website":"https://norbertbanhalmi.com"}
+        {
+          "name": "native pictures",
+          "profile": "https://www.vipach.at/artist/nativepictures"
+        },
+        {
+          "name": "Liz",
+          "profile": "https://www.vipach.at/artist/liz"
+        },
+        {
+          "name": "AndreaWettstein",
+          "profile": "https://www.vipach.at/artist/andreawettstein"
+        },
+        {
+          "name": "Tóth Manó",
+          "profile": "https://www.vipach.at/artist/manototh"
+        },
+        {
+          "name": "ZZ",
+          "profile": "https://www.vipach.at/artist/zz"
+        },
+        {
+          "name": "Zoltan Kondits",
+          "profile": "https://www.vipach.at/artist/zoltankondits"
+        },
+        {
+          "name": "Nina",
+          "profile": "https://www.vipach.at/artist/nina"
+        },
+        {
+          "name": "B.ella",
+          "profile": "https://www.vipach.at/artist/bella"
+        },
+        {
+          "name": "Isa",
+          "profile": "https://www.vipach.at/artist/isa"
+        },
+        {
+          "name": "NaylivArt",
+          "profile": "https://www.vipach.at/artist/naylivart"
+        },
+        {
+          "name": "Adamski",
+          "profile": "https://www.vipach.at/artist/adamski"
+        },
+        {
+          "name": "Denise Trajkovska",
+          "profile": "https://www.vipach.at/artist/denisetrajkovska"
+        },
+        {
+          "name": "Jowan Trajkovski",
+          "profile": "https://www.vipach.at/artist/jowantrajkovski"
+        },
+        {
+          "name": "Nagy Márton",
+          "profile": "https://www.vipach.at/artist/nagymarton"
+        },
+        {
+          "name": "Jupiter",
+          "profile": "https://www.vipach.at/artist/jupiter"
+        },
+        {
+          "name": "Anett Elek",
+          "profile": "https://www.vipach.at/artist/anettelek"
+        },
+        {
+          "name": "Eszter",
+          "profile": "https://www.vipach.at/artist/eszter"
+        },
+        {
+          "name": "Tamás Pfundt",
+          "profile": "https://www.vipach.at/artist/tamaspfundt"
+        },
+        {
+          "name": "Norbert Bánhalmi",
+          "profile": "https://www.vipach.at/artist/norbertbanhalmi",
+          "website": "https://norbertbanhalmi.com"
+        }
       ],
       "copy": {
         "hu": {
-          "title":"As I Like It Austria",
-          "subtitle":"Közösségi fotókiállítás",
-          "lead":"A kiállítás nem csupán Ausztria és Bécs látványos pillanatait örökítette meg, hanem a találkozás, az önismeret és az életigenlés vizuális útjára hívta a látogatót.",
-          "body":["A Bécsi Magyar Iskola Fotóklubjának alkotói magyar kulturális gyökereiket megőrizve, az osztrák környezetre nyitottan keresték a mindennapok rejtett szépségeit.","A képek üzenete a két kultúra találkozása: a magyar szenvedély és az osztrák hagyománytisztelet, elegancia nem egymással szemben, hanem egymást gazdagítva jelenik meg.","A látásmód filozófiája szerint a fotózás több a pillanat rögzítésénél: lehetőség arra, hogy megálljunk, félretegyük a zajt, és valóban lássuk a fényt, a csendet, az emberi gesztusokat és a hétköznapok törékeny szépségét.","Az As I Like It Austria vizuális esszé arról, hogy a szépség a mindennapok apró részleteiben rejlik, a művészet pedig mindannyiunkban jelen lehet. A projekt a kulturális híd és az otthonosság személyes jelentését vizsgálta."]
+          "title": "As I Like It Austria",
+          "subtitle": "Közösségi fotókiállítás",
+          "lead": "A kiállítás nem csupán Ausztria és Bécs látványos pillanatait örökítette meg, hanem a találkozás, az önismeret és az életigenlés vizuális útjára hívta a látogatót.",
+          "body": [
+            "A Bécsi Magyar Iskola Fotóklubjának alkotói magyar kulturális gyökereiket megőrizve, az osztrák környezetre nyitottan keresték a mindennapok rejtett szépségeit.",
+            "A képek üzenete a két kultúra találkozása: a magyar szenvedély és az osztrák hagyománytisztelet, elegancia nem egymással szemben, hanem egymást gazdagítva jelenik meg.",
+            "A látásmód filozófiája szerint a fotózás több a pillanat rögzítésénél: lehetőség arra, hogy megálljunk, félretegyük a zajt, és valóban lássuk a fényt, a csendet, az emberi gesztusokat és a hétköznapok törékeny szépségét.",
+            "Az As I Like It Austria vizuális esszé arról, hogy a szépség a mindennapok apró részleteiben rejlik, a művészet pedig mindannyiunkban jelen lehet. A projekt a kulturális híd és az otthonosság személyes jelentését vizsgálta."
+          ]
         },
         "en": {
-          "title":"As I Like It Austria",
-          "subtitle":"Community photography exhibition",
-          "lead":"The exhibition went beyond picturesque views of Austria and Vienna, inviting visitors on a visual journey through encounter, self-reflection and an affirmation of life.",
-          "body":["Members of the Vienna Hungarian School Photo Club searched for the hidden beauty of everyday life while preserving their Hungarian cultural roots and remaining open to their Austrian surroundings.","The photographs explored the meeting of two cultures, where Hungarian passion and Austrian respect for tradition and elegance do not compete but enrich one another.","Its visual philosophy treated photography as more than recording a moment: it became a way to slow down, leave everyday noise behind and truly notice light, silence, human gestures and the fragile beauty of ordinary life.","As I Like It Austria was conceived as a visual essay on the beauty hidden in everyday details and on the idea that art is present in everyone. The project explored the personal meaning of cultural bridges and belonging."]
+          "title": "As I Like It Austria",
+          "subtitle": "Community photography exhibition",
+          "lead": "The exhibition went beyond picturesque views of Austria and Vienna, inviting visitors on a visual journey through encounter, self-reflection and an affirmation of life.",
+          "body": [
+            "Members of the Vienna Hungarian School Photo Club searched for the hidden beauty of everyday life while preserving their Hungarian cultural roots and remaining open to their Austrian surroundings.",
+            "The photographs explored the meeting of two cultures, where Hungarian passion and Austrian respect for tradition and elegance do not compete but enrich one another.",
+            "Its visual philosophy treated photography as more than recording a moment: it became a way to slow down, leave everyday noise behind and truly notice light, silence, human gestures and the fragile beauty of ordinary life.",
+            "As I Like It Austria was conceived as a visual essay on the beauty hidden in everyday details and on the idea that art is present in everyone. The project explored the personal meaning of cultural bridges and belonging."
+          ]
         },
         "de": {
-          "title":"As I Like It Austria",
-          "subtitle":"Gemeinschaftliche Fotoausstellung",
-          "lead":"Die Ausstellung ging über eindrucksvolle Ansichten von Österreich und Wien hinaus und lud zu einer visuellen Reise über Begegnung, Selbsterkenntnis und Lebensbejahung ein.",
-          "body":["Die Mitglieder des Fotoclubs der Ungarischen Schule Wien suchten nach der verborgenen Schönheit des Alltags, bewahrten ihre ungarischen kulturellen Wurzeln und öffneten sich zugleich ihrer österreichischen Umgebung.","Die Fotografien thematisierten das Zusammentreffen zweier Kulturen: ungarische Leidenschaft und österreichischer Respekt vor Tradition und Eleganz stehen nicht gegeneinander, sondern bereichern einander.","Die visuelle Philosophie verstand Fotografie als mehr als das Festhalten eines Augenblicks: als Möglichkeit, innezuhalten, den Lärm des Alltags auszublenden und Licht, Stille, menschliche Gesten und die fragile Schönheit des Gewöhnlichen bewusst wahrzunehmen.","As I Like It Austria war als visueller Essay über die Schönheit kleiner Alltagsdetails und über die Idee konzipiert, dass Kunst in jedem Menschen vorhanden sein kann. Das Projekt untersuchte die persönliche Bedeutung kultureller Brücken und des Zugehörigkeitsgefühls."]
+          "title": "As I Like It Austria",
+          "subtitle": "Gemeinschaftliche Fotoausstellung",
+          "lead": "Die Ausstellung ging über eindrucksvolle Ansichten von Österreich und Wien hinaus und lud zu einer visuellen Reise über Begegnung, Selbsterkenntnis und Lebensbejahung ein.",
+          "body": [
+            "Die Mitglieder des Fotoclubs der Ungarischen Schule Wien suchten nach der verborgenen Schönheit des Alltags, bewahrten ihre ungarischen kulturellen Wurzeln und öffneten sich zugleich ihrer österreichischen Umgebung.",
+            "Die Fotografien thematisierten das Zusammentreffen zweier Kulturen: ungarische Leidenschaft und österreichischer Respekt vor Tradition und Eleganz stehen nicht gegeneinander, sondern bereichern einander.",
+            "Die visuelle Philosophie verstand Fotografie als mehr als das Festhalten eines Augenblicks: als Möglichkeit, innezuhalten, den Lärm des Alltags auszublenden und Licht, Stille, menschliche Gesten und die fragile Schönheit des Gewöhnlichen bewusst wahrzunehmen.",
+            "As I Like It Austria war als visueller Essay über die Schönheit kleiner Alltagsdetails und über die Idee konzipiert, dass Kunst in jedem Menschen vorhanden sein kann. Das Projekt untersuchte die persönliche Bedeutung kultureller Brücken und des Zugehörigkeitsgefühls."
+          ]
         }
-      }
+      },
+      "artistRegistryCount": 19,
+      "artistRegistryIncludesOrganizer": true,
+      "publicReportExhibitorCount": 18,
+      "publicReportExhibitorCountSource": "https://rolunk.at/kultura/egyeves-a-bmi-fotoklub-hogyan-teremt-kozosseget-a-muveszet/",
+      "artistRegistrySource": "https://www.vipach.at/asilikeit",
+      "countReconciliationStatus": "The original Wix artist roster lists 19 profiles including Norbert Bánhalmi; Rólunk.at reports 18 exhibiting photographers. Preserve all 19 original profiles; do not claim that all 19 displayed works until verified against installation/works records."
     }
   ]
 }
