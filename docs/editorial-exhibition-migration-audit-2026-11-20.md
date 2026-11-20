@@ -31,3 +31,15 @@ The Wikipedia entry displays `VIPACH-logo.jpg` in Wikimedia Commons. Compare its
 
 ## Release status
 Only the editorial press pages are implemented in the associated draft PR. Full exhibition work/image ingestion, sitewide removal of commercial navigation and a verified brand asset update remain OPEN. Do not merge as a complete website migration.
+
+
+## Additional source discovery (2026-11-20)
+The connected VIPACH Wix site-search index confirms **two separate gallery-source page records**:
+- `/eletemkepe-gallery` — described by the Wix search index as the complete photographic gallery for *Életem képe*.
+- `/asilikeit-gallery` — described as the complete photographic gallery for *As I Like It Austria*.
+
+Both gallery records are flagged `visible: false` in site search. External direct-URL access could not be independently verified; therefore DO NOT add these as user-facing links. Treat them as source inventory pointers for a subsequent CMS/media export, not evidence that individual photographs have migrated.
+
+The artist profiles are Wix CMS dynamic item pages under `/artist`. The connected visitor API can enumerate live dynamic page titles and URLs, **but cannot read their image/content records**. A CMS export or administrator-level media collection/API access is required for a complete work-to-artist gallery transfer. Do not fabricate filenames, image IDs, permissions, descriptions, authorship or live availability.
+
+The verified official logo record is Wikimedia Commons `File:VIPACH-logo.jpg`: author `VargaZsuzsi1`, uploaded 2 December 2025, CC0 1.0. The existing static repository PNG is NOT yet byte-verified against the Commons image. Preserve the current local asset until its visual identity and dimensions have been checked; never claim the official Wikimedia logo has already been copied.
