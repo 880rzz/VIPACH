@@ -128,6 +128,44 @@ for folder in LANGS:
         if '<h4>' in (footer.group() if footer else ''):
             errors.append(f"{p}: footer heading hierarchy regression")
 
+# Audit Commons provenance and first-party image references; no remote hotlinking.
+import hashlib
+provenance = json.loads((ROOT / "data/logo-provenance.json").read_text(encoding="utf-8"))
+origin = ROOT / "images/logo-wikimedia.jpg"
+optimized = ROOT / "images/logo-wikimedia.webp"
+if provenance.get("license") != "CC0":
+    errors.append("Official Wikimedia VIPACH logo is not source-verified CC0")
+if not origin.exists() or hashlib.sha256(origin.read_bytes()).hexdigest() != provenance.get("sha256"):
+    errors.append("Original Wikimedia logo checksum mismatch")
+if not optimized.exists() or optimized.stat().st_size != provenance.get("web_image_bytes"):
+    errors.append("WebP logo derivative missing or does not match provenance")
+for folder in LANGS:
+    for filename in ("index.html", "bemutatkozas.html", "events.html", "fotoklub.html",
+                     "photostudio.html", "kapcsolat.html", "media-megjelenesek.html", "fotokiallitasok.html"):
+        p = ROOT / folder / filename
+        data = p.read_text(encoding="utf-8")
+        images = re.findall(r'<img[^>]+src="([^"]*logo-wikimedia\\.webp)"', data)
+        if len(images) != 1:
+            errors.append(f"{p}: expected exactly one first-party Commons logo, got {len(images)}")
+        for img in images:
+            if not (p.parent / img).resolve().is_file():
+                errors.append(f"{p}: missing logo asset {img}")
+    for slug in ("eletemkepe", "asilikeit"):
+        p = ROOT / folder / slug / "index.html"
+        data = p.read_text(encoding="utf-8")
+        images = re.findall(r'<img[^>]+src="([^"]*logo-wikimedia\\.webp)"', data)
+        if len(images) != 1:
+            errors.append(f"{p}: expected one official logo image")
+        for img in images:
+            if not (p.parent / img).resolve().is_file():
+                errors.append(f"{p}: wrong relative logo path: {img}")
+        if 'hreflang="de-AT"' not in data or 'hreflang="x-default"' not in data:
+            errors.append(f"{p}: missing exhibition language metadata")
+        for code in ("", "en/", "de/"):
+            target = "/" + code + slug + "/"
+            if f'href="{target}"' not in data:
+                errors.append(f"{p}: language switch should preserve exhibition {target}")
+
 archive = json.loads((ROOT / "data/exhibitions.json").read_text(encoding="utf-8"))
 roster = json.loads((ROOT / "data/artist-roster-2025.json").read_text(encoding="utf-8"))
 assert len(archive["exhibitions"]) == 2
@@ -171,4 +209,4 @@ for folder in LANGS:
 if errors:
     print("\n".join(errors))
     raise SystemExit(1)
-print("PASS: 12 editorial pages, 18 responsive site navigation surfaces, 9 retired routes and 34 artist profiles")
+print("PASS: multilingual pages, source-verified Commons logo across 30 pages, 39 sitemap URLs and 34 artist profiles")
