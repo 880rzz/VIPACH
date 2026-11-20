@@ -326,14 +326,6 @@ for lang in ('en','de'):
             continue
         (d/filename).write_text(render(lang,filename,key),encoding='utf-8')
 
-# Multilingual sitemap with explicit hreflang alternates.
-urls=[]
-for filename,key in PAGES:
-    if filename in ("ajanlatkeres.html", "galeria.html", "csapatepites.html"):
-        continue
-    for lang in ('hu','en','de'):
-        loc=page_url(lang,filename)
-        links=''.join(f'<xhtml:link rel="alternate" hreflang="{("de-AT" if l=="de" else l)}" href="{alt_url(l,filename)}"/>' for l in ('hu','en','de'))
-        urls.append(f'  <url><loc>{loc}</loc>{links}<lastmod>{date.today().isoformat()}</lastmod></url>')
-(ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+'\n'.join(urls)+'\n</urlset>\n',encoding='utf-8')
-print('generated HU weekly club + EN/DE core site + multilingual sitemap')
+# The complete sitemap (including individual exhibition archives) is maintained
+# by tools/generate_exhibitions.py. Do not overwrite it from a partial i18n page list.
+print('generated HU weekly club + EN/DE core site; sitemap preserved')
