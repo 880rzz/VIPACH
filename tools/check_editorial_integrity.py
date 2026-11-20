@@ -138,6 +138,36 @@ for old, entry in zip(archive["exhibitions"], roster["exhibitions"]):
 aslike = next(x for x in archive["exhibitions"] if x["slug"] == "asilikeit")
 if len(aslike["artists"]) != 19 or aslike["artists"][-1]["name"] != "Norbert Bánhalmi":
     errors.append("Original 19th artist credit missing")
+# Partner integrity: verified source asset, distinct professional and exhibition roles.
+partner_file = ROOT / "data/partners.json"
+if not partner_file.exists():
+    errors.append("Source-qualified partner registry missing")
+else:
+    partner_data = json.loads(partner_file.read_text(encoding="utf-8"))
+    rels = {r.get("id"): r for r in partner_data.get("relationships", [])}
+    if rels.get("om-system-vipach", {}).get("role") != "professional-partner":
+        errors.append("OM SYSTEM professional partner role missing")
+    if rels.get("om-system-shop-spontan-2026", {}).get("role") != "featured-exhibition-supporter":
+        errors.append("SPONTÁN event sponsor has been conflated with the brand partner")
+
+mark_file = ROOT / "images/om-system-partner.svg"
+if not mark_file.exists() or 'aria-label="OM SYSTEM"' not in mark_file.read_text(encoding="utf-8"):
+    errors.append("Provenance-linked OM SYSTEM SVG missing")
+
+for folder in LANGS:
+    for filename in ("index.html", "bemutatkozas.html"):
+        path = ROOT / folder / filename
+        body = path.read_text(encoding="utf-8")
+        if body.count('id="vipach-partner-heading"') != 1:
+            errors.append(f"{path}: partner block absent or duplicated")
+        if "om-system-partner.svg" not in body or "https://www.omsystem.com/en/" not in body:
+            errors.append(f"{path}: logo / official brand destination missing")
+        if "https://omsystemshop.hu/" not in body or "https://exhibition.vipach.at/" not in body:
+            errors.append(f"{path}: distinct SPONTÁN supporter evidence missing")
+    index_html = (ROOT / folder / "fotokiallitasok.html").read_text(encoding="utf-8")
+    if "SPONTÁN" not in index_html or "https://omsystemshop.hu/" not in index_html:
+        errors.append(f"{folder} exhibition index missing SPONTÁN sponsor attribution")
+
 if errors:
     print("\n".join(errors))
     raise SystemExit(1)
