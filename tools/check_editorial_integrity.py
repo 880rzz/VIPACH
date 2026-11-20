@@ -80,6 +80,26 @@ try:
 except ET.ParseError as e:
     errors.append(f"Invalid sitemap XML: {e}")
 
+# Navigation must remain usable on narrow screens: the stylesheet hides .nav-links
+# below 780px until the existing menu-toggle JavaScript opens it.
+for folder in LANGS:
+    for filename in ("index.html", "bemutatkozas.html", "events.html", "photostudio.html", "fotoklub.html", "kapcsolat.html"):
+        p = ROOT / folder / filename
+        content = p.read_text(encoding="utf-8")
+        t = CheckHTML()
+        t.feed(content)
+        if 'class="menu-toggle"' not in content or 'id="site-nav"' not in content:
+            errors.append(f"{p}: mobile navigation button or target missing")
+        if 'js/main.js' not in content:
+            errors.append(f"{p}: mobile navigation handler missing")
+        header = re.search(r"<header\\b[\\s\\S]*?</header>", content)
+        footer = re.search(r"<footer\\b[\\s\\S]*?</footer>", content)
+        for area in (header, footer):
+            if not area or COMMERCIAL.search(area.group()):
+                errors.append(f"{p}: missing or commercial site chrome")
+        if '<h4>' in (footer.group() if footer else ''):
+            errors.append(f"{p}: footer heading hierarchy regression")
+
 archive = json.loads((ROOT / "data/exhibitions.json").read_text(encoding="utf-8"))
 roster = json.loads((ROOT / "data/artist-roster-2025.json").read_text(encoding="utf-8"))
 assert len(archive["exhibitions"]) == 2
@@ -93,4 +113,4 @@ if len(aslike["artists"]) != 19 or aslike["artists"][-1]["name"] != "Norbert Bá
 if errors:
     print("\n".join(errors))
     raise SystemExit(1)
-print("PASS: 12 multilingual editorial pages, 9 legacy routes and 34 exhibition profile entries")
+print("PASS: 12 editorial pages, 18 responsive site navigation surfaces, 9 retired routes and 34 artist profiles")
