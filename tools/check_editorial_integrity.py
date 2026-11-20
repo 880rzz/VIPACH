@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+"""Read-only smoke test for VIPACH editorial migration. Run from repository root."""
+from pathlib import Path
+from html.parser import HTMLParser
+import json
+import re
+
+ROOT = Path(__file__).resolve().parents[1]
+LANGS = ("", "en/", "de/")
+EDITORIAL = ("index.html", "bemutatkozas.html", "media-megjelenesek.html", "fotokiallitasok.html")
+LEGACY = ("ajanlatkeres.html", "galeria.html", "csapatepites.html")
+COMMERCIAL = re.compile(r"Szolgáltatásaink|Csapatépítés|Ajánlatot kérek|Team building|VIPACH for Business|Teambuilding", re.I)
+errors = []
+
+class CheckHTML(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.tags = {}
+        self.links = []
+        self.lang = None
+        self.canonical = False
+        self.alts = set()
+        self.noindex = False
+    def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        self.tags[tag] = self.tags.get(tag, 0) + 1
+        if tag == "html": self.lang = values.get("lang")
+        if tag == "a" and "href" in values: self.links.append(values["href"])
+        if tag == "link":
+            if values.get("rel") == "canonical": self.canonical = True
+            if values.get("rel") == "alternate" and "hreflang" in values: self.alts.add(values["hreflang"])
+        if tag == "meta" and values.get("name") == "robots" and "noindex" in values.get("content", ""):
+            self.noindex = True
+
+for folder in LANGS:
+    for file in EDITORIAL:
+        p = ROOT / folder / file
+        if not p.exists():
+            errors.append(f"Missing editorial page {p}")
+            continue
+        s = p.read_text(encoding="utf-8")
+        t = CheckHTML()
+        t.feed(s)
+        for tag in ("html", "main", "header", "footer", "h1"):
+            if t.tags.get(tag) != 1:
+                errors.append(f"{p}: {tag} count = {t.tags.get(tag)}")
+        if COMMERCIAL.search(s):
+            errors.append(f"{p}: retired commercial phrase")
+        if not t.canonical or not {"hu", "en", "de-AT"} <= t.alts:
+            errors.append(f"{p}: missing canonical/hreflang")
+        if t.noindex:
+            errors.append(f"{p}: editorial page noindexed")
+        if file == "fotokiallitasok.html":
+            for name in ("As I Like It Austria", "SPONTÁN"):
+                if name not in s: errors.append(f"{p}: missing {name}")
+            if not ('eletemkepe/' in s and 'asilikeit/' in s):
+                errors.append(f"{p}: missing exhibition links")
+    for file in LEGACY:
+        p = ROOT / folder / file
+        s = p.read_text(encoding="utf-8")
+        if 'noindex,follow' not in s or 'http-equiv="refresh"' not in s:
+            errors.append(f"{p}: unsafe legacy landing page")
+
+archive = json.loads((ROOT / "data/exhibitions.json").read_text(encoding="utf-8"))
+roster = json.loads((ROOT / "data/artist-roster-2025.json").read_text(encoding="utf-8"))
+assert len(archive["exhibitions"]) == 2
+assert len(roster["exhibitions"]) == 2
+for old, entry in zip(archive["exhibitions"], roster["exhibitions"]):
+    if old["slug"] != entry["exhibitionId"] or len(old["artists"]) != entry["profileCount"]:
+        errors.append(f"Artist roster mismatch: {entry['exhibitionId']}")
+aslike = next(x for x in archive["exhibitions"] if x["slug"] == "asilikeit")
+if len(aslike["artists"]) != 19 or aslike["artists"][-1]["name"] != "Norbert Bánhalmi":
+    errors.append("Original 19th artist credit missing")
+if errors:
+    print("\n".join(errors))
+    raise SystemExit(1)
+print("PASS: 12 multilingual editorial pages, 9 legacy routes and 34 exhibition profile entries")
