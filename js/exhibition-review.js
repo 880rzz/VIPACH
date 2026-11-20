@@ -29,6 +29,9 @@
   };
   function show(group) {
     state.current = group.exhibitionId;
+    document.querySelectorAll('[data-lang-switch]').forEach(link => {
+      link.href = link.dataset.base + '?exhibition=' + encodeURIComponent(group.exhibitionId);
+    });
     root.replaceChildren();
     const nav = document.createElement("div");
     nav.className = "review-controls";
