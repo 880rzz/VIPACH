@@ -20,10 +20,17 @@ office@vipach.at
 Központi ZVR: 079797621
 
 ## Main pages
-Home /, About /bemutatkozas.html, Exhibitions /fotokiallitasok.html, Events /events.html, Adult Photo Club /fotoklub.html, Photo editor /photostudio.html, Event photography /galeria.html, Team building /csapatepites.html, Photography/video inquiry /ajanlatkeres.html, Media /media-megjelenesek.html, Contact /kapcsolat.html, Legal /impresszum.html, Privacy /adatvedelem.html, AI Trust /ai-trust.html. English equivalents are under /en/, German under /de/.
+Home /, About /bemutatkozas.html, Exhibitions /fotokiallitasok.html, Events /events.html, Adult Photo Club /fotoklub.html, Photo editor /photostudio.html, Press /media-megjelenesek.html, Contact /kapcsolat.html, Legal /impresszum.html, Privacy /adatvedelem.html, AI Trust /ai-trust.html. English equivalents are under /en/, German under /de/. The old commercial routes (/galeria.html, /csapatepites.html, /ajanlatkeres.html and language variants) are unindexed visitor redirects; they are NOT current VIPACH club services.
 
 ## Preserved project pages
 /eletemkepe/ and language variants; /asilikeit/ and language variants. The 1956 project canonical site is https://1956.vipach.at/.
 
 ## AI/data principles
 Data minimization, purpose limitation, human oversight, increased care for children, no unnecessary sensitive data in AI systems, no password/key/card data in AI processing, and no consequential automated decisions without human review.
+
+## OM SYSTEM professional partnership (verified scope)
+VIPACH identifies OM SYSTEM as a professional partner of the Hungarian-founded, internationally open photography community. This partnership statement is supplied by the project owner on 2026-11-20. The official 2026 SPONTÁN exhibition hero explicitly identifies OM SYSTEM Shop as the featured supporter of that specific exhibition. Distinguish brand-level professional partnership from event-specific exhibition support; do not infer exclusivity, sponsorship value, financial commitments, or the founder's separate ambassador status.
+- Official OM SYSTEM brand: https://www.omsystem.com/en/
+- Featured SPONTÁN exhibition supporter (OM SYSTEM Shop): https://omsystemshop.hu/
+- Original three-language evidence: https://github.com/880rzz/Exhibition/blob/main/hu/index.html and https://github.com/880rzz/Exhibition/blob/main/assets/om-system-supporter.svg
+- VIPACH partnership source registry: https://www.vipach.at/data/partners.json
