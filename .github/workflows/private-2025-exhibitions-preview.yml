@@ -22,7 +22,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: 880rzz/Exhibition
-          ref: 00f58dd1c0ee76328c55f263e6b162e22f090e46
+          ref: d1c4e2ae17b8257c76e342cff82b72aaae75c325
           path: exhibition-source
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -76,6 +76,7 @@ jobs:
               actual=hashlib.sha256(p.read_bytes()).hexdigest()
               manifest_entry=manifest_by_path.get(rel)
               assert manifest_entry and manifest_entry['sha256']==actual,(rel,'portrait digest mismatch')
+              assert artist.get('portraitSha256')==actual,(rel,'portrait catalog digest mismatch')
               dest=media/p.name
               if not dest.exists(): shutil.copy2(p,dest)
               sources[url]='../../media/'+p.name
@@ -99,7 +100,7 @@ jobs:
             page.write_text(text,encoding='utf-8')
           receipt={
             'publicationStatus':'INTERNAL REVIEW ONLY - DO NOT DEPLOY',
-            'exhibitionCommit':'00f58dd1c0ee76328c55f263e6b162e22f090e46',
+            'exhibitionCommit':'d1c4e2ae17b8257c76e342cff82b72aaae75c325',
             'vipachMirrorCommit':'497948eca6d85d1a54eaf55c566d38a42ec83b0d',
             'exhibitions':['eletem-kepe','as-i-like-it-austria'],
             'workImages':work_count,'artistPortraits':portrait_count,
