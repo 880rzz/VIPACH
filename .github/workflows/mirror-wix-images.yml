@@ -1,32 +1,45 @@
-name: Mirror published VIPACH Wix images (DISABLED auto)
+name: Mirror published VIPACH Wix images (FROZEN)
 
-# Transition point (2026-11-22): stop automatic Wix mirroring on main pushes.
-# Existing images/wix-mirror remains the local archive. New mirrors require
-# explicit FREEZE-ACK and must not publish rights-review images via Pages.
+# Freeze date: 2026-11-22 (Europe/Vienna).
+# No push-to-main trigger. No direct main commits.
+# Emergency FREEZE-ACK opens a dedicated review branch + PR against main.
+# Mirror integrity + no-Wix-CDN checks run on the review branch before PR open.
 
 on:
   workflow_dispatch:
     inputs:
       acknowledge_freeze:
-        description: 'Type FREEZE-ACK to run a manual Wix mirror despite the freeze'
+        description: 'Type FREEZE-ACK to run emergency Wix mirror into a branch/PR (never writes main)'
         required: true
         default: ''
+      target_base:
+        description: 'Base branch for the review PR (must be main)'
+        required: true
+        default: 'main'
 
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
   mirror:
     runs-on: ubuntu-latest
     steps:
-      - name: Enforce mirror freeze
+      - name: Enforce freeze + target base
         run: |
+          set -euo pipefail
           if [ "${{ github.event.inputs.acknowledge_freeze }}" != "FREEZE-ACK" ]; then
-            echo "Automatic Wix image mirroring is frozen as of 2026-11-22."
-            echo "See docs/WIX_IMAGE_SYNC_TRANSITION.md"
+            echo "Automatic Wix mirroring is frozen (2026-11-22). See docs/WIX_IMAGE_SYNC_TRANSITION.md"
+            exit 1
+          fi
+          if [ "${{ github.event.inputs.target_base }}" != "main" ]; then
+            echo "Refusing emergency mirror: target_base must be exactly 'main'"
             exit 1
           fi
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -38,18 +51,62 @@ jobs:
           npm install --no-save playwright@1.55.0
           npx playwright install --with-deps chromium
           python -m pip install --disable-pip-version-check requests pillow
-      - name: Inventory images from the rendered public Wix site
-        run: node tools/render_wix_image_inventory.mjs || true
-      - name: Download and optimize every discovered Wix image
-        run: python tools/mirror_wix_images.py
-      - name: Commit mirrored image assets and diagnostics
+      - name: Create emergency branch and mirror
         run: |
+          set -euo pipefail
+          BRANCH="cursor/emergency-wix-mirror-$(date -u +%Y%m%d%H%M%S)-419a"
+          echo "EMERGENCY_BRANCH=$BRANCH" >> "$GITHUB_ENV"
+          git checkout -b "$BRANCH"
+          node tools/render_wix_image_inventory.mjs || true
+          python tools/mirror_wix_images.py
+      - name: Validate mirror integrity strictly
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path('.')
+          inv = json.loads((root / 'images/wix-mirror/rendered-inventory.json').read_text(encoding='utf-8'))
+          m = json.loads((root / 'images/wix-mirror/manifest.json').read_text(encoding='utf-8'))
+          assert inv['imageCount'] > 0, 'no rendered images'
+          assert m['imageCount'] == inv['imageCount'], (m['imageCount'], inv['imageCount'])
+          assert not m['downloadFailures'], m['downloadFailures']
+          assert not m['crawlWarnings'], m['crawlWarnings']
+          for item in m['images']:
+              p = root / item['localPath'].lstrip('/')
+              assert p.exists() and p.stat().st_size == item['bytes'], p
+          print(f"Mirror integrity OK: {m['imageCount']} images across {m['crawledPageCount']} pages")
+          PY
+      - name: Enforce no Wix CDN dependency in static public source
+        run: |
+          if grep -R -n -E 'static\.wixstatic\.com|wix:image://' \
+            --include='*.html' --include='*.css' --include='*.js' \
+            --exclude-dir='.git' --exclude-dir='images/wix-mirror' .; then
+            echo 'Direct Wix image dependency remains in static public source.' >&2
+            exit 1
+          fi
+      - name: Commit review branch and open PR (no main write)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -f images/wix-mirror
           if git diff --cached --quiet -- images/wix-mirror; then
-            echo 'Published image mirror already current.'
-          else
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m 'Mirror published VIPACH Wix images locally (FREEZE-ACK emergency)'
-            git push
+            echo 'Mirror already current — no PR.'
+            exit 0
           fi
+          test "$(git rev-parse --abbrev-ref HEAD)" != "main"
+          git commit -m "Mirror published VIPACH Wix images (FREEZE-ACK review branch)"
+          git push -u origin "HEAD:refs/heads/${EMERGENCY_BRANCH}"
+          gh pr create --base main --head "$EMERGENCY_BRANCH" \
+            --title "Emergency Wix image mirror (FREEZE-ACK)" \
+            --body "$(cat <<'EOF'
+          Automated emergency mirror for human review.
+
+          - Integrity + no-Wix-CDN checks already ran on this branch
+          - Does **not** write `main` directly
+          - Unverified exhibition images must not enter public-dist
+          - Do not auto-merge
+          EOF
+          )"
