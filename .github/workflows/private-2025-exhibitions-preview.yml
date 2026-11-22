@@ -22,7 +22,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: 880rzz/Exhibition
-          ref: d1c4e2ae17b8257c76e342cff82b72aaae75c325
+          ref: d2cd64ff68c6553ba8163915ca644e5bf1d7a765
           path: exhibition-source
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -100,7 +100,7 @@ jobs:
             page.write_text(text,encoding='utf-8')
           receipt={
             'publicationStatus':'INTERNAL REVIEW ONLY - DO NOT DEPLOY',
-            'exhibitionCommit':'d1c4e2ae17b8257c76e342cff82b72aaae75c325',
+            'exhibitionCommit':'d2cd64ff68c6553ba8163915ca644e5bf1d7a765',
             'vipachMirrorCommit':'497948eca6d85d1a54eaf55c566d38a42ec83b0d',
             'exhibitions':['eletem-kepe','as-i-like-it-austria'],
             'workImages':work_count,'artistPortraits':portrait_count,
