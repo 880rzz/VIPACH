@@ -1,0 +1,118 @@
+name: Private 2025 exhibition photo preview (no publication)
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/private-2025-exhibitions-preview.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  private-image-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout private VIPACH mirror — read-only
+        uses: actions/checkout@v4
+        with:
+          path: vipach-private
+          persist-credentials: false
+      - name: Checkout Exhibition draft — exact reviewed commit
+        uses: actions/checkout@v4
+        with:
+          repository: 880rzz/Exhibition
+          ref: 00f58dd1c0ee76328c55f263e6b162e22f090e46
+          path: exhibition-source
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build six Exhibition-format historical review pages
+        run: node exhibition-source/scripts/build-2025-staging-previews.mjs
+      - name: Bundle 40 works and 34 artist portraits from private mirrored Wix originals
+        run: |
+          python3 - <<'PY'
+          import json,hashlib,re,shutil
+          from pathlib import Path
+          ROOT=Path.cwd()
+          private=ROOT/'vipach-private'
+          source=ROOT/'exhibition-source'
+          out=source/'staging-preview'
+          data=json.loads((source/'data/staging/2025-two-exhibitions.json').read_text(encoding='utf-8'))
+          manifest=json.loads((private/'images/wix-mirror/manifest.json').read_text(encoding='utf-8'))
+          manifest_by_path={x['localPath'].lstrip('/'):x for x in manifest['images']}
+          media=out/'media'
+          media.mkdir(exist_ok=True)
+          sources={}
+          used={}
+          work_count=0
+          portrait_count=0
+          for show in data['exhibitions']:
+            for work in show['works']:
+              work_count+=1
+              pairs=[(work['imageSourceUrl'],work['imageMirrorRef'],work.get('sourceSha256'))]
+              for url,ref,sha in pairs:
+                assert ref.startswith('VIPACH:/images/wix-mirror/'),ref
+                rel=ref.removeprefix('VIPACH:/')
+                p=private/rel
+                assert p.is_file(),f'Image mirror missing: {rel}'
+                actual=hashlib.sha256(p.read_bytes()).hexdigest()
+                manifest_entry=manifest_by_path.get(rel)
+                assert manifest_entry and manifest_entry['sha256']==actual,(rel,'mirror manifest mismatch')
+                assert sha==actual,(rel,'source catalog digest mismatch')
+                dest=media/p.name
+                if not dest.exists(): shutil.copy2(p,dest)
+                sources[url]='../../media/'+p.name
+                used[rel]=actual
+            for artist in show['artistProfiles']:
+              portrait_count+=1
+              url=artist['portraitSourceUrl']
+              ref=artist['portraitPrivateMirrorRef']
+              assert url and ref.startswith('VIPACH:/images/wix-mirror/'),artist['name']
+              rel=ref.removeprefix('VIPACH:/')
+              p=private/rel
+              assert p.is_file(),f'Portrait mirror missing: {rel}'
+              actual=hashlib.sha256(p.read_bytes()).hexdigest()
+              manifest_entry=manifest_by_path.get(rel)
+              assert manifest_entry and manifest_entry['sha256']==actual,(rel,'portrait digest mismatch')
+              dest=media/p.name
+              if not dest.exists(): shutil.copy2(p,dest)
+              sources[url]='../../media/'+p.name
+              used[rel]=actual
+          assert work_count==40 and portrait_count==34,(work_count,portrait_count)
+          pages=sorted(out.glob('*/*/index.html'))
+          assert len(pages)==6,len(pages)
+          for page in pages:
+            text=page.read_text(encoding='utf-8')
+            before=text
+            for original,local in sources.items():
+              text=text.replace(original,local)
+            assert 'static.wixstatic.com/media/' not in text,(page,'external Wix dependency')
+            assert text.count('class="exhibitor-portrait"') in (15,19),(page,'portrait count')
+            assert text.count('class="exhibitor-work-image"')==20,(page,'work count')
+            assert 'noindex,nofollow,noimageindex' in text
+            assert 'PREPUBLICATION-REVIEW-NOT-LICENSED' in text
+            assert before!=text,(page,'no images localized')
+            for rel in re.findall(r'src="../../media/([^"]+)"',text):
+              assert (media/rel).is_file(),(page,rel)
+            page.write_text(text,encoding='utf-8')
+          receipt={
+            'publicationStatus':'INTERNAL REVIEW ONLY - DO NOT DEPLOY',
+            'exhibitionCommit':'00f58dd1c0ee76328c55f263e6b162e22f090e46',
+            'vipachMirrorCommit':'497948eca6d85d1a54eaf55c566d38a42ec83b0d',
+            'exhibitions':['eletem-kepe','as-i-like-it-austria'],
+            'workImages':work_count,'artistPortraits':portrait_count,
+            'uniqueMirroredImages':len(used),'reviewPages':len(pages),
+            'rightsVerified':0,
+            'digestManifest':used
+          }
+          (out/'private-photo-receipt.json').write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          print('PASS private HTML/image integrity', {k:v for k,v in receipt.items() if k!='digestManifest'})
+          PY
+      - name: Upload restricted reviewer bundle (not Pages, not web)
+        uses: actions/upload-artifact@v4
+        with:
+          name: vipach-two-2025-exhibitions-private-photos
+          path: exhibition-source/staging-preview/
+          retention-days: 5
