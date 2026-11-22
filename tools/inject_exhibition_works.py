@@ -62,7 +62,7 @@ def gallery_html(exhibition_id: str, lang: str, asset_prefix: str) -> str:
     return (
         f"{MARKER_START}"
         f'<div class="prose"><h2>{escape(heading)}</h2></div>'
-        f'<div class="works-gallery" role="list">{"".join(figures)}</div>'
+        f'<div class="works-gallery">{"".join(figures)}</div>'
         f"{MARKER_END}"
     )
 
