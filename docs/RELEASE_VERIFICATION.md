@@ -30,3 +30,6 @@
 - Not production-ready cutover.
 - Not all exhibitions rights-cleared.
 - Not merge-complete for PR #1/#2 into main.
+
+## Lighthouse remediation (2026-11-22)
+Root cause of CI performance failures: editorial pages used `images/logo.png` (~2.9 MB) as favicon. Replaced sitewide favicons with `images/logo-wikimedia.webp` (~32 KB). Local smoke: home performance score 1.0.
