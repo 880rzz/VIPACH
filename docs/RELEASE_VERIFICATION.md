@@ -8,7 +8,7 @@
 |---|---|
 | PR | https://github.com/880rzz/VIPACH/pull/3 |
 | Branch | `cursor/master-audit-remediation-419a` |
-| HEAD | `ef09374` — re-check CI on this SHA before merge; remediation content landed in `9e5f2af` |
+| HEAD | `dd70ab2` (remediation `9e5f2af` + docs pins). Re-validate CI on this SHA before merge. |
 | Base | `main` |
 | Production URL | https://www.vipach.at/ **still Wix** |
 | CNAME / Pages www | **not configured** |
@@ -44,7 +44,7 @@ Rights model: separated fields in `private-build/staging/exhibition-works-2025.j
 |---|---|
 | PR | https://github.com/880rzz/Exhibition/pull/78 |
 | Branch | `cursor/exhibition-engine-419a` |
-| HEAD at last sync | `5dc5c16` + follow-up sync commit on branch |
+| HEAD | `883da32` |
 | Host | https://exhibition.vipach.at/ |
 | Role | **Canonical public exhibition SoT** |
 
