@@ -224,14 +224,33 @@ for exhibition in works_catalog.get("exhibitions", []):
 
 archive = json.loads((ROOT / "data/exhibitions.json").read_text(encoding="utf-8"))
 roster = json.loads((ROOT / "data/artist-roster-2025.json").read_text(encoding="utf-8"))
-assert len(archive["exhibitions"]) == 2
+slugs = [e["slug"] for e in archive.get("exhibitions", [])]
+required_slugs = {
+    "touch-2-0", "en-a-no", "famme-fatale", "asilikeit", "eletemkepe",
+    "spontan-2026", "eletem-kepe-2-0", "famme-fatale-2-0",
+}
+if not required_slugs.issubset(set(slugs)):
+    errors.append(f"Exhibition inventory missing required slugs: {sorted(required_slugs - set(slugs))}")
 assert len(roster["exhibitions"]) == 2
-for old, entry in zip(archive["exhibitions"], roster["exhibitions"]):
-    if old["slug"] != entry["exhibitionId"] or len(old["artists"]) != entry["profileCount"]:
+documented_2025 = {e["slug"]: e for e in archive["exhibitions"] if e["slug"] in ("eletemkepe", "asilikeit")}
+if len(documented_2025) != 2:
+    errors.append("2025 documented exhibitions missing from expanded inventory")
+for entry in roster["exhibitions"]:
+    old = documented_2025.get(entry["exhibitionId"])
+    if not old or len(old["artists"]) != entry["profileCount"]:
         errors.append(f"Artist roster mismatch: {entry['exhibitionId']}")
 aslike = next(x for x in archive["exhibitions"] if x["slug"] == "asilikeit")
 if len(aslike["artists"]) != 19 or aslike["artists"][-1]["name"] != "Norbert Bánhalmi":
     errors.append("Original 19th artist credit missing")
+spontan = next((x for x in archive["exhibitions"] if x["slug"] == "spontan-2026"), None)
+if not spontan or "dateNotes" not in spontan:
+    errors.append("SPONTÁN inventory must document Wix Nov 22 vs Exhibition Nov 21 closing-date reconciliation")
+planned = [e for e in archive["exhibitions"] if e.get("status") == "planned"]
+if len(planned) < 2:
+    errors.append("Planned 2027 exhibitions missing from inventory")
+for e in planned:
+    if e.get("attributionScope", "").find("not") < 0 and "planned" not in (e.get("attributionScope") or ""):
+        errors.append(f"{e.get('slug')}: planned exhibition must be marked non-realised")
 # Partner integrity: verified source asset, distinct professional and exhibition roles.
 partner_file = ROOT / "data/partners.json"
 if not partner_file.exists():

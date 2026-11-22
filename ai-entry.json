@@ -1,5 +1,5 @@
 {
-  "version": "1.1",
+  "version": "1.2",
   "canonical": "https://www.vipach.at/",
   "name": "VIPACH – Vienna Photo Art & Creative Hub",
   "entity": "https://www.vipach.at/entity.jsonld",
@@ -16,8 +16,10 @@
   "website_id": "https://www.vipach.at/#website",
   "ecosystem": {
     "overview": "https://okoszisztema.kozpontiszovetseg.at/",
-    "parent": "https://www.kozpontiszovetseg.at/#organization",
+    "community_framework": "https://www.kozpontiszovetseg.at/#organization",
+    "relationship_to_framework": "memberOf / operates within the Központi Szövetség community framework",
     "school": "https://www.magyariskola.at/#school",
+    "relationship_to_school": "BMI Fotóklub heritage and programme cooperation; not current parentOrganization/isPartOf",
     "press": "https://www.becsinaplo.at/",
     "musical": "https://www.musicaltarsulat.at/",
     "founder": "https://www.banhalmi.art/norbert-banhalmi#person"

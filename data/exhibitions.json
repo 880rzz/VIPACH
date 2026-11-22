@@ -1,145 +1,233 @@
 {
-  "updated": "2026-08-31",
-  "source": "VIPACH Wix production pages",
+  "updated": "2026-11-22",
+  "source": "VIPACH Wix production pages + Wix Events API + Exhibition GitHub Pages + editorial audit",
   "exhibitions": [
     {
-      "slug": "eletemkepe",
-      "year": 2025,
-      "dateStart": "2025-12-07",
-      "dateEnd": "2025-12-13",
-      "venue": "CITYgalleryVIENNA by publicartists",
-      "address": "Mahlerstraße 11, 1010 Wien, Austria",
-      "curator": "Balogh Dávid",
-      "curatorRole": "művészettörténész és muzeológus",
-      "organizer": "Bánhalmi Norbert és a Bécsi Magyar Iskola (BMI) Fotoklubjának csapata",
-      "admission": "díjmentes, regisztrációhoz kötött",
-      "works": 20,
-      "artistsClaimed": 15,
+      "exhibitionId": "vipach-exhibition-touch-2-0-2024",
+      "slug": "touch-2-0",
+      "year": 2024,
+      "dateStart": null,
+      "dateEnd": null,
+      "venue": "Spiritual Touch, München",
+      "address": "MISSING — exact street address not verified from public Wix page extract",
+      "curator": null,
+      "organizer": null,
+      "attributionScope": "historical-pre-vipach-name — do not rewrite as a VIPACH-only institutional event",
+      "admission": null,
+      "works": null,
+      "artists": [],
       "legacyUrls": [
-        "https://www.vipach.at/eletemkepe",
-        "https://www.vipach.at/eletemkepe-gallery"
+        "https://www.vipach.at/fotokiallitasok/touch",
+        "https://www.vipach.at/fotokiallitasok"
       ],
-      "domains": [
-        {
-          "label": "VIPACH",
-          "url": "https://www.vipach.at/eletemkepe"
-        },
-        {
-          "label": "CITYgalleryVIENNA / publicartists",
-          "url": "https://publicartists.online"
-        },
-        {
-          "label": "Bécsi Magyar Iskola",
-          "url": "https://www.magyariskola.at"
-        },
-        {
-          "label": "Központi Szövetség",
-          "url": "https://www.kozpontiszovetseg.at"
-        },
-        {
-          "label": "Balogh Dávid / Fotinfo",
-          "url": "https://fotinfo.hu"
-        },
-        {
-          "label": "Bánhalmi Norbert",
-          "url": "https://norbertbanhalmi.com"
-        }
-      ],
-      "artists": [
-        {
-          "name": "Loksi67",
-          "profile": "https://www.vipach.at/artist/loksi67"
-        },
-        {
-          "name": "HajNika",
-          "profile": "https://www.vipach.at/artist/hajnika"
-        },
-        {
-          "name": "Léna Erdős",
-          "profile": "https://www.vipach.at/artist/lenaerdos"
-        },
-        {
-          "name": "Bödő Viktória",
-          "profile": "https://www.vipach.at/artist/bodoviktoria"
-        },
-        {
-          "name": "KMD",
-          "profile": "https://www.vipach.at/artist/kmd"
-        },
-        {
-          "name": "Viki Photo Art",
-          "profile": "https://www.vipach.at/artist/vikiphotoart"
-        },
-        {
-          "name": "Farkas Tamás",
-          "profile": "https://www.vipach.at/artist/farkastamas"
-        },
-        {
-          "name": "Speier Vikó",
-          "profile": "https://www.vipach.at/artist/speierviko"
-        },
-        {
-          "name": "Ecaterina",
-          "profile": "https://www.vipach.at/artist/ecaterina"
-        },
-        {
-          "name": "Marianna Visual",
-          "profile": "https://www.vipach.at/artist/mariannvisual"
-        },
-        {
-          "name": "Mátéfi Dalma",
-          "profile": "https://www.vipach.at/artist/matefidalma"
-        },
-        {
-          "name": "Ficho",
-          "profile": "https://www.vipach.at/artist/ficho"
-        },
-        {
-          "name": "Norbert Bánhalmi",
-          "profile": "https://www.vipach.at/artist/norbertbanhalmi",
-          "website": "https://norbertbanhalmi.com"
-        },
-        {
-          "name": "Edit Gärtner",
-          "profile": "https://www.vipach.at/artist/editgaertner"
-        },
-        {
-          "name": "Denise Trajkovska",
-          "profile": "https://www.vipach.at/artist/denisetrajkovska"
-        }
-      ],
+      "titleVariants": {
+        "indexLabel": "Touch 2.0",
+        "wixNavLabel": "Touch - München - 2024",
+        "wixPageTitle": "Touch kiállítás 2025 | VIPACH"
+      },
+      "titleNotes": "Wix fotokiallitasok index lists 'Touch 2.0' / 'Spiritual Touch | München | 2024'. Individual page SEO title currently says 2025; treat 2024 as the documented historical year from the archive index and nav label until a primary date source is confirmed.",
       "copy": {
         "hu": {
-          "title": "Életem képe",
-          "subtitle": "Közösségi fotókiállítás",
-          "lead": "Mi történik, ha egy fotóművésznek fel kell tennie a kérdést: melyik az az egyetlen kép, ami leginkább meghatározza őt? Melyik az az alkotás, ami egy egész életutat, egy sorsfordító pillanatot vagy egy örök érvényű felismerést sűrít magába?",
+          "title": "Touch 2.0",
+          "subtitle": "Spiritual Touch | München | 2024",
+          "lead": "A Touch (Érintés) tematikájú fotókiállítás a közösség korai, Münchenben bemutatott projektje.",
           "body": [
-            "A Bécsi Magyar Iskola (BMI) Fotoklubja 15, a világ különböző pontjain élő magyar fotóművész legszemélyesebb vallomását mutatta be. A CITYgalleryVIENNA by publicartists falain megjelenő 20 alkotás nem pusztán kép a falon, hanem egy-egy ablak az alkotók személyes történetére.",
-            "A tárlat a művészet által teremtett híd: összeköti a különböző országokban élő alkotókat, és a képeken keresztül párbeszédre hív a legmélyebb emberi érzelmekről és tapasztalatokról.",
-            "A kiállítás arra hívta a látogatót, hogy a képek erején keresztül fedezze fel, mi tesz egy pillanatot felejthetetlenné."
+            "A Wix archív oldal a projektet Spiritual Touch, München, 2024 címkével listázza.",
+            "A részletes kurátori, alkotói és műtárgylisták, valamint a pontos dátumok és jogtisztított képek még hiányoznak; ne találjunk ki hiányzó adatokat."
           ]
         },
         "en": {
-          "title": "The Image of My Life",
-          "subtitle": "Community photography exhibition",
-          "lead": "What happens when a photographic artist has to answer one question: which single image defines them most? Which work can condense a lifetime, a turning point or an enduring insight into one frame?",
+          "title": "Touch 2.0",
+          "subtitle": "Spiritual Touch | Munich | 2024",
+          "lead": "A Touch-themed photography presentation from the community's earlier Munich chapter.",
           "body": [
-            "The Vienna Hungarian School (BMI) Photo Club presented the most personal visual statements of 15 Hungarian photographic artists living in different parts of the world. Twenty works at CITYgalleryVIENNA by publicartists became windows into the artists’ individual stories rather than simply images on a wall.",
-            "The exhibition created a bridge through art, connecting creators across countries and inviting viewers into a dialogue about deeply human emotions and experiences.",
-            "Visitors were invited to discover, through the power of photography, what can make a single moment unforgettable."
+            "The Wix archive indexes the project as Spiritual Touch, Munich, 2024.",
+            "Detailed curator, artist and artwork records, exact dates and rights-cleared images are still missing and must not be invented."
           ]
         },
         "de": {
-          "title": "Das Bild meines Lebens",
-          "subtitle": "Gemeinschaftliche Fotoausstellung",
-          "lead": "Was geschieht, wenn sich eine Fotokünstlerin oder ein Fotokünstler fragen muss: Welches einzige Bild prägt mich am stärksten? Welches Werk kann einen Lebensweg, einen Wendepunkt oder eine bleibende Erkenntnis in einem Bild verdichten?",
+          "title": "Touch 2.0",
+          "subtitle": "Spiritual Touch | München | 2024",
+          "lead": "Eine Touch-thematische Fotopräsentation aus dem früheren Münchner Kapitel der Gemeinschaft.",
           "body": [
-            "Der Fotoclub der Ungarischen Schule Wien (BMI) präsentierte die persönlichsten visuellen Aussagen von 15 ungarischen Fotokünstlerinnen und Fotokünstlern aus verschiedenen Teilen der Welt. Die 20 Werke in der CITYgalleryVIENNA by publicartists waren nicht nur Bilder an der Wand, sondern Fenster in individuelle Lebensgeschichten.",
-            "Die Ausstellung verstand Kunst als Brücke: Sie verband Kunstschaffende über Ländergrenzen hinweg und lud das Publikum zu einem Dialog über tiefe menschliche Gefühle und Erfahrungen ein.",
-            "Die Besucherinnen und Besucher waren eingeladen, durch die Kraft der Fotografie zu entdecken, was einen Augenblick unvergesslich macht."
+            "Das Wix-Archiv listet das Projekt als Spiritual Touch, München, 2024.",
+            "Detaillierte Kurator-, Künstler- und Werkdaten, genaue Daten und rechtsgeklärte Bilder fehlen noch und dürfen nicht erfunden werden."
           ]
         }
-      }
+      },
+      "newCanonicalUrls": {
+        "exhibitionEnginePlanned": "https://exhibition.vipach.at/touch-2-0/"
+      },
+      "status": "inventory",
+      "rightsStatus": "not_migrated",
+      "missing": [
+        "exact dates",
+        "curator",
+        "organizers",
+        "artists",
+        "works",
+        "images",
+        "press",
+        "rights evidence",
+        "street address"
+      ],
+      "source": [
+        "https://www.vipach.at/fotokiallitasok",
+        "https://www.vipach.at/fotokiallitasok/touch"
+      ]
+    },
+    {
+      "exhibitionId": "vipach-exhibition-en-a-no-2024",
+      "slug": "en-a-no",
+      "year": 2024,
+      "dateStart": null,
+      "dateEnd": null,
+      "venue": "Bécs / Vienna",
+      "address": "MISSING — exact venue address not verified",
+      "curator": null,
+      "organizer": null,
+      "attributionScope": "historical-pre-vipach-name — second Vienna photography exhibition according to Wix page description; do not over-claim VIPACH legal identity",
+      "admission": null,
+      "works": null,
+      "artists": [],
+      "legacyUrls": [
+        "https://www.vipach.at/fotokiallitasok/enano",
+        "https://www.vipach.at/fotokiallitasok"
+      ],
+      "titleVariants": {
+        "indexLabel": "Én a NŐ",
+        "wixNavLabel": "Én a Nő | 2024",
+        "wixPageTitle": "Én a Nő fotókiállítás 2025 | VIPACH"
+      },
+      "copy": {
+        "hu": {
+          "title": "Én a NŐ",
+          "subtitle": "Bécs | 2024",
+          "lead": "Második bécsi fotókiállítás, amely a női sokszínűséget egy-egy modellen keresztül mutatta be — a Wix oldal leírása szerint.",
+          "body": [
+            "A pontos helyszín, dátumok, kurátor, alkotók és művek nyilvános, ellenőrzött listája még hiányzik."
+          ]
+        },
+        "en": {
+          "title": "Én a NŐ",
+          "subtitle": "Vienna | 2024",
+          "lead": "According to the Wix page description, this was the second Vienna photography exhibition presenting women's diversity through individual models.",
+          "body": [
+            "Verified venue details, dates, curator, artists and works are still missing."
+          ]
+        },
+        "de": {
+          "title": "Én a NŐ",
+          "subtitle": "Wien | 2024",
+          "lead": "Laut Wix-Seitenbeschreibung die zweite Wiener Fotoausstellung zur Vielfalt von Frauen, gezeigt anhand einzelner Modelle.",
+          "body": [
+            "Verifizierte Ortsangaben, Daten, Kurator, Künstlerinnen und Werke fehlen noch."
+          ]
+        }
+      },
+      "newCanonicalUrls": {
+        "exhibitionEnginePlanned": "https://exhibition.vipach.at/en-a-no/"
+      },
+      "status": "inventory",
+      "rightsStatus": "not_migrated",
+      "missing": [
+        "exact dates",
+        "venue address",
+        "curator",
+        "organizers",
+        "artists",
+        "works",
+        "images",
+        "press",
+        "rights evidence"
+      ],
+      "source": [
+        "https://www.vipach.at/fotokiallitasok",
+        "https://www.vipach.at/fotokiallitasok/enano"
+      ]
+    },
+    {
+      "exhibitionId": "vipach-exhibition-famme-fatale-2025",
+      "slug": "famme-fatale",
+      "year": 2025,
+      "dateStart": "2025-03-02",
+      "dateEnd": null,
+      "venue": "CITYgalleryVIENNA / Bécs — exact gallery naming on Wix varies; confirm before final publication",
+      "address": "MISSING — confirm Mahlerstraße attribution before asserting",
+      "curator": null,
+      "organizer": null,
+      "documentedArtists": [
+        "Barabás Eszter",
+        "Bánhalmi Norbert"
+      ],
+      "artists": [
+        {
+          "name": "Barabás Eszter"
+        },
+        {
+          "name": "Bánhalmi Norbert",
+          "website": "https://norbertbanhalmi.com"
+        }
+      ],
+      "attributionScope": "documented photographer credits from Wix Femme Fatale page; project index label uses Famme Fatale spelling",
+      "admission": null,
+      "works": null,
+      "legacyUrls": [
+        "https://www.vipach.at/fotokiallitasok/femmefatale",
+        "https://www.vipach.at/fotokiallitasok"
+      ],
+      "titleVariants": {
+        "indexLabel": "Famme Fatale",
+        "wixNavLabel": "Femme Fatale | 2025",
+        "wixPageTitle": "Femme Fatale kiállítás 2025 | VIPACH",
+        "preferredDisplay": "Famme Fatale",
+        "spellingNote": "Archive index uses Famme Fatale; individual Wix page SEO uses Femme Fatale. Preserve both as documented variants; prefer Famme Fatale for continuity with the planned 2027 continuation title unless a primary brand decision changes it."
+      },
+      "copy": {
+        "hu": {
+          "title": "Famme Fatale",
+          "subtitle": "2025 · Bécs",
+          "lead": "A nőiség és az erő vizuális ünneplése. A Wix oldal szerint a kiállítás 2025. március 2-án nyílt; a dokumentált fotóművészek között szerepel Barabás Eszter és Bánhalmi Norbert.",
+          "body": [
+            "A teljes műtárgykatalogus, kurátori szöveg, pontos záródátum és jogtisztított képek még hiányoznak."
+          ]
+        },
+        "en": {
+          "title": "Famme Fatale",
+          "subtitle": "2025 · Vienna",
+          "lead": "A visual celebration of femininity and strength. According to the Wix page, the exhibition opened on 2 March 2025; documented photographers include Eszter Barabás and Norbert Bánhalmi.",
+          "body": [
+            "A complete artwork catalogue, curator text, exact closing date and rights-cleared images are still missing."
+          ]
+        },
+        "de": {
+          "title": "Famme Fatale",
+          "subtitle": "2025 · Wien",
+          "lead": "Eine visuelle Würdigung von Weiblichkeit und Stärke. Laut Wix-Seite eröffnete die Ausstellung am 2. März 2025; dokumentierte Fotografinnen und Fotografen sind unter anderem Eszter Barabás und Norbert Bánhalmi.",
+          "body": [
+            "Ein vollständiger Werkkatalog, Kuratorentext, genaues Enddatum und rechtsgeklärte Bilder fehlen noch."
+          ]
+        }
+      },
+      "newCanonicalUrls": {
+        "exhibitionEnginePlanned": "https://exhibition.vipach.at/famme-fatale/"
+      },
+      "status": "inventory",
+      "rightsStatus": "not_migrated",
+      "missing": [
+        "closing date",
+        "confirmed venue address",
+        "curator",
+        "full artist list if any additional",
+        "works",
+        "images",
+        "press",
+        "rights evidence"
+      ],
+      "source": [
+        "https://www.vipach.at/fotokiallitasok",
+        "https://www.vipach.at/fotokiallitasok/femmefatale"
+      ]
     },
     {
       "slug": "asilikeit",
@@ -306,7 +394,366 @@
       "publicReportExhibitorCount": 18,
       "publicReportExhibitorCountSource": "https://rolunk.at/kultura/egyeves-a-bmi-fotoklub-hogyan-teremt-kozosseget-a-muveszet/",
       "artistRegistrySource": "https://www.vipach.at/asilikeit",
-      "countReconciliationStatus": "The original Wix artist roster lists 19 profiles including Norbert Bánhalmi; Rólunk.at reports 18 exhibiting photographers. Preserve all 19 original profiles; do not claim that all 19 displayed works until verified against installation/works records."
+      "countReconciliationStatus": "The original Wix artist roster lists 19 profiles including Norbert Bánhalmi; Rólunk.at reports 18 exhibiting photographers. Preserve all 19 original profiles; do not claim that all 19 displayed works until verified against installation/works records.",
+      "exhibitionId": "vipach-exhibition-as-i-like-it-austria-2025",
+      "status": "staged",
+      "attributionScope": "bmi-fotoklub-community",
+      "newCanonicalUrls": {
+        "archiveIndex": "https://www.vipach.at/asilikeit/",
+        "exhibitionEnginePlanned": "https://exhibition.vipach.at/as-i-like-it-austria/"
+      },
+      "rightsStatus": "images_mirrored_rights_unverified",
+      "missing": [
+        "rights-cleared work catalogue",
+        "verified which of 19 profiles exhibited works",
+        "public image publication clearance per work"
+      ]
+    },
+    {
+      "slug": "eletemkepe",
+      "year": 2025,
+      "dateStart": "2025-12-07",
+      "dateEnd": "2025-12-13",
+      "venue": "CITYgalleryVIENNA by publicartists",
+      "address": "Mahlerstraße 11, 1010 Wien, Austria",
+      "curator": "Balogh Dávid",
+      "curatorRole": "művészettörténész és muzeológus",
+      "organizer": "Bánhalmi Norbert és a Bécsi Magyar Iskola (BMI) Fotoklubjának csapata",
+      "admission": "díjmentes, regisztrációhoz kötött",
+      "works": 20,
+      "artistsClaimed": 15,
+      "legacyUrls": [
+        "https://www.vipach.at/eletemkepe",
+        "https://www.vipach.at/eletemkepe-gallery"
+      ],
+      "domains": [
+        {
+          "label": "VIPACH",
+          "url": "https://www.vipach.at/eletemkepe"
+        },
+        {
+          "label": "CITYgalleryVIENNA / publicartists",
+          "url": "https://publicartists.online"
+        },
+        {
+          "label": "Bécsi Magyar Iskola",
+          "url": "https://www.magyariskola.at"
+        },
+        {
+          "label": "Központi Szövetség",
+          "url": "https://www.kozpontiszovetseg.at"
+        },
+        {
+          "label": "Balogh Dávid / Fotinfo",
+          "url": "https://fotinfo.hu"
+        },
+        {
+          "label": "Bánhalmi Norbert",
+          "url": "https://norbertbanhalmi.com"
+        }
+      ],
+      "artists": [
+        {
+          "name": "Loksi67",
+          "profile": "https://www.vipach.at/artist/loksi67"
+        },
+        {
+          "name": "HajNika",
+          "profile": "https://www.vipach.at/artist/hajnika"
+        },
+        {
+          "name": "Léna Erdős",
+          "profile": "https://www.vipach.at/artist/lenaerdos"
+        },
+        {
+          "name": "Bödő Viktória",
+          "profile": "https://www.vipach.at/artist/bodoviktoria"
+        },
+        {
+          "name": "KMD",
+          "profile": "https://www.vipach.at/artist/kmd"
+        },
+        {
+          "name": "Viki Photo Art",
+          "profile": "https://www.vipach.at/artist/vikiphotoart"
+        },
+        {
+          "name": "Farkas Tamás",
+          "profile": "https://www.vipach.at/artist/farkastamas"
+        },
+        {
+          "name": "Speier Vikó",
+          "profile": "https://www.vipach.at/artist/speierviko"
+        },
+        {
+          "name": "Ecaterina",
+          "profile": "https://www.vipach.at/artist/ecaterina"
+        },
+        {
+          "name": "Marianna Visual",
+          "profile": "https://www.vipach.at/artist/mariannvisual"
+        },
+        {
+          "name": "Mátéfi Dalma",
+          "profile": "https://www.vipach.at/artist/matefidalma"
+        },
+        {
+          "name": "Ficho",
+          "profile": "https://www.vipach.at/artist/ficho"
+        },
+        {
+          "name": "Norbert Bánhalmi",
+          "profile": "https://www.vipach.at/artist/norbertbanhalmi",
+          "website": "https://norbertbanhalmi.com"
+        },
+        {
+          "name": "Edit Gärtner",
+          "profile": "https://www.vipach.at/artist/editgaertner"
+        },
+        {
+          "name": "Denise Trajkovska",
+          "profile": "https://www.vipach.at/artist/denisetrajkovska"
+        }
+      ],
+      "copy": {
+        "hu": {
+          "title": "Életem képe",
+          "subtitle": "Közösségi fotókiállítás",
+          "lead": "Mi történik, ha egy fotóművésznek fel kell tennie a kérdést: melyik az az egyetlen kép, ami leginkább meghatározza őt? Melyik az az alkotás, ami egy egész életutat, egy sorsfordító pillanatot vagy egy örök érvényű felismerést sűrít magába?",
+          "body": [
+            "A Bécsi Magyar Iskola (BMI) Fotoklubja 15, a világ különböző pontjain élő magyar fotóművész legszemélyesebb vallomását mutatta be. A CITYgalleryVIENNA by publicartists falain megjelenő 20 alkotás nem pusztán kép a falon, hanem egy-egy ablak az alkotók személyes történetére.",
+            "A tárlat a művészet által teremtett híd: összeköti a különböző országokban élő alkotókat, és a képeken keresztül párbeszédre hív a legmélyebb emberi érzelmekről és tapasztalatokról.",
+            "A kiállítás arra hívta a látogatót, hogy a képek erején keresztül fedezze fel, mi tesz egy pillanatot felejthetetlenné."
+          ]
+        },
+        "en": {
+          "title": "The Image of My Life",
+          "subtitle": "Community photography exhibition",
+          "lead": "What happens when a photographic artist has to answer one question: which single image defines them most? Which work can condense a lifetime, a turning point or an enduring insight into one frame?",
+          "body": [
+            "The Vienna Hungarian School (BMI) Photo Club presented the most personal visual statements of 15 Hungarian photographic artists living in different parts of the world. Twenty works at CITYgalleryVIENNA by publicartists became windows into the artists’ individual stories rather than simply images on a wall.",
+            "The exhibition created a bridge through art, connecting creators across countries and inviting viewers into a dialogue about deeply human emotions and experiences.",
+            "Visitors were invited to discover, through the power of photography, what can make a single moment unforgettable."
+          ]
+        },
+        "de": {
+          "title": "Das Bild meines Lebens",
+          "subtitle": "Gemeinschaftliche Fotoausstellung",
+          "lead": "Was geschieht, wenn sich eine Fotokünstlerin oder ein Fotokünstler fragen muss: Welches einzige Bild prägt mich am stärksten? Welches Werk kann einen Lebensweg, einen Wendepunkt oder eine bleibende Erkenntnis in einem Bild verdichten?",
+          "body": [
+            "Der Fotoclub der Ungarischen Schule Wien (BMI) präsentierte die persönlichsten visuellen Aussagen von 15 ungarischen Fotokünstlerinnen und Fotokünstlern aus verschiedenen Teilen der Welt. Die 20 Werke in der CITYgalleryVIENNA by publicartists waren nicht nur Bilder an der Wand, sondern Fenster in individuelle Lebensgeschichten.",
+            "Die Ausstellung verstand Kunst als Brücke: Sie verband Kunstschaffende über Ländergrenzen hinweg und lud das Publikum zu einem Dialog über tiefe menschliche Gefühle und Erfahrungen ein.",
+            "Die Besucherinnen und Besucher waren eingeladen, durch die Kraft der Fotografie zu entdecken, was einen Augenblick unvergesslich macht."
+          ]
+        }
+      },
+      "exhibitionId": "vipach-exhibition-eletem-kepe-2025",
+      "status": "staged",
+      "attributionScope": "bmi-fotoklub-community",
+      "newCanonicalUrls": {
+        "archiveIndex": "https://www.vipach.at/eletemkepe/",
+        "exhibitionEnginePlanned": "https://exhibition.vipach.at/eletem-kepe/"
+      },
+      "dateNotes": [
+        "VIPACH static record currently uses 2025-12-07 to 2025-12-13.",
+        "Wix Events API event \"Életem képe | Közösségi fotókiállítás megnyitó\" ends 2025-12-12T18:00:00Z. Reconcile before claiming a single public closing date."
+      ],
+      "rightsStatus": "images_mirrored_rights_unverified",
+      "missing": [
+        "rights-cleared work catalogue",
+        "verified installation counts vs 20 claimed works",
+        "public image publication clearance per work"
+      ]
+    },
+    {
+      "exhibitionId": "vipach-exhibition-spontan-2026",
+      "slug": "spontan-2026",
+      "year": 2026,
+      "dateStart": "2026-11-15",
+      "dateEnd": "2026-11-21",
+      "opening": "2026-11-15T17:00:00+01:00",
+      "guestReceptionFrom": "2026-11-15T16:00:00+01:00",
+      "venue": "CITYgalleryVIENNA by publicartists",
+      "address": "Mahlerstraße 11, 1010 Wien, Austria",
+      "curator": "Balogh Dávid",
+      "curatorRole": "művészettörténész és muzeológus",
+      "organizers": [
+        "Hölcz Eszter",
+        "Ayadi Lívia"
+      ],
+      "patron": "Bánhalmi Norbert",
+      "featuredSupporter": {
+        "name": "OM SYSTEM Shop",
+        "scope": "event-level SPONTÁN 2026 only",
+        "url": "https://omsystemshop.hu/"
+      },
+      "artistsClaimed": 16,
+      "works": 20,
+      "legacyUrls": [
+        "https://www.vipach.at/event-details/spontan-vipach-fotokiallitas-2026",
+        "https://exhibition.vipach.at/"
+      ],
+      "newCanonicalUrls": {
+        "live": "https://exhibition.vipach.at/",
+        "slugPlanned": "https://exhibition.vipach.at/spontan-2026/"
+      },
+      "dateNotes": [
+        "Exhibition GitHub Pages presentation and JSON-LD use public visit window 15–21 November 2026 (endDate 2026-11-21T20:00:00+01:00).",
+        "Wix Events API event SPONTÁN | VIPACH fotókiállítás 2026 ends 2026-11-22T22:59:00Z. Document both; do not silently overwrite either source.",
+        "Canonical published exhibition site currently presents 15–21 November; Wix event page uses a 22 November end timestamp."
+      ],
+      "copy": {
+        "hu": {
+          "title": "SPONTÁN",
+          "subtitle": "SPONTANEOUS · 2026",
+          "lead": "A VIPACH harmadik közös bécsi fotókiállítása. 16 fotográfus, 20 kiállított mű. Kurátor: Balogh Dávid. Szervezők: Hölcz Eszter és Ayadi Lívia. Fővédnök: Bánhalmi Norbert. Kiemelt támogató: OM SYSTEM Shop.",
+          "body": [
+            "A tartós, háromnyelvű kiállítási megjelenítés: https://exhibition.vipach.at/"
+          ]
+        },
+        "en": {
+          "title": "SPONTÁN",
+          "subtitle": "SPONTANEOUS · 2026",
+          "lead": "VIPACH's third shared Vienna photography exhibition. 16 photographers, 20 exhibited works. Curator: Dávid Balogh. Organizers: Eszter Hölcz and Lívia Ayadi. Patron: Norbert Bánhalmi. Featured supporter: OM SYSTEM Shop.",
+          "body": [
+            "Durable trilingual presentation: https://exhibition.vipach.at/"
+          ]
+        },
+        "de": {
+          "title": "SPONTÁN",
+          "subtitle": "SPONTANEOUS · 2026",
+          "lead": "Die dritte gemeinsame Wiener Fotoausstellung von VIPACH. 16 Fotografinnen und Fotografen, 20 ausgestellte Werke. Kurator: Dávid Balogh. Organisation: Eszter Hölcz und Lívia Ayadi. Schirmherr: Norbert Bánhalmi. Featured Supporter: OM SYSTEM Shop.",
+          "body": [
+            "Dauerhafte dreisprachige Präsentation: https://exhibition.vipach.at/"
+          ]
+        }
+      },
+      "status": "live-on-exhibition-subdomain",
+      "rightsStatus": "managed-in-exhibition-repo",
+      "missing": [
+        "reconcile Wix Nov 22 vs Exhibition Nov 21 closing date for a single public statement if required"
+      ],
+      "source": [
+        "https://exhibition.vipach.at/",
+        "https://www.vipach.at/event-details/spontan-vipach-fotokiallitas-2026",
+        "Wix Events API 2026-11-22"
+      ]
+    },
+    {
+      "exhibitionId": "vipach-exhibition-eletem-kepe-2-0-2027-planned",
+      "slug": "eletem-kepe-2-0",
+      "year": 2027,
+      "dateStart": null,
+      "dateEnd": null,
+      "plannedPeriod": "2027-04",
+      "venue": "CITYgalleryVIENNA (planned)",
+      "address": null,
+      "curator": null,
+      "organizer": null,
+      "audience": "6–18 éves magyar fiatalok / Hungarian youth aged 6–18",
+      "relatedProgramme": "Bécsi Magyar Iskola 40th anniversary context (1987–2027)",
+      "attributionScope": "planned-future — not a realised exhibition",
+      "artists": [],
+      "legacyUrls": [],
+      "copy": {
+        "hu": {
+          "title": "Életem képe 2.0",
+          "subtitle": "Tervezett · 2027. április",
+          "lead": "Tervezett kiállítás a fiatalok személyes látásmódjának bemutatására. Nem megvalósult és nem biztosan meghirdetett eseményként kezelendő.",
+          "body": []
+        },
+        "en": {
+          "title": "The Image of My Life 2.0",
+          "subtitle": "Planned · April 2027",
+          "lead": "A planned exhibition focused on young people's personal ways of seeing. Must not be presented as realised or definitively announced.",
+          "body": []
+        },
+        "de": {
+          "title": "Das Bild meines Lebens 2.0",
+          "subtitle": "Geplant · April 2027",
+          "lead": "Geplante Ausstellung zur persönlichen Sichtweise junger Menschen. Nicht als realisiert oder verbindlich angekündigt darstellen.",
+          "body": []
+        }
+      },
+      "newCanonicalUrls": {
+        "exhibitionEnginePlanned": "https://exhibition.vipach.at/eletem-kepe-2-0/"
+      },
+      "status": "planned",
+      "rightsStatus": "n/a",
+      "missing": [
+        "exact dates",
+        "confirmed venue booking",
+        "artists",
+        "works",
+        "images"
+      ],
+      "source": [
+        "project brief 2026-11-22"
+      ]
+    },
+    {
+      "exhibitionId": "vipach-exhibition-famme-fatale-2-0-2027-planned",
+      "slug": "famme-fatale-2-0",
+      "year": 2027,
+      "dateStart": null,
+      "dateEnd": null,
+      "plannedPeriod": "2027-04",
+      "venue": "CITYgalleryVIENNA (planned)",
+      "address": null,
+      "relatedArtists": [
+        "Barabás Eszter",
+        "Bánhalmi Norbert"
+      ],
+      "attributionScope": "planned-future continuation of Famme Fatale — not realised",
+      "artists": [],
+      "legacyUrls": [],
+      "copy": {
+        "hu": {
+          "title": "Famme Fatale 2.0",
+          "subtitle": "Tervezett · 2027. április",
+          "lead": "A korábbi Famme Fatale-projekt tervezett továbbgondolása. Nem megvalósult kiállításként jelenítendő meg.",
+          "body": []
+        },
+        "en": {
+          "title": "Famme Fatale 2.0",
+          "subtitle": "Planned · April 2027",
+          "lead": "A planned continuation of the earlier Famme Fatale project. Must not be presented as a realised exhibition.",
+          "body": []
+        },
+        "de": {
+          "title": "Famme Fatale 2.0",
+          "subtitle": "Geplant · April 2027",
+          "lead": "Geplante Weiterführung des früheren Famme-Fatale-Projekts. Nicht als realisierte Ausstellung darstellen.",
+          "body": []
+        }
+      },
+      "newCanonicalUrls": {
+        "exhibitionEnginePlanned": "https://exhibition.vipach.at/famme-fatale-2-0/"
+      },
+      "status": "planned",
+      "rightsStatus": "n/a",
+      "missing": [
+        "exact dates",
+        "confirmed venue booking",
+        "works",
+        "images",
+        "official title confirmation Famme vs Femme"
+      ],
+      "source": [
+        "project brief 2026-11-22",
+        "https://www.vipach.at/fotokiallitasok/femmefatale"
+      ]
     }
-  ]
+  ],
+  "dateReconciliation": {
+    "spontanClosing": {
+      "exhibitionSite": "2026-11-21",
+      "wixEventsApiEnd": "2026-11-22T22:59:00Z",
+      "recommendation": "Keep both documented; Exhibition presentation currently publishes 15–21 November."
+    },
+    "eletemKepeClosing": {
+      "staticRecord": "2025-12-13",
+      "wixEventsApiEnd": "2025-12-12T18:00:00Z"
+    }
+  }
 }

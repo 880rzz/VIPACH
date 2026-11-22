@@ -14,9 +14,14 @@
       "address": {"@type":"PostalAddress","streetAddress":"Schwedenplatz 2","postalCode":"1010","addressLocality":"Wien","addressCountry":"AT"},
       "founder": {"@type":"Person","@id":"https://www.banhalmi.art/norbert-banhalmi#person","name":"Bánhalmi Norbert","url":"https://www.banhalmi.art/norbert-banhalmi"},
       "memberOf": {"@id":"https://www.kozpontiszovetseg.at/#organization"},
-      "isPartOf": {"@id":"https://www.magyariskola.at/#school"},
-      "sameAs": ["https://www.linkedin.com/company/vipach","https://www.instagram.com/vipachaustria","https://www.facebook.com/groups/vipach","https://www.youtube.com/@vipachaustria"],
-      "subjectOf": {"@id":"https://okoszisztema.kozpontiszovetseg.at/#website"}
+      "subjectOf": [
+        {"@id":"https://okoszisztema.kozpontiszovetseg.at/#website"},
+        {"@type":"WebPage","@id":"https://www.magyariskola.at/#vipach-heritage","url":"https://www.magyariskola.at/","name":"Bécsi Magyar Iskola — BMI Fotóklub heritage context"}
+      ],
+      "additionalProperty": [
+        {"@type":"PropertyValue","name":"BMI Fotóklub heritage","value":"VIPACH grew from the Bécsi Magyar Iskola Fotóklub heritage. This historical and programme relationship is not a current parentOrganization or isPartOf relationship to the school."}
+      ],
+      "sameAs": ["https://www.linkedin.com/company/vipach","https://www.instagram.com/vipachaustria","https://www.facebook.com/groups/vipach","https://www.youtube.com/@vipachaustria"]
     },
     {
       "@type": "WebSite",
@@ -47,11 +52,7 @@
       "foundingDate": "1987",
       "description": "A Bécsi Magyar Iskolát 1987-ben alapították Bécsben; 2027-ben ünnepli fennállásának 40. évfordulóját.",
       "sameAs": ["https://hu.wikipedia.org/wiki/Bécsi_Magyar_Iskola"],
-      "parentOrganization": {"@id":"https://www.kozpontiszovetseg.at/#organization"},
-      "subOrganization": [
-        {"@id":"https://www.vipach.at/#organization"},
-        {"@id":"https://www.musicaltarsulat.at/#organization"}
-      ]
+      "parentOrganization": {"@id":"https://www.kozpontiszovetseg.at/#organization"}
     },
     {
       "@type": "Organization",

@@ -4,7 +4,10 @@ from html import escape
 import json
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = json.loads((ROOT / 'data/exhibitions.json').read_text(encoding='utf-8'))['exhibitions']
+ALL = json.loads((ROOT / 'data/exhibitions.json').read_text(encoding='utf-8'))['exhibitions']
+# Only fully documented local archive pages are generated here.
+# Historical inventory + planned + Exhibition-hosted SPONTÁN stay listed, not fabricated as local detail pages.
+DATA = [e for e in ALL if e.get('slug') in ('eletemkepe', 'asilikeit') and e.get('artists') and e.get('dateStart') and e.get('curator')]
 BASE = 'https://www.vipach.at'
 LANGS = {'hu':('', 'Magyar'), 'en':('en', 'English'), 'de':('de', 'Deutsch')}
 LABELS = {
