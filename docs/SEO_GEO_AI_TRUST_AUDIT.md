@@ -25,8 +25,13 @@ All primary press URLs in `media-megjelenesek.html` returned HTTP 200 (Rólunk.a
 - ExhibitionEvent entities for incomplete historical shows must not invent works/artists.
 - Keep Organization / Person / ExhibitionEvent / VisualArtwork distinct.
 
+## V4.2 updates
+- EN/DE homes now include CC0 `og:image` (`images/logo-wikimedia.webp`).
+- Discoverability matrix: `docs/V42_DISCOVERABILITY.md`.
+- Redirect inventory expanded from Wix sitemap; `planned-308` ≠ PASS (`docs/REDIRECT_LAYER.md`).
+
 ## Cutover SEO plan (not executed)
 1. Finish rights-cleared exhibition pages.
-2. Map every indexed Wix URL → static canonical (301).
+2. Map every indexed Wix URL → static canonical with proven 301/308.
 3. Publish redirects for `/fotokiallitasok/touch|enano|femmefatale`, artist CMS, event-details.
 4. Re-verify live HTML on www after DNS change — green CI ≠ live.

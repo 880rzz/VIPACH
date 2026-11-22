@@ -1,27 +1,28 @@
-name: Selective public Pages artifact (V4.1)
+name: Selective public Pages artifact (V4.2)
 
 # Fail-closed allowlist build. Full source-tree Pages publish is forbidden.
-# PR: build + prove + upload preview tarball (not live Pages).
-# Deploy: workflow_dispatch with RELEASE-GATE-ACK + approved_sha matching this run,
-# machine-verified E2E evidence JSON (not a typed markdown PASS alone),
-# private manifest + regression + rights gate, github-pages env (main-only).
+#
+# Gates (separate):
+# 1) PR: build + regression + negatives + CI-produced E2E evidence (preview only)
+# 2) workflow_dispatch Pages deploy: RELEASE-GATE-ACK + approved_sha + CI-bound E2E
+#    evidence matching rebuilt artifact hash — uses github-pages environment
+# 3) www DNS cutover: NEVER performed by this workflow (separate human decision)
 
 on:
   pull_request:
   workflow_dispatch:
     inputs:
       approved_sha:
-        description: 'Exact git SHA approved for public deploy'
+        description: 'Exact git SHA approved for public Pages deploy'
         required: true
         type: string
       confirm_release_gate:
-        description: 'Type RELEASE-GATE-ACK to allow deploy'
+        description: 'Type RELEASE-GATE-ACK to allow Pages deploy (not DNS cutover)'
         required: true
         type: string
-      e2e_evidence_path:
-        description: 'Path to machine E2E evidence JSON under private-build/staging/'
+      confirm_not_dns_cutover:
+        description: 'Type PAGES-ONLY to confirm this is not a www DNS cutover'
         required: true
-        default: 'private-build/staging/e2e-cutover-evidence.json'
         type: string
 
 permissions:
@@ -47,34 +48,53 @@ jobs:
           python3 tools/build_public_artifact.py
           python3 tools/check_public_regression.py
           python3 tools/test_release_gate_negatives.py
+          python3 tools/check_responsive_preview.py
+          python3 tools/check_cutover_preflight.py || true
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('docs/PREFLIGHT_CHECK_RESULTS.json').read_text())
+          assert r.get('domainCutover')=='NO-GO', r
+          print('preflight domainCutover NO-GO as required')
+          PY
+      - name: Produce machine E2E evidence (CI-bound)
+        env:
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_WORKFLOW: ${{ github.workflow }}
+        run: python3 tools/run_preview_e2e.py
       - uses: actions/upload-artifact@v4
         with:
           name: public-dist-preview
           path: public-dist
           retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: e2e-cutover-evidence
+          path: private-build/staging/e2e-cutover-evidence.json
+          retention-days: 7
 
-  deploy:
+  deploy-pages:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Enforce release-gate inputs
+      - name: Enforce Pages-only release-gate inputs
         run: |
           set -euo pipefail
           if [ "${{ github.event.inputs.confirm_release_gate }}" != "RELEASE-GATE-ACK" ]; then
             echo "Refusing deploy: confirm_release_gate must be RELEASE-GATE-ACK"
             exit 1
           fi
-          APPROVED="${{ github.event.inputs.approved_sha }}"
-          if [ -z "$APPROVED" ]; then
-            echo "Refusing deploy: approved_sha required"
+          if [ "${{ github.event.inputs.confirm_not_dns_cutover }}" != "PAGES-ONLY" ]; then
+            echo "Refusing deploy: confirm_not_dns_cutover must be PAGES-ONLY"
+            echo "www DNS cutover is a separate gate and is never performed here."
             exit 1
           fi
-          if [ "$APPROVED" != "${{ github.sha }}" ]; then
-            echo "Refusing deploy: approved_sha ($APPROVED) != workflow sha (${{ github.sha }})"
-            echo "Re-run workflow_dispatch from the exact approved commit."
+          APPROVED="${{ github.event.inputs.approved_sha }}"
+          if [ -z "$APPROVED" ] || [ "$APPROVED" != "${{ github.sha }}" ]; then
+            echo "Refusing deploy: approved_sha must exactly equal workflow SHA ${{ github.sha }}"
             exit 1
           fi
       - uses: actions/checkout@v4
@@ -83,47 +103,51 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Rebuild, prove rights, require machine E2E evidence
+      - name: Rebuild artifact + regenerate CI-bound E2E + validate binding
+        env:
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_WORKFLOW: ${{ github.workflow }}
         run: |
           set -euo pipefail
           APPROVED="${{ github.event.inputs.approved_sha }}"
-          EVIDENCE="${{ github.event.inputs.e2e_evidence_path }}"
           python3 tools/build_public_artifact.py
           python3 tools/check_public_regression.py
-          test -f private-build/staging/public-artifact-manifest.private.json
+          python3 tools/run_preview_e2e.py
           test -f public-dist/publish-receipt.json
+          test -f private-build/staging/public-artifact-manifest.private.json
+          test -f private-build/staging/e2e-cutover-evidence.json
           ! grep -q excludedExhibitionDigests public-dist/publish-receipt.json
-          python3 - <<PY
-          import json, sys
+          ! test -d public-dist/private-build
+          python3 - <<'PY'
+          import json
           from pathlib import Path
+          import sys
+          sys.path.insert(0, "tools")
+          from e2e_evidence_schema import load_and_validate, sha256_file
           approved = "${APPROVED}"
-          evidence_path = Path("""${EVIDENCE}""")
-          if not evidence_path.is_file():
-              raise SystemExit(f"Refusing deploy: missing machine E2E evidence at {evidence_path}")
-          data = json.loads(evidence_path.read_text(encoding="utf-8"))
-          if data.get("overall") != "PASS":
-              raise SystemExit(f"Refusing deploy: evidence overall={data.get('overall')!r} (markdown PASS alone is insufficient)")
-          if data.get("gitHead") != approved and data.get("approvedSha") != approved:
-              raise SystemExit("Refusing deploy: E2E evidence SHA does not match approved_sha")
-          if not data.get("journeysVerified"):
-              raise SystemExit("Refusing deploy: journeysVerified missing/empty in E2E evidence")
-          if data.get("artifactReceiptSha256") is None and not Path("public-dist/publish-receipt.json").is_file():
-              raise SystemExit("Refusing deploy: artifact receipt binding missing")
-          # Bind evidence to rebuilt receipt
-          receipt = json.loads(Path("public-dist/publish-receipt.json").read_text(encoding="utf-8"))
-          if receipt.get("missingRequiredAssetCount") != 0 or receipt.get("unverifiedRequiredAssetCount") != 0:
-              raise SystemExit("Refusing deploy: public artifact rights/closure failed")
-          if data.get("publishedImageCount") is not None and data["publishedImageCount"] != receipt.get("publishedImageCount"):
-              raise SystemExit("Refusing deploy: E2E evidence publishedImageCount mismatch vs rebuilt artifact")
-          print("Machine E2E evidence OK for", approved)
+          receipt = Path("public-dist/publish-receipt.json")
+          receipt_sha = sha256_file(receipt)
+          rec = json.loads(receipt.read_text(encoding="utf-8"))
+          data, errors = load_and_validate(
+              Path("private-build/staging/e2e-cutover-evidence.json"),
+              expected_sha=approved,
+              expected_receipt_sha256=receipt_sha,
+              expected_published_image_count=rec.get("publishedImageCount"),
+              require_ci_binding=True,
+          )
+          if errors:
+              print("E2E evidence validation FAILED:")
+              print("\n".join(errors))
+              raise SystemExit(1)
+          if not data or data.get("overall") != "PASS":
+              raise SystemExit("E2E overall is not PASS")
+          if data.get("ciRunId") != str(__import__("os").environ.get("GITHUB_RUN_ID")):
+              raise SystemExit("E2E ciRunId does not match this deploy run")
+          print("Deploy binding OK", approved, receipt_sha[:12], data["ciRunId"])
           PY
-          # Markdown may exist for humans but is not sufficient alone
-          if [ -f docs/E2E_CUTOVER_RESULTS.md ]; then
-            grep -q "$APPROVED" docs/E2E_CUTOVER_RESULTS.md || grep -q "$(echo "$APPROVED" | cut -c1-7)" docs/E2E_CUTOVER_RESULTS.md || true
-          fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public-dist
-      - name: Deploy to GitHub Pages
+      - name: Deploy to GitHub Pages (not DNS cutover)
         id: deployment
         uses: actions/deploy-pages@v4

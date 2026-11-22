@@ -1,0 +1,272 @@
+{
+  "schemaVersion": "4.2",
+  "activation": "NOT_ACTIVE_ON_WWW",
+  "mechanism": "To be served by edge/redirect layer at cutover (GitHub Pages alone lacks general 301). Candidates: Cloudflare Redirect Rules or dedicated redirect worker in front of Pages.",
+  "rules": [
+    {
+      "from": "https://www.vipach.at/?lang=en-GB",
+      "to": "https://www.vipach.at/en/",
+      "status": "planned-308"
+    },
+    {
+      "from": "https://www.vipach.at/?lang=de",
+      "to": "https://www.vipach.at/de/",
+      "status": "planned-308"
+    },
+    {
+      "from": "https://www.vipach.at/ajanlatkeres",
+      "to": "https://www.vipach.at/ajanlatkeres.html",
+      "status": "planned-308"
+    },
+    {
+      "from": "https://www.vipach.at/asilikeit",
+      "to": "https://www.vipach.at/asilikeit/",
+      "status": "planned-308"
+    },
+    {
+      "from": "https://www.vipach.at/bemutatkozas",
+      "to": "https://www.vipach.at/bemutatkozas.html",
+      "status": "planned-308"
+    },
+    {
+      "from": "https://www.vipach.at/csapatepites",
+      "to": "https://www.vipach.at/csapatepites.html",
+      "status": "planned-308"
+    },
+    {
+      "from": "https://www.vipach.at/eletemkepe",
+      "to": "https://www.vipach.at/eletemkepe/",
+      "status": "planned-308"
+    },
+    {
+      "from": "https://www.vipach.at/event-details/spontan-vipach-fotokiallitas-2026",
+      "to": "https://www.vipach.at/events.html",
+      "status": "planned-308"
+    },
+    {
+      "from": "https://www.vipach.at/event-details/vipach-felnott-fotoklub-2026-27-2026-09-10-18-30",
+      "to": "https://www.vipach.at/events.html",
+      "status": "planned-308"
+    },
+    {
+      "from": "https://www.vipach.at/event-details/vipach-felnott-fotoklub-2026-27-2026-09-17-18-30",
+      "to": "https://www.vipach.at/events.html",
+      "status": "planned-308"
+    },
+    {
+      "from": "https://www.vipach.at/event-details/vipach-felnott-fotoklub-2026-27-2026-09-24-18-30",
+      "to": "https://www.vipach.at/events.html",
+      "status": "planned-308"
+    },
+    {
+      "from": "https://www.vipach.at/event-details/vipach-felnott-fotoklub-2026-27-2026-10-01-18-30",
+      "to": "https://www.vipach.at/events.html",
+      "status": "planned-308"
+    },
+    {
+      "from": "https://www.vipach.at/event-details/vipach-felnott-fotoklub-2026-27-2026-10-08-18-30",
+      "to": "https://www.vipach.at/events.html",
+      "status": "planned-308"
+    },
+    {
+      "from": "https://www.vipach.at/event-details/vipach-felnott-fotoklub-2026-27-2026-10-15-18-30",
+      "to": "https://www.vipach.at/events.html",
+      "status": "planned-308"
+    },
+    {
+      "from": "https://www.vipach.at/event-details/vipach-felnott-fotoklub-2026-27-2026-10-22-18-30",
+      "to": "https://www.vipach.at/events.html",
+      "status": "planned-308"
+    },
+    {
+      "from": "https://www.vipach.at/event-details/vipach-felnott-fotoklub-2026-27-2026-11-05-18-30",
+      "to": "https://www.vipach.at/events.html",
+      "status": "planned-308"
+    },
+    {
+      "from": "https://www.vipach.at/event-details/vipach-felnott-fotoklub-2026-27-2026-11-12-18-30",
+      "to": "https://www.vipach.at/events.html",
+      "status": "planned-308"
+    },
+    {
+      "from": "https://www.vipach.at/event-details/vipach-felnott-fotoklub-2026-27-2026-11-19-18-30",
+      "to": "https://www.vipach.at/events.html",
+      "status": "planned-308"
+    },
+    {
+      "from": "https://www.vipach.at/event-details/vipach-felnott-fotoklub-2026-27-2026-11-26-18-30",
+      "to": "https://www.vipach.at/events.html",
+      "status": "planned-308"
+    },
+    {
+      "from": "https://www.vipach.at/event-details/vipach-felnott-fotoklub-2026-27-2026-12-03-18-30",
+      "to": "https://www.vipach.at/events.html",
+      "status": "planned-308"
+    },
+    {
+      "from": "https://www.vipach.at/event-details/vipach-felnott-fotoklub-2026-27-2026-12-10-18-30",
+      "to": "https://www.vipach.at/events.html",
+      "status": "planned-308"
+    },
+    {
+      "from": "https://www.vipach.at/event-details/vipach-felnott-fotoklub-2026-27-2026-12-17-18-30",
+      "to": "https://www.vipach.at/events.html",
+      "status": "planned-308"
+    },
+    {
+      "from": "https://www.vipach.at/event-details/vipach-felnott-fotoklub-2026-27-2027-01-07-18-30",
+      "to": "https://www.vipach.at/events.html",
+      "status": "planned-308"
+    },
+    {
+      "from": "https://www.vipach.at/event-details/vipach-felnott-fotoklub-2026-27-2027-01-14-18-30",
+      "to": "https://www.vipach.at/events.html",
+      "status": "planned-308"
+    },
+    {
+      "from": "https://www.vipach.at/event-details/vipach-felnott-fotoklub-2026-27-2027-01-21-18-30",
+      "to": "https://www.vipach.at/events.html",
+      "status": "planned-308"
+    },
+    {
+      "from": "https://www.vipach.at/event-details/vipach-felnott-fotoklub-2026-27-2027-01-28-18-30",
+      "to": "https://www.vipach.at/events.html",
+      "status": "planned-308"
+    },
+    {
+      "from": "https://www.vipach.at/event-details/vipach-felnott-fotoklub-2026-27-2027-02-11-18-30",
+      "to": "https://www.vipach.at/events.html",
+      "status": "planned-308"
+    },
+    {
+      "from": "https://www.vipach.at/event-details/vipach-felnott-fotoklub-2026-27-2027-02-18-18-30",
+      "to": "https://www.vipach.at/events.html",
+      "status": "planned-308"
+    },
+    {
+      "from": "https://www.vipach.at/event-details/vipach-felnott-fotoklub-2026-27-2027-02-25-18-30",
+      "to": "https://www.vipach.at/events.html",
+      "status": "planned-308"
+    },
+    {
+      "from": "https://www.vipach.at/event-details/vipach-felnott-fotoklub-2026-27-2027-03-04-18-30",
+      "to": "https://www.vipach.at/events.html",
+      "status": "planned-308"
+    },
+    {
+      "from": "https://www.vipach.at/event-details/vipach-felnott-fotoklub-2026-27-2027-03-11-18-30",
+      "to": "https://www.vipach.at/events.html",
+      "status": "planned-308"
+    },
+    {
+      "from": "https://www.vipach.at/event-details/vipach-felnott-fotoklub-2026-27-2027-03-18-18-30",
+      "to": "https://www.vipach.at/events.html",
+      "status": "planned-308"
+    },
+    {
+      "from": "https://www.vipach.at/event-details/vipach-felnott-fotoklub-2026-27-2027-04-01-18-30",
+      "to": "https://www.vipach.at/events.html",
+      "status": "planned-308"
+    },
+    {
+      "from": "https://www.vipach.at/event-details/vipach-felnott-fotoklub-2026-27-2027-04-08-18-30",
+      "to": "https://www.vipach.at/events.html",
+      "status": "planned-308"
+    },
+    {
+      "from": "https://www.vipach.at/event-details/vipach-felnott-fotoklub-2026-27-2027-04-15-18-30",
+      "to": "https://www.vipach.at/events.html",
+      "status": "planned-308"
+    },
+    {
+      "from": "https://www.vipach.at/event-details/vipach-felnott-fotoklub-2026-27-2027-04-22-18-30",
+      "to": "https://www.vipach.at/events.html",
+      "status": "planned-308"
+    },
+    {
+      "from": "https://www.vipach.at/event-details/vipach-felnott-fotoklub-2026-27-2027-04-29-18-30",
+      "to": "https://www.vipach.at/events.html",
+      "status": "planned-308"
+    },
+    {
+      "from": "https://www.vipach.at/event-details/vipach-felnott-fotoklub-2026-27-2027-05-13-18-30",
+      "to": "https://www.vipach.at/events.html",
+      "status": "planned-308"
+    },
+    {
+      "from": "https://www.vipach.at/event-details/vipach-felnott-fotoklub-2026-27-2027-05-20-18-30",
+      "to": "https://www.vipach.at/events.html",
+      "status": "planned-308"
+    },
+    {
+      "from": "https://www.vipach.at/event-details/vipach-felnott-fotoklub-2026-27-2027-06-03-18-30",
+      "to": "https://www.vipach.at/events.html",
+      "status": "planned-308"
+    },
+    {
+      "from": "https://www.vipach.at/event-details/vipach-felnott-fotoklub-2026-27-2027-06-10-18-30",
+      "to": "https://www.vipach.at/events.html",
+      "status": "planned-308"
+    },
+    {
+      "from": "https://www.vipach.at/event-details/vipach-felnott-fotoklub-2026-27-2027-06-17-18-30",
+      "to": "https://www.vipach.at/events.html",
+      "status": "planned-308"
+    },
+    {
+      "from": "https://www.vipach.at/event-details/vipach-felnott-fotoklub-2026-27-2027-06-24-18-30",
+      "to": "https://www.vipach.at/events.html",
+      "status": "planned-308"
+    },
+    {
+      "from": "https://www.vipach.at/event-details/vipach-felnott-fotoklub-2026-27-2027-07-01-18-30",
+      "to": "https://www.vipach.at/events.html",
+      "status": "planned-308"
+    },
+    {
+      "from": "https://www.vipach.at/event-list",
+      "to": "https://www.vipach.at/events.html",
+      "status": "planned-308"
+    },
+    {
+      "from": "https://www.vipach.at/fotokiallitasok",
+      "to": "https://www.vipach.at/fotokiallitasok.html",
+      "status": "planned-308"
+    },
+    {
+      "from": "https://www.vipach.at/fotokiallitasok/enano",
+      "to": "https://www.vipach.at/fotokiallitasok.html",
+      "status": "planned-308"
+    },
+    {
+      "from": "https://www.vipach.at/fotokiallitasok/femmefatale",
+      "to": "https://www.vipach.at/fotokiallitasok.html",
+      "status": "planned-308"
+    },
+    {
+      "from": "https://www.vipach.at/fotokiallitasok/touch",
+      "to": "https://www.vipach.at/fotokiallitasok.html",
+      "status": "planned-308"
+    },
+    {
+      "from": "https://www.vipach.at/galeria",
+      "to": "https://www.vipach.at/galeria.html",
+      "status": "planned-308"
+    },
+    {
+      "from": "https://www.vipach.at/kapcsolat",
+      "to": "https://www.vipach.at/kapcsolat.html",
+      "status": "planned-308"
+    },
+    {
+      "from": "https://www.vipach.at/kapcsolat/impresszum",
+      "to": "https://www.vipach.at/impresszum.html",
+      "status": "planned-308"
+    },
+    {
+      "from": "https://www.vipach.at/media-megjelenesek",
+      "to": "https://www.vipach.at/media-megjelenesek.html",
+      "status": "planned-308"
+    }
+  ]
+}
