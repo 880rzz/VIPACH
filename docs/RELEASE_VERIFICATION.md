@@ -8,7 +8,7 @@
 |---|---|
 | PR | https://github.com/880rzz/VIPACH/pull/3 |
 | Branch | `cursor/master-audit-remediation-419a` |
-| HEAD | `9e5f2afd2425b8e6ec4775e672c415c077f540cd` (`9e5f2af`) — re-check CI on this SHA before merge |
+| HEAD | `ef09374` — re-check CI on this SHA before merge; remediation content landed in `9e5f2af` |
 | Base | `main` |
 | Production URL | https://www.vipach.at/ **still Wix** |
 | CNAME / Pages www | **not configured** |
