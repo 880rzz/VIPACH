@@ -27,9 +27,9 @@
 - Editorial integrity + entity integrity must pass locally before merge.
 
 ## Explicit non-claims
-- Not production-ready cutover.
-- Not all exhibitions rights-cleared.
-- Not merge-complete for PR #1/#2 into main.
+- Not production-ready domain cutover (www still Wix; no VIPACH `CNAME` / Pages custom-domain cutover).
+- 2025 Életem képe / As I Like It image credits are owner-resolved (artist credit or VIPACH license); other historical shows may still lack full catalogues.
+- Consolidation PR #3 not merged to `main`; Exhibition engine PR #78 still open.
 
 ## Lighthouse remediation (2026-11-22)
 Root cause of CI performance failures: editorial pages used `images/logo.png` (~2.9 MB) as favicon. Replaced sitewide favicons with `images/logo-wikimedia.webp` (~32 KB). Local smoke: home performance score 1.0.

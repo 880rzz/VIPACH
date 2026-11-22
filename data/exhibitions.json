@@ -402,12 +402,13 @@
         "archiveIndex": "https://www.vipach.at/asilikeit/",
         "exhibitionEnginePlanned": "https://exhibition.vipach.at/as-i-like-it-austria/"
       },
-      "rightsStatus": "images_mirrored_rights_unverified",
+      "rightsStatus": "artist_credited_or_vipach_licensed",
       "missing": [
         "rights-cleared work catalogue",
         "verified which of 19 profiles exhibited works",
         "public image publication clearance per work"
-      ]
+      ],
+      "publicArtworkGallery": "credited-on-detail-pages"
     },
     {
       "slug": "eletemkepe",
@@ -558,12 +559,13 @@
         "VIPACH static record currently uses 2025-12-07 to 2025-12-13.",
         "Wix Events API event \"Életem képe | Közösségi fotókiállítás megnyitó\" ends 2025-12-12T18:00:00Z. Reconcile before claiming a single public closing date."
       ],
-      "rightsStatus": "images_mirrored_rights_unverified",
+      "rightsStatus": "artist_credited_or_vipach_licensed",
       "missing": [
         "rights-cleared work catalogue",
         "verified installation counts vs 20 claimed works",
         "public image publication clearance per work"
-      ]
+      ],
+      "publicArtworkGallery": "credited-on-detail-pages"
     },
     {
       "exhibitionId": "vipach-exhibition-spontan-2026",

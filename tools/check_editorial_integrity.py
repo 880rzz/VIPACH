@@ -166,10 +166,13 @@ for folder in LANGS:
             if f'href="{target}"' not in data:
                 errors.append(f"{p}: language switch should preserve exhibition {target}")
 
-# The 2025 exhibition inventory is provenance-first. It is not approved for release.
+# 2025 exhibition inventory: artist credit attached, or VIPACH license when unidentified.
+ALLOWED_RIGHTS = {"artist-attributed", "vipach-licensed"}
 works_catalog = json.loads((ROOT / "data/exhibition-works-2025.json").read_text(encoding="utf-8"))
-if works_catalog.get("publicReleaseApproved") is not False:
-    errors.append("The work catalogue must remain unreleased until copyright review")
+if works_catalog.get("publicReleaseApproved") is not True:
+    errors.append("Work catalogue must be owner-approved for public credit release")
+if not works_catalog.get("ownerRightsDecision"):
+    errors.append("Owner rights decision metadata missing from exhibition works catalogue")
 if len(works_catalog.get("exhibitions", [])) != 2:
     errors.append("Expected both historical exhibition galleries")
 for exhibition in works_catalog.get("exhibitions", []):
@@ -177,12 +180,39 @@ for exhibition in works_catalog.get("exhibitions", []):
         errors.append(f"{exhibition.get('exhibitionId')}: expected 20 gallery-specific images")
     if exhibition.get("commonSiteImagesExcluded") != 14:
         errors.append(f"{exhibition.get('exhibitionId')}: shared site images not filtered")
+    vipach_count = 0
     for work in exhibition.get("works", []):
         local = ROOT / work["image"]["path"].lstrip("/")
         if not local.is_file() or local.stat().st_size != work["image"]["bytes"]:
             errors.append(f"Mirror image unavailable: {local}")
-        if work["rights"]["status"] != "verification-required":
-            errors.append(f"Unexpected automatic rights approval: {work['id']}")
+        status = work.get("rights", {}).get("status")
+        if status not in ALLOWED_RIGHTS:
+            errors.append(f"Missing final rights status: {work['id']}")
+        credit = work.get("creditLine") or {}
+        if not all(credit.get(lang) for lang in ("hu", "en", "de")):
+            errors.append(f"Missing trilingual credit line: {work['id']}")
+        if status == "artist-attributed":
+            if not work.get("artistName"):
+                errors.append(f"Artist-attributed work without artistName: {work['id']}")
+        if status == "vipach-licensed":
+            vipach_count += 1
+            if work.get("artistName"):
+                errors.append(f"VIPACH-licensed work still carries artistName: {work['id']}")
+            holder = (work.get("rights") or {}).get("rightsHolder", "")
+            if "VIPACH" not in holder:
+                errors.append(f"VIPACH license missing VIPACH rightsHolder: {work['id']}")
+    if exhibition.get("vipachLicensedCount") != vipach_count:
+        errors.append(f"{exhibition.get('exhibitionId')}: vipachLicensedCount mismatch")
+    # Public exhibition pages must show the credited works gallery.
+    for folder in ("", "en", "de"):
+        page = (
+            ROOT / exhibition["exhibitionId"] / "index.html"
+            if folder == ""
+            else ROOT / folder / exhibition["exhibitionId"] / "index.html"
+        )
+        body = page.read_text(encoding="utf-8") if page.is_file() else ""
+        if "vipach-works-gallery:start" not in body or "works-gallery" not in body:
+            errors.append(f"{page}: credited works gallery missing")
 for folder in LANGS:
     preview = ROOT / folder / "review/index.html"
     if not preview.is_file():

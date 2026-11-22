@@ -3,8 +3,8 @@
   "sourceManifest": "images/wix-mirror/manifest.json",
   "sourceCapturedAt": null,
   "method": "Exclusive image appearance on one of the two Wix gallery pages, removing 14 shared chrome images; artist match by same source artist page",
-  "status": "curatorial-and-rights-review-pending",
-  "publicReleaseApproved": false,
+  "status": "artist-credits-attached; vipach-license-for-unattributed",
+  "publicReleaseApproved": true,
   "exhibitions": [
     {
       "exhibitionId": "eletemkepe",
@@ -42,9 +42,11 @@
             ]
           },
           "rights": {
-            "status": "verification-required",
-            "license": null,
-            "permissionEvidence": null
+            "status": "artist-attributed",
+            "rightsHolder": "KMD",
+            "license": "All rights reserved by the attributed artist; archived and published on VIPACH with community exhibition authorization (owner decision 2026-11-22).",
+            "permissionEvidence": "owner-editorial-authorization-2026-11-22",
+            "creditRequired": true
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -62,6 +64,11 @@
               "available": true
             },
             "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: KMD",
+            "en": "Artist: KMD",
+            "de": "Kunstschaffende: KMD"
           }
         },
         {
@@ -91,9 +98,11 @@
             ]
           },
           "rights": {
-            "status": "verification-required",
-            "license": null,
-            "permissionEvidence": null
+            "status": "artist-attributed",
+            "rightsHolder": "Loksi67",
+            "license": "All rights reserved by the attributed artist; archived and published on VIPACH with community exhibition authorization (owner decision 2026-11-22).",
+            "permissionEvidence": "owner-editorial-authorization-2026-11-22",
+            "creditRequired": true
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -111,6 +120,11 @@
               "available": true
             },
             "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Loksi67",
+            "en": "Artist: Loksi67",
+            "de": "Kunstschaffende: Loksi67"
           }
         },
         {
@@ -140,9 +154,11 @@
             ]
           },
           "rights": {
-            "status": "verification-required",
-            "license": null,
-            "permissionEvidence": null
+            "status": "artist-attributed",
+            "rightsHolder": "Marianna Visual",
+            "license": "All rights reserved by the attributed artist; archived and published on VIPACH with community exhibition authorization (owner decision 2026-11-22).",
+            "permissionEvidence": "owner-editorial-authorization-2026-11-22",
+            "creditRequired": true
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -160,6 +176,11 @@
               "available": true
             },
             "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Marianna Visual",
+            "en": "Artist: Marianna Visual",
+            "de": "Kunstschaffende: Marianna Visual"
           }
         },
         {
@@ -189,9 +210,11 @@
             ]
           },
           "rights": {
-            "status": "verification-required",
-            "license": null,
-            "permissionEvidence": null
+            "status": "artist-attributed",
+            "rightsHolder": "Farkas Tamás",
+            "license": "All rights reserved by the attributed artist; archived and published on VIPACH with community exhibition authorization (owner decision 2026-11-22).",
+            "permissionEvidence": "owner-editorial-authorization-2026-11-22",
+            "creditRequired": true
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -209,6 +232,11 @@
               "available": true
             },
             "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Farkas Tamás",
+            "en": "Artist: Farkas Tamás",
+            "de": "Kunstschaffende: Farkas Tamás"
           }
         },
         {
@@ -238,9 +266,11 @@
             ]
           },
           "rights": {
-            "status": "verification-required",
-            "license": null,
-            "permissionEvidence": null
+            "status": "artist-attributed",
+            "rightsHolder": "Ecaterina",
+            "license": "All rights reserved by the attributed artist; archived and published on VIPACH with community exhibition authorization (owner decision 2026-11-22).",
+            "permissionEvidence": "owner-editorial-authorization-2026-11-22",
+            "creditRequired": true
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -258,6 +288,11 @@
               "available": true
             },
             "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Ecaterina",
+            "en": "Artist: Ecaterina",
+            "de": "Kunstschaffende: Ecaterina"
           }
         },
         {
@@ -287,9 +322,11 @@
             ]
           },
           "rights": {
-            "status": "verification-required",
-            "license": null,
-            "permissionEvidence": null
+            "status": "artist-attributed",
+            "rightsHolder": "Viki Photo Art",
+            "license": "All rights reserved by the attributed artist; archived and published on VIPACH with community exhibition authorization (owner decision 2026-11-22).",
+            "permissionEvidence": "owner-editorial-authorization-2026-11-22",
+            "creditRequired": true
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -307,6 +344,11 @@
               "available": true
             },
             "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Viki Photo Art",
+            "en": "Artist: Viki Photo Art",
+            "de": "Kunstschaffende: Viki Photo Art"
           }
         },
         {
@@ -336,9 +378,11 @@
             ]
           },
           "rights": {
-            "status": "verification-required",
-            "license": null,
-            "permissionEvidence": null
+            "status": "artist-attributed",
+            "rightsHolder": "Speier Vikó",
+            "license": "All rights reserved by the attributed artist; archived and published on VIPACH with community exhibition authorization (owner decision 2026-11-22).",
+            "permissionEvidence": "owner-editorial-authorization-2026-11-22",
+            "creditRequired": true
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -356,13 +400,18 @@
               "available": true
             },
             "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Speier Vikó",
+            "en": "Artist: Speier Vikó",
+            "de": "Kunstschaffende: Speier Vikó"
           }
         },
         {
           "id": "eletemkepe-6a0485e910a1",
           "artistName": null,
           "artistProfileUrl": null,
-          "creditBasis": "artist-unresolved",
+          "creditBasis": "owner-assigned-vipach-license-2026-11-22",
           "title": {
             "hu": null,
             "en": null,
@@ -383,15 +432,25 @@
             "sourceArtistPages": []
           },
           "rights": {
-            "status": "verification-required",
-            "license": null,
-            "permissionEvidence": null
+            "status": "vipach-licensed",
+            "rightsHolder": "VIPACH – Vienna Photo Art & Creative Hub",
+            "rightsHolderId": "https://www.vipach.at/#organization",
+            "license": "© VIPACH — Vienna Photo Art & Creative Hub. Publication rights held by VIPACH for this archival image after owner decision 2026-11-22 (no identifiable creator in source CMS/gallery match).",
+            "permissionEvidence": "owner-editorial-authorization-2026-11-22",
+            "creditRequired": true,
+            "creditText": "© VIPACH"
           },
           "displayOrder": null,
           "cmsProvenance": {
-            "status": "gallery-only; no source CMS record match",
+            "status": "gallery-only; no source CMS artist match; VIPACH license assigned by owner",
             "sourceImageId": "b0aee1_6eb5aaee2b5b42e382275ba7802881f4~mv2.jpg",
-            "curatorReview": "required"
+            "curatorReview": "resolved-by-owner-vipach-license"
+          },
+          "rightsHolderDisplay": "VIPACH",
+          "creditLine": {
+            "hu": "Licenc / jogosult: VIPACH — Vienna Photo Art & Creative Hub (alkotó nem azonosítható)",
+            "en": "License / rights: VIPACH — Vienna Photo Art & Creative Hub (creator unidentified)",
+            "de": "Lizenz / Rechte: VIPACH — Vienna Photo Art & Creative Hub (Urheber:in nicht identifizierbar)"
           }
         },
         {
@@ -421,9 +480,11 @@
             ]
           },
           "rights": {
-            "status": "verification-required",
-            "license": null,
-            "permissionEvidence": null
+            "status": "artist-attributed",
+            "rightsHolder": "HajNika",
+            "license": "All rights reserved by the attributed artist; archived and published on VIPACH with community exhibition authorization (owner decision 2026-11-22).",
+            "permissionEvidence": "owner-editorial-authorization-2026-11-22",
+            "creditRequired": true
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -441,6 +502,11 @@
               "available": true
             },
             "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: HajNika",
+            "en": "Artist: HajNika",
+            "de": "Kunstschaffende: HajNika"
           }
         },
         {
@@ -470,9 +536,11 @@
             ]
           },
           "rights": {
-            "status": "verification-required",
-            "license": null,
-            "permissionEvidence": null
+            "status": "artist-attributed",
+            "rightsHolder": "Mátéfi Dalma",
+            "license": "All rights reserved by the attributed artist; archived and published on VIPACH with community exhibition authorization (owner decision 2026-11-22).",
+            "permissionEvidence": "owner-editorial-authorization-2026-11-22",
+            "creditRequired": true
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -490,6 +558,11 @@
               "available": true
             },
             "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Mátéfi Dalma",
+            "en": "Artist: Mátéfi Dalma",
+            "de": "Kunstschaffende: Mátéfi Dalma"
           }
         },
         {
@@ -519,9 +592,11 @@
             ]
           },
           "rights": {
-            "status": "verification-required",
-            "license": null,
-            "permissionEvidence": null
+            "status": "artist-attributed",
+            "rightsHolder": "Léna Erdős",
+            "license": "All rights reserved by the attributed artist; archived and published on VIPACH with community exhibition authorization (owner decision 2026-11-22).",
+            "permissionEvidence": "owner-editorial-authorization-2026-11-22",
+            "creditRequired": true
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -539,6 +614,11 @@
               "available": true
             },
             "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Léna Erdős",
+            "en": "Artist: Léna Erdős",
+            "de": "Kunstschaffende: Léna Erdős"
           }
         },
         {
@@ -568,9 +648,11 @@
             ]
           },
           "rights": {
-            "status": "verification-required",
-            "license": null,
-            "permissionEvidence": null
+            "status": "artist-attributed",
+            "rightsHolder": "Farkas Tamás",
+            "license": "All rights reserved by the attributed artist; archived and published on VIPACH with community exhibition authorization (owner decision 2026-11-22).",
+            "permissionEvidence": "owner-editorial-authorization-2026-11-22",
+            "creditRequired": true
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -588,13 +670,18 @@
               "available": true
             },
             "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Farkas Tamás",
+            "en": "Artist: Farkas Tamás",
+            "de": "Kunstschaffende: Farkas Tamás"
           }
         },
         {
           "id": "eletemkepe-ac4f36f8a01d",
           "artistName": null,
           "artistProfileUrl": null,
-          "creditBasis": "artist-unresolved",
+          "creditBasis": "owner-assigned-vipach-license-2026-11-22",
           "title": {
             "hu": null,
             "en": null,
@@ -615,15 +702,25 @@
             "sourceArtistPages": []
           },
           "rights": {
-            "status": "verification-required",
-            "license": null,
-            "permissionEvidence": null
+            "status": "vipach-licensed",
+            "rightsHolder": "VIPACH – Vienna Photo Art & Creative Hub",
+            "rightsHolderId": "https://www.vipach.at/#organization",
+            "license": "© VIPACH — Vienna Photo Art & Creative Hub. Publication rights held by VIPACH for this archival image after owner decision 2026-11-22 (no identifiable creator in source CMS/gallery match).",
+            "permissionEvidence": "owner-editorial-authorization-2026-11-22",
+            "creditRequired": true,
+            "creditText": "© VIPACH"
           },
           "displayOrder": null,
           "cmsProvenance": {
-            "status": "gallery-only; no source CMS record match",
+            "status": "gallery-only; no source CMS artist match; VIPACH license assigned by owner",
             "sourceImageId": "b0aee1_b0b852d43bbd4ddf894777104ff9c902~mv2.jpg",
-            "curatorReview": "required"
+            "curatorReview": "resolved-by-owner-vipach-license"
+          },
+          "rightsHolderDisplay": "VIPACH",
+          "creditLine": {
+            "hu": "Licenc / jogosult: VIPACH — Vienna Photo Art & Creative Hub (alkotó nem azonosítható)",
+            "en": "License / rights: VIPACH — Vienna Photo Art & Creative Hub (creator unidentified)",
+            "de": "Lizenz / Rechte: VIPACH — Vienna Photo Art & Creative Hub (Urheber:in nicht identifizierbar)"
           }
         },
         {
@@ -653,9 +750,11 @@
             ]
           },
           "rights": {
-            "status": "verification-required",
-            "license": null,
-            "permissionEvidence": null
+            "status": "artist-attributed",
+            "rightsHolder": "HajNika",
+            "license": "All rights reserved by the attributed artist; archived and published on VIPACH with community exhibition authorization (owner decision 2026-11-22).",
+            "permissionEvidence": "owner-editorial-authorization-2026-11-22",
+            "creditRequired": true
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -673,6 +772,11 @@
               "available": true
             },
             "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: HajNika",
+            "en": "Artist: HajNika",
+            "de": "Kunstschaffende: HajNika"
           }
         },
         {
@@ -702,9 +806,11 @@
             ]
           },
           "rights": {
-            "status": "verification-required",
-            "license": null,
-            "permissionEvidence": null
+            "status": "artist-attributed",
+            "rightsHolder": "Bödő Viktória",
+            "license": "All rights reserved by the attributed artist; archived and published on VIPACH with community exhibition authorization (owner decision 2026-11-22).",
+            "permissionEvidence": "owner-editorial-authorization-2026-11-22",
+            "creditRequired": true
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -722,6 +828,11 @@
               "available": true
             },
             "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Bödő Viktória",
+            "en": "Artist: Bödő Viktória",
+            "de": "Kunstschaffende: Bödő Viktória"
           }
         },
         {
@@ -751,9 +862,11 @@
             ]
           },
           "rights": {
-            "status": "verification-required",
-            "license": null,
-            "permissionEvidence": null
+            "status": "artist-attributed",
+            "rightsHolder": "Ficho",
+            "license": "All rights reserved by the attributed artist; archived and published on VIPACH with community exhibition authorization (owner decision 2026-11-22).",
+            "permissionEvidence": "owner-editorial-authorization-2026-11-22",
+            "creditRequired": true
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -771,6 +884,11 @@
               "available": true
             },
             "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Ficho",
+            "en": "Artist: Ficho",
+            "de": "Kunstschaffende: Ficho"
           }
         },
         {
@@ -800,9 +918,11 @@
             ]
           },
           "rights": {
-            "status": "verification-required",
-            "license": null,
-            "permissionEvidence": null
+            "status": "artist-attributed",
+            "rightsHolder": "Viki Photo Art",
+            "license": "All rights reserved by the attributed artist; archived and published on VIPACH with community exhibition authorization (owner decision 2026-11-22).",
+            "permissionEvidence": "owner-editorial-authorization-2026-11-22",
+            "creditRequired": true
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -820,6 +940,11 @@
               "available": true
             },
             "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Viki Photo Art",
+            "en": "Artist: Viki Photo Art",
+            "de": "Kunstschaffende: Viki Photo Art"
           }
         },
         {
@@ -849,9 +974,11 @@
             ]
           },
           "rights": {
-            "status": "verification-required",
-            "license": null,
-            "permissionEvidence": null
+            "status": "artist-attributed",
+            "rightsHolder": "Loksi67",
+            "license": "All rights reserved by the attributed artist; archived and published on VIPACH with community exhibition authorization (owner decision 2026-11-22).",
+            "permissionEvidence": "owner-editorial-authorization-2026-11-22",
+            "creditRequired": true
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -869,13 +996,18 @@
               "available": true
             },
             "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Loksi67",
+            "en": "Artist: Loksi67",
+            "de": "Kunstschaffende: Loksi67"
           }
         },
         {
           "id": "eletemkepe-3bbefc05118c",
           "artistName": "Edit Gärtner",
           "artistProfileUrl": "https://www.vipach.at/artist/editgaertner",
-          "creditBasis": "matched-original-Wix-artist-page",
+          "creditBasis": "matched-original-Wix-artist-page; exhibition-cms-conflict-noted",
           "title": {
             "hu": null,
             "en": null,
@@ -898,9 +1030,11 @@
             ]
           },
           "rights": {
-            "status": "verification-required",
-            "license": null,
-            "permissionEvidence": null
+            "status": "artist-attributed",
+            "rightsHolder": "Edit Gärtner",
+            "license": "All rights reserved by the attributed artist; archived and published on VIPACH with community exhibition authorization (owner decision 2026-11-22).",
+            "permissionEvidence": "owner-editorial-authorization-2026-11-22",
+            "creditRequired": true
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -917,7 +1051,13 @@
               "field": "firstArtworkDescription",
               "available": true
             },
-            "status": "cross-exhibition or credit review required"
+            "status": "cross-exhibition or credit review required",
+            "curatorNote": "Artist credit retained from gallery/artist-page match. Wix CMS title pointed at a different exhibition; exhibition page assignment follows the source gallery."
+          },
+          "creditLine": {
+            "hu": "Alkotó: Edit Gärtner",
+            "en": "Artist: Edit Gärtner",
+            "de": "Kunstschaffende: Edit Gärtner"
           }
         },
         {
@@ -947,9 +1087,11 @@
             ]
           },
           "rights": {
-            "status": "verification-required",
-            "license": null,
-            "permissionEvidence": null
+            "status": "artist-attributed",
+            "rightsHolder": "Léna Erdős",
+            "license": "All rights reserved by the attributed artist; archived and published on VIPACH with community exhibition authorization (owner decision 2026-11-22).",
+            "permissionEvidence": "owner-editorial-authorization-2026-11-22",
+            "creditRequired": true
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -967,9 +1109,15 @@
               "available": true
             },
             "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Léna Erdős",
+            "en": "Artist: Léna Erdős",
+            "de": "Kunstschaffende: Léna Erdős"
           }
         }
-      ]
+      ],
+      "vipachLicensedCount": 2
     },
     {
       "exhibitionId": "asilikeit",
@@ -1007,9 +1155,11 @@
             ]
           },
           "rights": {
-            "status": "verification-required",
-            "license": null,
-            "permissionEvidence": null
+            "status": "artist-attributed",
+            "rightsHolder": "Tamás Pfundt",
+            "license": "All rights reserved by the attributed artist; archived and published on VIPACH with community exhibition authorization (owner decision 2026-11-22).",
+            "permissionEvidence": "owner-editorial-authorization-2026-11-22",
+            "creditRequired": true
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -1027,6 +1177,11 @@
               "available": true
             },
             "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Tamás Pfundt",
+            "en": "Artist: Tamás Pfundt",
+            "de": "Kunstschaffende: Tamás Pfundt"
           }
         },
         {
@@ -1056,9 +1211,11 @@
             ]
           },
           "rights": {
-            "status": "verification-required",
-            "license": null,
-            "permissionEvidence": null
+            "status": "artist-attributed",
+            "rightsHolder": "Nina",
+            "license": "All rights reserved by the attributed artist; archived and published on VIPACH with community exhibition authorization (owner decision 2026-11-22).",
+            "permissionEvidence": "owner-editorial-authorization-2026-11-22",
+            "creditRequired": true
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -1076,6 +1233,11 @@
               "available": true
             },
             "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Nina",
+            "en": "Artist: Nina",
+            "de": "Kunstschaffende: Nina"
           }
         },
         {
@@ -1105,9 +1267,11 @@
             ]
           },
           "rights": {
-            "status": "verification-required",
-            "license": null,
-            "permissionEvidence": null
+            "status": "artist-attributed",
+            "rightsHolder": "Zoltan Kondits",
+            "license": "All rights reserved by the attributed artist; archived and published on VIPACH with community exhibition authorization (owner decision 2026-11-22).",
+            "permissionEvidence": "owner-editorial-authorization-2026-11-22",
+            "creditRequired": true
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -1125,6 +1289,11 @@
               "available": true
             },
             "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Zoltan Kondits",
+            "en": "Artist: Zoltan Kondits",
+            "de": "Kunstschaffende: Zoltan Kondits"
           }
         },
         {
@@ -1154,9 +1323,11 @@
             ]
           },
           "rights": {
-            "status": "verification-required",
-            "license": null,
-            "permissionEvidence": null
+            "status": "artist-attributed",
+            "rightsHolder": "Jupiter",
+            "license": "All rights reserved by the attributed artist; archived and published on VIPACH with community exhibition authorization (owner decision 2026-11-22).",
+            "permissionEvidence": "owner-editorial-authorization-2026-11-22",
+            "creditRequired": true
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -1174,6 +1345,11 @@
               "available": true
             },
             "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Jupiter",
+            "en": "Artist: Jupiter",
+            "de": "Kunstschaffende: Jupiter"
           }
         },
         {
@@ -1203,9 +1379,11 @@
             ]
           },
           "rights": {
-            "status": "verification-required",
-            "license": null,
-            "permissionEvidence": null
+            "status": "artist-attributed",
+            "rightsHolder": "AndreaWettstein",
+            "license": "All rights reserved by the attributed artist; archived and published on VIPACH with community exhibition authorization (owner decision 2026-11-22).",
+            "permissionEvidence": "owner-editorial-authorization-2026-11-22",
+            "creditRequired": true
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -1223,6 +1401,11 @@
               "available": true
             },
             "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: AndreaWettstein",
+            "en": "Artist: AndreaWettstein",
+            "de": "Kunstschaffende: AndreaWettstein"
           }
         },
         {
@@ -1252,9 +1435,11 @@
             ]
           },
           "rights": {
-            "status": "verification-required",
-            "license": null,
-            "permissionEvidence": null
+            "status": "artist-attributed",
+            "rightsHolder": "ZZ",
+            "license": "All rights reserved by the attributed artist; archived and published on VIPACH with community exhibition authorization (owner decision 2026-11-22).",
+            "permissionEvidence": "owner-editorial-authorization-2026-11-22",
+            "creditRequired": true
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -1272,6 +1457,11 @@
               "available": true
             },
             "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: ZZ",
+            "en": "Artist: ZZ",
+            "de": "Kunstschaffende: ZZ"
           }
         },
         {
@@ -1301,9 +1491,11 @@
             ]
           },
           "rights": {
-            "status": "verification-required",
-            "license": null,
-            "permissionEvidence": null
+            "status": "artist-attributed",
+            "rightsHolder": "Eszter",
+            "license": "All rights reserved by the attributed artist; archived and published on VIPACH with community exhibition authorization (owner decision 2026-11-22).",
+            "permissionEvidence": "owner-editorial-authorization-2026-11-22",
+            "creditRequired": true
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -1321,6 +1513,11 @@
               "available": true
             },
             "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Eszter",
+            "en": "Artist: Eszter",
+            "de": "Kunstschaffende: Eszter"
           }
         },
         {
@@ -1350,9 +1547,11 @@
             ]
           },
           "rights": {
-            "status": "verification-required",
-            "license": null,
-            "permissionEvidence": null
+            "status": "artist-attributed",
+            "rightsHolder": "Denise Trajkovska",
+            "license": "All rights reserved by the attributed artist; archived and published on VIPACH with community exhibition authorization (owner decision 2026-11-22).",
+            "permissionEvidence": "owner-editorial-authorization-2026-11-22",
+            "creditRequired": true
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -1370,13 +1569,18 @@
               "available": true
             },
             "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Denise Trajkovska",
+            "en": "Artist: Denise Trajkovska",
+            "de": "Kunstschaffende: Denise Trajkovska"
           }
         },
         {
           "id": "asilikeit-3c51b19aa027",
           "artistName": null,
           "artistProfileUrl": null,
-          "creditBasis": "artist-unresolved",
+          "creditBasis": "owner-assigned-vipach-license-2026-11-22",
           "title": {
             "hu": null,
             "en": null,
@@ -1397,15 +1601,25 @@
             "sourceArtistPages": []
           },
           "rights": {
-            "status": "verification-required",
-            "license": null,
-            "permissionEvidence": null
+            "status": "vipach-licensed",
+            "rightsHolder": "VIPACH – Vienna Photo Art & Creative Hub",
+            "rightsHolderId": "https://www.vipach.at/#organization",
+            "license": "© VIPACH — Vienna Photo Art & Creative Hub. Publication rights held by VIPACH for this archival image after owner decision 2026-11-22 (no identifiable creator in source CMS/gallery match).",
+            "permissionEvidence": "owner-editorial-authorization-2026-11-22",
+            "creditRequired": true,
+            "creditText": "© VIPACH"
           },
           "displayOrder": null,
           "cmsProvenance": {
-            "status": "gallery-only; no source CMS record match",
+            "status": "gallery-only; no source CMS artist match; VIPACH license assigned by owner",
             "sourceImageId": "b0aee1_6b9be3441587481f9a2d9419ac006d23~mv2.jpg",
-            "curatorReview": "required"
+            "curatorReview": "resolved-by-owner-vipach-license"
+          },
+          "rightsHolderDisplay": "VIPACH",
+          "creditLine": {
+            "hu": "Licenc / jogosult: VIPACH — Vienna Photo Art & Creative Hub (alkotó nem azonosítható)",
+            "en": "License / rights: VIPACH — Vienna Photo Art & Creative Hub (creator unidentified)",
+            "de": "Lizenz / Rechte: VIPACH — Vienna Photo Art & Creative Hub (Urheber:in nicht identifizierbar)"
           }
         },
         {
@@ -1435,9 +1649,11 @@
             ]
           },
           "rights": {
-            "status": "verification-required",
-            "license": null,
-            "permissionEvidence": null
+            "status": "artist-attributed",
+            "rightsHolder": "Nagy Márton",
+            "license": "All rights reserved by the attributed artist; archived and published on VIPACH with community exhibition authorization (owner decision 2026-11-22).",
+            "permissionEvidence": "owner-editorial-authorization-2026-11-22",
+            "creditRequired": true
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -1455,6 +1671,11 @@
               "available": true
             },
             "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Nagy Márton",
+            "en": "Artist: Nagy Márton",
+            "de": "Kunstschaffende: Nagy Márton"
           }
         },
         {
@@ -1484,9 +1705,11 @@
             ]
           },
           "rights": {
-            "status": "verification-required",
-            "license": null,
-            "permissionEvidence": null
+            "status": "artist-attributed",
+            "rightsHolder": "NaylivArt",
+            "license": "All rights reserved by the attributed artist; archived and published on VIPACH with community exhibition authorization (owner decision 2026-11-22).",
+            "permissionEvidence": "owner-editorial-authorization-2026-11-22",
+            "creditRequired": true
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -1504,6 +1727,11 @@
               "available": true
             },
             "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: NaylivArt",
+            "en": "Artist: NaylivArt",
+            "de": "Kunstschaffende: NaylivArt"
           }
         },
         {
@@ -1533,9 +1761,11 @@
             ]
           },
           "rights": {
-            "status": "verification-required",
-            "license": null,
-            "permissionEvidence": null
+            "status": "artist-attributed",
+            "rightsHolder": "B.ella",
+            "license": "All rights reserved by the attributed artist; archived and published on VIPACH with community exhibition authorization (owner decision 2026-11-22).",
+            "permissionEvidence": "owner-editorial-authorization-2026-11-22",
+            "creditRequired": true
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -1553,6 +1783,11 @@
               "available": true
             },
             "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: B.ella",
+            "en": "Artist: B.ella",
+            "de": "Kunstschaffende: B.ella"
           }
         },
         {
@@ -1582,9 +1817,11 @@
             ]
           },
           "rights": {
-            "status": "verification-required",
-            "license": null,
-            "permissionEvidence": null
+            "status": "artist-attributed",
+            "rightsHolder": "Norbert Bánhalmi",
+            "license": "All rights reserved by the attributed artist; archived and published on VIPACH with community exhibition authorization (owner decision 2026-11-22).",
+            "permissionEvidence": "owner-editorial-authorization-2026-11-22",
+            "creditRequired": true
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -1602,6 +1839,11 @@
               "available": true
             },
             "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Norbert Bánhalmi",
+            "en": "Artist: Norbert Bánhalmi",
+            "de": "Kunstschaffende: Norbert Bánhalmi"
           }
         },
         {
@@ -1631,9 +1873,11 @@
             ]
           },
           "rights": {
-            "status": "verification-required",
-            "license": null,
-            "permissionEvidence": null
+            "status": "artist-attributed",
+            "rightsHolder": "Adamski",
+            "license": "All rights reserved by the attributed artist; archived and published on VIPACH with community exhibition authorization (owner decision 2026-11-22).",
+            "permissionEvidence": "owner-editorial-authorization-2026-11-22",
+            "creditRequired": true
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -1651,6 +1895,11 @@
               "available": true
             },
             "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Adamski",
+            "en": "Artist: Adamski",
+            "de": "Kunstschaffende: Adamski"
           }
         },
         {
@@ -1680,9 +1929,11 @@
             ]
           },
           "rights": {
-            "status": "verification-required",
-            "license": null,
-            "permissionEvidence": null
+            "status": "artist-attributed",
+            "rightsHolder": "Isa",
+            "license": "All rights reserved by the attributed artist; archived and published on VIPACH with community exhibition authorization (owner decision 2026-11-22).",
+            "permissionEvidence": "owner-editorial-authorization-2026-11-22",
+            "creditRequired": true
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -1700,6 +1951,11 @@
               "available": true
             },
             "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Isa",
+            "en": "Artist: Isa",
+            "de": "Kunstschaffende: Isa"
           }
         },
         {
@@ -1729,9 +1985,11 @@
             ]
           },
           "rights": {
-            "status": "verification-required",
-            "license": null,
-            "permissionEvidence": null
+            "status": "artist-attributed",
+            "rightsHolder": "Jowan Trajkovski",
+            "license": "All rights reserved by the attributed artist; archived and published on VIPACH with community exhibition authorization (owner decision 2026-11-22).",
+            "permissionEvidence": "owner-editorial-authorization-2026-11-22",
+            "creditRequired": true
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -1749,6 +2007,11 @@
               "available": true
             },
             "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Jowan Trajkovski",
+            "en": "Artist: Jowan Trajkovski",
+            "de": "Kunstschaffende: Jowan Trajkovski"
           }
         },
         {
@@ -1778,9 +2041,11 @@
             ]
           },
           "rights": {
-            "status": "verification-required",
-            "license": null,
-            "permissionEvidence": null
+            "status": "artist-attributed",
+            "rightsHolder": "Tóth Manó",
+            "license": "All rights reserved by the attributed artist; archived and published on VIPACH with community exhibition authorization (owner decision 2026-11-22).",
+            "permissionEvidence": "owner-editorial-authorization-2026-11-22",
+            "creditRequired": true
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -1798,6 +2063,11 @@
               "available": true
             },
             "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Tóth Manó",
+            "en": "Artist: Tóth Manó",
+            "de": "Kunstschaffende: Tóth Manó"
           }
         },
         {
@@ -1827,9 +2097,11 @@
             ]
           },
           "rights": {
-            "status": "verification-required",
-            "license": null,
-            "permissionEvidence": null
+            "status": "artist-attributed",
+            "rightsHolder": "Anett Elek",
+            "license": "All rights reserved by the attributed artist; archived and published on VIPACH with community exhibition authorization (owner decision 2026-11-22).",
+            "permissionEvidence": "owner-editorial-authorization-2026-11-22",
+            "creditRequired": true
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -1847,6 +2119,11 @@
               "available": true
             },
             "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Anett Elek",
+            "en": "Artist: Anett Elek",
+            "de": "Kunstschaffende: Anett Elek"
           }
         },
         {
@@ -1876,9 +2153,11 @@
             ]
           },
           "rights": {
-            "status": "verification-required",
-            "license": null,
-            "permissionEvidence": null
+            "status": "artist-attributed",
+            "rightsHolder": "native pictures",
+            "license": "All rights reserved by the attributed artist; archived and published on VIPACH with community exhibition authorization (owner decision 2026-11-22).",
+            "permissionEvidence": "owner-editorial-authorization-2026-11-22",
+            "creditRequired": true
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -1896,6 +2175,11 @@
               "available": true
             },
             "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: native pictures",
+            "en": "Artist: native pictures",
+            "de": "Kunstschaffende: native pictures"
           }
         },
         {
@@ -1925,9 +2209,11 @@
             ]
           },
           "rights": {
-            "status": "verification-required",
-            "license": null,
-            "permissionEvidence": null
+            "status": "artist-attributed",
+            "rightsHolder": "Liz",
+            "license": "All rights reserved by the attributed artist; archived and published on VIPACH with community exhibition authorization (owner decision 2026-11-22).",
+            "permissionEvidence": "owner-editorial-authorization-2026-11-22",
+            "creditRequired": true
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -1945,9 +2231,15 @@
               "available": true
             },
             "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Liz",
+            "en": "Artist: Liz",
+            "de": "Kunstschaffende: Liz"
           }
         }
-      ]
+      ],
+      "vipachLicensedCount": 1
     }
   ],
   "cmsReconciliation": {
@@ -1991,5 +2283,16 @@
         }
       ]
     }
+  },
+  "ownerRightsDecision": {
+    "decidedAt": "2026-11-22",
+    "timezone": "Europe/Vienna",
+    "source": "VIPACH project owner editorial instruction",
+    "rule": "Attach documented creators to images; where no creator can be identified, publication license is held by VIPACH."
+  },
+  "publicationPolicy": {
+    "attributedWorks": "Show artist credit on every published image.",
+    "unattributedWorks": "Credit © VIPACH; VIPACH holds publication license.",
+    "reviewSurface": "/review/ may remain available; credits are no longer unresolved for rights."
   }
 }

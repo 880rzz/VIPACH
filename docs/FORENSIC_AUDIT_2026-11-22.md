@@ -24,7 +24,7 @@ Fix: remove false current school subordination; keep Központi `memberOf`; CI gu
 ## What was missing / risky
 1. PR #2 overwriting PR #1 identity fix if merged alone.
 2. Incomplete historical exhibition migration (Touch / Én a NŐ / Famme Fatale).
-3. Artwork rights unverified; 3 unmatched images; placeholder duplication.
+3. Artwork rights owner-resolved 2026-11-22: named artists credited; 3 unmatched images → VIPACH license; placeholder duplication remains documented in CMS staging.
 4. Lighthouse CI red.
 5. Domain cutover not prepared; claiming “live static” would be false.
 6. Title spelling Famme vs Femme; year SEO inconsistencies on historical pages.

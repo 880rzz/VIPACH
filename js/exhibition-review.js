@@ -6,15 +6,27 @@
   const locale = document.documentElement.lang.startsWith("de") ? "de"
     : document.documentElement.lang.startsWith("en") ? "en" : "hu";
   const words = {
-    hu: {select:"Kiállítás",credit:"Alkotó",unknown:"Alkotói kredit egyeztetés alatt",
-      noTitle:"A mű címe még nincs hitelesítve",rights:"Felhasználási engedély ellenőrzés alatt",
-      error:"A forrásadatok nem tölthetők be.",image:"Kiállítási fotómű",count:"Ellenőrzendő képek",unresolvedOnly:"Csak a vitás tételek",sourceMissing:"Nincs megerősített CMS-műrekord",sourceDisputed:"A CMS másik kiállításhoz rendeli",none:"Nincs vitás tétel ebben a kiállításban"},
-    en: {select:"Exhibition",credit:"Artist",unknown:"Artist attribution awaiting verification",
-      noTitle:"Artwork title not yet verified",rights:"Image usage rights under review",
-      error:"The catalogue data could not be loaded.",image:"Exhibited photograph",count:"Images under review",unresolvedOnly:"Show unresolved only",sourceMissing:"No confirmed CMS artwork match",sourceDisputed:"CMS lists a different exhibition",none:"No unresolved items in this exhibition"},
-    de: {select:"Ausstellung",credit:"Kunstschaffende",unknown:"Urhebernennung muss noch geprüft werden",
-      noTitle:"Werktitel noch nicht verifiziert",rights:"Bildnutzungsrechte in Prüfung",
-      error:"Die Katalogdaten konnten nicht geladen werden.",image:"Ausgestelltes Fotowerk",count:"Bilder in Prüfung",unresolvedOnly:"Nur ungeklärte Einträge",sourceMissing:"Kein bestätigter CMS-Werkeintrag",sourceDisputed:"CMS nennt eine andere Ausstellung",none:"Keine offenen Einträge in dieser Ausstellung"}
+    hu: {select:"Kiállítás",credit:"Alkotó",unknown:"Alkotó nem azonosítható",
+      vipach:"Licenc / jogosult: VIPACH",noTitle:"A mű címe még nincs hitelesítve",
+      rightsArtist:"Jogosult: az alkotó",rightsVipach:"© VIPACH licensz",
+      error:"A forrásadatok nem tölthetők be.",image:"Kiállítási fotómű",count:"Képek",
+      unresolvedOnly:"Csak CMS-eltérés / azonosítatlan",sourceMissing:"Nincs megerősített CMS-műrekord",
+      sourceDisputed:"A CMS másik kiállításhoz rendeli",none:"Nincs ilyen tétel ebben a kiállításban",
+      policy:"Alkotói kredit a képen; ahol nincs azonosított alkotó, a VIPACH tartja a publikációs licenszt."},
+    en: {select:"Exhibition",credit:"Artist",unknown:"Creator unidentified",
+      vipach:"License / rights: VIPACH",noTitle:"Artwork title not yet verified",
+      rightsArtist:"Rights: attributed artist",rightsVipach:"© VIPACH license",
+      error:"The catalogue data could not be loaded.",image:"Exhibited photograph",count:"Images",
+      unresolvedOnly:"CMS mismatch / unidentified only",sourceMissing:"No confirmed CMS artwork match",
+      sourceDisputed:"CMS lists a different exhibition",none:"No matching items in this exhibition",
+      policy:"Artist credit on every image; where no creator is identified, VIPACH holds the publication license."},
+    de: {select:"Ausstellung",credit:"Kunstschaffende",unknown:"Urheber:in nicht identifizierbar",
+      vipach:"Lizenz / Rechte: VIPACH",noTitle:"Werktitel noch nicht verifiziert",
+      rightsArtist:"Rechte: genannte Kunstschaffende",rightsVipach:"© VIPACH-Lizenz",
+      error:"Die Katalogdaten konnten nicht geladen werden.",image:"Ausgestelltes Fotowerk",count:"Bilder",
+      unresolvedOnly:"Nur CMS-Abweichung / unidentifiziert",sourceMissing:"Kein bestätigter CMS-Werkeintrag",
+      sourceDisputed:"CMS nennt eine andere Ausstellung",none:"Keine passenden Einträge in dieser Ausstellung",
+      policy:"Urhebernennung am Bild; ohne identifizierbare Urheber:in hält VIPACH die Publikationslizenz."}
   }[locale];
   const labels = {
     eletemkepe: {hu:"Életem képe",en:"The Image of My Life",de:"Das Bild meines Lebens"},
@@ -27,12 +39,34 @@
     element.textContent = value;
     return element;
   };
+  const creditLabel = work => {
+    const line = work.creditLine && work.creditLine[locale];
+    if (line) return line;
+    if (work.artistName) return words.credit + ": " + work.artistName;
+    return words.vipach;
+  };
+  const rightsLabel = work => {
+    const status = work.rights && work.rights.status;
+    if (status === "vipach-licensed") return words.rightsVipach;
+    if (status === "artist-attributed") return words.rightsArtist;
+    return words.rightsArtist;
+  };
+  const needsAttention = work => {
+    const status = work.rights && work.rights.status;
+    if (status === "vipach-licensed") return true;
+    if (!work.artistName) return true;
+    const provenance = work.cmsProvenance || {};
+    if (provenance.exhibitionAssignmentAgrees === false) return true;
+    if (provenance.artistCreditAgrees === false) return true;
+    return false;
+  };
   function show(group) {
     state.current = group.exhibitionId;
     document.querySelectorAll('[data-lang-switch]').forEach(link => {
       link.href = link.dataset.base + '?exhibition=' + encodeURIComponent(group.exhibitionId);
     });
     root.replaceChildren();
+    root.appendChild(text("p","review-policy",words.policy));
     const nav = document.createElement("div");
     nav.className = "review-controls";
     nav.setAttribute("role","group");
@@ -44,11 +78,8 @@
       button.addEventListener("click",() => show(ex));
       nav.appendChild(button);
     }
-    const unresolved = work => !work.artistName || !work.cmsProvenance
-      || !work.cmsProvenance.artistCreditAgrees
-      || !work.cmsProvenance.exhibitionAssignmentAgrees;
-    const items = state.onlyUnresolved ? group.works.filter(unresolved) : group.works;
-    const toggle = text("button","review-tab",words.unresolvedOnly + " (" + group.works.filter(unresolved).length + ")");
+    const items = state.onlyUnresolved ? group.works.filter(needsAttention) : group.works;
+    const toggle = text("button","review-tab",words.unresolvedOnly + " (" + group.works.filter(needsAttention).length + ")");
     toggle.type = "button";
     toggle.setAttribute("aria-pressed",String(state.onlyUnresolved));
     toggle.addEventListener("click",() => {state.onlyUnresolved = !state.onlyUnresolved;show(group);});
@@ -62,19 +93,26 @@
     for (const work of items) {
       const figure = document.createElement("figure");
       figure.className = "review-work";
+      figure.dataset.rights = (work.rights && work.rights.status) || "";
       const image = document.createElement("img");
       image.src = work.image.path;
-      image.alt = words.image + " — " + (work.artistName || words.unknown);
+      image.alt = words.image + " — " + (work.artistName || "VIPACH");
       image.width = work.image.width;
       image.height = work.image.height;
       image.loading = "lazy";
       image.decoding = "async";
       figure.appendChild(image);
       const caption = document.createElement("figcaption");
-      caption.appendChild(text("strong","review-author",work.artistName || words.unknown));
-      caption.appendChild(text("span","review-title",words.noTitle));
-      caption.appendChild(text("small","review-rights",words.rights));
-      if (unresolved(work)) caption.appendChild(text("small","review-rights",work.cmsProvenance?.sourceExhibitionId && !work.cmsProvenance.exhibitionAssignmentAgrees ? words.sourceDisputed : words.sourceMissing));
+      caption.appendChild(text("strong","review-author",creditLabel(work)));
+      caption.appendChild(text("span","review-title",work.title || words.noTitle));
+      caption.appendChild(text("small","review-rights",rightsLabel(work)));
+      if (needsAttention(work) && work.cmsProvenance) {
+        if (work.cmsProvenance.exhibitionAssignmentAgrees === false) {
+          caption.appendChild(text("small","review-rights",words.sourceDisputed));
+        } else if (!work.artistName) {
+          caption.appendChild(text("small","review-rights",words.sourceMissing));
+        }
+      }
       figure.appendChild(caption);
       gallery.appendChild(figure);
     }
