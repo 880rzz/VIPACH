@@ -1,0 +1,40 @@
+name: Import authentic VIPACH logo from Wikimedia Commons
+
+on:
+  push:
+    branches:
+      - feat/editorial-press-hu-en-de-20261120
+    paths:
+      - tools/import_commons_logo.py
+      - .github/workflows/import-commons-logo.yml
+
+permissions:
+  contents: write
+
+jobs:
+  logo:
+    if: github.repository == '880rzz/VIPACH'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/editorial-press-hu-en-de-20261120
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install image optimization dependency
+        run: python3 -m pip install Pillow==11.3.0
+      - name: Retrieve original Wikimedia logo and verify Commons license
+        run: python3 tools/import_commons_logo.py
+      - name: Commit only the verified logo and machine-readable provenance
+        run: |
+          git add images/logo-wikimedia.jpg images/logo-wikimedia.webp data/logo-provenance.json
+          if git diff --cached --quiet; then
+            echo "Verified Wikimedia logo already up to date"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "assets: import authentic CC0 VIPACH logo from Wikimedia Commons"
+          git push origin HEAD:refs/heads/feat/editorial-press-hu-en-de-20261120

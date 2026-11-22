@@ -317,18 +317,15 @@ def render(lang, filename, key):
     return f'''<!doctype html><html lang="{COMMON[lang]['lang']}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)}</title><meta name="description" content="{escape(desc)}"><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1"><link rel="canonical" href="{url}">{alternates}<meta property="og:type" content="website"><meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}"><meta property="og:url" content="{url}"><meta name="twitter:card" content="summary"><link rel="stylesheet" href="{p}css/style.css">{schemas(lang,key,title,desc)}</head><body><a class="skip-link" href="#main">{COMMON[lang]['skip']}</a>{nav(lang)}<main id="main">{generic_body(lang,key,h1,desc,blocks)}</main>{footer(lang)}<script src="{p}js/main.js" defer></script></body></html>'''
 
 # Hungarian permanent programme page plus full English/German core-site mirrors.
-(ROOT/'fotoklub.html').write_text(render('hu','fotoklub.html','club'),encoding='utf-8')
+# Preserve the canonical Hungarian photo-club page; previous generator output may contain retired navigation.
 for lang in ('en','de'):
     d=ROOT/lang; d.mkdir(exist_ok=True)
     for filename,key in PAGES:
+        # Preserve hand-edited cultural pages and separately generated exhibition catalogues.
+        if filename in ("index.html", "bemutatkozas.html", "media-megjelenesek.html", "fotokiallitasok.html", "events.html", "fotoklub.html", "photostudio.html", "kapcsolat.html", "impresszum.html", "adatvedelem.html", "ai-trust.html", "ajanlatkeres.html", "galeria.html", "csapatepites.html"):
+            continue
         (d/filename).write_text(render(lang,filename,key),encoding='utf-8')
 
-# Multilingual sitemap with explicit hreflang alternates.
-urls=[]
-for filename,key in PAGES:
-    for lang in ('hu','en','de'):
-        loc=page_url(lang,filename)
-        links=''.join(f'<xhtml:link rel="alternate" hreflang="{("de-AT" if l=="de" else l)}" href="{alt_url(l,filename)}"/>' for l in ('hu','en','de'))
-        urls.append(f'  <url><loc>{loc}</loc>{links}<lastmod>{date.today().isoformat()}</lastmod></url>')
-(ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+'\n'.join(urls)+'\n</urlset>\n',encoding='utf-8')
-print('generated HU weekly club + EN/DE core site + multilingual sitemap')
+# The complete sitemap (including individual exhibition archives) is maintained
+# by tools/generate_exhibitions.py. Do not overwrite it from a partial i18n page list.
+print('generated HU weekly club + EN/DE core site; sitemap preserved')

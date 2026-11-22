@@ -176,6 +176,11 @@ def nav(current):
 
 
 def page(filename, title, description, current, body):
+    # Editorial home/about/press pages have their own HU/EN/DE source of truth.
+    # Never overwrite them with the retired commercial-site generator.
+    if filename in ("index.html", "bemutatkozas.html", "media-megjelenesek.html", "fotokiallitasok.html", "events.html", "fotoklub.html", "photostudio.html", "kapcsolat.html", "impresszum.html", "adatvedelem.html", "ai-trust.html", "ajanlatkeres.html", "galeria.html", "csapatepites.html"):
+        print("preserved editorial:", filename)
+        return
     canonical = "https://www.vipach.at/" if filename == "index.html" else f"https://www.vipach.at/{filename}"
     html = (
         HEAD.format(title=title, description=description, img=IMG, canonical=canonical)
@@ -462,13 +467,9 @@ media_body = f"""
   </div>
 </section>
 """
-page(
-    "media-megjelenesek.html",
-    "Sajtómegjelenések | VIPACH – Médiában rólunk",
-    "A VIPACH — Vienna Photo Art & Creative Hub sajtómegjelenései és médiaanyagai.",
-    "media-megjelenesek",
-    media_body,
-)
+# The multilingual editorial press pages are maintained as independent,
+# evidence-checked pages. Do not overwrite them via this legacy generator.
+# See media-megjelenesek.html, en/media-megjelenesek.html and de/media-megjelenesek.html.
 
 # ---------------------------------------------------------------------------
 # PHOTOSTUDIO

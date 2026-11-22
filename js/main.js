@@ -6,6 +6,40 @@
   const qa = (s, root = document) => Array.from(root.querySelectorAll(s));
 
   document.addEventListener('DOMContentLoaded', () => {
+    // Generated legacy pages historically used H4 labels in the footer and some
+    // compact EN/DE landing pages jump directly from H1 to card H3s. Normalize
+    // the rendered outline without changing visual hierarchy. CI protects this.
+    qa('.site-footer h4').forEach((heading) => {
+      const label = document.createElement('p');
+      label.className = 'footer-heading';
+      label.textContent = heading.textContent;
+      label.style.fontWeight = '700';
+      label.style.margin = heading.style.margin || '0 0 .75rem';
+      label.style.fontSize = 'inherit';
+      heading.replaceWith(label);
+    });
+
+    const main = q('main');
+    if (main && !q('h2', main) && q('.grid .card-body > h3', main)) {
+      const grid = q('.grid', main);
+      const section = grid?.closest('section');
+      if (section) {
+        const outlineHeading = document.createElement('h2');
+        const lang = document.documentElement.lang || 'en';
+        outlineHeading.textContent = lang.startsWith('de') ? 'Schwerpunkte' : lang.startsWith('hu') ? 'Kiemelt témák' : 'Highlights';
+        outlineHeading.style.position = 'absolute';
+        outlineHeading.style.width = '1px';
+        outlineHeading.style.height = '1px';
+        outlineHeading.style.padding = '0';
+        outlineHeading.style.margin = '-1px';
+        outlineHeading.style.overflow = 'hidden';
+        outlineHeading.style.clip = 'rect(0,0,0,0)';
+        outlineHeading.style.whiteSpace = 'nowrap';
+        outlineHeading.style.border = '0';
+        section.prepend(outlineHeading);
+      }
+    }
+
     const toggle = q('.menu-toggle');
     const nav = q('.nav-links');
 

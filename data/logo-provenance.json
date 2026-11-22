@@ -1,0 +1,19 @@
+{
+  "source_page": "https://commons.wikimedia.org/wiki/File:VIPACH-logo.jpg",
+  "original_title": "File:VIPACH-logo.jpg",
+  "license": "CC0",
+  "source_url": "https://upload.wikimedia.org/wikipedia/commons/0/03/VIPACH-logo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "source_bytes": 814871,
+  "source_dimensions": {
+    "width": 2048,
+    "height": 2048
+  },
+  "web_image": "images/logo-wikimedia.webp",
+  "web_image_bytes": 31966,
+  "web_image_dimensions": {
+    "width": 480,
+    "height": 480
+  },
+  "sha256": "d336cf119386561524128cc5f567525655ed97edc4c124e91cbed339bfe7bfee",
+  "purpose": "Authentic archival VIPACH logo for cultural website"
+}

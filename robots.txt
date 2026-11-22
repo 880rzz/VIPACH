@@ -1,6 +1,13 @@
 User-agent: *
 Allow: /
 
+# Non-public build sources must never be treated as site content.
+# Defense-in-depth only — selective Pages publish must still omit private-build/.
+Disallow: /private-build/
+Disallow: /review/
+Disallow: /en/review/
+Disallow: /de/review/
+
 # Machine-readable trust and AI discovery
 # https://www.vipach.at/llms.txt
 # https://www.vipach.at/llms-full.txt

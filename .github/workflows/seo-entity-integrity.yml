@@ -18,11 +18,14 @@ jobs:
           python3 - <<'PY'
           import json, pathlib, xml.etree.ElementTree as ET
           root = pathlib.Path('.')
-          required = ['robots.txt','sitemap.xml','llms.txt','ai.txt','entity.jsonld']
+          required = ['robots.txt','sitemap.xml','llms.txt','ai.txt','ai-entry.json','entity.jsonld']
           missing = [p for p in required if not (root/p).is_file()]
           if missing:
               raise SystemExit(f'Missing required files: {missing}')
-          json.load(open(root/'entity.jsonld', encoding='utf-8'))
+
+          entity = json.load(open(root/'entity.jsonld', encoding='utf-8'))
+          entry = json.load(open(root/'ai-entry.json', encoding='utf-8'))
+
           tree = ET.parse(root/'sitemap.xml')
           ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
           urls = [n.text for n in tree.findall('.//s:loc', ns)]
@@ -40,11 +43,37 @@ jobs:
                   target = root/path
               if not target.is_file():
                   raise SystemExit(f'Sitemap target missing in repository: {path} -> {target}')
+
           robots = (root/'robots.txt').read_text(encoding='utf-8')
           if 'Sitemap: https://www.vipach.at/sitemap.xml' not in robots:
               raise SystemExit('robots.txt sitemap directive missing')
-          combined = '\n'.join((root/p).read_text(encoding='utf-8') for p in ['robots.txt','llms.txt','ai.txt','entity.jsonld'])
+
+          combined = '\n'.join((root/p).read_text(encoding='utf-8') for p in ['robots.txt','llms.txt','ai.txt','ai-entry.json','entity.jsonld'])
           if 'diaszpora.vipach.at' in combined or 'DÖR' in combined:
               raise SystemExit('DÖR must remain outside the VIPACH ecosystem metadata')
-          print(f'Validated {len(urls)} sitemap URLs and machine-readable entity files.')
+
+          VIPACH = 'https://www.vipach.at/#organization'
+          BMI = 'https://www.magyariskola.at/#school'
+          CENTRAL = 'https://www.kozpontiszovetseg.at/#organization'
+          graph = entity.get('@graph', [])
+          vip = next((n for n in graph if n.get('@id') == VIPACH), None)
+          school = next((n for n in graph if n.get('@id') == BMI), None)
+          if not vip:
+              raise SystemExit('VIPACH organization node missing')
+          if vip.get('isPartOf', {}).get('@id') == BMI or vip.get('parentOrganization', {}).get('@id') == BMI:
+              raise SystemExit('BMI Fotóklub heritage must not become a current VIPACH school hierarchy relation')
+          if vip.get('memberOf', {}).get('@id') != CENTRAL:
+              raise SystemExit('VIPACH must preserve the explicit Központi Szövetség community-framework relationship')
+          if school and any(x.get('@id') == VIPACH for x in school.get('subOrganization', []) if isinstance(x, dict)):
+              raise SystemExit('Bécsi Magyar Iskola must not declare VIPACH as a current subOrganization')
+
+          eco = entry.get('ecosystem', {})
+          if 'parent' in eco:
+              raise SystemExit('ai-entry must not publish an ambiguous parent relationship for VIPACH')
+          if eco.get('community_framework') != CENTRAL:
+              raise SystemExit('ai-entry community framework drifted')
+          if 'not current parentOrganization/isPartOf' not in eco.get('relationship_to_school', ''):
+              raise SystemExit('ai-entry must preserve the BMI heritage/current-hierarchy distinction')
+
+          print(f'Validated {len(urls)} sitemap URLs, machine-readable entity files and VIPACH relationship semantics.')
           PY

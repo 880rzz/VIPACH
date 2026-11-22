@@ -1,0 +1,52 @@
+{
+  "gitHead": "26f8e77cc7037f42e05307d09ff9cd2cd479cff4",
+  "domainCutover": "NO-GO",
+  "checks": [
+    {
+      "check": "url-redirect-matrix",
+      "ok": false,
+      "evidence": "unresolved gaps: 4 e.g. ['https://www.vipach.at/artist/*', 'https://www.vipach.at/blog*', 'https://www.vipach.at/event-details/*']"
+    },
+    {
+      "check": "dns-zone-export",
+      "ok": false,
+      "evidence": "missing/invalid private-build/staging/dns-zone-export.txt (plan docs are not enough)"
+    },
+    {
+      "check": "pages-custom-domain-cname",
+      "ok": false,
+      "evidence": "missing private-build/staging/pages-cname-evidence.json"
+    },
+    {
+      "check": "pages-https",
+      "ok": false,
+      "evidence": "missing private-build/staging/pages-https-evidence.json"
+    },
+    {
+      "check": "deployment-sha-proof",
+      "ok": false,
+      "evidence": "missing private-build/staging/pages-deployed-sha.json"
+    },
+    {
+      "check": "e2e-results",
+      "ok": false,
+      "evidence": "missing private-build/staging/e2e-cutover-evidence.json"
+    },
+    {
+      "check": "public-artifact-and-image-rights",
+      "ok": true,
+      "evidence": "files=68 publishedImages=['images/logo-wikimedia.webp', 'images/logo-wikimedia.jpg']"
+    },
+    {
+      "check": "exhibition-subdomain-untouched",
+      "ok": true,
+      "evidence": "Policy/evidence: github-pages environment branch policy is main-only for VIPACH; exhibition.vipach.at is Exhibition repo"
+    },
+    {
+      "check": "pages-publishing-source-doc",
+      "ok": true,
+      "evidence": "/workspace/docs/PAGES_PUBLISHING_SOURCE.md"
+    }
+  ],
+  "note": "Plan documents alone never produce GO. DNS is never modified by this script."
+}

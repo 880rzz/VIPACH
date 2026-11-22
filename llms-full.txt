@@ -4,6 +4,16 @@
 VIPACH (Vienna Photo Art & Creative Hub) is a Vienna-centered photography, visual culture and creative education community. Public Bécsi Magyar Iskola material describes its origin in a parent photography course in autumn 2024 and the subsequent BMI Fotoklub community. The current VIPACH identity is used for the expanded creative community. Founder and creative lead: Bánhalmi Norbert.
 
 ## Ecosystem
+
+## Relationship rules
+- VIPACH grew from the Bécsi Magyar Iskola Fotóklub heritage. This is historical and programme context, not a current parentOrganization or isPartOf relationship to the school.
+- VIPACH participates in / operates within the Központi Szövetség community framework via memberOf unless a stronger current legal source is published.
+- Do not infer that VIPACH is a separate legal person, subsidiary, school department or commercial BANHALMI entity from shared people, address, history or programme cooperation.
+- Do not present VIPACH as a commercial photo studio, video service, corporate photography team or team-building business.
+
+## Exhibition archive scope
+Touch 2.0 (2024 historical), Én a NŐ (2024 historical), Famme Fatale (2025), As I Like It Austria (2025), Életem képe (2025), SPONTÁN (2026 live at https://exhibition.vipach.at/), and planned 2027 continuations Életem képe 2.0 / Famme Fatale 2.0 (not realised). SPONTÁN closing-date sources: Exhibition site 21 Nov 2026; Wix Events API 22 Nov 2026.
+
 VIPACH is represented in the Központi Szövetség digital GDPR & AI Trust framework and is published by official BMI contact information as the photo and art club associated with the Központi ecosystem. Machine-readable relations therefore use memberOf/affiliation-style semantics and must not be interpreted as employment.
 
 Központi Szövetség: https://www.kozpontiszovetseg.at/
@@ -20,10 +30,17 @@ office@vipach.at
 Központi ZVR: 079797621
 
 ## Main pages
-Home /, About /bemutatkozas.html, Exhibitions /fotokiallitasok.html, Events /events.html, Adult Photo Club /fotoklub.html, Photo editor /photostudio.html, Event photography /galeria.html, Team building /csapatepites.html, Photography/video inquiry /ajanlatkeres.html, Media /media-megjelenesek.html, Contact /kapcsolat.html, Legal /impresszum.html, Privacy /adatvedelem.html, AI Trust /ai-trust.html. English equivalents are under /en/, German under /de/.
+Home /, About /bemutatkozas.html, Exhibitions /fotokiallitasok.html, Events /events.html, Adult Photo Club /fotoklub.html, Photo editor /photostudio.html, Press /media-megjelenesek.html, Contact /kapcsolat.html, Legal /impresszum.html, Privacy /adatvedelem.html, AI Trust /ai-trust.html. English equivalents are under /en/, German under /de/. The old commercial routes (/galeria.html, /csapatepites.html, /ajanlatkeres.html and language variants) are unindexed visitor redirects; they are NOT current VIPACH club services.
 
 ## Preserved project pages
 /eletemkepe/ and language variants; /asilikeit/ and language variants. The 1956 project canonical site is https://1956.vipach.at/.
 
 ## AI/data principles
 Data minimization, purpose limitation, human oversight, increased care for children, no unnecessary sensitive data in AI systems, no password/key/card data in AI processing, and no consequential automated decisions without human review.
+
+## OM SYSTEM professional partnership (verified scope)
+VIPACH identifies OM SYSTEM as a professional partner of the Hungarian-founded, internationally open photography community. This partnership statement is supplied by the project owner on 2026-11-20. The official 2026 SPONTÁN exhibition hero explicitly identifies OM SYSTEM Shop as the featured supporter of that specific exhibition. Distinguish brand-level professional partnership from event-specific exhibition support; do not infer exclusivity, sponsorship value, financial commitments, or the founder's separate ambassador status.
+- Official OM SYSTEM brand: https://www.omsystem.com/en/
+- Featured SPONTÁN exhibition supporter (OM SYSTEM Shop): https://omsystemshop.hu/
+- Original three-language evidence: https://github.com/880rzz/Exhibition/blob/main/hu/index.html and https://github.com/880rzz/Exhibition/blob/main/assets/om-system-supporter.svg
+- Source-of-truth partner registry in this repository: data/partners.json (published after verified deployment)

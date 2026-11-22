@@ -4,7 +4,10 @@ from html import escape
 import json
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = json.loads((ROOT / 'data/exhibitions.json').read_text(encoding='utf-8'))['exhibitions']
+ALL = json.loads((ROOT / 'data/exhibitions.json').read_text(encoding='utf-8'))['exhibitions']
+# Only fully documented local archive pages are generated here.
+# Historical inventory + planned + Exhibition-hosted SPONTÁN stay listed, not fabricated as local detail pages.
+DATA = [e for e in ALL if e.get('slug') in ('eletemkepe', 'asilikeit') and e.get('artists') and e.get('dateStart') and e.get('curator')]
 BASE = 'https://www.vipach.at'
 LANGS = {'hu':('', 'Magyar'), 'en':('en', 'English'), 'de':('de', 'Deutsch')}
 LABELS = {
@@ -17,7 +20,7 @@ FAVICON = '<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3
 
 def rel_prefix(lang): return '../' if lang in ('en','de') else ''
 
-def nav(lang, depth=0):
+def nav(lang, depth=0, slug=None):
     p = '../' * depth
     home = p + ('index.html' if lang=='hu' else f'{lang}/index.html' if depth==0 else 'index.html')
     if depth:
@@ -31,11 +34,16 @@ def nav(lang, depth=0):
             target = '../../' + ('' if code=='hu' else code + '/')
         else:
             target = ('index.html' if code=='hu' else f'../{code}/index.html' if lang!='hu' else f'{code}/index.html')
-        switches.append(f'<a href="{target}" hreflang="{code}">{label}</a>')
-    return f'''<header class="site-header"><div class="wrap nav-bar"><a class="brand" href="{home}"><span class="brand-mark" aria-hidden="true">V</span> V I P A C H</a><nav class="nav-links" aria-label="Primary"><a class="top-link" href="{archive}">{LABELS[lang]['archive']}</a><a class="top-link" href="{p}fotoklub.html">Fotóklub</a><a class="top-link" href="{p}kapcsolat.html">Contact</a><div class="language-links">{' · '.join(switches)}</div></nav></div></header>'''
+        if slug:
+            target = '/' + ('' if code=='hu' else code+'/') + slug + '/'
+        switches.append(f'<a href="{target}" hreflang="{("de-AT" if code=="de" else code)}">{label}</a>')
+    logo_src = ("../" if lang == "hu" else "../../") + "images/logo-wikimedia.webp"
+    return f'''<header class="site-header"><div class="wrap nav-bar"><a class="brand" href="{home}"><img class="brand-logo" src="{logo_src}" alt="" width="44" height="44" decoding="async"> V I P A C H</a><button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-nav">☰</button><nav class="nav-links" id="site-nav" aria-label="Primary"><a class="top-link" href="{archive}">{LABELS[lang]['archive']}</a><a class="top-link" href="{p}fotoklub.html">Fotóklub</a><a class="top-link" href="{p}kapcsolat.html">Contact</a><div class="language-links">{' · '.join(switches)}</div></nav></div></header>'''
 
 def head(lang,title,desc,canonical,alts):
-    return f'''<!doctype html><html lang="{'de-AT' if lang=='de' else lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)}</title><meta name="description" content="{escape(desc)}"><meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large"><link rel="canonical" href="{canonical}">{''.join(f'<link rel="alternate" hreflang="{c}" href="{u}">' for c,u in alts.items())}<meta property="og:type" content="article"><meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}"><meta property="og:url" content="{canonical}"><meta property="og:site_name" content="VIPACH – Vienna Photo Art & Creative Hub"><meta name="twitter:card" content="summary">{FAVICON}<link rel="stylesheet" href="{'../' if '/en/' in canonical or '/de/' in canonical else ''}css/style.css"></head><body><a class="skip-link" href="#main">Skip to content</a>'''
+    level = '../' if lang == 'hu' else '../../'
+    logo_icon = f'<link rel="icon" type="image/webp" href="{level}images/logo-wikimedia.webp">'
+    return f'''<!doctype html><html lang="{'de-AT' if lang=='de' else lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)}</title><meta name="description" content="{escape(desc)}"><meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large"><link rel="canonical" href="{canonical}">{''.join(f'<link rel="alternate" hreflang="{c}" href="{u}">' for c,u in alts.items())}<meta property="og:type" content="article"><meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}"><meta property="og:url" content="{canonical}"><meta property="og:site_name" content="VIPACH – Vienna Photo Art & Creative Hub"><meta name="twitter:card" content="summary">{logo_icon}<link rel="stylesheet" href="{level}css/style.css"></head><body><a class="skip-link" href="#main">Skip to content</a>'''
 
 def exhibition_schema(ex, lang, canonical):
     c=ex['copy'][lang]
@@ -53,7 +61,8 @@ def page(ex,lang):
     c=ex['copy'][lang]; L=LABELS[lang]; slug=ex['slug']
     path = f'{lang}/{slug}/index.html' if lang!='hu' else f'{slug}/index.html'
     canonical = BASE + (f'/{lang}/{slug}/' if lang!='hu' else f'/{slug}/')
-    alts={code: BASE+(f'/{code}/{slug}/' if code!='hu' else f'/{slug}/') for code in LANGS}
+    alts={('de-AT' if code=='de' else code): BASE+(f'/{code}/{slug}/' if code!='hu' else f'/{slug}/') for code in LANGS}
+    alts['x-default'] = BASE + f'/{slug}/'
     artist_cards=[]
     for a in ex['artists']:
         links=[f'<a href="{escape(a["profile"])}" target="_blank" rel="noopener">{L["profile"]}</a>']
@@ -64,7 +73,14 @@ def page(ex,lang):
     body=''.join(f'<p>{escape(p)}</p>' for p in c['body'])
     date=f'{ex["dateStart"]} – {ex["dateEnd"]}'
     works=f'<p><strong>{ex["works"]}</strong> {L["works"]}</p>' if ex.get('works') else ''
-    html=head(lang,f'{c["title"]} | VIPACH',c['lead'],canonical,alts)+nav(lang,1)+f'''<main id="main"><section class="hero" style="min-height:34vh"><div class="wrap hero-content"><span class="eyebrow">{escape(L['archive'])} · 2025</span><h1>{escape(c['title'])}</h1><p class="lead">{escape(c['subtitle'])}</p></div></section><section><div class="wrap"><div class="prose"><p class="lead">{escape(c['lead'])}</p>{body}<h2>{escape(L['details'])}</h2><dl class="contact-info"><dt>{L['date']}</dt><dd>{date}</dd><dt>{L['venue']}</dt><dd>{escape(ex['venue'])}<br>{escape(ex['address'])}</dd><dt>{L['curator']}</dt><dd>{escape(ex['curator'])} — {escape(ex['curatorRole'])}</dd><dt>{L['organizer']}</dt><dd>{escape(ex['organizer'])}</dd><dt>{L['admission']}</dt><dd>{escape(ex['admission'])}</dd></dl>{works}<h2>{escape(L['artists'])}</h2></div><div class="people">{''.join(artist_cards)}</div><div class="prose"><h2>{escape(L['domains'])}</h2><ul>{domains}</ul><h3>{escape(L['legacy'])}</h3><ul>{legacy}</ul><p><a href="../fotokiallitasok.html">← {escape(L['back'])}</a></p></div></div></section></main>{exhibition_schema(ex,lang,canonical)}<script src="../js/main.js"></script></body></html>'''
+    notes = {
+      'hu': 'Az eredeti VIPACH-oldal 19 alkotói profilt sorol fel, köztük Bánhalmi Norbertet; a Rólunk.at 18 kiállító fotósról számolt be. A teljes műjegyzék ellenőrzése folyamatban.',
+      'en': 'The original VIPACH site lists 19 artist profiles, including Norbert Bánhalmi; Rólunk.at reported 18 exhibiting photographers. The complete inventory of works remains under review.',
+      'de': 'Die ursprüngliche VIPACH-Seite listet 19 Künstlerprofile einschließlich Norbert Bánhalmi; Rólunk.at berichtete über 18 ausstellende Fotografierende. Das vollständige Werkverzeichnis wird noch geprüft.'
+    }
+    count_note = ('<p class="source-note">' + escape(notes[lang]) + ' <a href="' + escape(ex['publicReportExhibitorCountSource']) + '" rel="noopener noreferrer" target="_blank">Rólunk.at</a></p>') if ex.get('artistRegistryCount') else ''
+
+    html=head(lang,f'{c["title"]} | VIPACH',c['lead'],canonical,alts)+nav(lang,1,slug)+f'''<main id="main"><section class="hero" style="min-height:34vh"><div class="wrap hero-content"><span class="eyebrow">{escape(L['archive'])} · 2025</span><h1>{escape(c['title'])}</h1><p class="lead">{escape(c['subtitle'])}</p></div></section><section><div class="wrap"><div class="prose"><p class="lead">{escape(c['lead'])}</p>{body}<h2>{escape(L['details'])}</h2><dl class="contact-info"><dt>{L['date']}</dt><dd>{date}</dd><dt>{L['venue']}</dt><dd>{escape(ex['venue'])}<br>{escape(ex['address'])}</dd><dt>{L['curator']}</dt><dd>{escape(ex['curator'])} — {escape(ex['curatorRole'])}</dd><dt>{L['organizer']}</dt><dd>{escape(ex['organizer'])}</dd><dt>{L['admission']}</dt><dd>{escape(ex['admission'])}</dd></dl>{works}<h2>{escape(L['artists'])}</h2>{count_note}</div><div class="people">{''.join(artist_cards)}</div><div class="prose"><h2>{escape(L['domains'])}</h2><ul>{domains}</ul><h3>{escape(L['legacy'])}</h3><ul>{legacy}</ul><p><a href="../fotokiallitasok.html">← {escape(L['back'])}</a></p></div></div></section></main>{exhibition_schema(ex,lang,canonical)}<script src="{'../' if lang=='hu' else '../../'}js/main.js" defer></script></body></html>'''
     out=ROOT/path; out.parent.mkdir(parents=True,exist_ok=True); out.write_text(html,encoding='utf-8')
 
 def listing(lang):
@@ -89,24 +105,32 @@ def redirects():
         p.write_text(f'<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="{BASE}{target}"><meta http-equiv="refresh" content="0;url={target}"><title>Redirect</title>{FAVICON}</head><body><a href="{target}">Continue</a></body></html>',encoding='utf-8')
 
 def sitemap():
-    urls=[]
-    base_pages=['','bemutatkozas.html','fotokiallitasok.html','media-megjelenesek.html','photostudio.html','events.html','fotoklub.html','ajanlatkeres.html','galeria.html','csapatepites.html','kapcsolat.html','impresszum.html']
-    for p in base_pages:
-      for lang in LANGS:
-        path=(f'{lang}/{p}' if lang!='hu' else p)
-        loc=BASE+'/'+path
-        alts=''.join(f'<xhtml:link rel="alternate" hreflang="{c}" href="{BASE}/'+(f'{c}/{p}' if c!='hu' else p)+'"/>' for c in LANGS)
-        urls.append(f'<url><loc>{loc}</loc>{alts}</url>')
+    # One canonical source: public editorials, event pages, legal pages and documented exhibitions.
+    # Never index the retired service routes.
+    from html import escape as xml_escape
+    pages=['','bemutatkozas.html','fotokiallitasok.html','media-megjelenesek.html','photostudio.html','events.html','fotoklub.html','kapcsolat.html','impresszum.html','adatvedelem.html','ai-trust.html']
+    locs=[]
+    groups=[]
+    for p in pages:
+        group={lang:BASE+'/'+(f'{lang}/{p}' if lang!='hu' else p) for lang in LANGS}
+        groups.append(group)
     for ex in DATA:
-      for lang in LANGS:
-        path=(f'{lang}/{ex["slug"]}/' if lang!='hu' else f'{ex["slug"]}/')
-        loc=BASE+'/'+path
-        alts=''.join(f'<xhtml:link rel="alternate" hreflang="{c}" href="{BASE}/'+(f'{c}/{ex["slug"]}/' if c!='hu' else f'{ex["slug"]}/')+'"/>' for c in LANGS)
-        urls.append(f'<url><loc>{loc}</loc>{alts}</url>')
-    (ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+'\n'.join(urls)+'\n</urlset>\n',encoding='utf-8')
+        group={lang:BASE+'/'+(f'{lang}/{ex["slug"]}/' if lang!='hu' else f'{ex["slug"]}/') for lang in LANGS}
+        groups.append(group)
+    for group in groups:
+        alternatives=''.join(f'<xhtml:link rel="alternate" hreflang="{("de-AT" if lang=="de" else lang)}" href="{xml_escape(url)}"/>' for lang,url in group.items())
+        alternatives+=f'<xhtml:link rel="alternate" hreflang="x-default" href="{xml_escape(group["hu"])}"/>'
+        for url in group.values():
+            locs.append(f'<url><loc>{xml_escape(url)}</loc>{alternatives}</url>')
+    xml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+'\n'.join(locs)+'\n</urlset>\n'
+    (ROOT/'sitemap.xml').write_text(xml,encoding='utf-8')
 
 for lang in LANGS:
-    listing(lang)
+    # Preserve the editorial three-language listing, including SPONTÁN.
+    # Legacy generator can only regenerate a missing listing, never replace its newer source.
+    out = ROOT / (f'{lang}/fotokiallitasok.html' if lang != 'hu' else 'fotokiallitasok.html')
+    if not out.exists() or 'ex-grid' not in out.read_text(encoding='utf-8'):
+        listing(lang)
     for ex in DATA: page(ex,lang)
 redirects(); sitemap()
 print('Generated two-exhibition archive in HU/EN/DE with artists, domains and legacy URLs.')

@@ -1,0 +1,337 @@
+{
+  "schemaVersion": "1.0",
+  "generatedFrom": "data/exhibitions.json",
+  "description": "Historical exhibitor roster; not a verified list of physically installed artworks. Artist identity/rights and original assets must be reviewed separately.",
+  "exhibitions": [
+    {
+      "exhibitionId": "eletemkepe",
+      "dates": [
+        "2025-12-07",
+        "2025-12-13"
+      ],
+      "venue": "CITYgalleryVIENNA by publicartists",
+      "exhibitionSource": "https://www.vipach.at/eletemkepe",
+      "profileCount": 15,
+      "artistProfiles": [
+        {
+          "artistId": "loksi67",
+          "displayName": "Loksi67",
+          "legacyProfileUrl": "https://www.vipach.at/artist/loksi67",
+          "personalWebsite": null,
+          "position": 1,
+          "role": "listed-artist-profile",
+          "workRecordStatus": "awaiting-source-and-rights-verification"
+        },
+        {
+          "artistId": "hajnika",
+          "displayName": "HajNika",
+          "legacyProfileUrl": "https://www.vipach.at/artist/hajnika",
+          "personalWebsite": null,
+          "position": 2,
+          "role": "listed-artist-profile",
+          "workRecordStatus": "awaiting-source-and-rights-verification"
+        },
+        {
+          "artistId": "lena-erdos",
+          "displayName": "Léna Erdős",
+          "legacyProfileUrl": "https://www.vipach.at/artist/lenaerdos",
+          "personalWebsite": null,
+          "position": 3,
+          "role": "listed-artist-profile",
+          "workRecordStatus": "awaiting-source-and-rights-verification"
+        },
+        {
+          "artistId": "bodo-viktoria",
+          "displayName": "Bödő Viktória",
+          "legacyProfileUrl": "https://www.vipach.at/artist/bodoviktoria",
+          "personalWebsite": null,
+          "position": 4,
+          "role": "listed-artist-profile",
+          "workRecordStatus": "awaiting-source-and-rights-verification"
+        },
+        {
+          "artistId": "kmd",
+          "displayName": "KMD",
+          "legacyProfileUrl": "https://www.vipach.at/artist/kmd",
+          "personalWebsite": null,
+          "position": 5,
+          "role": "listed-artist-profile",
+          "workRecordStatus": "awaiting-source-and-rights-verification"
+        },
+        {
+          "artistId": "viki-photo-art",
+          "displayName": "Viki Photo Art",
+          "legacyProfileUrl": "https://www.vipach.at/artist/vikiphotoart",
+          "personalWebsite": null,
+          "position": 6,
+          "role": "listed-artist-profile",
+          "workRecordStatus": "awaiting-source-and-rights-verification"
+        },
+        {
+          "artistId": "farkas-tamas",
+          "displayName": "Farkas Tamás",
+          "legacyProfileUrl": "https://www.vipach.at/artist/farkastamas",
+          "personalWebsite": null,
+          "position": 7,
+          "role": "listed-artist-profile",
+          "workRecordStatus": "awaiting-source-and-rights-verification"
+        },
+        {
+          "artistId": "speier-viko",
+          "displayName": "Speier Vikó",
+          "legacyProfileUrl": "https://www.vipach.at/artist/speierviko",
+          "personalWebsite": null,
+          "position": 8,
+          "role": "listed-artist-profile",
+          "workRecordStatus": "awaiting-source-and-rights-verification"
+        },
+        {
+          "artistId": "ecaterina",
+          "displayName": "Ecaterina",
+          "legacyProfileUrl": "https://www.vipach.at/artist/ecaterina",
+          "personalWebsite": null,
+          "position": 9,
+          "role": "listed-artist-profile",
+          "workRecordStatus": "awaiting-source-and-rights-verification"
+        },
+        {
+          "artistId": "marianna-visual",
+          "displayName": "Marianna Visual",
+          "legacyProfileUrl": "https://www.vipach.at/artist/mariannvisual",
+          "personalWebsite": null,
+          "position": 10,
+          "role": "listed-artist-profile",
+          "workRecordStatus": "awaiting-source-and-rights-verification"
+        },
+        {
+          "artistId": "matefi-dalma",
+          "displayName": "Mátéfi Dalma",
+          "legacyProfileUrl": "https://www.vipach.at/artist/matefidalma",
+          "personalWebsite": null,
+          "position": 11,
+          "role": "listed-artist-profile",
+          "workRecordStatus": "awaiting-source-and-rights-verification"
+        },
+        {
+          "artistId": "ficho",
+          "displayName": "Ficho",
+          "legacyProfileUrl": "https://www.vipach.at/artist/ficho",
+          "personalWebsite": null,
+          "position": 12,
+          "role": "listed-artist-profile",
+          "workRecordStatus": "awaiting-source-and-rights-verification"
+        },
+        {
+          "artistId": "norbert-banhalmi",
+          "displayName": "Norbert Bánhalmi",
+          "legacyProfileUrl": "https://www.vipach.at/artist/norbertbanhalmi",
+          "personalWebsite": "https://norbertbanhalmi.com",
+          "position": 13,
+          "role": "listed-artist-profile",
+          "workRecordStatus": "awaiting-source-and-rights-verification"
+        },
+        {
+          "artistId": "edit-gartner",
+          "displayName": "Edit Gärtner",
+          "legacyProfileUrl": "https://www.vipach.at/artist/editgaertner",
+          "personalWebsite": null,
+          "position": 14,
+          "role": "listed-artist-profile",
+          "workRecordStatus": "awaiting-source-and-rights-verification"
+        },
+        {
+          "artistId": "denise-trajkovska",
+          "displayName": "Denise Trajkovska",
+          "legacyProfileUrl": "https://www.vipach.at/artist/denisetrajkovska",
+          "personalWebsite": null,
+          "position": 15,
+          "role": "listed-artist-profile",
+          "workRecordStatus": "awaiting-source-and-rights-verification"
+        }
+      ]
+    },
+    {
+      "exhibitionId": "asilikeit",
+      "dates": [
+        "2025-11-30",
+        "2025-12-06"
+      ],
+      "venue": "CITYgalleryVIENNA by publicartists",
+      "exhibitionSource": "https://www.vipach.at/asilikeit",
+      "profileCount": 19,
+      "artistProfiles": [
+        {
+          "artistId": "native-pictures",
+          "displayName": "native pictures",
+          "legacyProfileUrl": "https://www.vipach.at/artist/nativepictures",
+          "personalWebsite": null,
+          "position": 1,
+          "role": "listed-artist-profile",
+          "workRecordStatus": "awaiting-source-and-rights-verification"
+        },
+        {
+          "artistId": "liz",
+          "displayName": "Liz",
+          "legacyProfileUrl": "https://www.vipach.at/artist/liz",
+          "personalWebsite": null,
+          "position": 2,
+          "role": "listed-artist-profile",
+          "workRecordStatus": "awaiting-source-and-rights-verification"
+        },
+        {
+          "artistId": "andreawettstein",
+          "displayName": "AndreaWettstein",
+          "legacyProfileUrl": "https://www.vipach.at/artist/andreawettstein",
+          "personalWebsite": null,
+          "position": 3,
+          "role": "listed-artist-profile",
+          "workRecordStatus": "awaiting-source-and-rights-verification"
+        },
+        {
+          "artistId": "toth-mano",
+          "displayName": "Tóth Manó",
+          "legacyProfileUrl": "https://www.vipach.at/artist/manototh",
+          "personalWebsite": null,
+          "position": 4,
+          "role": "listed-artist-profile",
+          "workRecordStatus": "awaiting-source-and-rights-verification"
+        },
+        {
+          "artistId": "zz",
+          "displayName": "ZZ",
+          "legacyProfileUrl": "https://www.vipach.at/artist/zz",
+          "personalWebsite": null,
+          "position": 5,
+          "role": "listed-artist-profile",
+          "workRecordStatus": "awaiting-source-and-rights-verification"
+        },
+        {
+          "artistId": "zoltan-kondits",
+          "displayName": "Zoltan Kondits",
+          "legacyProfileUrl": "https://www.vipach.at/artist/zoltankondits",
+          "personalWebsite": null,
+          "position": 6,
+          "role": "listed-artist-profile",
+          "workRecordStatus": "awaiting-source-and-rights-verification"
+        },
+        {
+          "artistId": "nina",
+          "displayName": "Nina",
+          "legacyProfileUrl": "https://www.vipach.at/artist/nina",
+          "personalWebsite": null,
+          "position": 7,
+          "role": "listed-artist-profile",
+          "workRecordStatus": "awaiting-source-and-rights-verification"
+        },
+        {
+          "artistId": "b-ella",
+          "displayName": "B.ella",
+          "legacyProfileUrl": "https://www.vipach.at/artist/bella",
+          "personalWebsite": null,
+          "position": 8,
+          "role": "listed-artist-profile",
+          "workRecordStatus": "awaiting-source-and-rights-verification"
+        },
+        {
+          "artistId": "isa",
+          "displayName": "Isa",
+          "legacyProfileUrl": "https://www.vipach.at/artist/isa",
+          "personalWebsite": null,
+          "position": 9,
+          "role": "listed-artist-profile",
+          "workRecordStatus": "awaiting-source-and-rights-verification"
+        },
+        {
+          "artistId": "naylivart",
+          "displayName": "NaylivArt",
+          "legacyProfileUrl": "https://www.vipach.at/artist/naylivart",
+          "personalWebsite": null,
+          "position": 10,
+          "role": "listed-artist-profile",
+          "workRecordStatus": "awaiting-source-and-rights-verification"
+        },
+        {
+          "artistId": "adamski",
+          "displayName": "Adamski",
+          "legacyProfileUrl": "https://www.vipach.at/artist/adamski",
+          "personalWebsite": null,
+          "position": 11,
+          "role": "listed-artist-profile",
+          "workRecordStatus": "awaiting-source-and-rights-verification"
+        },
+        {
+          "artistId": "denise-trajkovska",
+          "displayName": "Denise Trajkovska",
+          "legacyProfileUrl": "https://www.vipach.at/artist/denisetrajkovska",
+          "personalWebsite": null,
+          "position": 12,
+          "role": "listed-artist-profile",
+          "workRecordStatus": "awaiting-source-and-rights-verification"
+        },
+        {
+          "artistId": "jowan-trajkovski",
+          "displayName": "Jowan Trajkovski",
+          "legacyProfileUrl": "https://www.vipach.at/artist/jowantrajkovski",
+          "personalWebsite": null,
+          "position": 13,
+          "role": "listed-artist-profile",
+          "workRecordStatus": "awaiting-source-and-rights-verification"
+        },
+        {
+          "artistId": "nagy-marton",
+          "displayName": "Nagy Márton",
+          "legacyProfileUrl": "https://www.vipach.at/artist/nagymarton",
+          "personalWebsite": null,
+          "position": 14,
+          "role": "listed-artist-profile",
+          "workRecordStatus": "awaiting-source-and-rights-verification"
+        },
+        {
+          "artistId": "jupiter",
+          "displayName": "Jupiter",
+          "legacyProfileUrl": "https://www.vipach.at/artist/jupiter",
+          "personalWebsite": null,
+          "position": 15,
+          "role": "listed-artist-profile",
+          "workRecordStatus": "awaiting-source-and-rights-verification"
+        },
+        {
+          "artistId": "anett-elek",
+          "displayName": "Anett Elek",
+          "legacyProfileUrl": "https://www.vipach.at/artist/anettelek",
+          "personalWebsite": null,
+          "position": 16,
+          "role": "listed-artist-profile",
+          "workRecordStatus": "awaiting-source-and-rights-verification"
+        },
+        {
+          "artistId": "eszter",
+          "displayName": "Eszter",
+          "legacyProfileUrl": "https://www.vipach.at/artist/eszter",
+          "personalWebsite": null,
+          "position": 17,
+          "role": "listed-artist-profile",
+          "workRecordStatus": "awaiting-source-and-rights-verification"
+        },
+        {
+          "artistId": "tamas-pfundt",
+          "displayName": "Tamás Pfundt",
+          "legacyProfileUrl": "https://www.vipach.at/artist/tamaspfundt",
+          "personalWebsite": null,
+          "position": 18,
+          "role": "listed-artist-profile",
+          "workRecordStatus": "awaiting-source-and-rights-verification"
+        },
+        {
+          "artistId": "norbert-banhalmi",
+          "displayName": "Norbert Bánhalmi",
+          "legacyProfileUrl": "https://www.vipach.at/artist/norbertbanhalmi",
+          "personalWebsite": "https://norbertbanhalmi.com",
+          "position": 19,
+          "role": "listed-artist-profile",
+          "workRecordStatus": "awaiting-source-and-rights-verification"
+        }
+      ]
+    }
+  ]
+}
