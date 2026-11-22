@@ -1,0 +1,3253 @@
+{
+  "schemaVersion": "2.0-publication-rights",
+  "sourceManifest": "images/wix-mirror/manifest.json",
+  "sourceCapturedAt": null,
+  "method": "Exclusive image appearance on one of the two Wix gallery pages, removing 14 shared chrome images; artist match by same source artist page",
+  "status": "creator-fields-separated; unidentified-withheld; owner-decision-editorial-only",
+  "publicReleaseApproved": true,
+  "exhibitions": [
+    {
+      "exhibitionId": "eletemkepe",
+      "sourceGalleryUrl": "https://www.vipach.at/eletemkepe-gallery",
+      "sourceImageCount": 34,
+      "commonSiteImagesExcluded": 14,
+      "candidateWorkCount": 20,
+      "mappedArtistCount": 18,
+      "unknownArtistCount": 2,
+      "works": [
+        {
+          "id": "eletemkepe-719c1f37ef39",
+          "artistName": "KMD",
+          "artistProfileUrl": "https://www.vipach.at/artist/kmd",
+          "creditBasis": "matched-original-Wix-artist-page",
+          "title": {
+            "hu": null,
+            "en": null,
+            "de": null
+          },
+          "year": 2025,
+          "workMedium": "photography",
+          "image": {
+            "path": "/images/wix-mirror/b0aee1_111cc949dd4f468a94dbe304ea1f097f-mv2-1cbe188c8d.webp",
+            "sourceUrl": "https://static.wixstatic.com/media/b0aee1_111cc949dd4f468a94dbe304ea1f097f~mv2.jpg",
+            "width": 1920,
+            "height": 1920,
+            "bytes": 63990,
+            "sha256": "719c1f37ef39f5f7d533ba1d4cd951990d5db125e924d2b67776845085281bcd"
+          },
+          "evidence": {
+            "gallerySource": "https://www.vipach.at/eletemkepe-gallery",
+            "sourceArtistPages": [
+              "https://www.vipach.at/artist/kmd"
+            ]
+          },
+          "rights": {
+            "model": "separated-fields-v2",
+            "legacyStatus": "creator-identified-archival-display-approved",
+            "summary": "Creator identified as KMD. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
+            "creditRequired": true
+          },
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_111cc949dd4f468a94dbe304ea1f097f~mv2.jpg",
+            "wixRecordId": "57492be2-49b0-4b70-be4d-3f8564823a59",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "eletemkepe",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "private-build/staging/2025-artwork-text-staging.json",
+              "recordId": "57492be2-49b0-4b70-be4d-3f8564823a59",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: KMD",
+            "en": "Artist: KMD",
+            "de": "Kunstschaffende: KMD"
+          },
+          "creatorName": "KMD",
+          "creatorIdentificationStatus": "identified",
+          "titleDataStatus": "missing",
+          "editorialApproval": {
+            "decidedAt": "2026-11-22",
+            "timezone": "Europe/Vienna",
+            "source": "VIPACH project owner editorial instruction",
+            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "role": "editorial",
+            "isCopyrightEvidence": false,
+            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+          },
+          "copyrightHolder": "KMD",
+          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
+          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
+          "permittedUses": [
+            "archival-public-display-on-vipach-site-with-creator-credit",
+            "no-sublicense-implied",
+            "no-copyright-assignment-to-vipach"
+          ],
+          "permissionEvidence": "wixRecordId:57492be2-49b0-4b70-be4d-3f8564823a59; matchingMediaId:b0aee1_111cc949dd4f468a94dbe304ea1f097f~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
+          "permissionSource": "prior-public-wix-community-exhibition-display",
+          "permissionVerifiedAt": "2026-11-22",
+          "publicationStatus": "approved-for-public-display",
+          "publicReleaseApproved": true
+        },
+        {
+          "id": "eletemkepe-7083c6460bb5",
+          "artistName": "Loksi67",
+          "artistProfileUrl": "https://www.vipach.at/artist/loksi67",
+          "creditBasis": "matched-original-Wix-artist-page",
+          "title": {
+            "hu": null,
+            "en": null,
+            "de": null
+          },
+          "year": 2025,
+          "workMedium": "photography",
+          "image": {
+            "path": "/images/wix-mirror/b0aee1_1f384ad1f13a48ef82cc8ca83adcb5b6-mv2-6f1f273e75.webp",
+            "sourceUrl": "https://static.wixstatic.com/media/b0aee1_1f384ad1f13a48ef82cc8ca83adcb5b6~mv2.jpg",
+            "width": 1920,
+            "height": 1920,
+            "bytes": 396868,
+            "sha256": "7083c6460bb5885103a8706d2c2366ba39d41e28c1faf57fd903118361a8a6db"
+          },
+          "evidence": {
+            "gallerySource": "https://www.vipach.at/eletemkepe-gallery",
+            "sourceArtistPages": [
+              "https://www.vipach.at/artist/loksi67"
+            ]
+          },
+          "rights": {
+            "model": "separated-fields-v2",
+            "legacyStatus": "creator-identified-archival-display-approved",
+            "summary": "Creator identified as Loksi67. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
+            "creditRequired": true
+          },
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_1f384ad1f13a48ef82cc8ca83adcb5b6~mv2.jpg",
+            "wixRecordId": "db723f2c-02e0-4b42-94b7-62b9a4ae58d7",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "eletemkepe",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "private-build/staging/2025-artwork-text-staging.json",
+              "recordId": "db723f2c-02e0-4b42-94b7-62b9a4ae58d7",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Loksi67",
+            "en": "Artist: Loksi67",
+            "de": "Kunstschaffende: Loksi67"
+          },
+          "creatorName": "Loksi67",
+          "creatorIdentificationStatus": "identified",
+          "titleDataStatus": "missing",
+          "editorialApproval": {
+            "decidedAt": "2026-11-22",
+            "timezone": "Europe/Vienna",
+            "source": "VIPACH project owner editorial instruction",
+            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "role": "editorial",
+            "isCopyrightEvidence": false,
+            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+          },
+          "copyrightHolder": "Loksi67",
+          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
+          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
+          "permittedUses": [
+            "archival-public-display-on-vipach-site-with-creator-credit",
+            "no-sublicense-implied",
+            "no-copyright-assignment-to-vipach"
+          ],
+          "permissionEvidence": "wixRecordId:db723f2c-02e0-4b42-94b7-62b9a4ae58d7; matchingMediaId:b0aee1_1f384ad1f13a48ef82cc8ca83adcb5b6~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
+          "permissionSource": "prior-public-wix-community-exhibition-display",
+          "permissionVerifiedAt": "2026-11-22",
+          "publicationStatus": "approved-for-public-display",
+          "publicReleaseApproved": true
+        },
+        {
+          "id": "eletemkepe-e6ef2f123b3b",
+          "artistName": "Marianna Visual",
+          "artistProfileUrl": "https://www.vipach.at/artist/mariannvisual",
+          "creditBasis": "matched-original-Wix-artist-page",
+          "title": {
+            "hu": null,
+            "en": null,
+            "de": null
+          },
+          "year": 2025,
+          "workMedium": "photography",
+          "image": {
+            "path": "/images/wix-mirror/b0aee1_2239212c15a74440bfa4a939d1531d5d-mv2-d0ef48a6a4.webp",
+            "sourceUrl": "https://static.wixstatic.com/media/b0aee1_2239212c15a74440bfa4a939d1531d5d~mv2.jpg",
+            "width": 1920,
+            "height": 1920,
+            "bytes": 158262,
+            "sha256": "e6ef2f123b3bf7af42cf581d2e721aaef7c2ca0aa00f9c6ce9177d82d1d1fa14"
+          },
+          "evidence": {
+            "gallerySource": "https://www.vipach.at/eletemkepe-gallery",
+            "sourceArtistPages": [
+              "https://www.vipach.at/artist/mariannvisual"
+            ]
+          },
+          "rights": {
+            "model": "separated-fields-v2",
+            "legacyStatus": "creator-identified-archival-display-approved",
+            "summary": "Creator identified as Marianna Visual. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
+            "creditRequired": true
+          },
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_2239212c15a74440bfa4a939d1531d5d~mv2.jpg",
+            "wixRecordId": "471fcddd-4b38-4113-9112-47af1d0294c0",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "eletemkepe",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "private-build/staging/2025-artwork-text-staging.json",
+              "recordId": "471fcddd-4b38-4113-9112-47af1d0294c0",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Marianna Visual",
+            "en": "Artist: Marianna Visual",
+            "de": "Kunstschaffende: Marianna Visual"
+          },
+          "creatorName": "Marianna Visual",
+          "creatorIdentificationStatus": "identified",
+          "titleDataStatus": "missing",
+          "editorialApproval": {
+            "decidedAt": "2026-11-22",
+            "timezone": "Europe/Vienna",
+            "source": "VIPACH project owner editorial instruction",
+            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "role": "editorial",
+            "isCopyrightEvidence": false,
+            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+          },
+          "copyrightHolder": "Marianna Visual",
+          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
+          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
+          "permittedUses": [
+            "archival-public-display-on-vipach-site-with-creator-credit",
+            "no-sublicense-implied",
+            "no-copyright-assignment-to-vipach"
+          ],
+          "permissionEvidence": "wixRecordId:471fcddd-4b38-4113-9112-47af1d0294c0; matchingMediaId:b0aee1_2239212c15a74440bfa4a939d1531d5d~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
+          "permissionSource": "prior-public-wix-community-exhibition-display",
+          "permissionVerifiedAt": "2026-11-22",
+          "publicationStatus": "approved-for-public-display",
+          "publicReleaseApproved": true
+        },
+        {
+          "id": "eletemkepe-371e50673e22",
+          "artistName": "Farkas Tamás",
+          "artistProfileUrl": "https://www.vipach.at/artist/farkastamas",
+          "creditBasis": "matched-original-Wix-artist-page",
+          "title": {
+            "hu": null,
+            "en": null,
+            "de": null
+          },
+          "year": 2025,
+          "workMedium": "photography",
+          "image": {
+            "path": "/images/wix-mirror/b0aee1_321fc00094b44cca9bf20ed3ddf0510a-mv2-76cb6a6002.webp",
+            "sourceUrl": "https://static.wixstatic.com/media/b0aee1_321fc00094b44cca9bf20ed3ddf0510a~mv2.jpg",
+            "width": 1920,
+            "height": 1920,
+            "bytes": 79226,
+            "sha256": "371e50673e2254a2bf527b7dd6ce44d48f90f1c096e620df890d92fbb6a93ace"
+          },
+          "evidence": {
+            "gallerySource": "https://www.vipach.at/eletemkepe-gallery",
+            "sourceArtistPages": [
+              "https://www.vipach.at/artist/farkastamas"
+            ]
+          },
+          "rights": {
+            "model": "separated-fields-v2",
+            "legacyStatus": "creator-identified-archival-display-approved",
+            "summary": "Creator identified as Farkas Tamás. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
+            "creditRequired": true
+          },
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_321fc00094b44cca9bf20ed3ddf0510a~mv2.jpg",
+            "wixRecordId": "26bf46aa-80fc-4de9-a112-054eea1eda26",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "eletemkepe",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "private-build/staging/2025-artwork-text-staging.json",
+              "recordId": "26bf46aa-80fc-4de9-a112-054eea1eda26",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Farkas Tamás",
+            "en": "Artist: Farkas Tamás",
+            "de": "Kunstschaffende: Farkas Tamás"
+          },
+          "creatorName": "Farkas Tamás",
+          "creatorIdentificationStatus": "identified",
+          "titleDataStatus": "missing",
+          "editorialApproval": {
+            "decidedAt": "2026-11-22",
+            "timezone": "Europe/Vienna",
+            "source": "VIPACH project owner editorial instruction",
+            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "role": "editorial",
+            "isCopyrightEvidence": false,
+            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+          },
+          "copyrightHolder": "Farkas Tamás",
+          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
+          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
+          "permittedUses": [
+            "archival-public-display-on-vipach-site-with-creator-credit",
+            "no-sublicense-implied",
+            "no-copyright-assignment-to-vipach"
+          ],
+          "permissionEvidence": "wixRecordId:26bf46aa-80fc-4de9-a112-054eea1eda26; matchingMediaId:b0aee1_321fc00094b44cca9bf20ed3ddf0510a~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
+          "permissionSource": "prior-public-wix-community-exhibition-display",
+          "permissionVerifiedAt": "2026-11-22",
+          "publicationStatus": "approved-for-public-display",
+          "publicReleaseApproved": true
+        },
+        {
+          "id": "eletemkepe-f3bbb75370d8",
+          "artistName": "Ecaterina",
+          "artistProfileUrl": "https://www.vipach.at/artist/ecaterina",
+          "creditBasis": "matched-original-Wix-artist-page",
+          "title": {
+            "hu": null,
+            "en": null,
+            "de": null
+          },
+          "year": 2025,
+          "workMedium": "photography",
+          "image": {
+            "path": "/images/wix-mirror/b0aee1_37f1a6b0b3d04c94aaa3ace6178c3a5c-mv2-c9929efb4c.webp",
+            "sourceUrl": "https://static.wixstatic.com/media/b0aee1_37f1a6b0b3d04c94aaa3ace6178c3a5c~mv2.jpg",
+            "width": 1920,
+            "height": 1920,
+            "bytes": 119292,
+            "sha256": "f3bbb75370d85118ddd420a68804f961e3ee0199df5a9cc9aa1a0c1bf08343d5"
+          },
+          "evidence": {
+            "gallerySource": "https://www.vipach.at/eletemkepe-gallery",
+            "sourceArtistPages": [
+              "https://www.vipach.at/artist/ecaterina"
+            ]
+          },
+          "rights": {
+            "model": "separated-fields-v2",
+            "legacyStatus": "creator-identified-archival-display-approved",
+            "summary": "Creator identified as Ecaterina. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
+            "creditRequired": true
+          },
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_37f1a6b0b3d04c94aaa3ace6178c3a5c~mv2.jpg",
+            "wixRecordId": "e857f201-2214-4fde-91bb-6fa61d2d9306",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "eletemkepe",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "private-build/staging/2025-artwork-text-staging.json",
+              "recordId": "e857f201-2214-4fde-91bb-6fa61d2d9306",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Ecaterina",
+            "en": "Artist: Ecaterina",
+            "de": "Kunstschaffende: Ecaterina"
+          },
+          "creatorName": "Ecaterina",
+          "creatorIdentificationStatus": "identified",
+          "titleDataStatus": "missing",
+          "editorialApproval": {
+            "decidedAt": "2026-11-22",
+            "timezone": "Europe/Vienna",
+            "source": "VIPACH project owner editorial instruction",
+            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "role": "editorial",
+            "isCopyrightEvidence": false,
+            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+          },
+          "copyrightHolder": "Ecaterina",
+          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
+          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
+          "permittedUses": [
+            "archival-public-display-on-vipach-site-with-creator-credit",
+            "no-sublicense-implied",
+            "no-copyright-assignment-to-vipach"
+          ],
+          "permissionEvidence": "wixRecordId:e857f201-2214-4fde-91bb-6fa61d2d9306; matchingMediaId:b0aee1_37f1a6b0b3d04c94aaa3ace6178c3a5c~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
+          "permissionSource": "prior-public-wix-community-exhibition-display",
+          "permissionVerifiedAt": "2026-11-22",
+          "publicationStatus": "approved-for-public-display",
+          "publicReleaseApproved": true
+        },
+        {
+          "id": "eletemkepe-5ba6a68d1876",
+          "artistName": "Viki Photo Art",
+          "artistProfileUrl": "https://www.vipach.at/artist/vikiphotoart",
+          "creditBasis": "matched-original-Wix-artist-page",
+          "title": {
+            "hu": null,
+            "en": null,
+            "de": null
+          },
+          "year": 2025,
+          "workMedium": "photography",
+          "image": {
+            "path": "/images/wix-mirror/b0aee1_392da882c6b94ecf96f3c2e1efdbb5ff-mv2-4c963c6c3f.webp",
+            "sourceUrl": "https://static.wixstatic.com/media/b0aee1_392da882c6b94ecf96f3c2e1efdbb5ff~mv2.jpg",
+            "width": 1920,
+            "height": 1920,
+            "bytes": 144494,
+            "sha256": "5ba6a68d187631374c12a1cc0cd55786aa02748b896847011af4e26b0ed77e81"
+          },
+          "evidence": {
+            "gallerySource": "https://www.vipach.at/eletemkepe-gallery",
+            "sourceArtistPages": [
+              "https://www.vipach.at/artist/vikiphotoart"
+            ]
+          },
+          "rights": {
+            "model": "separated-fields-v2",
+            "legacyStatus": "creator-identified-archival-display-approved",
+            "summary": "Creator identified as Viki Photo Art. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
+            "creditRequired": true
+          },
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_392da882c6b94ecf96f3c2e1efdbb5ff~mv2.jpg",
+            "wixRecordId": "94bc9eb6-6c48-4559-aaa6-bc149cddbf6f",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "eletemkepe",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "private-build/staging/2025-artwork-text-staging.json",
+              "recordId": "94bc9eb6-6c48-4559-aaa6-bc149cddbf6f",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Viki Photo Art",
+            "en": "Artist: Viki Photo Art",
+            "de": "Kunstschaffende: Viki Photo Art"
+          },
+          "creatorName": "Viki Photo Art",
+          "creatorIdentificationStatus": "identified",
+          "titleDataStatus": "missing",
+          "editorialApproval": {
+            "decidedAt": "2026-11-22",
+            "timezone": "Europe/Vienna",
+            "source": "VIPACH project owner editorial instruction",
+            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "role": "editorial",
+            "isCopyrightEvidence": false,
+            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+          },
+          "copyrightHolder": "Viki Photo Art",
+          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
+          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
+          "permittedUses": [
+            "archival-public-display-on-vipach-site-with-creator-credit",
+            "no-sublicense-implied",
+            "no-copyright-assignment-to-vipach"
+          ],
+          "permissionEvidence": "wixRecordId:94bc9eb6-6c48-4559-aaa6-bc149cddbf6f; matchingMediaId:b0aee1_392da882c6b94ecf96f3c2e1efdbb5ff~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
+          "permissionSource": "prior-public-wix-community-exhibition-display",
+          "permissionVerifiedAt": "2026-11-22",
+          "publicationStatus": "approved-for-public-display",
+          "publicReleaseApproved": true
+        },
+        {
+          "id": "eletemkepe-c90ec4d760c2",
+          "artistName": "Speier Vikó",
+          "artistProfileUrl": "https://www.vipach.at/artist/speierviko",
+          "creditBasis": "matched-original-Wix-artist-page",
+          "title": {
+            "hu": null,
+            "en": null,
+            "de": null
+          },
+          "year": 2025,
+          "workMedium": "photography",
+          "image": {
+            "path": "/images/wix-mirror/b0aee1_66c46500982746aa8bb5be9ab5287de5-mv2-369227d016.webp",
+            "sourceUrl": "https://static.wixstatic.com/media/b0aee1_66c46500982746aa8bb5be9ab5287de5~mv2.jpg",
+            "width": 1920,
+            "height": 1920,
+            "bytes": 15228,
+            "sha256": "c90ec4d760c2562663244177d16159cdc3251e9060c77b8731df38297f9bd837"
+          },
+          "evidence": {
+            "gallerySource": "https://www.vipach.at/eletemkepe-gallery",
+            "sourceArtistPages": [
+              "https://www.vipach.at/artist/speierviko"
+            ]
+          },
+          "rights": {
+            "model": "separated-fields-v2",
+            "legacyStatus": "creator-identified-archival-display-approved",
+            "summary": "Creator identified as Speier Vikó. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
+            "creditRequired": true
+          },
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_66c46500982746aa8bb5be9ab5287de5~mv2.jpg",
+            "wixRecordId": "dffd1e1a-1410-4722-9652-8f001932c614",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "eletemkepe",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "private-build/staging/2025-artwork-text-staging.json",
+              "recordId": "dffd1e1a-1410-4722-9652-8f001932c614",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Speier Vikó",
+            "en": "Artist: Speier Vikó",
+            "de": "Kunstschaffende: Speier Vikó"
+          },
+          "creatorName": "Speier Vikó",
+          "creatorIdentificationStatus": "identified",
+          "titleDataStatus": "missing",
+          "editorialApproval": {
+            "decidedAt": "2026-11-22",
+            "timezone": "Europe/Vienna",
+            "source": "VIPACH project owner editorial instruction",
+            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "role": "editorial",
+            "isCopyrightEvidence": false,
+            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+          },
+          "copyrightHolder": "Speier Vikó",
+          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
+          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
+          "permittedUses": [
+            "archival-public-display-on-vipach-site-with-creator-credit",
+            "no-sublicense-implied",
+            "no-copyright-assignment-to-vipach"
+          ],
+          "permissionEvidence": "wixRecordId:dffd1e1a-1410-4722-9652-8f001932c614; matchingMediaId:b0aee1_66c46500982746aa8bb5be9ab5287de5~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
+          "permissionSource": "prior-public-wix-community-exhibition-display",
+          "permissionVerifiedAt": "2026-11-22",
+          "publicationStatus": "approved-for-public-display",
+          "publicReleaseApproved": true
+        },
+        {
+          "id": "eletemkepe-6a0485e910a1",
+          "artistName": null,
+          "artistProfileUrl": null,
+          "creditBasis": "unidentified-creator; withheld-from-public-publication",
+          "title": {
+            "hu": null,
+            "en": null,
+            "de": null
+          },
+          "year": 2025,
+          "workMedium": "photography",
+          "image": {
+            "path": "/images/wix-mirror/b0aee1_6eb5aaee2b5b42e382275ba7802881f4-mv2-cdbf60a5a6.webp",
+            "sourceUrl": "https://static.wixstatic.com/media/b0aee1_6eb5aaee2b5b42e382275ba7802881f4~mv2.jpg",
+            "width": 1920,
+            "height": 1920,
+            "bytes": 248690,
+            "sha256": "6a0485e910a1e166a8de569998a348589c4c90e40cbdfd750b78b1ee043d1a4f"
+          },
+          "evidence": {
+            "gallerySource": "https://www.vipach.at/eletemkepe-gallery",
+            "sourceArtistPages": []
+          },
+          "rights": {
+            "model": "separated-fields-v2",
+            "legacyStatus": "rights-review-required",
+            "summary": "Creator unidentified. No VIPACH copyright claim. Withheld until separately verified publication authority exists.",
+            "creditRequired": true
+          },
+          "displayOrder": null,
+          "cmsProvenance": {
+            "status": "gallery-only; no source CMS artist match; VIPACH license assigned by owner",
+            "sourceImageId": "b0aee1_6eb5aaee2b5b42e382275ba7802881f4~mv2.jpg",
+            "curatorReview": "withheld-rights-review-required"
+          },
+          "rightsHolderDisplay": "VIPACH",
+          "creditLine": {
+            "hu": "Alkotó: azonosítás / jogi felülvizsgálat alatt — nem publikált",
+            "en": "Creator: identification / rights review pending — not published",
+            "de": "Urheber:in: Identifikation / Rechteprüfung ausstehend — nicht veröffentlicht"
+          },
+          "creatorName": null,
+          "creatorIdentificationStatus": "unidentified",
+          "titleDataStatus": "missing",
+          "editorialApproval": {
+            "decidedAt": "2026-11-22",
+            "timezone": "Europe/Vienna",
+            "source": "VIPACH project owner editorial instruction",
+            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "role": "editorial",
+            "isCopyrightEvidence": false,
+            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+          },
+          "copyrightHolder": null,
+          "publicationLicensee": null,
+          "licenseType": null,
+          "permittedUses": [],
+          "permissionEvidence": null,
+          "permissionSource": null,
+          "permissionVerifiedAt": null,
+          "publicationStatus": "rights-review-required",
+          "publicReleaseApproved": false
+        },
+        {
+          "id": "eletemkepe-3b5ba24c02ef",
+          "artistName": "HajNika",
+          "artistProfileUrl": "https://www.vipach.at/artist/hajnika",
+          "creditBasis": "matched-original-Wix-artist-page",
+          "title": {
+            "hu": null,
+            "en": null,
+            "de": null
+          },
+          "year": 2025,
+          "workMedium": "photography",
+          "image": {
+            "path": "/images/wix-mirror/b0aee1_79d58c3381074d6f92b0a5edfe3f2c91-mv2-4257cbdc32.webp",
+            "sourceUrl": "https://static.wixstatic.com/media/b0aee1_79d58c3381074d6f92b0a5edfe3f2c91~mv2.jpg",
+            "width": 1920,
+            "height": 1920,
+            "bytes": 92210,
+            "sha256": "3b5ba24c02efe6e350f96d76ae09bea7a30de253d95d20b3cf52bde38908578f"
+          },
+          "evidence": {
+            "gallerySource": "https://www.vipach.at/eletemkepe-gallery",
+            "sourceArtistPages": [
+              "https://www.vipach.at/artist/hajnika"
+            ]
+          },
+          "rights": {
+            "model": "separated-fields-v2",
+            "legacyStatus": "creator-identified-archival-display-approved",
+            "summary": "Creator identified as HajNika. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
+            "creditRequired": true
+          },
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_79d58c3381074d6f92b0a5edfe3f2c91~mv2.jpg",
+            "wixRecordId": "b07ea181-e937-4b7d-8851-292f689b7de0",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-2",
+            "sourceExhibitionId": "eletemkepe",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "private-build/staging/2025-artwork-text-staging.json",
+              "recordId": "b07ea181-e937-4b7d-8851-292f689b7de0",
+              "field": "secondArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: HajNika",
+            "en": "Artist: HajNika",
+            "de": "Kunstschaffende: HajNika"
+          },
+          "creatorName": "HajNika",
+          "creatorIdentificationStatus": "identified",
+          "titleDataStatus": "missing",
+          "editorialApproval": {
+            "decidedAt": "2026-11-22",
+            "timezone": "Europe/Vienna",
+            "source": "VIPACH project owner editorial instruction",
+            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "role": "editorial",
+            "isCopyrightEvidence": false,
+            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+          },
+          "copyrightHolder": "HajNika",
+          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
+          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
+          "permittedUses": [
+            "archival-public-display-on-vipach-site-with-creator-credit",
+            "no-sublicense-implied",
+            "no-copyright-assignment-to-vipach"
+          ],
+          "permissionEvidence": "wixRecordId:b07ea181-e937-4b7d-8851-292f689b7de0; matchingMediaId:b0aee1_79d58c3381074d6f92b0a5edfe3f2c91~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
+          "permissionSource": "prior-public-wix-community-exhibition-display",
+          "permissionVerifiedAt": "2026-11-22",
+          "publicationStatus": "approved-for-public-display",
+          "publicReleaseApproved": true
+        },
+        {
+          "id": "eletemkepe-1692a0e34a53",
+          "artistName": "Mátéfi Dalma",
+          "artistProfileUrl": "https://www.vipach.at/artist/matefidalma",
+          "creditBasis": "matched-original-Wix-artist-page",
+          "title": {
+            "hu": null,
+            "en": null,
+            "de": null
+          },
+          "year": 2025,
+          "workMedium": "photography",
+          "image": {
+            "path": "/images/wix-mirror/b0aee1_8d96c1daef8645c88b5df22a174333cc-mv2-25421c1851.webp",
+            "sourceUrl": "https://static.wixstatic.com/media/b0aee1_8d96c1daef8645c88b5df22a174333cc~mv2.jpg",
+            "width": 1920,
+            "height": 1920,
+            "bytes": 140708,
+            "sha256": "1692a0e34a539fe433bf8c88d59d5d80995e0df0ef8bf8f0b4393327333935e2"
+          },
+          "evidence": {
+            "gallerySource": "https://www.vipach.at/eletemkepe-gallery",
+            "sourceArtistPages": [
+              "https://www.vipach.at/artist/matefidalma"
+            ]
+          },
+          "rights": {
+            "model": "separated-fields-v2",
+            "legacyStatus": "creator-identified-archival-display-approved",
+            "summary": "Creator identified as Mátéfi Dalma. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
+            "creditRequired": true
+          },
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_8d96c1daef8645c88b5df22a174333cc~mv2.jpg",
+            "wixRecordId": "92d4fe6d-862f-403e-a208-c74e729d16ea",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "eletemkepe",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "private-build/staging/2025-artwork-text-staging.json",
+              "recordId": "92d4fe6d-862f-403e-a208-c74e729d16ea",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Mátéfi Dalma",
+            "en": "Artist: Mátéfi Dalma",
+            "de": "Kunstschaffende: Mátéfi Dalma"
+          },
+          "creatorName": "Mátéfi Dalma",
+          "creatorIdentificationStatus": "identified",
+          "titleDataStatus": "missing",
+          "editorialApproval": {
+            "decidedAt": "2026-11-22",
+            "timezone": "Europe/Vienna",
+            "source": "VIPACH project owner editorial instruction",
+            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "role": "editorial",
+            "isCopyrightEvidence": false,
+            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+          },
+          "copyrightHolder": "Mátéfi Dalma",
+          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
+          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
+          "permittedUses": [
+            "archival-public-display-on-vipach-site-with-creator-credit",
+            "no-sublicense-implied",
+            "no-copyright-assignment-to-vipach"
+          ],
+          "permissionEvidence": "wixRecordId:92d4fe6d-862f-403e-a208-c74e729d16ea; matchingMediaId:b0aee1_8d96c1daef8645c88b5df22a174333cc~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
+          "permissionSource": "prior-public-wix-community-exhibition-display",
+          "permissionVerifiedAt": "2026-11-22",
+          "publicationStatus": "approved-for-public-display",
+          "publicReleaseApproved": true
+        },
+        {
+          "id": "eletemkepe-eed07d33a4a9",
+          "artistName": "Léna Erdős",
+          "artistProfileUrl": "https://www.vipach.at/artist/lenaerdos",
+          "creditBasis": "matched-original-Wix-artist-page",
+          "title": {
+            "hu": null,
+            "en": null,
+            "de": null
+          },
+          "year": 2025,
+          "workMedium": "photography",
+          "image": {
+            "path": "/images/wix-mirror/b0aee1_8ed1c9ecc7bf490e974a6ad683cb359c-mv2-6df159633c.webp",
+            "sourceUrl": "https://static.wixstatic.com/media/b0aee1_8ed1c9ecc7bf490e974a6ad683cb359c~mv2.jpg",
+            "width": 1920,
+            "height": 1920,
+            "bytes": 318718,
+            "sha256": "eed07d33a4a9e89174b74d518913a0d04754d6be63875c5bccdd54ac2f7e9aad"
+          },
+          "evidence": {
+            "gallerySource": "https://www.vipach.at/eletemkepe-gallery",
+            "sourceArtistPages": [
+              "https://www.vipach.at/artist/lenaerdos"
+            ]
+          },
+          "rights": {
+            "model": "separated-fields-v2",
+            "legacyStatus": "creator-identified-archival-display-approved",
+            "summary": "Creator identified as Léna Erdős. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
+            "creditRequired": true
+          },
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_8ed1c9ecc7bf490e974a6ad683cb359c~mv2.jpg",
+            "wixRecordId": "29c74b22-14fd-4b6c-b03a-79bcf53cbd03",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "eletemkepe",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "private-build/staging/2025-artwork-text-staging.json",
+              "recordId": "29c74b22-14fd-4b6c-b03a-79bcf53cbd03",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Léna Erdős",
+            "en": "Artist: Léna Erdős",
+            "de": "Kunstschaffende: Léna Erdős"
+          },
+          "creatorName": "Léna Erdős",
+          "creatorIdentificationStatus": "identified",
+          "titleDataStatus": "missing",
+          "editorialApproval": {
+            "decidedAt": "2026-11-22",
+            "timezone": "Europe/Vienna",
+            "source": "VIPACH project owner editorial instruction",
+            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "role": "editorial",
+            "isCopyrightEvidence": false,
+            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+          },
+          "copyrightHolder": "Léna Erdős",
+          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
+          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
+          "permittedUses": [
+            "archival-public-display-on-vipach-site-with-creator-credit",
+            "no-sublicense-implied",
+            "no-copyright-assignment-to-vipach"
+          ],
+          "permissionEvidence": "wixRecordId:29c74b22-14fd-4b6c-b03a-79bcf53cbd03; matchingMediaId:b0aee1_8ed1c9ecc7bf490e974a6ad683cb359c~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
+          "permissionSource": "prior-public-wix-community-exhibition-display",
+          "permissionVerifiedAt": "2026-11-22",
+          "publicationStatus": "approved-for-public-display",
+          "publicReleaseApproved": true
+        },
+        {
+          "id": "eletemkepe-ba9b1dccdc28",
+          "artistName": "Farkas Tamás",
+          "artistProfileUrl": "https://www.vipach.at/artist/farkastamas",
+          "creditBasis": "matched-original-Wix-artist-page",
+          "title": {
+            "hu": null,
+            "en": null,
+            "de": null
+          },
+          "year": 2025,
+          "workMedium": "photography",
+          "image": {
+            "path": "/images/wix-mirror/b0aee1_9ccb7a1b95634b2d80b25ec33e815ba1-mv2-a25fbb9e13.webp",
+            "sourceUrl": "https://static.wixstatic.com/media/b0aee1_9ccb7a1b95634b2d80b25ec33e815ba1~mv2.jpg",
+            "width": 1920,
+            "height": 1920,
+            "bytes": 156688,
+            "sha256": "ba9b1dccdc28eab1daa53339b43f78eea216d6a79f42534afe82bb37e9731324"
+          },
+          "evidence": {
+            "gallerySource": "https://www.vipach.at/eletemkepe-gallery",
+            "sourceArtistPages": [
+              "https://www.vipach.at/artist/farkastamas"
+            ]
+          },
+          "rights": {
+            "model": "separated-fields-v2",
+            "legacyStatus": "creator-identified-archival-display-approved",
+            "summary": "Creator identified as Farkas Tamás. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
+            "creditRequired": true
+          },
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_9ccb7a1b95634b2d80b25ec33e815ba1~mv2.jpg",
+            "wixRecordId": "26bf46aa-80fc-4de9-a112-054eea1eda26",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-2",
+            "sourceExhibitionId": "eletemkepe",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "private-build/staging/2025-artwork-text-staging.json",
+              "recordId": "26bf46aa-80fc-4de9-a112-054eea1eda26",
+              "field": "secondArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Farkas Tamás",
+            "en": "Artist: Farkas Tamás",
+            "de": "Kunstschaffende: Farkas Tamás"
+          },
+          "creatorName": "Farkas Tamás",
+          "creatorIdentificationStatus": "identified",
+          "titleDataStatus": "missing",
+          "editorialApproval": {
+            "decidedAt": "2026-11-22",
+            "timezone": "Europe/Vienna",
+            "source": "VIPACH project owner editorial instruction",
+            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "role": "editorial",
+            "isCopyrightEvidence": false,
+            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+          },
+          "copyrightHolder": "Farkas Tamás",
+          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
+          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
+          "permittedUses": [
+            "archival-public-display-on-vipach-site-with-creator-credit",
+            "no-sublicense-implied",
+            "no-copyright-assignment-to-vipach"
+          ],
+          "permissionEvidence": "wixRecordId:26bf46aa-80fc-4de9-a112-054eea1eda26; matchingMediaId:b0aee1_9ccb7a1b95634b2d80b25ec33e815ba1~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
+          "permissionSource": "prior-public-wix-community-exhibition-display",
+          "permissionVerifiedAt": "2026-11-22",
+          "publicationStatus": "approved-for-public-display",
+          "publicReleaseApproved": true
+        },
+        {
+          "id": "eletemkepe-ac4f36f8a01d",
+          "artistName": null,
+          "artistProfileUrl": null,
+          "creditBasis": "unidentified-creator; withheld-from-public-publication",
+          "title": {
+            "hu": null,
+            "en": null,
+            "de": null
+          },
+          "year": 2025,
+          "workMedium": "photography",
+          "image": {
+            "path": "/images/wix-mirror/b0aee1_b0b852d43bbd4ddf894777104ff9c902-mv2-130a3ffd3b.webp",
+            "sourceUrl": "https://static.wixstatic.com/media/b0aee1_b0b852d43bbd4ddf894777104ff9c902~mv2.jpg",
+            "width": 1920,
+            "height": 1920,
+            "bytes": 107168,
+            "sha256": "ac4f36f8a01da9f6b94f89c24f471d8e5c7a7071a7f3b6516d5d7dc97c65fac7"
+          },
+          "evidence": {
+            "gallerySource": "https://www.vipach.at/eletemkepe-gallery",
+            "sourceArtistPages": []
+          },
+          "rights": {
+            "model": "separated-fields-v2",
+            "legacyStatus": "rights-review-required",
+            "summary": "Creator unidentified. No VIPACH copyright claim. Withheld until separately verified publication authority exists.",
+            "creditRequired": true
+          },
+          "displayOrder": null,
+          "cmsProvenance": {
+            "status": "gallery-only; no source CMS artist match; VIPACH license assigned by owner",
+            "sourceImageId": "b0aee1_b0b852d43bbd4ddf894777104ff9c902~mv2.jpg",
+            "curatorReview": "withheld-rights-review-required"
+          },
+          "rightsHolderDisplay": "VIPACH",
+          "creditLine": {
+            "hu": "Alkotó: azonosítás / jogi felülvizsgálat alatt — nem publikált",
+            "en": "Creator: identification / rights review pending — not published",
+            "de": "Urheber:in: Identifikation / Rechteprüfung ausstehend — nicht veröffentlicht"
+          },
+          "creatorName": null,
+          "creatorIdentificationStatus": "unidentified",
+          "titleDataStatus": "missing",
+          "editorialApproval": {
+            "decidedAt": "2026-11-22",
+            "timezone": "Europe/Vienna",
+            "source": "VIPACH project owner editorial instruction",
+            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "role": "editorial",
+            "isCopyrightEvidence": false,
+            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+          },
+          "copyrightHolder": null,
+          "publicationLicensee": null,
+          "licenseType": null,
+          "permittedUses": [],
+          "permissionEvidence": null,
+          "permissionSource": null,
+          "permissionVerifiedAt": null,
+          "publicationStatus": "rights-review-required",
+          "publicReleaseApproved": false
+        },
+        {
+          "id": "eletemkepe-5ac35f527809",
+          "artistName": "HajNika",
+          "artistProfileUrl": "https://www.vipach.at/artist/hajnika",
+          "creditBasis": "matched-original-Wix-artist-page",
+          "title": {
+            "hu": null,
+            "en": null,
+            "de": null
+          },
+          "year": 2025,
+          "workMedium": "photography",
+          "image": {
+            "path": "/images/wix-mirror/b0aee1_b44fe1d7e1e74d28a7a5af955eb42b1c-mv2-34c2c74818.webp",
+            "sourceUrl": "https://static.wixstatic.com/media/b0aee1_b44fe1d7e1e74d28a7a5af955eb42b1c~mv2.jpg",
+            "width": 1920,
+            "height": 1920,
+            "bytes": 214384,
+            "sha256": "5ac35f5278097b5af314d8520a11657e66d2763aa7dc44a35204b8025123d5a2"
+          },
+          "evidence": {
+            "gallerySource": "https://www.vipach.at/eletemkepe-gallery",
+            "sourceArtistPages": [
+              "https://www.vipach.at/artist/hajnika"
+            ]
+          },
+          "rights": {
+            "model": "separated-fields-v2",
+            "legacyStatus": "creator-identified-archival-display-approved",
+            "summary": "Creator identified as HajNika. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
+            "creditRequired": true
+          },
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_b44fe1d7e1e74d28a7a5af955eb42b1c~mv2.jpg",
+            "wixRecordId": "b07ea181-e937-4b7d-8851-292f689b7de0",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "eletemkepe",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "private-build/staging/2025-artwork-text-staging.json",
+              "recordId": "b07ea181-e937-4b7d-8851-292f689b7de0",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: HajNika",
+            "en": "Artist: HajNika",
+            "de": "Kunstschaffende: HajNika"
+          },
+          "creatorName": "HajNika",
+          "creatorIdentificationStatus": "identified",
+          "titleDataStatus": "missing",
+          "editorialApproval": {
+            "decidedAt": "2026-11-22",
+            "timezone": "Europe/Vienna",
+            "source": "VIPACH project owner editorial instruction",
+            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "role": "editorial",
+            "isCopyrightEvidence": false,
+            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+          },
+          "copyrightHolder": "HajNika",
+          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
+          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
+          "permittedUses": [
+            "archival-public-display-on-vipach-site-with-creator-credit",
+            "no-sublicense-implied",
+            "no-copyright-assignment-to-vipach"
+          ],
+          "permissionEvidence": "wixRecordId:b07ea181-e937-4b7d-8851-292f689b7de0; matchingMediaId:b0aee1_b44fe1d7e1e74d28a7a5af955eb42b1c~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
+          "permissionSource": "prior-public-wix-community-exhibition-display",
+          "permissionVerifiedAt": "2026-11-22",
+          "publicationStatus": "approved-for-public-display",
+          "publicReleaseApproved": true
+        },
+        {
+          "id": "eletemkepe-c9ead27cf0d9",
+          "artistName": "Bödő Viktória",
+          "artistProfileUrl": "https://www.vipach.at/artist/bodoviktoria",
+          "creditBasis": "matched-original-Wix-artist-page",
+          "title": {
+            "hu": null,
+            "en": null,
+            "de": null
+          },
+          "year": 2025,
+          "workMedium": "photography",
+          "image": {
+            "path": "/images/wix-mirror/b0aee1_b666757075be4b71afd6d459297f2226-mv2-cde8f36c37.webp",
+            "sourceUrl": "https://static.wixstatic.com/media/b0aee1_b666757075be4b71afd6d459297f2226~mv2.jpg",
+            "width": 1920,
+            "height": 1920,
+            "bytes": 188604,
+            "sha256": "c9ead27cf0d9b55f25d8d48565a0bb587d7a1514f47e3cd0f6c71eb3a983f831"
+          },
+          "evidence": {
+            "gallerySource": "https://www.vipach.at/eletemkepe-gallery",
+            "sourceArtistPages": [
+              "https://www.vipach.at/artist/bodoviktoria"
+            ]
+          },
+          "rights": {
+            "model": "separated-fields-v2",
+            "legacyStatus": "creator-identified-archival-display-approved",
+            "summary": "Creator identified as Bödő Viktória. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
+            "creditRequired": true
+          },
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_b666757075be4b71afd6d459297f2226~mv2.jpg",
+            "wixRecordId": "d923de72-88ad-4e56-b6a7-33bf991a5025",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "eletemkepe",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "private-build/staging/2025-artwork-text-staging.json",
+              "recordId": "d923de72-88ad-4e56-b6a7-33bf991a5025",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Bödő Viktória",
+            "en": "Artist: Bödő Viktória",
+            "de": "Kunstschaffende: Bödő Viktória"
+          },
+          "creatorName": "Bödő Viktória",
+          "creatorIdentificationStatus": "identified",
+          "titleDataStatus": "missing",
+          "editorialApproval": {
+            "decidedAt": "2026-11-22",
+            "timezone": "Europe/Vienna",
+            "source": "VIPACH project owner editorial instruction",
+            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "role": "editorial",
+            "isCopyrightEvidence": false,
+            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+          },
+          "copyrightHolder": "Bödő Viktória",
+          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
+          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
+          "permittedUses": [
+            "archival-public-display-on-vipach-site-with-creator-credit",
+            "no-sublicense-implied",
+            "no-copyright-assignment-to-vipach"
+          ],
+          "permissionEvidence": "wixRecordId:d923de72-88ad-4e56-b6a7-33bf991a5025; matchingMediaId:b0aee1_b666757075be4b71afd6d459297f2226~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
+          "permissionSource": "prior-public-wix-community-exhibition-display",
+          "permissionVerifiedAt": "2026-11-22",
+          "publicationStatus": "approved-for-public-display",
+          "publicReleaseApproved": true
+        },
+        {
+          "id": "eletemkepe-1c7fe16a4194",
+          "artistName": "Ficho",
+          "artistProfileUrl": "https://www.vipach.at/artist/ficho",
+          "creditBasis": "matched-original-Wix-artist-page",
+          "title": {
+            "hu": null,
+            "en": null,
+            "de": null
+          },
+          "year": 2025,
+          "workMedium": "photography",
+          "image": {
+            "path": "/images/wix-mirror/b0aee1_c65a9765151a4765a80b96ec50e45363-mv2-f38538304c.webp",
+            "sourceUrl": "https://static.wixstatic.com/media/b0aee1_c65a9765151a4765a80b96ec50e45363~mv2.jpg",
+            "width": 1920,
+            "height": 1920,
+            "bytes": 206500,
+            "sha256": "1c7fe16a4194c483504190d14245acd33b31a399f7711d12cc310deacd82e221"
+          },
+          "evidence": {
+            "gallerySource": "https://www.vipach.at/eletemkepe-gallery",
+            "sourceArtistPages": [
+              "https://www.vipach.at/artist/ficho"
+            ]
+          },
+          "rights": {
+            "model": "separated-fields-v2",
+            "legacyStatus": "creator-identified-archival-display-approved",
+            "summary": "Creator identified as Ficho. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
+            "creditRequired": true
+          },
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_c65a9765151a4765a80b96ec50e45363~mv2.jpg",
+            "wixRecordId": "17b3c8fd-ed18-4795-ba04-2e6dee7d21d9",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "eletemkepe",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "private-build/staging/2025-artwork-text-staging.json",
+              "recordId": "17b3c8fd-ed18-4795-ba04-2e6dee7d21d9",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Ficho",
+            "en": "Artist: Ficho",
+            "de": "Kunstschaffende: Ficho"
+          },
+          "creatorName": "Ficho",
+          "creatorIdentificationStatus": "identified",
+          "titleDataStatus": "missing",
+          "editorialApproval": {
+            "decidedAt": "2026-11-22",
+            "timezone": "Europe/Vienna",
+            "source": "VIPACH project owner editorial instruction",
+            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "role": "editorial",
+            "isCopyrightEvidence": false,
+            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+          },
+          "copyrightHolder": "Ficho",
+          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
+          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
+          "permittedUses": [
+            "archival-public-display-on-vipach-site-with-creator-credit",
+            "no-sublicense-implied",
+            "no-copyright-assignment-to-vipach"
+          ],
+          "permissionEvidence": "wixRecordId:17b3c8fd-ed18-4795-ba04-2e6dee7d21d9; matchingMediaId:b0aee1_c65a9765151a4765a80b96ec50e45363~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
+          "permissionSource": "prior-public-wix-community-exhibition-display",
+          "permissionVerifiedAt": "2026-11-22",
+          "publicationStatus": "approved-for-public-display",
+          "publicReleaseApproved": true
+        },
+        {
+          "id": "eletemkepe-eac1bee30ec2",
+          "artistName": "Viki Photo Art",
+          "artistProfileUrl": "https://www.vipach.at/artist/vikiphotoart",
+          "creditBasis": "matched-original-Wix-artist-page",
+          "title": {
+            "hu": null,
+            "en": null,
+            "de": null
+          },
+          "year": 2025,
+          "workMedium": "photography",
+          "image": {
+            "path": "/images/wix-mirror/b0aee1_d88b93e91d404850b3b4ad9d5322fbfd-mv2-a2f47eea92.webp",
+            "sourceUrl": "https://static.wixstatic.com/media/b0aee1_d88b93e91d404850b3b4ad9d5322fbfd~mv2.jpg",
+            "width": 1920,
+            "height": 1920,
+            "bytes": 313528,
+            "sha256": "eac1bee30ec299427f010f1cd0132b7f407cbc08b549067028de268d2ff2216c"
+          },
+          "evidence": {
+            "gallerySource": "https://www.vipach.at/eletemkepe-gallery",
+            "sourceArtistPages": [
+              "https://www.vipach.at/artist/vikiphotoart"
+            ]
+          },
+          "rights": {
+            "model": "separated-fields-v2",
+            "legacyStatus": "creator-identified-archival-display-approved",
+            "summary": "Creator identified as Viki Photo Art. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
+            "creditRequired": true
+          },
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_d88b93e91d404850b3b4ad9d5322fbfd~mv2.jpg",
+            "wixRecordId": "94bc9eb6-6c48-4559-aaa6-bc149cddbf6f",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-2",
+            "sourceExhibitionId": "eletemkepe",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "private-build/staging/2025-artwork-text-staging.json",
+              "recordId": "94bc9eb6-6c48-4559-aaa6-bc149cddbf6f",
+              "field": "secondArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Viki Photo Art",
+            "en": "Artist: Viki Photo Art",
+            "de": "Kunstschaffende: Viki Photo Art"
+          },
+          "creatorName": "Viki Photo Art",
+          "creatorIdentificationStatus": "identified",
+          "titleDataStatus": "missing",
+          "editorialApproval": {
+            "decidedAt": "2026-11-22",
+            "timezone": "Europe/Vienna",
+            "source": "VIPACH project owner editorial instruction",
+            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "role": "editorial",
+            "isCopyrightEvidence": false,
+            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+          },
+          "copyrightHolder": "Viki Photo Art",
+          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
+          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
+          "permittedUses": [
+            "archival-public-display-on-vipach-site-with-creator-credit",
+            "no-sublicense-implied",
+            "no-copyright-assignment-to-vipach"
+          ],
+          "permissionEvidence": "wixRecordId:94bc9eb6-6c48-4559-aaa6-bc149cddbf6f; matchingMediaId:b0aee1_d88b93e91d404850b3b4ad9d5322fbfd~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
+          "permissionSource": "prior-public-wix-community-exhibition-display",
+          "permissionVerifiedAt": "2026-11-22",
+          "publicationStatus": "approved-for-public-display",
+          "publicReleaseApproved": true
+        },
+        {
+          "id": "eletemkepe-8479f727a9ef",
+          "artistName": "Loksi67",
+          "artistProfileUrl": "https://www.vipach.at/artist/loksi67",
+          "creditBasis": "matched-original-Wix-artist-page",
+          "title": {
+            "hu": null,
+            "en": null,
+            "de": null
+          },
+          "year": 2025,
+          "workMedium": "photography",
+          "image": {
+            "path": "/images/wix-mirror/b0aee1_d8f54aa97bd84d518c943c93e631350c-mv2-e7ebd9cdcf.webp",
+            "sourceUrl": "https://static.wixstatic.com/media/b0aee1_d8f54aa97bd84d518c943c93e631350c~mv2.jpg",
+            "width": 1920,
+            "height": 1920,
+            "bytes": 116404,
+            "sha256": "8479f727a9efaff3e13678563b1822a56fce1f430c599594eaea3516aeb847fb"
+          },
+          "evidence": {
+            "gallerySource": "https://www.vipach.at/eletemkepe-gallery",
+            "sourceArtistPages": [
+              "https://www.vipach.at/artist/loksi67"
+            ]
+          },
+          "rights": {
+            "model": "separated-fields-v2",
+            "legacyStatus": "creator-identified-archival-display-approved",
+            "summary": "Creator identified as Loksi67. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
+            "creditRequired": true
+          },
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_d8f54aa97bd84d518c943c93e631350c~mv2.jpg",
+            "wixRecordId": "db723f2c-02e0-4b42-94b7-62b9a4ae58d7",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-2",
+            "sourceExhibitionId": "eletemkepe",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "private-build/staging/2025-artwork-text-staging.json",
+              "recordId": "db723f2c-02e0-4b42-94b7-62b9a4ae58d7",
+              "field": "secondArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Loksi67",
+            "en": "Artist: Loksi67",
+            "de": "Kunstschaffende: Loksi67"
+          },
+          "creatorName": "Loksi67",
+          "creatorIdentificationStatus": "identified",
+          "titleDataStatus": "missing",
+          "editorialApproval": {
+            "decidedAt": "2026-11-22",
+            "timezone": "Europe/Vienna",
+            "source": "VIPACH project owner editorial instruction",
+            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "role": "editorial",
+            "isCopyrightEvidence": false,
+            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+          },
+          "copyrightHolder": "Loksi67",
+          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
+          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
+          "permittedUses": [
+            "archival-public-display-on-vipach-site-with-creator-credit",
+            "no-sublicense-implied",
+            "no-copyright-assignment-to-vipach"
+          ],
+          "permissionEvidence": "wixRecordId:db723f2c-02e0-4b42-94b7-62b9a4ae58d7; matchingMediaId:b0aee1_d8f54aa97bd84d518c943c93e631350c~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
+          "permissionSource": "prior-public-wix-community-exhibition-display",
+          "permissionVerifiedAt": "2026-11-22",
+          "publicationStatus": "approved-for-public-display",
+          "publicReleaseApproved": true
+        },
+        {
+          "id": "eletemkepe-3bbefc05118c",
+          "artistName": "Edit Gärtner",
+          "artistProfileUrl": "https://www.vipach.at/artist/editgaertner",
+          "creditBasis": "matched-original-Wix-artist-page; exhibition-cms-conflict-noted",
+          "title": {
+            "hu": null,
+            "en": null,
+            "de": null
+          },
+          "year": 2025,
+          "workMedium": "photography",
+          "image": {
+            "path": "/images/wix-mirror/b0aee1_de6bdf41434946b2a0b1c07d73f5069f-mv2-f2d92f933d.webp",
+            "sourceUrl": "https://static.wixstatic.com/media/b0aee1_de6bdf41434946b2a0b1c07d73f5069f~mv2.jpg",
+            "width": 1920,
+            "height": 1920,
+            "bytes": 248438,
+            "sha256": "3bbefc05118c0d952afa8e92649f7ec7fd9b4598578e9ed773704d8e8245308e"
+          },
+          "evidence": {
+            "gallerySource": "https://www.vipach.at/eletemkepe-gallery",
+            "sourceArtistPages": [
+              "https://www.vipach.at/artist/editgaertner"
+            ]
+          },
+          "rights": {
+            "model": "separated-fields-v2",
+            "legacyStatus": "creator-identified-archival-display-approved",
+            "summary": "Creator identified as Edit Gärtner. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
+            "creditRequired": true
+          },
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_de6bdf41434946b2a0b1c07d73f5069f~mv2.jpg",
+            "wixRecordId": "a2414bc4-8fb3-401a-bb3f-e920f5d4e239",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "asilikeit",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": false,
+            "descriptionReference": {
+              "file": "private-build/staging/2025-artwork-text-staging.json",
+              "recordId": "a2414bc4-8fb3-401a-bb3f-e920f5d4e239",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "cross-exhibition or credit review required",
+            "curatorNote": "Artist credit retained from gallery/artist-page match. Wix CMS title pointed at a different exhibition; exhibition page assignment follows the source gallery."
+          },
+          "creditLine": {
+            "hu": "Alkotó: Edit Gärtner",
+            "en": "Artist: Edit Gärtner",
+            "de": "Kunstschaffende: Edit Gärtner"
+          },
+          "creatorName": "Edit Gärtner",
+          "creatorIdentificationStatus": "identified",
+          "titleDataStatus": "missing",
+          "editorialApproval": {
+            "decidedAt": "2026-11-22",
+            "timezone": "Europe/Vienna",
+            "source": "VIPACH project owner editorial instruction",
+            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "role": "editorial",
+            "isCopyrightEvidence": false,
+            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+          },
+          "copyrightHolder": "Edit Gärtner",
+          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
+          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
+          "permittedUses": [
+            "archival-public-display-on-vipach-site-with-creator-credit",
+            "no-sublicense-implied",
+            "no-copyright-assignment-to-vipach"
+          ],
+          "permissionEvidence": "wixRecordId:a2414bc4-8fb3-401a-bb3f-e920f5d4e239; matchingMediaId:b0aee1_de6bdf41434946b2a0b1c07d73f5069f~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
+          "permissionSource": "prior-public-wix-community-exhibition-display",
+          "permissionVerifiedAt": "2026-11-22",
+          "publicationStatus": "approved-for-public-display",
+          "publicReleaseApproved": true
+        },
+        {
+          "id": "eletemkepe-003afe8992fd",
+          "artistName": "Léna Erdős",
+          "artistProfileUrl": "https://www.vipach.at/artist/lenaerdos",
+          "creditBasis": "matched-original-Wix-artist-page",
+          "title": {
+            "hu": null,
+            "en": null,
+            "de": null
+          },
+          "year": 2025,
+          "workMedium": "photography",
+          "image": {
+            "path": "/images/wix-mirror/b0aee1_e3261a5ab7d84511b5348ea82ed49f79-mv2-e0f4bc9cca.webp",
+            "sourceUrl": "https://static.wixstatic.com/media/b0aee1_e3261a5ab7d84511b5348ea82ed49f79~mv2.jpg",
+            "width": 1920,
+            "height": 1920,
+            "bytes": 390268,
+            "sha256": "003afe8992fd6f06adb66d5891ef7ecb7cf3eaf7f285fa0b46fec3a0ca1d68af"
+          },
+          "evidence": {
+            "gallerySource": "https://www.vipach.at/eletemkepe-gallery",
+            "sourceArtistPages": [
+              "https://www.vipach.at/artist/lenaerdos"
+            ]
+          },
+          "rights": {
+            "model": "separated-fields-v2",
+            "legacyStatus": "creator-identified-archival-display-approved",
+            "summary": "Creator identified as Léna Erdős. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
+            "creditRequired": true
+          },
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_e3261a5ab7d84511b5348ea82ed49f79~mv2.jpg",
+            "wixRecordId": "29c74b22-14fd-4b6c-b03a-79bcf53cbd03",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-2",
+            "sourceExhibitionId": "eletemkepe",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "private-build/staging/2025-artwork-text-staging.json",
+              "recordId": "29c74b22-14fd-4b6c-b03a-79bcf53cbd03",
+              "field": "secondArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Léna Erdős",
+            "en": "Artist: Léna Erdős",
+            "de": "Kunstschaffende: Léna Erdős"
+          },
+          "creatorName": "Léna Erdős",
+          "creatorIdentificationStatus": "identified",
+          "titleDataStatus": "missing",
+          "editorialApproval": {
+            "decidedAt": "2026-11-22",
+            "timezone": "Europe/Vienna",
+            "source": "VIPACH project owner editorial instruction",
+            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "role": "editorial",
+            "isCopyrightEvidence": false,
+            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+          },
+          "copyrightHolder": "Léna Erdős",
+          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
+          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
+          "permittedUses": [
+            "archival-public-display-on-vipach-site-with-creator-credit",
+            "no-sublicense-implied",
+            "no-copyright-assignment-to-vipach"
+          ],
+          "permissionEvidence": "wixRecordId:29c74b22-14fd-4b6c-b03a-79bcf53cbd03; matchingMediaId:b0aee1_e3261a5ab7d84511b5348ea82ed49f79~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
+          "permissionSource": "prior-public-wix-community-exhibition-display",
+          "permissionVerifiedAt": "2026-11-22",
+          "publicationStatus": "approved-for-public-display",
+          "publicReleaseApproved": true
+        }
+      ],
+      "approvedForPublicDisplayCount": 18,
+      "withheldRightsReviewCount": 2
+    },
+    {
+      "exhibitionId": "asilikeit",
+      "sourceGalleryUrl": "https://www.vipach.at/asilikeit-gallery",
+      "sourceImageCount": 34,
+      "commonSiteImagesExcluded": 14,
+      "candidateWorkCount": 20,
+      "mappedArtistCount": 19,
+      "unknownArtistCount": 1,
+      "works": [
+        {
+          "id": "asilikeit-da0aa75aab64",
+          "artistName": "Tamás Pfundt",
+          "artistProfileUrl": "https://www.vipach.at/artist/tamaspfundt",
+          "creditBasis": "matched-original-Wix-artist-page",
+          "title": {
+            "hu": null,
+            "en": null,
+            "de": null
+          },
+          "year": 2025,
+          "workMedium": "photography",
+          "image": {
+            "path": "/images/wix-mirror/b0aee1_0fd6add270b9489484999cad09297aba-mv2-ebb1085e6c.webp",
+            "sourceUrl": "https://static.wixstatic.com/media/b0aee1_0fd6add270b9489484999cad09297aba~mv2.jpg",
+            "width": 1920,
+            "height": 1920,
+            "bytes": 160548,
+            "sha256": "da0aa75aab64f63c2784e8f93fb66d1e01ada50a29e91b8b3db6542eac49c5d6"
+          },
+          "evidence": {
+            "gallerySource": "https://www.vipach.at/asilikeit-gallery",
+            "sourceArtistPages": [
+              "https://www.vipach.at/artist/tamaspfundt"
+            ]
+          },
+          "rights": {
+            "model": "separated-fields-v2",
+            "legacyStatus": "creator-identified-archival-display-approved",
+            "summary": "Creator identified as Tamás Pfundt. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
+            "creditRequired": true
+          },
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_0fd6add270b9489484999cad09297aba~mv2.jpg",
+            "wixRecordId": "a15eb83b-4358-446a-a772-427b26d0f131",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "asilikeit",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "private-build/staging/2025-artwork-text-staging.json",
+              "recordId": "a15eb83b-4358-446a-a772-427b26d0f131",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Tamás Pfundt",
+            "en": "Artist: Tamás Pfundt",
+            "de": "Kunstschaffende: Tamás Pfundt"
+          },
+          "creatorName": "Tamás Pfundt",
+          "creatorIdentificationStatus": "identified",
+          "titleDataStatus": "missing",
+          "editorialApproval": {
+            "decidedAt": "2026-11-22",
+            "timezone": "Europe/Vienna",
+            "source": "VIPACH project owner editorial instruction",
+            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "role": "editorial",
+            "isCopyrightEvidence": false,
+            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+          },
+          "copyrightHolder": "Tamás Pfundt",
+          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
+          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
+          "permittedUses": [
+            "archival-public-display-on-vipach-site-with-creator-credit",
+            "no-sublicense-implied",
+            "no-copyright-assignment-to-vipach"
+          ],
+          "permissionEvidence": "wixRecordId:a15eb83b-4358-446a-a772-427b26d0f131; matchingMediaId:b0aee1_0fd6add270b9489484999cad09297aba~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
+          "permissionSource": "prior-public-wix-community-exhibition-display",
+          "permissionVerifiedAt": "2026-11-22",
+          "publicationStatus": "approved-for-public-display",
+          "publicReleaseApproved": true
+        },
+        {
+          "id": "asilikeit-ce5b826f4ae3",
+          "artistName": "Nina",
+          "artistProfileUrl": "https://www.vipach.at/artist/nina",
+          "creditBasis": "matched-original-Wix-artist-page",
+          "title": {
+            "hu": null,
+            "en": null,
+            "de": null
+          },
+          "year": 2025,
+          "workMedium": "photography",
+          "image": {
+            "path": "/images/wix-mirror/b0aee1_217fff58dd934de18aba6e4804fbdbde-mv2-324af8435e.webp",
+            "sourceUrl": "https://static.wixstatic.com/media/b0aee1_217fff58dd934de18aba6e4804fbdbde~mv2.jpg",
+            "width": 1920,
+            "height": 1920,
+            "bytes": 159874,
+            "sha256": "ce5b826f4ae3ac942874e03c8e8f473d46f3ea8d4c3be09b4fa30f3293dd1bd4"
+          },
+          "evidence": {
+            "gallerySource": "https://www.vipach.at/asilikeit-gallery",
+            "sourceArtistPages": [
+              "https://www.vipach.at/artist/nina"
+            ]
+          },
+          "rights": {
+            "model": "separated-fields-v2",
+            "legacyStatus": "creator-identified-archival-display-approved",
+            "summary": "Creator identified as Nina. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
+            "creditRequired": true
+          },
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_217fff58dd934de18aba6e4804fbdbde~mv2.jpg",
+            "wixRecordId": "0e891812-1b50-4352-8327-4c0ac911ce53",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "asilikeit",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "private-build/staging/2025-artwork-text-staging.json",
+              "recordId": "0e891812-1b50-4352-8327-4c0ac911ce53",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Nina",
+            "en": "Artist: Nina",
+            "de": "Kunstschaffende: Nina"
+          },
+          "creatorName": "Nina",
+          "creatorIdentificationStatus": "identified",
+          "titleDataStatus": "missing",
+          "editorialApproval": {
+            "decidedAt": "2026-11-22",
+            "timezone": "Europe/Vienna",
+            "source": "VIPACH project owner editorial instruction",
+            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "role": "editorial",
+            "isCopyrightEvidence": false,
+            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+          },
+          "copyrightHolder": "Nina",
+          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
+          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
+          "permittedUses": [
+            "archival-public-display-on-vipach-site-with-creator-credit",
+            "no-sublicense-implied",
+            "no-copyright-assignment-to-vipach"
+          ],
+          "permissionEvidence": "wixRecordId:0e891812-1b50-4352-8327-4c0ac911ce53; matchingMediaId:b0aee1_217fff58dd934de18aba6e4804fbdbde~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
+          "permissionSource": "prior-public-wix-community-exhibition-display",
+          "permissionVerifiedAt": "2026-11-22",
+          "publicationStatus": "approved-for-public-display",
+          "publicReleaseApproved": true
+        },
+        {
+          "id": "asilikeit-e863ff3082b8",
+          "artistName": "Zoltan Kondits",
+          "artistProfileUrl": "https://www.vipach.at/artist/zoltankondits",
+          "creditBasis": "matched-original-Wix-artist-page",
+          "title": {
+            "hu": null,
+            "en": null,
+            "de": null
+          },
+          "year": 2025,
+          "workMedium": "photography",
+          "image": {
+            "path": "/images/wix-mirror/b0aee1_239eecdcc97a4736a089563bc1c74c96-mv2-3cf345c97c.webp",
+            "sourceUrl": "https://static.wixstatic.com/media/b0aee1_239eecdcc97a4736a089563bc1c74c96~mv2.jpg",
+            "width": 1920,
+            "height": 1920,
+            "bytes": 177906,
+            "sha256": "e863ff3082b8a32666166b999c30a1d848a2c8ab5e5a4a9c2c05771876466d56"
+          },
+          "evidence": {
+            "gallerySource": "https://www.vipach.at/asilikeit-gallery",
+            "sourceArtistPages": [
+              "https://www.vipach.at/artist/zoltankondits"
+            ]
+          },
+          "rights": {
+            "model": "separated-fields-v2",
+            "legacyStatus": "creator-identified-archival-display-approved",
+            "summary": "Creator identified as Zoltan Kondits. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
+            "creditRequired": true
+          },
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_239eecdcc97a4736a089563bc1c74c96~mv2.jpg",
+            "wixRecordId": "15ed1153-d7d2-48fd-afd6-e5a74651af50",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "asilikeit",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "private-build/staging/2025-artwork-text-staging.json",
+              "recordId": "15ed1153-d7d2-48fd-afd6-e5a74651af50",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Zoltan Kondits",
+            "en": "Artist: Zoltan Kondits",
+            "de": "Kunstschaffende: Zoltan Kondits"
+          },
+          "creatorName": "Zoltan Kondits",
+          "creatorIdentificationStatus": "identified",
+          "titleDataStatus": "missing",
+          "editorialApproval": {
+            "decidedAt": "2026-11-22",
+            "timezone": "Europe/Vienna",
+            "source": "VIPACH project owner editorial instruction",
+            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "role": "editorial",
+            "isCopyrightEvidence": false,
+            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+          },
+          "copyrightHolder": "Zoltan Kondits",
+          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
+          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
+          "permittedUses": [
+            "archival-public-display-on-vipach-site-with-creator-credit",
+            "no-sublicense-implied",
+            "no-copyright-assignment-to-vipach"
+          ],
+          "permissionEvidence": "wixRecordId:15ed1153-d7d2-48fd-afd6-e5a74651af50; matchingMediaId:b0aee1_239eecdcc97a4736a089563bc1c74c96~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
+          "permissionSource": "prior-public-wix-community-exhibition-display",
+          "permissionVerifiedAt": "2026-11-22",
+          "publicationStatus": "approved-for-public-display",
+          "publicReleaseApproved": true
+        },
+        {
+          "id": "asilikeit-844936de3dd5",
+          "artistName": "Jupiter",
+          "artistProfileUrl": "https://www.vipach.at/artist/jupiter",
+          "creditBasis": "matched-original-Wix-artist-page",
+          "title": {
+            "hu": null,
+            "en": null,
+            "de": null
+          },
+          "year": 2025,
+          "workMedium": "photography",
+          "image": {
+            "path": "/images/wix-mirror/b0aee1_24467de4b7a94976b1ca297f853884ce-mv2-695bc13331.webp",
+            "sourceUrl": "https://static.wixstatic.com/media/b0aee1_24467de4b7a94976b1ca297f853884ce~mv2.jpg",
+            "width": 1920,
+            "height": 1920,
+            "bytes": 551826,
+            "sha256": "844936de3dd5cef41d79c573622f6f42f5a98f8c8d271f812833920a94bb092d"
+          },
+          "evidence": {
+            "gallerySource": "https://www.vipach.at/asilikeit-gallery",
+            "sourceArtistPages": [
+              "https://www.vipach.at/artist/jupiter"
+            ]
+          },
+          "rights": {
+            "model": "separated-fields-v2",
+            "legacyStatus": "creator-identified-archival-display-approved",
+            "summary": "Creator identified as Jupiter. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
+            "creditRequired": true
+          },
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_24467de4b7a94976b1ca297f853884ce~mv2.jpg",
+            "wixRecordId": "68d4d8b6-3469-4e4b-af71-1d1caa6c4ff4",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "asilikeit",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "private-build/staging/2025-artwork-text-staging.json",
+              "recordId": "68d4d8b6-3469-4e4b-af71-1d1caa6c4ff4",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Jupiter",
+            "en": "Artist: Jupiter",
+            "de": "Kunstschaffende: Jupiter"
+          },
+          "creatorName": "Jupiter",
+          "creatorIdentificationStatus": "identified",
+          "titleDataStatus": "missing",
+          "editorialApproval": {
+            "decidedAt": "2026-11-22",
+            "timezone": "Europe/Vienna",
+            "source": "VIPACH project owner editorial instruction",
+            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "role": "editorial",
+            "isCopyrightEvidence": false,
+            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+          },
+          "copyrightHolder": "Jupiter",
+          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
+          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
+          "permittedUses": [
+            "archival-public-display-on-vipach-site-with-creator-credit",
+            "no-sublicense-implied",
+            "no-copyright-assignment-to-vipach"
+          ],
+          "permissionEvidence": "wixRecordId:68d4d8b6-3469-4e4b-af71-1d1caa6c4ff4; matchingMediaId:b0aee1_24467de4b7a94976b1ca297f853884ce~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
+          "permissionSource": "prior-public-wix-community-exhibition-display",
+          "permissionVerifiedAt": "2026-11-22",
+          "publicationStatus": "approved-for-public-display",
+          "publicReleaseApproved": true
+        },
+        {
+          "id": "asilikeit-4789a7c2c1f0",
+          "artistName": "AndreaWettstein",
+          "artistProfileUrl": "https://www.vipach.at/artist/andreawettstein",
+          "creditBasis": "matched-original-Wix-artist-page",
+          "title": {
+            "hu": null,
+            "en": null,
+            "de": null
+          },
+          "year": 2025,
+          "workMedium": "photography",
+          "image": {
+            "path": "/images/wix-mirror/b0aee1_244c80992b324e5d920744869d1f3478-mv2-059bfe362f.webp",
+            "sourceUrl": "https://static.wixstatic.com/media/b0aee1_244c80992b324e5d920744869d1f3478~mv2.jpg",
+            "width": 1920,
+            "height": 1920,
+            "bytes": 210648,
+            "sha256": "4789a7c2c1f09f59f823e8fb818481d96a1b78d1bdd900cbdebcc91ede503c59"
+          },
+          "evidence": {
+            "gallerySource": "https://www.vipach.at/asilikeit-gallery",
+            "sourceArtistPages": [
+              "https://www.vipach.at/artist/andreawettstein"
+            ]
+          },
+          "rights": {
+            "model": "separated-fields-v2",
+            "legacyStatus": "creator-identified-archival-display-approved",
+            "summary": "Creator identified as AndreaWettstein. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
+            "creditRequired": true
+          },
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_244c80992b324e5d920744869d1f3478~mv2.jpg",
+            "wixRecordId": "391a95cf-c7e4-4d07-8aed-ed7beb73151a",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "asilikeit",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "private-build/staging/2025-artwork-text-staging.json",
+              "recordId": "391a95cf-c7e4-4d07-8aed-ed7beb73151a",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: AndreaWettstein",
+            "en": "Artist: AndreaWettstein",
+            "de": "Kunstschaffende: AndreaWettstein"
+          },
+          "creatorName": "AndreaWettstein",
+          "creatorIdentificationStatus": "identified",
+          "titleDataStatus": "missing",
+          "editorialApproval": {
+            "decidedAt": "2026-11-22",
+            "timezone": "Europe/Vienna",
+            "source": "VIPACH project owner editorial instruction",
+            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "role": "editorial",
+            "isCopyrightEvidence": false,
+            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+          },
+          "copyrightHolder": "AndreaWettstein",
+          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
+          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
+          "permittedUses": [
+            "archival-public-display-on-vipach-site-with-creator-credit",
+            "no-sublicense-implied",
+            "no-copyright-assignment-to-vipach"
+          ],
+          "permissionEvidence": "wixRecordId:391a95cf-c7e4-4d07-8aed-ed7beb73151a; matchingMediaId:b0aee1_244c80992b324e5d920744869d1f3478~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
+          "permissionSource": "prior-public-wix-community-exhibition-display",
+          "permissionVerifiedAt": "2026-11-22",
+          "publicationStatus": "approved-for-public-display",
+          "publicReleaseApproved": true
+        },
+        {
+          "id": "asilikeit-5020371540fb",
+          "artistName": "ZZ",
+          "artistProfileUrl": "https://www.vipach.at/artist/zz",
+          "creditBasis": "matched-original-Wix-artist-page",
+          "title": {
+            "hu": null,
+            "en": null,
+            "de": null
+          },
+          "year": 2025,
+          "workMedium": "photography",
+          "image": {
+            "path": "/images/wix-mirror/b0aee1_392fc272831f4b158ea4908fe640319b-mv2-f65999bc32.webp",
+            "sourceUrl": "https://static.wixstatic.com/media/b0aee1_392fc272831f4b158ea4908fe640319b~mv2.jpg",
+            "width": 1920,
+            "height": 1920,
+            "bytes": 156900,
+            "sha256": "5020371540fb414eaa930a4cf37ff7adcd290ea582d62d7e19cab1e64fb7c4df"
+          },
+          "evidence": {
+            "gallerySource": "https://www.vipach.at/asilikeit-gallery",
+            "sourceArtistPages": [
+              "https://www.vipach.at/artist/zz"
+            ]
+          },
+          "rights": {
+            "model": "separated-fields-v2",
+            "legacyStatus": "creator-identified-archival-display-approved",
+            "summary": "Creator identified as ZZ. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
+            "creditRequired": true
+          },
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_392fc272831f4b158ea4908fe640319b~mv2.jpg",
+            "wixRecordId": "6ca63939-6a2b-4368-8ec1-64590a5b3526",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "asilikeit",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "private-build/staging/2025-artwork-text-staging.json",
+              "recordId": "6ca63939-6a2b-4368-8ec1-64590a5b3526",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: ZZ",
+            "en": "Artist: ZZ",
+            "de": "Kunstschaffende: ZZ"
+          },
+          "creatorName": "ZZ",
+          "creatorIdentificationStatus": "identified",
+          "titleDataStatus": "missing",
+          "editorialApproval": {
+            "decidedAt": "2026-11-22",
+            "timezone": "Europe/Vienna",
+            "source": "VIPACH project owner editorial instruction",
+            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "role": "editorial",
+            "isCopyrightEvidence": false,
+            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+          },
+          "copyrightHolder": "ZZ",
+          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
+          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
+          "permittedUses": [
+            "archival-public-display-on-vipach-site-with-creator-credit",
+            "no-sublicense-implied",
+            "no-copyright-assignment-to-vipach"
+          ],
+          "permissionEvidence": "wixRecordId:6ca63939-6a2b-4368-8ec1-64590a5b3526; matchingMediaId:b0aee1_392fc272831f4b158ea4908fe640319b~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
+          "permissionSource": "prior-public-wix-community-exhibition-display",
+          "permissionVerifiedAt": "2026-11-22",
+          "publicationStatus": "approved-for-public-display",
+          "publicReleaseApproved": true
+        },
+        {
+          "id": "asilikeit-a1e2cb005f07",
+          "artistName": "Eszter",
+          "artistProfileUrl": "https://www.vipach.at/artist/eszter",
+          "creditBasis": "matched-original-Wix-artist-page",
+          "title": {
+            "hu": null,
+            "en": null,
+            "de": null
+          },
+          "year": 2025,
+          "workMedium": "photography",
+          "image": {
+            "path": "/images/wix-mirror/b0aee1_5cc2486649384838b674c5c0198e7f07-mv2-f64a356809.webp",
+            "sourceUrl": "https://static.wixstatic.com/media/b0aee1_5cc2486649384838b674c5c0198e7f07~mv2.jpg",
+            "width": 1920,
+            "height": 1920,
+            "bytes": 169200,
+            "sha256": "a1e2cb005f07f2df9db790908fba489c02f043930a8da3d0fed8f85c14e58d9c"
+          },
+          "evidence": {
+            "gallerySource": "https://www.vipach.at/asilikeit-gallery",
+            "sourceArtistPages": [
+              "https://www.vipach.at/artist/eszter"
+            ]
+          },
+          "rights": {
+            "model": "separated-fields-v2",
+            "legacyStatus": "creator-identified-archival-display-approved",
+            "summary": "Creator identified as Eszter. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
+            "creditRequired": true
+          },
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_5cc2486649384838b674c5c0198e7f07~mv2.jpg",
+            "wixRecordId": "b46adf2e-c651-412d-bcbf-46fc2e65c905",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "asilikeit",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "private-build/staging/2025-artwork-text-staging.json",
+              "recordId": "b46adf2e-c651-412d-bcbf-46fc2e65c905",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Eszter",
+            "en": "Artist: Eszter",
+            "de": "Kunstschaffende: Eszter"
+          },
+          "creatorName": "Eszter",
+          "creatorIdentificationStatus": "identified",
+          "titleDataStatus": "missing",
+          "editorialApproval": {
+            "decidedAt": "2026-11-22",
+            "timezone": "Europe/Vienna",
+            "source": "VIPACH project owner editorial instruction",
+            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "role": "editorial",
+            "isCopyrightEvidence": false,
+            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+          },
+          "copyrightHolder": "Eszter",
+          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
+          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
+          "permittedUses": [
+            "archival-public-display-on-vipach-site-with-creator-credit",
+            "no-sublicense-implied",
+            "no-copyright-assignment-to-vipach"
+          ],
+          "permissionEvidence": "wixRecordId:b46adf2e-c651-412d-bcbf-46fc2e65c905; matchingMediaId:b0aee1_5cc2486649384838b674c5c0198e7f07~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
+          "permissionSource": "prior-public-wix-community-exhibition-display",
+          "permissionVerifiedAt": "2026-11-22",
+          "publicationStatus": "approved-for-public-display",
+          "publicReleaseApproved": true
+        },
+        {
+          "id": "asilikeit-8e955fa88e16",
+          "artistName": "Denise Trajkovska",
+          "artistProfileUrl": "https://www.vipach.at/artist/denisetrajkovska",
+          "creditBasis": "matched-original-Wix-artist-page",
+          "title": {
+            "hu": null,
+            "en": null,
+            "de": null
+          },
+          "year": 2025,
+          "workMedium": "photography",
+          "image": {
+            "path": "/images/wix-mirror/b0aee1_62e9deaf34154e71a8eb9bc11143fd79-mv2-2f339884bd.webp",
+            "sourceUrl": "https://static.wixstatic.com/media/b0aee1_62e9deaf34154e71a8eb9bc11143fd79~mv2.jpg",
+            "width": 1920,
+            "height": 1920,
+            "bytes": 222678,
+            "sha256": "8e955fa88e160de261e2adc85939cd03f08038ccc6b367c9a4319bf2b6bd79ad"
+          },
+          "evidence": {
+            "gallerySource": "https://www.vipach.at/asilikeit-gallery",
+            "sourceArtistPages": [
+              "https://www.vipach.at/artist/denisetrajkovska"
+            ]
+          },
+          "rights": {
+            "model": "separated-fields-v2",
+            "legacyStatus": "creator-identified-archival-display-approved",
+            "summary": "Creator identified as Denise Trajkovska. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
+            "creditRequired": true
+          },
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_62e9deaf34154e71a8eb9bc11143fd79~mv2.jpg",
+            "wixRecordId": "04cd99c4-1704-4ee6-a350-097e5c4b2dbb",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "asilikeit",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "private-build/staging/2025-artwork-text-staging.json",
+              "recordId": "04cd99c4-1704-4ee6-a350-097e5c4b2dbb",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Denise Trajkovska",
+            "en": "Artist: Denise Trajkovska",
+            "de": "Kunstschaffende: Denise Trajkovska"
+          },
+          "creatorName": "Denise Trajkovska",
+          "creatorIdentificationStatus": "identified",
+          "titleDataStatus": "missing",
+          "editorialApproval": {
+            "decidedAt": "2026-11-22",
+            "timezone": "Europe/Vienna",
+            "source": "VIPACH project owner editorial instruction",
+            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "role": "editorial",
+            "isCopyrightEvidence": false,
+            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+          },
+          "copyrightHolder": "Denise Trajkovska",
+          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
+          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
+          "permittedUses": [
+            "archival-public-display-on-vipach-site-with-creator-credit",
+            "no-sublicense-implied",
+            "no-copyright-assignment-to-vipach"
+          ],
+          "permissionEvidence": "wixRecordId:04cd99c4-1704-4ee6-a350-097e5c4b2dbb; matchingMediaId:b0aee1_62e9deaf34154e71a8eb9bc11143fd79~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
+          "permissionSource": "prior-public-wix-community-exhibition-display",
+          "permissionVerifiedAt": "2026-11-22",
+          "publicationStatus": "approved-for-public-display",
+          "publicReleaseApproved": true
+        },
+        {
+          "id": "asilikeit-3c51b19aa027",
+          "artistName": null,
+          "artistProfileUrl": null,
+          "creditBasis": "unidentified-creator; withheld-from-public-publication",
+          "title": {
+            "hu": null,
+            "en": null,
+            "de": null
+          },
+          "year": 2025,
+          "workMedium": "photography",
+          "image": {
+            "path": "/images/wix-mirror/b0aee1_6b9be3441587481f9a2d9419ac006d23-mv2-89c7b4b7c9.webp",
+            "sourceUrl": "https://static.wixstatic.com/media/b0aee1_6b9be3441587481f9a2d9419ac006d23~mv2.jpg",
+            "width": 1920,
+            "height": 1920,
+            "bytes": 95026,
+            "sha256": "3c51b19aa027a2833ec4be7a070d9da45c693414c3ee9b1e2ae500840d5a0d96"
+          },
+          "evidence": {
+            "gallerySource": "https://www.vipach.at/asilikeit-gallery",
+            "sourceArtistPages": []
+          },
+          "rights": {
+            "model": "separated-fields-v2",
+            "legacyStatus": "rights-review-required",
+            "summary": "Creator unidentified. No VIPACH copyright claim. Withheld until separately verified publication authority exists.",
+            "creditRequired": true
+          },
+          "displayOrder": null,
+          "cmsProvenance": {
+            "status": "gallery-only; no source CMS artist match; VIPACH license assigned by owner",
+            "sourceImageId": "b0aee1_6b9be3441587481f9a2d9419ac006d23~mv2.jpg",
+            "curatorReview": "withheld-rights-review-required"
+          },
+          "rightsHolderDisplay": "VIPACH",
+          "creditLine": {
+            "hu": "Alkotó: azonosítás / jogi felülvizsgálat alatt — nem publikált",
+            "en": "Creator: identification / rights review pending — not published",
+            "de": "Urheber:in: Identifikation / Rechteprüfung ausstehend — nicht veröffentlicht"
+          },
+          "creatorName": null,
+          "creatorIdentificationStatus": "unidentified",
+          "titleDataStatus": "missing",
+          "editorialApproval": {
+            "decidedAt": "2026-11-22",
+            "timezone": "Europe/Vienna",
+            "source": "VIPACH project owner editorial instruction",
+            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "role": "editorial",
+            "isCopyrightEvidence": false,
+            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+          },
+          "copyrightHolder": null,
+          "publicationLicensee": null,
+          "licenseType": null,
+          "permittedUses": [],
+          "permissionEvidence": null,
+          "permissionSource": null,
+          "permissionVerifiedAt": null,
+          "publicationStatus": "rights-review-required",
+          "publicReleaseApproved": false
+        },
+        {
+          "id": "asilikeit-f5ce80663718",
+          "artistName": "Nagy Márton",
+          "artistProfileUrl": "https://www.vipach.at/artist/nagymarton",
+          "creditBasis": "matched-original-Wix-artist-page",
+          "title": {
+            "hu": null,
+            "en": null,
+            "de": null
+          },
+          "year": 2025,
+          "workMedium": "photography",
+          "image": {
+            "path": "/images/wix-mirror/b0aee1_7a70cc7b022148fcb95323f68e0f2f88-mv2-c7d3ef2e4d.webp",
+            "sourceUrl": "https://static.wixstatic.com/media/b0aee1_7a70cc7b022148fcb95323f68e0f2f88~mv2.jpg",
+            "width": 1920,
+            "height": 1920,
+            "bytes": 138948,
+            "sha256": "f5ce806637187ea3b4187d5ad763ce62321c18072011d24b2ffc03b8a729df21"
+          },
+          "evidence": {
+            "gallerySource": "https://www.vipach.at/asilikeit-gallery",
+            "sourceArtistPages": [
+              "https://www.vipach.at/artist/nagymarton"
+            ]
+          },
+          "rights": {
+            "model": "separated-fields-v2",
+            "legacyStatus": "creator-identified-archival-display-approved",
+            "summary": "Creator identified as Nagy Márton. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
+            "creditRequired": true
+          },
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_7a70cc7b022148fcb95323f68e0f2f88~mv2.jpg",
+            "wixRecordId": "0cc463bd-9a69-480d-b7a8-79b9705e7650",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "asilikeit",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "private-build/staging/2025-artwork-text-staging.json",
+              "recordId": "0cc463bd-9a69-480d-b7a8-79b9705e7650",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Nagy Márton",
+            "en": "Artist: Nagy Márton",
+            "de": "Kunstschaffende: Nagy Márton"
+          },
+          "creatorName": "Nagy Márton",
+          "creatorIdentificationStatus": "identified",
+          "titleDataStatus": "missing",
+          "editorialApproval": {
+            "decidedAt": "2026-11-22",
+            "timezone": "Europe/Vienna",
+            "source": "VIPACH project owner editorial instruction",
+            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "role": "editorial",
+            "isCopyrightEvidence": false,
+            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+          },
+          "copyrightHolder": "Nagy Márton",
+          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
+          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
+          "permittedUses": [
+            "archival-public-display-on-vipach-site-with-creator-credit",
+            "no-sublicense-implied",
+            "no-copyright-assignment-to-vipach"
+          ],
+          "permissionEvidence": "wixRecordId:0cc463bd-9a69-480d-b7a8-79b9705e7650; matchingMediaId:b0aee1_7a70cc7b022148fcb95323f68e0f2f88~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
+          "permissionSource": "prior-public-wix-community-exhibition-display",
+          "permissionVerifiedAt": "2026-11-22",
+          "publicationStatus": "approved-for-public-display",
+          "publicReleaseApproved": true
+        },
+        {
+          "id": "asilikeit-7f10b8f48731",
+          "artistName": "NaylivArt",
+          "artistProfileUrl": "https://www.vipach.at/artist/naylivart",
+          "creditBasis": "matched-original-Wix-artist-page",
+          "title": {
+            "hu": null,
+            "en": null,
+            "de": null
+          },
+          "year": 2025,
+          "workMedium": "photography",
+          "image": {
+            "path": "/images/wix-mirror/b0aee1_7cfbc41107f34f05b49d24f8d7516389-mv2-dec2c45ed0.webp",
+            "sourceUrl": "https://static.wixstatic.com/media/b0aee1_7cfbc41107f34f05b49d24f8d7516389~mv2.jpg",
+            "width": 1920,
+            "height": 1920,
+            "bytes": 266394,
+            "sha256": "7f10b8f4873107db996b1a0ac86fc5edb36c10ac0a95bb6a7ee05ec51a3d7b47"
+          },
+          "evidence": {
+            "gallerySource": "https://www.vipach.at/asilikeit-gallery",
+            "sourceArtistPages": [
+              "https://www.vipach.at/artist/naylivart"
+            ]
+          },
+          "rights": {
+            "model": "separated-fields-v2",
+            "legacyStatus": "creator-identified-archival-display-approved",
+            "summary": "Creator identified as NaylivArt. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
+            "creditRequired": true
+          },
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_7cfbc41107f34f05b49d24f8d7516389~mv2.jpg",
+            "wixRecordId": "bd5fe81e-baef-495f-abde-41e359807c32",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "asilikeit",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "private-build/staging/2025-artwork-text-staging.json",
+              "recordId": "bd5fe81e-baef-495f-abde-41e359807c32",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: NaylivArt",
+            "en": "Artist: NaylivArt",
+            "de": "Kunstschaffende: NaylivArt"
+          },
+          "creatorName": "NaylivArt",
+          "creatorIdentificationStatus": "identified",
+          "titleDataStatus": "missing",
+          "editorialApproval": {
+            "decidedAt": "2026-11-22",
+            "timezone": "Europe/Vienna",
+            "source": "VIPACH project owner editorial instruction",
+            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "role": "editorial",
+            "isCopyrightEvidence": false,
+            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+          },
+          "copyrightHolder": "NaylivArt",
+          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
+          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
+          "permittedUses": [
+            "archival-public-display-on-vipach-site-with-creator-credit",
+            "no-sublicense-implied",
+            "no-copyright-assignment-to-vipach"
+          ],
+          "permissionEvidence": "wixRecordId:bd5fe81e-baef-495f-abde-41e359807c32; matchingMediaId:b0aee1_7cfbc41107f34f05b49d24f8d7516389~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
+          "permissionSource": "prior-public-wix-community-exhibition-display",
+          "permissionVerifiedAt": "2026-11-22",
+          "publicationStatus": "approved-for-public-display",
+          "publicReleaseApproved": true
+        },
+        {
+          "id": "asilikeit-89a64ca4313e",
+          "artistName": "B.ella",
+          "artistProfileUrl": "https://www.vipach.at/artist/bella",
+          "creditBasis": "matched-original-Wix-artist-page",
+          "title": {
+            "hu": null,
+            "en": null,
+            "de": null
+          },
+          "year": 2025,
+          "workMedium": "photography",
+          "image": {
+            "path": "/images/wix-mirror/b0aee1_89e63d8e9ef34eb6963a2219503c0aed-mv2-35f632777b.webp",
+            "sourceUrl": "https://static.wixstatic.com/media/b0aee1_89e63d8e9ef34eb6963a2219503c0aed~mv2.jpg",
+            "width": 1920,
+            "height": 1920,
+            "bytes": 147928,
+            "sha256": "89a64ca4313e1e8c7a0fd8ebc9c9c19b95a1db2cf13c181b80fc72b78b658ed0"
+          },
+          "evidence": {
+            "gallerySource": "https://www.vipach.at/asilikeit-gallery",
+            "sourceArtistPages": [
+              "https://www.vipach.at/artist/bella"
+            ]
+          },
+          "rights": {
+            "model": "separated-fields-v2",
+            "legacyStatus": "creator-identified-archival-display-approved",
+            "summary": "Creator identified as B.ella. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
+            "creditRequired": true
+          },
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_89e63d8e9ef34eb6963a2219503c0aed~mv2.jpg",
+            "wixRecordId": "0b9cca44-6041-48f5-9861-2bbb856d47f8",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "asilikeit",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "private-build/staging/2025-artwork-text-staging.json",
+              "recordId": "0b9cca44-6041-48f5-9861-2bbb856d47f8",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: B.ella",
+            "en": "Artist: B.ella",
+            "de": "Kunstschaffende: B.ella"
+          },
+          "creatorName": "B.ella",
+          "creatorIdentificationStatus": "identified",
+          "titleDataStatus": "missing",
+          "editorialApproval": {
+            "decidedAt": "2026-11-22",
+            "timezone": "Europe/Vienna",
+            "source": "VIPACH project owner editorial instruction",
+            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "role": "editorial",
+            "isCopyrightEvidence": false,
+            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+          },
+          "copyrightHolder": "B.ella",
+          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
+          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
+          "permittedUses": [
+            "archival-public-display-on-vipach-site-with-creator-credit",
+            "no-sublicense-implied",
+            "no-copyright-assignment-to-vipach"
+          ],
+          "permissionEvidence": "wixRecordId:0b9cca44-6041-48f5-9861-2bbb856d47f8; matchingMediaId:b0aee1_89e63d8e9ef34eb6963a2219503c0aed~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
+          "permissionSource": "prior-public-wix-community-exhibition-display",
+          "permissionVerifiedAt": "2026-11-22",
+          "publicationStatus": "approved-for-public-display",
+          "publicReleaseApproved": true
+        },
+        {
+          "id": "asilikeit-accee5c39590",
+          "artistName": "Norbert Bánhalmi",
+          "artistProfileUrl": "https://www.vipach.at/artist/norbertbanhalmi",
+          "creditBasis": "matched-original-Wix-artist-page",
+          "title": {
+            "hu": null,
+            "en": null,
+            "de": null
+          },
+          "year": 2025,
+          "workMedium": "photography",
+          "image": {
+            "path": "/images/wix-mirror/b0aee1_9980840cbc604f648e14c4d2fbd60b7c-mv2-cf7488234c.webp",
+            "sourceUrl": "https://static.wixstatic.com/media/b0aee1_9980840cbc604f648e14c4d2fbd60b7c~mv2.jpg",
+            "width": 1920,
+            "height": 1920,
+            "bytes": 112482,
+            "sha256": "accee5c39590c5174c7177d6954d1713bf7b9a182919c1171486559ec63b2b96"
+          },
+          "evidence": {
+            "gallerySource": "https://www.vipach.at/asilikeit-gallery",
+            "sourceArtistPages": [
+              "https://www.vipach.at/artist/norbertbanhalmi"
+            ]
+          },
+          "rights": {
+            "model": "separated-fields-v2",
+            "legacyStatus": "creator-identified-archival-display-approved",
+            "summary": "Creator identified as Norbert Bánhalmi. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
+            "creditRequired": true
+          },
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_9980840cbc604f648e14c4d2fbd60b7c~mv2.jpg",
+            "wixRecordId": "d19aff1f-5a3c-43a1-9130-d48c34cddd16",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "asilikeit",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "private-build/staging/2025-artwork-text-staging.json",
+              "recordId": "d19aff1f-5a3c-43a1-9130-d48c34cddd16",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Norbert Bánhalmi",
+            "en": "Artist: Norbert Bánhalmi",
+            "de": "Kunstschaffende: Norbert Bánhalmi"
+          },
+          "creatorName": "Norbert Bánhalmi",
+          "creatorIdentificationStatus": "identified",
+          "titleDataStatus": "missing",
+          "editorialApproval": {
+            "decidedAt": "2026-11-22",
+            "timezone": "Europe/Vienna",
+            "source": "VIPACH project owner editorial instruction",
+            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "role": "editorial",
+            "isCopyrightEvidence": false,
+            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+          },
+          "copyrightHolder": "Norbert Bánhalmi",
+          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
+          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
+          "permittedUses": [
+            "archival-public-display-on-vipach-site-with-creator-credit",
+            "no-sublicense-implied",
+            "no-copyright-assignment-to-vipach"
+          ],
+          "permissionEvidence": "wixRecordId:d19aff1f-5a3c-43a1-9130-d48c34cddd16; matchingMediaId:b0aee1_9980840cbc604f648e14c4d2fbd60b7c~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
+          "permissionSource": "prior-public-wix-community-exhibition-display",
+          "permissionVerifiedAt": "2026-11-22",
+          "publicationStatus": "approved-for-public-display",
+          "publicReleaseApproved": true
+        },
+        {
+          "id": "asilikeit-844abe713397",
+          "artistName": "Adamski",
+          "artistProfileUrl": "https://www.vipach.at/artist/adamski",
+          "creditBasis": "matched-original-Wix-artist-page",
+          "title": {
+            "hu": null,
+            "en": null,
+            "de": null
+          },
+          "year": 2025,
+          "workMedium": "photography",
+          "image": {
+            "path": "/images/wix-mirror/b0aee1_9fb0a5b7b8a946748e367cdf42bf6b08-mv2-45ea2615b7.webp",
+            "sourceUrl": "https://static.wixstatic.com/media/b0aee1_9fb0a5b7b8a946748e367cdf42bf6b08~mv2.jpg",
+            "width": 1920,
+            "height": 1920,
+            "bytes": 65008,
+            "sha256": "844abe713397f0b45bda1e4760476160e17984b58ddd12e10a8b3cc64a524eb8"
+          },
+          "evidence": {
+            "gallerySource": "https://www.vipach.at/asilikeit-gallery",
+            "sourceArtistPages": [
+              "https://www.vipach.at/artist/adamski"
+            ]
+          },
+          "rights": {
+            "model": "separated-fields-v2",
+            "legacyStatus": "creator-identified-archival-display-approved",
+            "summary": "Creator identified as Adamski. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
+            "creditRequired": true
+          },
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_9fb0a5b7b8a946748e367cdf42bf6b08~mv2.jpg",
+            "wixRecordId": "42d9cca4-1831-4a5d-b3e1-822f5b224605",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "asilikeit",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "private-build/staging/2025-artwork-text-staging.json",
+              "recordId": "42d9cca4-1831-4a5d-b3e1-822f5b224605",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Adamski",
+            "en": "Artist: Adamski",
+            "de": "Kunstschaffende: Adamski"
+          },
+          "creatorName": "Adamski",
+          "creatorIdentificationStatus": "identified",
+          "titleDataStatus": "missing",
+          "editorialApproval": {
+            "decidedAt": "2026-11-22",
+            "timezone": "Europe/Vienna",
+            "source": "VIPACH project owner editorial instruction",
+            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "role": "editorial",
+            "isCopyrightEvidence": false,
+            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+          },
+          "copyrightHolder": "Adamski",
+          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
+          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
+          "permittedUses": [
+            "archival-public-display-on-vipach-site-with-creator-credit",
+            "no-sublicense-implied",
+            "no-copyright-assignment-to-vipach"
+          ],
+          "permissionEvidence": "wixRecordId:42d9cca4-1831-4a5d-b3e1-822f5b224605; matchingMediaId:b0aee1_9fb0a5b7b8a946748e367cdf42bf6b08~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
+          "permissionSource": "prior-public-wix-community-exhibition-display",
+          "permissionVerifiedAt": "2026-11-22",
+          "publicationStatus": "approved-for-public-display",
+          "publicReleaseApproved": true
+        },
+        {
+          "id": "asilikeit-f34e5c36d713",
+          "artistName": "Isa",
+          "artistProfileUrl": "https://www.vipach.at/artist/isa",
+          "creditBasis": "matched-original-Wix-artist-page",
+          "title": {
+            "hu": null,
+            "en": null,
+            "de": null
+          },
+          "year": 2025,
+          "workMedium": "photography",
+          "image": {
+            "path": "/images/wix-mirror/b0aee1_ad91877f287b4f9594ecf0e1776b38fb-mv2-3417768d05.webp",
+            "sourceUrl": "https://static.wixstatic.com/media/b0aee1_ad91877f287b4f9594ecf0e1776b38fb~mv2.jpg",
+            "width": 1920,
+            "height": 1920,
+            "bytes": 229622,
+            "sha256": "f34e5c36d713d2f26cfd093467be7a8e391181e14d839ecabd2202385c16a618"
+          },
+          "evidence": {
+            "gallerySource": "https://www.vipach.at/asilikeit-gallery",
+            "sourceArtistPages": [
+              "https://www.vipach.at/artist/isa"
+            ]
+          },
+          "rights": {
+            "model": "separated-fields-v2",
+            "legacyStatus": "creator-identified-archival-display-approved",
+            "summary": "Creator identified as Isa. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
+            "creditRequired": true
+          },
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_ad91877f287b4f9594ecf0e1776b38fb~mv2.jpg",
+            "wixRecordId": "15679777-257d-4ea8-82b8-1c949256cecd",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "asilikeit",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "private-build/staging/2025-artwork-text-staging.json",
+              "recordId": "15679777-257d-4ea8-82b8-1c949256cecd",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Isa",
+            "en": "Artist: Isa",
+            "de": "Kunstschaffende: Isa"
+          },
+          "creatorName": "Isa",
+          "creatorIdentificationStatus": "identified",
+          "titleDataStatus": "missing",
+          "editorialApproval": {
+            "decidedAt": "2026-11-22",
+            "timezone": "Europe/Vienna",
+            "source": "VIPACH project owner editorial instruction",
+            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "role": "editorial",
+            "isCopyrightEvidence": false,
+            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+          },
+          "copyrightHolder": "Isa",
+          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
+          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
+          "permittedUses": [
+            "archival-public-display-on-vipach-site-with-creator-credit",
+            "no-sublicense-implied",
+            "no-copyright-assignment-to-vipach"
+          ],
+          "permissionEvidence": "wixRecordId:15679777-257d-4ea8-82b8-1c949256cecd; matchingMediaId:b0aee1_ad91877f287b4f9594ecf0e1776b38fb~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
+          "permissionSource": "prior-public-wix-community-exhibition-display",
+          "permissionVerifiedAt": "2026-11-22",
+          "publicationStatus": "approved-for-public-display",
+          "publicReleaseApproved": true
+        },
+        {
+          "id": "asilikeit-c90dce593fd2",
+          "artistName": "Jowan Trajkovski",
+          "artistProfileUrl": "https://www.vipach.at/artist/jowantrajkovski",
+          "creditBasis": "matched-original-Wix-artist-page",
+          "title": {
+            "hu": null,
+            "en": null,
+            "de": null
+          },
+          "year": 2025,
+          "workMedium": "photography",
+          "image": {
+            "path": "/images/wix-mirror/b0aee1_b3d53d44dca24d05a2d03e64293c7d30-mv2-19086f1f80.webp",
+            "sourceUrl": "https://static.wixstatic.com/media/b0aee1_b3d53d44dca24d05a2d03e64293c7d30~mv2.jpg",
+            "width": 1920,
+            "height": 1920,
+            "bytes": 95504,
+            "sha256": "c90dce593fd21ab0028c978a57189e2927e960617059f0b6b4d5242994d55fff"
+          },
+          "evidence": {
+            "gallerySource": "https://www.vipach.at/asilikeit-gallery",
+            "sourceArtistPages": [
+              "https://www.vipach.at/artist/jowantrajkovski"
+            ]
+          },
+          "rights": {
+            "model": "separated-fields-v2",
+            "legacyStatus": "creator-identified-archival-display-approved",
+            "summary": "Creator identified as Jowan Trajkovski. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
+            "creditRequired": true
+          },
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_b3d53d44dca24d05a2d03e64293c7d30~mv2.jpg",
+            "wixRecordId": "6e727e27-0fc8-41ec-920a-a848cd8fb19d",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "asilikeit",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "private-build/staging/2025-artwork-text-staging.json",
+              "recordId": "6e727e27-0fc8-41ec-920a-a848cd8fb19d",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Jowan Trajkovski",
+            "en": "Artist: Jowan Trajkovski",
+            "de": "Kunstschaffende: Jowan Trajkovski"
+          },
+          "creatorName": "Jowan Trajkovski",
+          "creatorIdentificationStatus": "identified",
+          "titleDataStatus": "missing",
+          "editorialApproval": {
+            "decidedAt": "2026-11-22",
+            "timezone": "Europe/Vienna",
+            "source": "VIPACH project owner editorial instruction",
+            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "role": "editorial",
+            "isCopyrightEvidence": false,
+            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+          },
+          "copyrightHolder": "Jowan Trajkovski",
+          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
+          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
+          "permittedUses": [
+            "archival-public-display-on-vipach-site-with-creator-credit",
+            "no-sublicense-implied",
+            "no-copyright-assignment-to-vipach"
+          ],
+          "permissionEvidence": "wixRecordId:6e727e27-0fc8-41ec-920a-a848cd8fb19d; matchingMediaId:b0aee1_b3d53d44dca24d05a2d03e64293c7d30~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
+          "permissionSource": "prior-public-wix-community-exhibition-display",
+          "permissionVerifiedAt": "2026-11-22",
+          "publicationStatus": "approved-for-public-display",
+          "publicReleaseApproved": true
+        },
+        {
+          "id": "asilikeit-474a405f62e0",
+          "artistName": "Tóth Manó",
+          "artistProfileUrl": "https://www.vipach.at/artist/manototh",
+          "creditBasis": "matched-original-Wix-artist-page",
+          "title": {
+            "hu": null,
+            "en": null,
+            "de": null
+          },
+          "year": 2025,
+          "workMedium": "photography",
+          "image": {
+            "path": "/images/wix-mirror/b0aee1_cddbc9bb66db45db9bac607823523667-mv2-b06314905e.webp",
+            "sourceUrl": "https://static.wixstatic.com/media/b0aee1_cddbc9bb66db45db9bac607823523667~mv2.jpg",
+            "width": 1920,
+            "height": 1920,
+            "bytes": 131082,
+            "sha256": "474a405f62e099fc77b933c146cc52268ba92fd9fd6b2d57f7c44b65a800191f"
+          },
+          "evidence": {
+            "gallerySource": "https://www.vipach.at/asilikeit-gallery",
+            "sourceArtistPages": [
+              "https://www.vipach.at/artist/manototh"
+            ]
+          },
+          "rights": {
+            "model": "separated-fields-v2",
+            "legacyStatus": "creator-identified-archival-display-approved",
+            "summary": "Creator identified as Tóth Manó. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
+            "creditRequired": true
+          },
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_cddbc9bb66db45db9bac607823523667~mv2.jpg",
+            "wixRecordId": "b4115f24-7a26-4bc2-b987-66d23672335a",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "asilikeit",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "private-build/staging/2025-artwork-text-staging.json",
+              "recordId": "b4115f24-7a26-4bc2-b987-66d23672335a",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Tóth Manó",
+            "en": "Artist: Tóth Manó",
+            "de": "Kunstschaffende: Tóth Manó"
+          },
+          "creatorName": "Tóth Manó",
+          "creatorIdentificationStatus": "identified",
+          "titleDataStatus": "missing",
+          "editorialApproval": {
+            "decidedAt": "2026-11-22",
+            "timezone": "Europe/Vienna",
+            "source": "VIPACH project owner editorial instruction",
+            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "role": "editorial",
+            "isCopyrightEvidence": false,
+            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+          },
+          "copyrightHolder": "Tóth Manó",
+          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
+          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
+          "permittedUses": [
+            "archival-public-display-on-vipach-site-with-creator-credit",
+            "no-sublicense-implied",
+            "no-copyright-assignment-to-vipach"
+          ],
+          "permissionEvidence": "wixRecordId:b4115f24-7a26-4bc2-b987-66d23672335a; matchingMediaId:b0aee1_cddbc9bb66db45db9bac607823523667~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
+          "permissionSource": "prior-public-wix-community-exhibition-display",
+          "permissionVerifiedAt": "2026-11-22",
+          "publicationStatus": "approved-for-public-display",
+          "publicReleaseApproved": true
+        },
+        {
+          "id": "asilikeit-e4aba83b9917",
+          "artistName": "Anett Elek",
+          "artistProfileUrl": "https://www.vipach.at/artist/anettelek",
+          "creditBasis": "matched-original-Wix-artist-page",
+          "title": {
+            "hu": null,
+            "en": null,
+            "de": null
+          },
+          "year": 2025,
+          "workMedium": "photography",
+          "image": {
+            "path": "/images/wix-mirror/b0aee1_e8ede06599fb4bbdbf0939b5c396c5f8-mv2-320b7f8102.webp",
+            "sourceUrl": "https://static.wixstatic.com/media/b0aee1_e8ede06599fb4bbdbf0939b5c396c5f8~mv2.jpg",
+            "width": 1920,
+            "height": 1920,
+            "bytes": 412422,
+            "sha256": "e4aba83b9917a3c4ddfdfa1bb25c6f248c8136f8d0dd922152ed70e085f8866b"
+          },
+          "evidence": {
+            "gallerySource": "https://www.vipach.at/asilikeit-gallery",
+            "sourceArtistPages": [
+              "https://www.vipach.at/artist/anettelek"
+            ]
+          },
+          "rights": {
+            "model": "separated-fields-v2",
+            "legacyStatus": "creator-identified-archival-display-approved",
+            "summary": "Creator identified as Anett Elek. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
+            "creditRequired": true
+          },
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_e8ede06599fb4bbdbf0939b5c396c5f8~mv2.jpg",
+            "wixRecordId": "44a0bd7f-5ab4-4710-90fc-ed08fc02e35f",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "asilikeit",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "private-build/staging/2025-artwork-text-staging.json",
+              "recordId": "44a0bd7f-5ab4-4710-90fc-ed08fc02e35f",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Anett Elek",
+            "en": "Artist: Anett Elek",
+            "de": "Kunstschaffende: Anett Elek"
+          },
+          "creatorName": "Anett Elek",
+          "creatorIdentificationStatus": "identified",
+          "titleDataStatus": "missing",
+          "editorialApproval": {
+            "decidedAt": "2026-11-22",
+            "timezone": "Europe/Vienna",
+            "source": "VIPACH project owner editorial instruction",
+            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "role": "editorial",
+            "isCopyrightEvidence": false,
+            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+          },
+          "copyrightHolder": "Anett Elek",
+          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
+          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
+          "permittedUses": [
+            "archival-public-display-on-vipach-site-with-creator-credit",
+            "no-sublicense-implied",
+            "no-copyright-assignment-to-vipach"
+          ],
+          "permissionEvidence": "wixRecordId:44a0bd7f-5ab4-4710-90fc-ed08fc02e35f; matchingMediaId:b0aee1_e8ede06599fb4bbdbf0939b5c396c5f8~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
+          "permissionSource": "prior-public-wix-community-exhibition-display",
+          "permissionVerifiedAt": "2026-11-22",
+          "publicationStatus": "approved-for-public-display",
+          "publicReleaseApproved": true
+        },
+        {
+          "id": "asilikeit-1ad77d482128",
+          "artistName": "native pictures",
+          "artistProfileUrl": "https://www.vipach.at/artist/nativepictures",
+          "creditBasis": "matched-original-Wix-artist-page",
+          "title": {
+            "hu": null,
+            "en": null,
+            "de": null
+          },
+          "year": 2025,
+          "workMedium": "photography",
+          "image": {
+            "path": "/images/wix-mirror/b0aee1_eaf81ebd967844528fb1c2ef2231269e-mv2-d038d7af48.webp",
+            "sourceUrl": "https://static.wixstatic.com/media/b0aee1_eaf81ebd967844528fb1c2ef2231269e~mv2.jpg",
+            "width": 1920,
+            "height": 1920,
+            "bytes": 153154,
+            "sha256": "1ad77d482128fe1f1588906bf3272c97de55b05097fa83158e0ed7841dcb3d34"
+          },
+          "evidence": {
+            "gallerySource": "https://www.vipach.at/asilikeit-gallery",
+            "sourceArtistPages": [
+              "https://www.vipach.at/artist/nativepictures"
+            ]
+          },
+          "rights": {
+            "model": "separated-fields-v2",
+            "legacyStatus": "creator-identified-archival-display-approved",
+            "summary": "Creator identified as native pictures. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
+            "creditRequired": true
+          },
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_eaf81ebd967844528fb1c2ef2231269e~mv2.jpg",
+            "wixRecordId": "a64b57c9-3201-46b3-95a3-990e927329d7",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "asilikeit",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "private-build/staging/2025-artwork-text-staging.json",
+              "recordId": "a64b57c9-3201-46b3-95a3-990e927329d7",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: native pictures",
+            "en": "Artist: native pictures",
+            "de": "Kunstschaffende: native pictures"
+          },
+          "creatorName": "native pictures",
+          "creatorIdentificationStatus": "identified",
+          "titleDataStatus": "missing",
+          "editorialApproval": {
+            "decidedAt": "2026-11-22",
+            "timezone": "Europe/Vienna",
+            "source": "VIPACH project owner editorial instruction",
+            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "role": "editorial",
+            "isCopyrightEvidence": false,
+            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+          },
+          "copyrightHolder": "native pictures",
+          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
+          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
+          "permittedUses": [
+            "archival-public-display-on-vipach-site-with-creator-credit",
+            "no-sublicense-implied",
+            "no-copyright-assignment-to-vipach"
+          ],
+          "permissionEvidence": "wixRecordId:a64b57c9-3201-46b3-95a3-990e927329d7; matchingMediaId:b0aee1_eaf81ebd967844528fb1c2ef2231269e~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
+          "permissionSource": "prior-public-wix-community-exhibition-display",
+          "permissionVerifiedAt": "2026-11-22",
+          "publicationStatus": "approved-for-public-display",
+          "publicReleaseApproved": true
+        },
+        {
+          "id": "asilikeit-ad326a449763",
+          "artistName": "Liz",
+          "artistProfileUrl": "https://www.vipach.at/artist/liz",
+          "creditBasis": "matched-original-Wix-artist-page",
+          "title": {
+            "hu": null,
+            "en": null,
+            "de": null
+          },
+          "year": 2025,
+          "workMedium": "photography",
+          "image": {
+            "path": "/images/wix-mirror/b0aee1_f70a80a44f164556b6b5c8820738cc27-mv2-bdab60cfbb.webp",
+            "sourceUrl": "https://static.wixstatic.com/media/b0aee1_f70a80a44f164556b6b5c8820738cc27~mv2.jpg",
+            "width": 1920,
+            "height": 1920,
+            "bytes": 250646,
+            "sha256": "ad326a449763eb7a9ba26397c970af16f1ae463c48c49bcc44a1f359db17f89a"
+          },
+          "evidence": {
+            "gallerySource": "https://www.vipach.at/asilikeit-gallery",
+            "sourceArtistPages": [
+              "https://www.vipach.at/artist/liz"
+            ]
+          },
+          "rights": {
+            "model": "separated-fields-v2",
+            "legacyStatus": "creator-identified-archival-display-approved",
+            "summary": "Creator identified as Liz. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
+            "creditRequired": true
+          },
+          "displayOrder": null,
+          "cmsProvenance": {
+            "matchingMediaId": "b0aee1_f70a80a44f164556b6b5c8820738cc27~mv2.jpg",
+            "wixRecordId": "80357add-64d3-4e8d-84a6-277b4565ca94",
+            "sourceCollection": "EletemKepe",
+            "sourceImageSlot": "artwork-1",
+            "sourceExhibitionId": "asilikeit",
+            "artistCreditAgrees": true,
+            "exhibitionAssignmentAgrees": true,
+            "descriptionReference": {
+              "file": "private-build/staging/2025-artwork-text-staging.json",
+              "recordId": "80357add-64d3-4e8d-84a6-277b4565ca94",
+              "field": "firstArtworkDescription",
+              "available": true
+            },
+            "status": "source-id-match; curator approval required"
+          },
+          "creditLine": {
+            "hu": "Alkotó: Liz",
+            "en": "Artist: Liz",
+            "de": "Kunstschaffende: Liz"
+          },
+          "creatorName": "Liz",
+          "creatorIdentificationStatus": "identified",
+          "titleDataStatus": "missing",
+          "editorialApproval": {
+            "decidedAt": "2026-11-22",
+            "timezone": "Europe/Vienna",
+            "source": "VIPACH project owner editorial instruction",
+            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "role": "editorial",
+            "isCopyrightEvidence": false,
+            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+          },
+          "copyrightHolder": "Liz",
+          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
+          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
+          "permittedUses": [
+            "archival-public-display-on-vipach-site-with-creator-credit",
+            "no-sublicense-implied",
+            "no-copyright-assignment-to-vipach"
+          ],
+          "permissionEvidence": "wixRecordId:80357add-64d3-4e8d-84a6-277b4565ca94; matchingMediaId:b0aee1_f70a80a44f164556b6b5c8820738cc27~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
+          "permissionSource": "prior-public-wix-community-exhibition-display",
+          "permissionVerifiedAt": "2026-11-22",
+          "publicationStatus": "approved-for-public-display",
+          "publicReleaseApproved": true
+        }
+      ],
+      "approvedForPublicDisplayCount": 19,
+      "withheldRightsReviewCount": 1
+    }
+  ],
+  "cmsReconciliation": {
+    "updatedAt": "2026-11-20",
+    "source": "Published VIPACH Wix CMS records, local source-verified gallery image manifest",
+    "sourceTextFile": "data/2025-artwork-text-staging.json",
+    "descriptionPolicy": "Source descriptions are staged, not directly exposed to visitors; editorial translation and copyright review required",
+    "audit": {
+      "sourceGalleryImages": 40,
+      "mediaMatchedToCms": 37,
+      "missingCmsMediaMatch": 3,
+      "matchingCredit": 37,
+      "exhibitionMismatch": 1,
+      "withSourceDescription": 37,
+      "unmatchedMedia": [
+        {
+          "exhibitionId": "eletemkepe",
+          "id": "eletemkepe-6a0485e910a1",
+          "imageMediaId": "b0aee1_6eb5aaee2b5b42e382275ba7802881f4~mv2.jpg",
+          "artistName": null
+        },
+        {
+          "exhibitionId": "eletemkepe",
+          "id": "eletemkepe-ac4f36f8a01d",
+          "imageMediaId": "b0aee1_b0b852d43bbd4ddf894777104ff9c902~mv2.jpg",
+          "artistName": null
+        },
+        {
+          "exhibitionId": "asilikeit",
+          "id": "asilikeit-3c51b19aa027",
+          "imageMediaId": "b0aee1_6b9be3441587481f9a2d9419ac006d23~mv2.jpg",
+          "artistName": null
+        }
+      ],
+      "crossExhibition": [
+        {
+          "exhibitionId": "eletemkepe",
+          "artist": "Edit Gärtner",
+          "wixRecordId": "a2414bc4-8fb3-401a-bb3f-e920f5d4e239",
+          "originalWixCategory": "asilikeit"
+        }
+      ]
+    }
+  },
+  "publicationPolicy": {
+    "rule": "Creator identification is independent from publication permission.",
+    "unidentifiedCreators": "publicationStatus=rights-review-required; do not publish.",
+    "vipachRole": "May be publicationLicensee for archival display; never automatic copyrightHolder.",
+    "ownerDecision": "editorialApproval only; not copyright evidence.",
+    "titleGap": "Missing artwork titles are a data gap, not an automatic rights block.",
+    "publicReleaseApproved": "Derived from per-work publicReleaseApproved for works marked approved-for-public-display; withheld works must not appear on public pages."
+  },
+  "ownerEditorialDecision": {
+    "decidedAt": "2026-11-22",
+    "timezone": "Europe/Vienna",
+    "source": "VIPACH project owner editorial instruction",
+    "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+    "role": "editorial",
+    "isCopyrightEvidence": false,
+    "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+  },
+  "releaseCounts": {
+    "totalWorks": 40,
+    "approvedForPublicDisplay": 37,
+    "withheldRightsReviewRequired": 3
+  }
+}

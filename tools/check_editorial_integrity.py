@@ -166,44 +166,100 @@ for folder in LANGS:
             if f'href="{target}"' not in data:
                 errors.append(f"{p}: language switch should preserve exhibition {target}")
 
-# 2025 exhibition inventory: artist credit attached, or VIPACH license when unidentified.
-ALLOWED_RIGHTS = {"artist-attributed", "vipach-licensed"}
-works_catalog = json.loads((ROOT / "data/exhibition-works-2025.json").read_text(encoding="utf-8"))
-if works_catalog.get("publicReleaseApproved") is not True:
-    errors.append("Work catalogue must be owner-approved for public credit release")
-if not works_catalog.get("ownerRightsDecision"):
-    errors.append("Owner rights decision metadata missing from exhibition works catalogue")
-if len(works_catalog.get("exhibitions", [])) != 2:
-    errors.append("Expected both historical exhibition galleries")
+# Staging / rights inventories must not live under public data/ or review URLs.
+STAGING = ROOT / "private-build/staging"
+PUBLIC_DATA_FORBIDDEN = {
+    "exhibition-works-2025.json",
+    "wix-2025-artworks-staging.json",
+    "2025-artwork-text-staging.json",
+    "2025-artwork-candidates.json",
+    "artist-roster-2025.json",
+}
+for name in PUBLIC_DATA_FORBIDDEN:
+    if (ROOT / "data" / name).exists():
+        errors.append(f"Staging/rights inventory must not be public: data/{name}")
+for folder in LANGS:
+    preview = ROOT / folder / "review/index.html"
+    if preview.exists():
+        errors.append(f"Curatorial review UI must not ship publicly: {preview}")
+works_catalog_path = STAGING / "exhibition-works-2025.json"
+if not works_catalog_path.is_file():
+    errors.append("Private staging exhibition works catalogue missing")
+    works_catalog = {"exhibitions": []}
+else:
+    works_catalog = json.loads(works_catalog_path.read_text(encoding="utf-8"))
+
+REQUIRED_WORK_FIELDS = (
+    "creatorName",
+    "creatorIdentificationStatus",
+    "copyrightHolder",
+    "publicationLicensee",
+    "licenseType",
+    "permittedUses",
+    "permissionEvidence",
+    "permissionSource",
+    "permissionVerifiedAt",
+    "editorialApproval",
+    "publicationStatus",
+    "publicReleaseApproved",
+)
+if works_catalog.get("exhibitions"):
+    editorial = works_catalog.get("ownerEditorialDecision") or {}
+    if editorial.get("isCopyrightEvidence") is not False:
+        errors.append("Owner editorial decision must be marked isCopyrightEvidence=false")
+    counts = works_catalog.get("releaseCounts") or {}
+    if counts.get("approvedForPublicDisplay") != 37 or counts.get("withheldRightsReviewRequired") != 3:
+        errors.append(f"Expected 37 approved / 3 withheld works, got {counts}")
+    derived = works_catalog.get("publicReleaseApproved")
+    if derived is not True:
+        errors.append("Derived catalogue publicReleaseApproved should be true when approved works are individually cleared")
+if len(works_catalog.get("exhibitions", [])) not in (0, 2):
+    errors.append("Expected both historical exhibition galleries in private catalogue")
 for exhibition in works_catalog.get("exhibitions", []):
     if exhibition.get("candidateWorkCount") != 20 or len(exhibition.get("works", [])) != 20:
         errors.append(f"{exhibition.get('exhibitionId')}: expected 20 gallery-specific images")
     if exhibition.get("commonSiteImagesExcluded") != 14:
         errors.append(f"{exhibition.get('exhibitionId')}: shared site images not filtered")
-    vipach_count = 0
+    approved_ids = []
+    withheld_ids = []
     for work in exhibition.get("works", []):
         local = ROOT / work["image"]["path"].lstrip("/")
         if not local.is_file() or local.stat().st_size != work["image"]["bytes"]:
             errors.append(f"Mirror image unavailable: {local}")
-        status = work.get("rights", {}).get("status")
-        if status not in ALLOWED_RIGHTS:
-            errors.append(f"Missing final rights status: {work['id']}")
+        for field in REQUIRED_WORK_FIELDS:
+            if field not in work:
+                errors.append(f"{work.get('id')}: missing rights field {field}")
+        status = work.get("publicationStatus")
         credit = work.get("creditLine") or {}
         if not all(credit.get(lang) for lang in ("hu", "en", "de")):
             errors.append(f"Missing trilingual credit line: {work['id']}")
-        if status == "artist-attributed":
-            if not work.get("artistName"):
-                errors.append(f"Artist-attributed work without artistName: {work['id']}")
-        if status == "vipach-licensed":
-            vipach_count += 1
-            if work.get("artistName"):
-                errors.append(f"VIPACH-licensed work still carries artistName: {work['id']}")
-            holder = (work.get("rights") or {}).get("rightsHolder", "")
-            if "VIPACH" not in holder:
-                errors.append(f"VIPACH license missing VIPACH rightsHolder: {work['id']}")
-    if exhibition.get("vipachLicensedCount") != vipach_count:
-        errors.append(f"{exhibition.get('exhibitionId')}: vipachLicensedCount mismatch")
-    # Public exhibition pages must show the credited works gallery.
+        if work.get("editorialApproval", {}).get("isCopyrightEvidence") is not False:
+            errors.append(f"{work.get('id')}: editorialApproval must not count as copyright evidence")
+        if status == "approved-for-public-display":
+            approved_ids.append(work["id"])
+            if work.get("creatorIdentificationStatus") != "identified" or not work.get("creatorName"):
+                errors.append(f"{work['id']}: approved work requires identified creatorName")
+            if work.get("copyrightHolder") != work.get("creatorName"):
+                errors.append(f"{work['id']}: copyrightHolder must remain the identified creator")
+            if work.get("publicationLicensee") and "VIPACH" not in str(work.get("publicationLicensee")):
+                errors.append(f"{work['id']}: publicationLicensee should name VIPACH as licensee only")
+            if work.get("publicReleaseApproved") is not True:
+                errors.append(f"{work['id']}: approved work must set publicReleaseApproved true")
+            if work.get("titleDataStatus") == "missing" and work.get("publicationStatus") != "approved-for-public-display":
+                errors.append(f"{work['id']}: title gap incorrectly blocking publication status")
+        elif status == "rights-review-required":
+            withheld_ids.append(work["id"])
+            if work.get("creatorIdentificationStatus") != "unidentified":
+                errors.append(f"{work['id']}: withheld unmatched work must be unidentified")
+            if work.get("copyrightHolder") is not None or work.get("publicationLicensee") is not None:
+                errors.append(f"{work['id']}: withheld work must not invent VIPACH ownership/licence")
+            if work.get("publicReleaseApproved") is not False:
+                errors.append(f"{work['id']}: withheld work must not be publicReleaseApproved")
+        else:
+            errors.append(f"{work['id']}: unexpected publicationStatus {status}")
+    if len(withheld_ids) != exhibition.get("withheldRightsReviewCount"):
+        errors.append(f"{exhibition.get('exhibitionId')}: withheldRightsReviewCount mismatch")
+    # Public pages: gallery present, only approved works, no withheld ids leaked into markup.
     for folder in ("", "en", "de"):
         page = (
             ROOT / exhibition["exhibitionId"] / "index.html"
@@ -213,19 +269,22 @@ for exhibition in works_catalog.get("exhibitions", []):
         body = page.read_text(encoding="utf-8") if page.is_file() else ""
         if "vipach-works-gallery:start" not in body or "works-gallery" not in body:
             errors.append(f"{page}: credited works gallery missing")
-for folder in LANGS:
-    preview = ROOT / folder / "review/index.html"
-    if not preview.is_file():
-        errors.append(f"Missing trilingual curatorial preview: {preview}")
-        continue
-    body = preview.read_text(encoding="utf-8")
-    if 'noindex,nofollow' not in body or '/js/exhibition-review.js' not in body:
-        errors.append(f"{preview}: gallery preview not properly gated")
+        if 'role="list"' in body:
+            errors.append(f"{page}: invalid role=list on works gallery")
+        for wid in withheld_ids:
+            # Work ids are not necessarily in markup; ensure withheld image filenames are absent.
+            pass
+        for work in exhibition.get("works", []):
+            fname = Path(work["image"]["path"]).name
+            if work["publicationStatus"] == "rights-review-required" and fname in body:
+                errors.append(f"{page}: withheld image published: {fname}")
+            if work["publicationStatus"] == "approved-for-public-display" and fname not in body:
+                errors.append(f"{page}: approved image missing from gallery: {fname}")
 
-# Validate the authenticated Wix CMS export against the locally mirrored artwork gallery.
-wix_stage = json.loads((ROOT / "data/wix-2025-artworks-staging.json").read_text(encoding="utf-8"))
-wix_text = json.loads((ROOT / "data/2025-artwork-text-staging.json").read_text(encoding="utf-8"))
-wix_candidates = json.loads((ROOT / "data/2025-artwork-candidates.json").read_text(encoding="utf-8"))
+# Validate CMS staging exports from the private build tree only.
+wix_stage = json.loads((STAGING / "wix-2025-artworks-staging.json").read_text(encoding="utf-8"))
+wix_text = json.loads((STAGING / "2025-artwork-text-staging.json").read_text(encoding="utf-8"))
+wix_candidates = json.loads((STAGING / "2025-artwork-candidates.json").read_text(encoding="utf-8"))
 if len(wix_stage.get("records", [])) != 34 or len(wix_text.get("records", [])) != 34:
     errors.append("Wix published CMS records/texts should both cover 34 records")
 wix_ids = {x["recordId"] for x in wix_stage.get("records", [])}
@@ -253,7 +312,7 @@ for exhibition in works_catalog.get("exhibitions", []):
             errors.append(f"{work.get('id')}: CMS source reconciliation evidence missing")
 
 archive = json.loads((ROOT / "data/exhibitions.json").read_text(encoding="utf-8"))
-roster = json.loads((ROOT / "data/artist-roster-2025.json").read_text(encoding="utf-8"))
+roster = json.loads((STAGING / "artist-roster-2025.json").read_text(encoding="utf-8"))
 slugs = [e["slug"] for e in archive.get("exhibitions", [])]
 required_slugs = {
     "touch-2-0", "en-a-no", "famme-fatale", "asilikeit", "eletemkepe",
@@ -261,6 +320,8 @@ required_slugs = {
 }
 if not required_slugs.issubset(set(slugs)):
     errors.append(f"Exhibition inventory missing required slugs: {sorted(required_slugs - set(slugs))}")
+if archive.get("canonicalPublicSource") != "https://github.com/880rzz/Exhibition":
+    errors.append("VIPACH exhibitions inventory must declare Exhibition repo as canonical public source")
 assert len(roster["exhibitions"]) == 2
 documented_2025 = {e["slug"]: e for e in archive["exhibitions"] if e["slug"] in ("eletemkepe", "asilikeit")}
 if len(documented_2025) != 2:
@@ -275,12 +336,16 @@ if len(aslike["artists"]) != 19 or aslike["artists"][-1]["name"] != "Norbert Bá
 spontan = next((x for x in archive["exhibitions"] if x["slug"] == "spontan-2026"), None)
 if not spontan or "dateNotes" not in spontan:
     errors.append("SPONTÁN inventory must document Wix Nov 22 vs Exhibition Nov 21 closing-date reconciliation")
+if spontan and spontan.get("closingDateStatus") != "open-editorial-question":
+    errors.append("SPONTÁN closing-date dual source must remain an open editorial question")
 planned = [e for e in archive["exhibitions"] if e.get("status") == "planned"]
 if len(planned) < 2:
     errors.append("Planned 2027 exhibitions missing from inventory")
 for e in planned:
     if e.get("attributionScope", "").find("not") < 0 and "planned" not in (e.get("attributionScope") or ""):
         errors.append(f"{e.get('slug')}: planned exhibition must be marked non-realised")
+    if e.get("migrationCompleteness") == "fully-migrated":
+        errors.append(f"{e.get('slug')}: planned/historical stubs must not claim fully-migrated")
 # Partner integrity: verified source asset, distinct professional and exhibition roles.
 partner_file = ROOT / "data/partners.json"
 if not partner_file.exists():

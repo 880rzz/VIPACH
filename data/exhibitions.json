@@ -74,7 +74,8 @@
       "source": [
         "https://www.vipach.at/fotokiallitasok",
         "https://www.vipach.at/fotokiallitasok/touch"
-      ]
+      ],
+      "migrationCompleteness": "historical-stub-incomplete"
     },
     {
       "exhibitionId": "vipach-exhibition-en-a-no-2024",
@@ -144,7 +145,8 @@
       "source": [
         "https://www.vipach.at/fotokiallitasok",
         "https://www.vipach.at/fotokiallitasok/enano"
-      ]
+      ],
+      "migrationCompleteness": "historical-stub-incomplete"
     },
     {
       "exhibitionId": "vipach-exhibition-famme-fatale-2025",
@@ -227,7 +229,8 @@
       "source": [
         "https://www.vipach.at/fotokiallitasok",
         "https://www.vipach.at/fotokiallitasok/femmefatale"
-      ]
+      ],
+      "migrationCompleteness": "historical-stub-incomplete"
     },
     {
       "slug": "asilikeit",
@@ -402,13 +405,16 @@
         "archiveIndex": "https://www.vipach.at/asilikeit/",
         "exhibitionEnginePlanned": "https://exhibition.vipach.at/as-i-like-it-austria/"
       },
-      "rightsStatus": "artist_credited_or_vipach_licensed",
+      "rightsStatus": "37-approved-for-public-display; 3-withheld-rights-review-required",
       "missing": [
         "rights-cleared work catalogue",
         "verified which of 19 profiles exhibited works",
         "public image publication clearance per work"
       ],
-      "publicArtworkGallery": "credited-on-detail-pages"
+      "publicArtworkGallery": "approved-works-only-on-detail-pages",
+      "canonicalExhibitionSlug": "as-i-like-it-austria",
+      "canonicalRecord": "https://github.com/880rzz/Exhibition/blob/cursor/exhibition-engine-419a/data/exhibitions/as-i-like-it-austria.json",
+      "migrationCompleteness": "partial-historical-archive"
     },
     {
       "slug": "eletemkepe",
@@ -559,13 +565,16 @@
         "VIPACH static record currently uses 2025-12-07 to 2025-12-13.",
         "Wix Events API event \"Életem képe | Közösségi fotókiállítás megnyitó\" ends 2025-12-12T18:00:00Z. Reconcile before claiming a single public closing date."
       ],
-      "rightsStatus": "artist_credited_or_vipach_licensed",
+      "rightsStatus": "37-approved-for-public-display; 3-withheld-rights-review-required",
       "missing": [
         "rights-cleared work catalogue",
         "verified installation counts vs 20 claimed works",
         "public image publication clearance per work"
       ],
-      "publicArtworkGallery": "credited-on-detail-pages"
+      "publicArtworkGallery": "approved-works-only-on-detail-pages",
+      "canonicalExhibitionSlug": "eletem-kepe",
+      "canonicalRecord": "https://github.com/880rzz/Exhibition/blob/cursor/exhibition-engine-419a/data/exhibitions/eletem-kepe.json",
+      "migrationCompleteness": "partial-historical-archive"
     },
     {
       "exhibitionId": "vipach-exhibition-spontan-2026",
@@ -639,7 +648,11 @@
         "https://exhibition.vipach.at/",
         "https://www.vipach.at/event-details/spontan-vipach-fotokiallitas-2026",
         "Wix Events API 2026-11-22"
-      ]
+      ],
+      "closingDateStatus": "open-editorial-question",
+      "migrationCompleteness": "full-presentation-on-exhibition-host",
+      "canonicalExhibitionSlug": "spontan-2026",
+      "canonicalRecord": "https://github.com/880rzz/Exhibition/blob/cursor/exhibition-engine-419a/data/exhibitions/spontan-2026.json"
     },
     {
       "exhibitionId": "vipach-exhibition-eletem-kepe-2-0-2027-planned",
@@ -691,7 +704,8 @@
       ],
       "source": [
         "project brief 2026-11-22"
-      ]
+      ],
+      "migrationCompleteness": "planned-stub-not-migrated"
     },
     {
       "exhibitionId": "vipach-exhibition-famme-fatale-2-0-2027-planned",
@@ -744,7 +758,8 @@
       "source": [
         "project brief 2026-11-22",
         "https://www.vipach.at/fotokiallitasok/femmefatale"
-      ]
+      ],
+      "migrationCompleteness": "planned-stub-not-migrated"
     }
   ],
   "dateReconciliation": {
@@ -757,5 +772,9 @@
       "staticRecord": "2025-12-13",
       "wixEventsApiEnd": "2025-12-12T18:00:00Z"
     }
-  }
+  },
+  "canonicalPublicSource": "https://github.com/880rzz/Exhibition",
+  "canonicalPublicHost": "https://exhibition.vipach.at/",
+  "vipachRole": "community-site-consumer-and-image-archive; Exhibition repo is public SoT for exhibition records",
+  "rightsModelNote": "Per-work publication rights live in private-build/staging/exhibition-works-2025.json; unidentified creators are withheld."
 }
