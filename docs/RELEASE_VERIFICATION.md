@@ -19,7 +19,8 @@
 | Live | https://exhibition.vipach.at/ |
 | Hosting | GitHub Pages (`CNAME` exhibition.vipach.at) |
 | Content | SPONTÁN 2026 reference implementation |
-| Engine PR | separate cloud agent building multi-exhibition engine |
+| Engine branch | `cursor/exhibition-engine-419a` @ `5dc5c16` |
+| Engine PR | https://github.com/880rzz/Exhibition/pull/78 (draft) |
 
 ## CI notes
 - Lighthouse gates failed on both open VIPACH PRs historically; treat as release blocker until re-run green on consolidation branch.

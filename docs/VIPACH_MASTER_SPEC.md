@@ -34,7 +34,8 @@ Retired commercial routes remain noindex refresh landings.
 ## Exhibition strategy
 - VIPACH site = community home + archive index + press + club.
 - `880rzz/Exhibition` / https://exhibition.vipach.at/ = reusable exhibition presentation engine.
-- Single source inventory: `data/exhibitions.json` (expanded 2026-11-22).
+- Engine PR: https://github.com/880rzz/Exhibition/pull/78 (`cursor/exhibition-engine-419a`).
+- VIPACH inventory mirror: `data/exhibitions.json` (expanded 2026-11-22); keep Exhibition data files as the presentation source of truth once merged.
 
 ## Release posture
 - Live production www.vipach.at remains **Wix** as of 2026-11-22.
