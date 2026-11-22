@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.0",
+  "schemaVersion": "1.1",
   "updatedAt": "2026-11-22",
   "timezone": "Europe/Vienna",
-  "policy": "Only assets with publicationStatus=approved-for-public-display and licenseVerificationStatus=verified may enter the public Pages artifact. Missing catalogue entries for referenced assets fail the build.",
+  "policy": "Only assets with publicationStatus=approved-for-public-display and licenseVerificationStatus=verified may enter the public Pages artifact. Partnership existence ≠ logo licence. Missing catalogue entries for referenced assets fail the build.",
   "assets": [
     {
       "path": "images/logo-wikimedia.webp",
@@ -14,7 +14,7 @@
       "permissionEvidence": "Wikimedia Commons File:VIPACH-logo.jpg CC0; local provenance data/logo-provenance.json",
       "permissionSource": "wikimedia-commons-cc0",
       "permissionVerifiedAt": "2026-11-22",
-      "permittedUses": ["public-website-brand-mark", "favicon", "og-image-fallback"]
+      "permittedUses": ["public-website-brand-mark", "favicon", "og-image-brand-mark"]
     },
     {
       "path": "images/logo-wikimedia.jpg",
@@ -30,15 +30,21 @@
     },
     {
       "path": "images/om-system-partner.svg",
-      "publicationStatus": "approved-for-public-display",
-      "licenseVerificationStatus": "verified",
-      "licenseType": "partner-mark-display-authorization",
+      "publicationStatus": "license-verification-required",
+      "licenseVerificationStatus": "license-verification-required",
+      "licenseType": null,
       "copyrightHolder": "OM SYSTEM",
-      "publicationLicensee": "Ausztriai Magyar Egyesületek és Szervezetek Központi Szövetsége (ZVR 079797621) as VIPACH programme host",
-      "permissionEvidence": "data/partners.json relationship om-system-vipach; project-owner partnership confirmation 2026-11-20; mark used only as professional-partner acknowledgment",
-      "permissionSource": "partner-registry-om-system-vipach",
-      "permissionVerifiedAt": "2026-11-22",
-      "permittedUses": ["partner-acknowledgment-on-vipach-site"]
+      "publicationLicensee": null,
+      "permissionEvidence": null,
+      "permissionSource": null,
+      "permissionVerifiedAt": null,
+      "permittedUses": [],
+      "partnershipEvidence": {
+        "relationshipId": "om-system-vipach",
+        "status": "attested-professional-partner",
+        "note": "data/partners.json records a professional partnership. That attestation is NOT a verified trademark/logo reproduction licence. Public pages use text acknowledgment until a logo instrument exists."
+      },
+      "note": "Do not publish the SVG mark until a verified logo-use instrument is filed."
     },
     {
       "path": "images/hero-home.jpg",
@@ -51,7 +57,8 @@
       "permissionSource": null,
       "permissionVerifiedAt": null,
       "permittedUses": [],
-      "note": "Retained in private/repo tree; not publishable until a verified instrument exists. Public pages must not reference this file."
+      "ownershipSearch": "2026-11-22: no in-repo creator credit, contract, or licence instrument located for this file. Retained privately; public pages use typographic hero (no logo-as-photo).",
+      "note": "Not publishable until a verified instrument exists."
     },
     {
       "path": "images/photo-events-icerink.jpg",
@@ -64,7 +71,8 @@
       "permissionSource": null,
       "permissionVerifiedAt": null,
       "permittedUses": [],
-      "note": "Retained privately; public pages retargeted to verified brand mark until licence exists."
+      "ownershipSearch": "2026-11-22: no photographer credit or usage licence found in staging inventories. Public events pages use typographic visual-panel instead of logo masquerading as the winter programme photo.",
+      "note": "Retained privately."
     },
     {
       "path": "images/photo-studio-interior.jpg",
@@ -77,7 +85,8 @@
       "permissionSource": null,
       "permissionVerifiedAt": null,
       "permittedUses": [],
-      "note": "Retained privately; public pages retargeted to verified brand mark until licence exists."
+      "ownershipSearch": "2026-11-22: no photographer credit or usage licence found. Public photostudio pages use typographic visual-panel instead of logo-as-studio-photo.",
+      "note": "Retained privately."
     }
   ]
 }

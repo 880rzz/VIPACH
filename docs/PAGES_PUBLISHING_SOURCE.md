@@ -3,19 +3,18 @@
 **Checked:** 2026-11-22 (Europe/Vienna)  
 **Repo:** `880rzz/VIPACH`
 
-## Observed controls
-- Repository `has_pages: true` (GitHub API).
-- Environment `github-pages` exists.
-- Deployment branch policy for `github-pages`: **custom branch policies → `main` only** (API: `deployment-branch-policies` returns `main`).
-- Therefore workflow deploys to the `github-pages` environment cannot target arbitrary feature branches without policy change.
+## Observed controls (API)
+- Repository `has_pages: true`
+- Environment `github-pages` exists
+- Deployment branch policy: **custom branch policies → `main` only**
+- Environment protection_rules currently expose **branch_policy** only (no required-reviewers rule visible to this token)
 
-## API limits in this agent token
-- `GET /repos/880rzz/VIPACH/pages` returned **403** (Resource not accessible by integration).
-- Exact UI “Source: Deploy from a branch / GitHub Actions / folder” could not be read via API.
-- Operational rule enforced in-repo: **full source-tree publish is forbidden**; only `tools/build_public_artifact.py` → `public-dist/` may be uploaded as a Pages artifact.
+## API limits
+- `GET /repos/880rzz/VIPACH/pages` returned **403** (Resource not accessible by integration)
+- Exact UI “Source: Deploy from a branch / GitHub Actions / folder” could not be read via API
 
 ## Required human confirmation before www cutover
-1. In GitHub → Settings → Pages, set source to **GitHub Actions** (not “Deploy from a branch” root/`/docs`).
-2. Confirm no parallel branch-root Pages source remains.
-3. Keep `github-pages` environment restricted to `main` and add **required reviewers** if the org plan allows.
-4. Cutover deploy must pass the release-gate workflow inputs (approved SHA + private manifest + E2E PASS).
+1. GitHub → Settings → Pages → Source = **GitHub Actions** (not branch root / `/docs`)
+2. Confirm no parallel branch-root Pages publish path remains
+3. Add **required reviewers** on `github-pages` if the org plan allows
+4. Cutover deploy must pass V4.1 release-gate inputs: `RELEASE-GATE-ACK` + approved SHA + **machine** E2E evidence JSON + rebuilt fail-closed artifact

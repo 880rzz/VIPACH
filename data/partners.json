@@ -1,7 +1,7 @@
 {
-  "schemaVersion": "1.0",
-  "updatedAt": "2026-11-20",
-  "editorialPolicy": "Separate VIPACH professional relationships from event-specific sponsorship. Do not infer terms, financial value, exclusivity or ambassador status.",
+  "schemaVersion": "1.1",
+  "updatedAt": "2026-11-22",
+  "editorialPolicy": "Separate (1) attested professional partnership from (2) trademark/logo reproduction permission. Do not infer logo licence from partnership confirmation. Do not infer terms, financial value, exclusivity or ambassador status.",
   "relationships": [
     {
       "id": "om-system-vipach",
@@ -12,6 +12,10 @@
       "website": "https://www.omsystem.com/en/",
       "evidenceType": "project-owner-confirmation",
       "evidenceSource": "User-provided VIPACH partnership statement, 2026-11-20",
+      "partnershipVerificationStatus": "attested",
+      "logoReproductionLicenseStatus": "license-verification-required",
+      "logoReproductionEvidence": null,
+      "publicDisplay": "text-acknowledgment-only",
       "publicLabel": {
         "hu": "Szakmai partner",
         "en": "Professional partner",
@@ -28,6 +32,9 @@
       "evidenceType": "published-exhibition-hero",
       "evidenceSource": "https://github.com/880rzz/Exhibition/blob/main/hu/index.html",
       "assetSource": "https://github.com/880rzz/Exhibition/blob/main/assets/om-system-supporter.svg",
+      "partnershipVerificationStatus": "attested-from-published-exhibition-page",
+      "logoReproductionLicenseStatus": "license-verification-required",
+      "logoReproductionEvidence": null,
       "publicLabel": {
         "hu": "Kiemelt kiállítási támogató",
         "en": "Featured exhibition supporter",
@@ -35,5 +42,6 @@
       }
     }
   ],
-  "displayAsset": "images/om-system-partner.svg"
+  "displayAsset": null,
+  "displayAssetNote": "images/om-system-partner.svg retained in repo but not verified for public mark reproduction; pages use text acknowledgment."
 }

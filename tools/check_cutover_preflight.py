@@ -72,11 +72,25 @@ def main() -> int:
                 evidence = f"invalid evidence JSON: {exc}"
         check(label, ok, evidence, rows)
 
-    # E2E: exact line OVERALL: PASS only, plus results must cite current HEAD
-    e2e = ROOT / "docs/E2E_CUTOVER_RESULTS.md"
-    e2e_text = e2e.read_text(encoding="utf-8") if e2e.is_file() else ""
-    e2e_ok = any(line.strip() == "**OVERALL: PASS**" for line in e2e_text.splitlines()) and sha[:7] in e2e_text
-    check("e2e-results", e2e_ok, "requires **OVERALL: PASS** line and current HEAD citation", rows)
+    # E2E: machine evidence JSON required; markdown PASS alone is insufficient
+    e2e_json = ROOT / "private-build/staging/e2e-cutover-evidence.json"
+    e2e_ok = False
+    e2e_evidence = f"missing {e2e_json.relative_to(ROOT)}"
+    if e2e_json.is_file():
+        try:
+            data = json.loads(e2e_json.read_text(encoding="utf-8"))
+            e2e_ok = (
+                data.get("overall") == "PASS"
+                and (data.get("gitHead") == sha or data.get("approvedSha") == sha)
+                and bool(data.get("journeysVerified"))
+            )
+            e2e_evidence = json.dumps(
+                {k: data.get(k) for k in ("overall", "gitHead", "approvedSha", "journeysVerified")},
+                ensure_ascii=False,
+            )[:400]
+        except Exception as exc:  # noqa: BLE001
+            e2e_evidence = f"invalid E2E evidence JSON: {exc}"
+    check("e2e-results", e2e_ok, e2e_evidence, rows)
 
     # Public artifact + rights for every published image
     rc = subprocess.run([sys.executable, str(ROOT / "tools/check_public_regression.py")], cwd=ROOT)

@@ -57,18 +57,30 @@ def main() -> int:
     if report["domainCutover"] != "NO-GO":
         failures.append("preflight should be NO-GO with current incomplete evidence")
 
-    # 4) Fake E2E PASS without HEAD citation must not pass
+    # 4) Markdown-only E2E PASS must not pass (machine evidence required)
     e2e = ROOT / "docs/E2E_CUTOVER_RESULTS.md"
-    e2e_backup = e2e.read_text(encoding="utf-8")
+    e2e_backup = e2e.read_text(encoding="utf-8") if e2e.is_file() else None
+    evidence = ROOT / "private-build/staging/e2e-cutover-evidence.json"
+    evidence_backup = evidence.read_bytes() if evidence.is_file() else None
     try:
         e2e.write_text("# E2E\n\n**OVERALL: PASS**\n\nunsigned\n", encoding="utf-8")
+        if evidence.is_file():
+            evidence.unlink()
         run([sys.executable, "tools/check_cutover_preflight.py"])
         report = json.loads((ROOT / "docs/PREFLIGHT_CHECK_RESULTS.json").read_text(encoding="utf-8"))
         e2e_check = next(c for c in report["checks"] if c["check"] == "e2e-results")
         if e2e_check["ok"]:
-            failures.append("fake E2E PASS without HEAD citation incorrectly passed")
+            failures.append("markdown-only E2E PASS incorrectly passed without machine evidence JSON")
     finally:
-        e2e.write_text(e2e_backup, encoding="utf-8")
+        if e2e_backup is None:
+            if e2e.is_file():
+                e2e.unlink()
+        else:
+            e2e.write_text(e2e_backup, encoding="utf-8")
+        if evidence_backup is not None:
+            evidence.write_bytes(evidence_backup)
+        elif evidence.is_file():
+            evidence.unlink()
 
     # 5) Missing DNS export must fail dns check
     dns = ROOT / "private-build/staging/dns-zone-export.txt"

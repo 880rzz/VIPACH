@@ -155,12 +155,23 @@ for folder in LANGS:
         for img in images:
             if not (p.parent / img).resolve().is_file():
                 errors.append(f"{p}: missing logo asset {img}")
-        # Unverified site photos must not remain as <img> targets once retargeted.
+        # Unverified site photos must not remain as <img>/OG targets.
         for banned in ("hero-home.jpg", "photo-events-icerink.jpg", "photo-studio-interior.jpg"):
             if re.search(rf'<img[^>]+src="[^"]*{re.escape(banned)}"', data):
                 errors.append(f"{p}: unverified site photo still referenced: {banned}")
             if re.search(rf'content="[^"]*{re.escape(banned)}"', data):
                 errors.append(f"{p}: unverified site photo still used as OG/meta: {banned}")
+        # Logo must not masquerade as event/studio photography.
+        for m in re.finditer(r'<img\b[^>]*src="[^"]*logo-wikimedia[^"]*"[^>]*>', data, re.I):
+            tag = m.group(0)
+            if 'brand-logo' in tag:
+                continue
+            alt = re.search(r'alt="([^"]*)"', tag)
+            alt_text = (alt.group(1) if alt else "").lower()
+            if any(k in alt_text for k in ("stúdió", "studio", "rathaus", "téli", "winter", "fotowalk", "photo walk")):
+                errors.append(f"{p}: logo used with photography alt text: {alt_text!r}")
+        if "om-system-partner.svg" in data:
+            errors.append(f"{p}: OM SYSTEM SVG mark published without verified logo licence — use text acknowledgment")
     for slug in ("eletemkepe", "asilikeit"):
         p = ROOT / folder / slug / "index.html"
         data = p.read_text(encoding="utf-8")
@@ -393,21 +404,28 @@ for e in planned:
         errors.append(f"{e.get('slug')}: planned exhibition must be marked non-realised")
     if e.get("migrationCompleteness") == "fully-migrated":
         errors.append(f"{e.get('slug')}: planned/historical stubs must not claim fully-migrated")
-# Partner integrity: verified source asset, distinct professional and exhibition roles.
+# Partner integrity: separate partnership attestation from logo reproduction rights.
 partner_file = ROOT / "data/partners.json"
 if not partner_file.exists():
     errors.append("Source-qualified partner registry missing")
 else:
     partner_data = json.loads(partner_file.read_text(encoding="utf-8"))
     rels = {r.get("id"): r for r in partner_data.get("relationships", [])}
-    if rels.get("om-system-vipach", {}).get("role") != "professional-partner":
+    brand = rels.get("om-system-vipach") or {}
+    if brand.get("role") != "professional-partner":
         errors.append("OM SYSTEM professional partner role missing")
+    if brand.get("logoReproductionLicenseStatus") != "license-verification-required":
+        errors.append("OM SYSTEM logo reproduction must remain license-verification-required until an instrument exists")
+    if brand.get("publicDisplay") != "text-acknowledgment-only":
+        errors.append("OM SYSTEM public display must be text-acknowledgment-only while logo licence is unverified")
     if rels.get("om-system-shop-spontan-2026", {}).get("role") != "featured-exhibition-supporter":
         errors.append("SPONTÁN event sponsor has been conflated with the brand partner")
+    if partner_data.get("displayAsset") not in (None, ""):
+        errors.append("partners.json displayAsset must be null while logo licence is unverified")
 
 mark_file = ROOT / "images/om-system-partner.svg"
 if not mark_file.exists() or 'aria-label="OM SYSTEM"' not in mark_file.read_text(encoding="utf-8"):
-    errors.append("Provenance-linked OM SYSTEM SVG missing")
+    errors.append("Archived OM SYSTEM SVG missing from repo (retained privately; not for public embed)")
 
 for folder in LANGS:
     for filename in ("index.html", "bemutatkozas.html"):
@@ -415,8 +433,10 @@ for folder in LANGS:
         body = path.read_text(encoding="utf-8")
         if body.count('id="vipach-partner-heading"') != 1:
             errors.append(f"{path}: partner block absent or duplicated")
-        if "om-system-partner.svg" not in body or "https://www.omsystem.com/en/" not in body:
-            errors.append(f"{path}: logo / official brand destination missing")
+        if "om-system-partner.svg" in body:
+            errors.append(f"{path}: OM SYSTEM SVG must not be embedded without verified logo licence")
+        if "partner-mark-text" not in body or "https://www.omsystem.com/en/" not in body:
+            errors.append(f"{path}: text partner acknowledgment / official brand destination missing")
         if "https://omsystemshop.hu/" not in body or "https://exhibition.vipach.at/" not in body:
             errors.append(f"{path}: distinct SPONTÁN supporter evidence missing")
     index_html = (ROOT / folder / "fotokiallitasok.html").read_text(encoding="utf-8")

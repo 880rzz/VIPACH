@@ -7,16 +7,19 @@ Automatic ingestion from live Wix / www.vipach.at into this repository is **froz
 
 | Workflow | Old behaviour | New behaviour |
 |---|---|---|
-| `sync-images.yml` | Weekly cron + dispatch pulled live site images and auto-committed to the checked-out branch | **Cron removed.** Dispatch requires `FREEZE-ACK` and opens a dedicated emergency branch + PR against `main` (no direct main write). |
-| `mirror-wix-images.yml` | Push-to-main could re-crawl Wix and auto-commit mirrors | **Push trigger removed.** Dispatch requires `FREEZE-ACK` and opens a dedicated emergency branch + PR against `main`. |
+| `sync-images.yml` | Weekly cron + dispatch auto-committed to the checked-out branch (could be main) | **Cron removed.** `FREEZE-ACK` + `target_base=main` required. Commits land only on `cursor/emergency-image-sync-*-419a` and open a PR. **No `git push` to main.** |
+| `mirror-wix-images.yml` | Push-to-main could re-crawl Wix and auto-commit | **Push trigger removed.** Same FREEZE-ACK + target_base gate. Mirror integrity + no-Wix-CDN checks run on the review branch **before** PR open. |
 
-## Main-branch freeze is separate from this remediation PR
-FREEZE-ACK on a feature branch does **not** stop `main` schedules. A dedicated PR targeting `main` (`cursor/wix-sync-freeze-main-419a`) removes the weekly cron / push triggers on the default branch. Until that PR merges, treat main as still auto-sync capable.
+## Guards
+1. `acknowledge_freeze` must equal `FREEZE-ACK`
+2. `target_base` must equal `main`
+3. Checkout starts from `main`, then immediately creates a side branch before any commit
+4. Push uses `HEAD:refs/heads/$BRANCH` only; HEAD must not be `main`
+5. Human review required; rights re-check before Pages publish
 
 ## Authoritative image store after freeze
 - Local first-party mirrors under `images/wix-mirror/` (plus brand assets under `images/`).
-- Rights-gated exhibition candidates remain tracked in `private-build/staging/exhibition-works-2025.json`.
-- Public Pages may only publish via `tools/build_public_artifact.py` fail-closed allowlist (positive site-asset rights only; no blanket `images/wix-mirror/` publish; excludes `private-build/` and internal manifests).
+- Public Pages may only publish via selective fail-closed artifact builder on the remediation branch.
 
 ## After www domain cutover
-Do **not** re-enable Wix sync. The GitHub-hosted first-party tree is the source. Emergency FREEZE-ACK runs are recovery-only, land as reviewable PRs, and must be followed by rights re-checks before any Pages publish.
+Do **not** re-enable Wix sync. Emergency FREEZE-ACK runs are recovery-only and land as reviewable PRs.

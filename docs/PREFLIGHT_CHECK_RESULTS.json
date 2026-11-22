@@ -1,5 +1,5 @@
 {
-  "gitHead": "e77e7d8b5f66f054afc1cbff2f69037a9bb441b7",
+  "gitHead": "37d7b6a177d1146052b2840e6c2d30ee0a6dd468",
   "domainCutover": "NO-GO",
   "checks": [
     {
@@ -30,12 +30,12 @@
     {
       "check": "e2e-results",
       "ok": false,
-      "evidence": "requires **OVERALL: PASS** line and current HEAD citation"
+      "evidence": "missing private-build/staging/e2e-cutover-evidence.json"
     },
     {
       "check": "public-artifact-and-image-rights",
       "ok": true,
-      "evidence": "files=69 publishedImages=['images/logo-wikimedia.webp', 'images/logo-wikimedia.jpg', 'images/om-system-partner.svg']"
+      "evidence": "files=68 publishedImages=['images/logo-wikimedia.webp', 'images/logo-wikimedia.jpg']"
     },
     {
       "check": "exhibition-subdomain-untouched",

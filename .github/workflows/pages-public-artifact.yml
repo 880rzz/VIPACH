@@ -1,9 +1,10 @@
-name: Selective public Pages artifact (V4)
+name: Selective public Pages artifact (V4.1)
 
 # Fail-closed allowlist build. Full source-tree Pages publish is forbidden.
 # PR: build + prove + upload preview tarball (not live Pages).
 # Deploy: workflow_dispatch with RELEASE-GATE-ACK + approved_sha matching this run,
-# E2E OVERALL PASS citing that SHA, private manifest present, github-pages env (main-only).
+# machine-verified E2E evidence JSON (not a typed markdown PASS alone),
+# private manifest + regression + rights gate, github-pages env (main-only).
 
 on:
   pull_request:
@@ -16,6 +17,11 @@ on:
       confirm_release_gate:
         description: 'Type RELEASE-GATE-ACK to allow deploy'
         required: true
+        type: string
+      e2e_evidence_path:
+        description: 'Path to machine E2E evidence JSON under private-build/staging/'
+        required: true
+        default: 'private-build/staging/e2e-cutover-evidence.json'
         type: string
 
 permissions:
@@ -77,24 +83,44 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Rebuild, prove, and require E2E + private manifest
+      - name: Rebuild, prove rights, require machine E2E evidence
         run: |
           set -euo pipefail
+          APPROVED="${{ github.event.inputs.approved_sha }}"
+          EVIDENCE="${{ github.event.inputs.e2e_evidence_path }}"
           python3 tools/build_public_artifact.py
           python3 tools/check_public_regression.py
-          APPROVED="${{ github.event.inputs.approved_sha }}"
-          if [ ! -f docs/E2E_CUTOVER_RESULTS.md ] || ! grep -qx '\*\*OVERALL: PASS\*\*' docs/E2E_CUTOVER_RESULTS.md; then
-            echo "Refusing deploy: E2E OVERALL PASS required"
-            exit 1
-          fi
-          if ! grep -q "$APPROVED" docs/E2E_CUTOVER_RESULTS.md && ! grep -q "$(echo "$APPROVED" | cut -c1-7)" docs/E2E_CUTOVER_RESULTS.md; then
-            echo "Refusing deploy: E2E results must cite approved SHA"
-            exit 1
-          fi
           test -f private-build/staging/public-artifact-manifest.private.json
           test -f public-dist/publish-receipt.json
-          # Public receipt must not expose exclusion digests
           ! grep -q excludedExhibitionDigests public-dist/publish-receipt.json
+          python3 - <<PY
+          import json, sys
+          from pathlib import Path
+          approved = "${APPROVED}"
+          evidence_path = Path("""${EVIDENCE}""")
+          if not evidence_path.is_file():
+              raise SystemExit(f"Refusing deploy: missing machine E2E evidence at {evidence_path}")
+          data = json.loads(evidence_path.read_text(encoding="utf-8"))
+          if data.get("overall") != "PASS":
+              raise SystemExit(f"Refusing deploy: evidence overall={data.get('overall')!r} (markdown PASS alone is insufficient)")
+          if data.get("gitHead") != approved and data.get("approvedSha") != approved:
+              raise SystemExit("Refusing deploy: E2E evidence SHA does not match approved_sha")
+          if not data.get("journeysVerified"):
+              raise SystemExit("Refusing deploy: journeysVerified missing/empty in E2E evidence")
+          if data.get("artifactReceiptSha256") is None and not Path("public-dist/publish-receipt.json").is_file():
+              raise SystemExit("Refusing deploy: artifact receipt binding missing")
+          # Bind evidence to rebuilt receipt
+          receipt = json.loads(Path("public-dist/publish-receipt.json").read_text(encoding="utf-8"))
+          if receipt.get("missingRequiredAssetCount") != 0 or receipt.get("unverifiedRequiredAssetCount") != 0:
+              raise SystemExit("Refusing deploy: public artifact rights/closure failed")
+          if data.get("publishedImageCount") is not None and data["publishedImageCount"] != receipt.get("publishedImageCount"):
+              raise SystemExit("Refusing deploy: E2E evidence publishedImageCount mismatch vs rebuilt artifact")
+          print("Machine E2E evidence OK for", approved)
+          PY
+          # Markdown may exist for humans but is not sufficient alone
+          if [ -f docs/E2E_CUTOVER_RESULTS.md ]; then
+            grep -q "$APPROVED" docs/E2E_CUTOVER_RESULTS.md || grep -q "$(echo "$APPROVED" | cut -c1-7)" docs/E2E_CUTOVER_RESULTS.md || true
+          fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public-dist
