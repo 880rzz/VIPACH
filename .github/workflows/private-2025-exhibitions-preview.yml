@@ -22,7 +22,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: 880rzz/Exhibition
-          ref: d2cd64ff68c6553ba8163915ca644e5bf1d7a765
+          ref: 6dbe95212622a194ede88738438da4a809e6a683
           path: exhibition-source
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -48,6 +48,14 @@ jobs:
           used={}
           work_count=0
           portrait_count=0
+          # The rendered archive must now reflect the verified original Wix photo->artist links.
+          source_works=[w for ex in data['exhibitions'] for w in ex['works']]
+          assert len(source_works)==40
+          assert all(w['creatorStatus']=='identified' for w in source_works)
+          assert all(w.get('galleryEvidence',{}).get('galleryItemId') for w in source_works)
+          assert all(w['galleryEvidence']['linkedArtistProfile'].startswith('https://') for w in source_works)
+          assert all(ex['unresolvedWorkCount']==0 for ex in data['exhibitions'])
+
           for show in data['exhibitions']:
             for work in show['works']:
               work_count+=1
@@ -92,6 +100,10 @@ jobs:
             assert 'static.wixstatic.com/media/' not in text,(page,'external Wix dependency')
             assert text.count('class="exhibitor-portrait"') in (15,19),(page,'portrait count')
             assert text.count('class="exhibitor-work-image"')==20,(page,'work count')
+            assert 'creator pending attribution' not in text.lower(),(page,'uncredited work')
+            assert 'az alkotó azonosítása folyamatban' not in text.lower(),(page,'uncredited work')
+            assert 'urheberschaft wird geprüft' not in text.lower(),(page,'uncredited work')
+
             assert 'noindex,nofollow,noimageindex' in text
             assert 'PREPUBLICATION-REVIEW-NOT-LICENSED' in text
             assert before!=text,(page,'no images localized')
@@ -100,7 +112,7 @@ jobs:
             page.write_text(text,encoding='utf-8')
           receipt={
             'publicationStatus':'INTERNAL REVIEW ONLY - DO NOT DEPLOY',
-            'exhibitionCommit':'d2cd64ff68c6553ba8163915ca644e5bf1d7a765',
+            'exhibitionCommit':'6dbe95212622a194ede88738438da4a809e6a683',
             'vipachMirrorCommit':'497948eca6d85d1a54eaf55c566d38a42ec83b0d',
             'exhibitions':['eletem-kepe','as-i-like-it-austria'],
             'workImages':work_count,'artistPortraits':portrait_count,
