@@ -1,16 +1,22 @@
 {
-  "gitHead": "26f8e77cc7037f42e05307d09ff9cd2cd479cff4",
+  "gitHead": "497948eca6d85d1a54eaf55c566d38a42ec83b0d",
+  "pagesDeployReady": "CONDITIONAL",
   "domainCutover": "NO-GO",
   "checks": [
     {
       "check": "url-redirect-matrix",
       "ok": false,
-      "evidence": "unresolved gaps: 4 e.g. ['https://www.vipach.at/artist/*', 'https://www.vipach.at/blog*', 'https://www.vipach.at/event-details/*']"
+      "evidence": "unresolved gaps=39 planned_unproven=53 e.g. gaps=['https://www.vipach.at/artist/adamski', 'https://www.vipach.at/artist/andreawettstein'] planned=['https://www.vipach.at/?lang=en-GB', 'https://www.vipach.at/?lang=de']"
     },
     {
       "check": "dns-zone-export",
       "ok": false,
       "evidence": "missing/invalid private-build/staging/dns-zone-export.txt (plan docs are not enough)"
+    },
+    {
+      "check": "dns-rollback-plan",
+      "ok": true,
+      "evidence": "/workspace/docs/DNS_ROLLBACK_PLAN.md"
     },
     {
       "check": "pages-custom-domain-cname",
@@ -28,25 +34,35 @@
       "evidence": "missing private-build/staging/pages-deployed-sha.json"
     },
     {
-      "check": "e2e-results",
+      "check": "dns-mail-records-preserved",
       "ok": false,
-      "evidence": "missing private-build/staging/e2e-cutover-evidence.json"
+      "evidence": "missing private-build/staging/dns-mail-records-evidence.json"
     },
     {
       "check": "public-artifact-and-image-rights",
       "ok": true,
-      "evidence": "files=68 publishedImages=['images/logo-wikimedia.webp', 'images/logo-wikimedia.jpg']"
+      "evidence": "files=68 publishedImages=['images/logo-wikimedia.webp', 'images/logo-wikimedia.jpg'] receiptSha256=49c23119091905553834d613aaf6a830bf7a72ca6bb18db2bd51dfc77b476287"
+    },
+    {
+      "check": "e2e-results",
+      "ok": false,
+      "evidence": "errors=['missing evidence file: /workspace/private-build/staging/e2e-cutover-evidence.json']"
     },
     {
       "check": "exhibition-subdomain-untouched",
       "ok": true,
-      "evidence": "Policy/evidence: github-pages environment branch policy is main-only for VIPACH; exhibition.vipach.at is Exhibition repo"
+      "evidence": "Policy: exhibition.vipach.at remains Exhibition repo Pages; VIPACH www cutover must not alter it"
     },
     {
       "check": "pages-publishing-source-doc",
       "ok": true,
       "evidence": "/workspace/docs/PAGES_PUBLISHING_SOURCE.md"
+    },
+    {
+      "check": "pages-publishing-source-api-confirmed",
+      "ok": false,
+      "evidence": "MANUAL BLOCKER: GET /repos/880rzz/VIPACH/pages returned 403 — human must confirm Settings→Pages source=GitHub Actions and required reviewers"
     }
   ],
-  "note": "Plan documents alone never produce GO. DNS is never modified by this script."
+  "note": "pagesDeployReady≠automatic deploy authorization; workflow RELEASE-GATE-ACK + env protection required. domainCutover never implies DNS mutation by these tools. Plan/planned-308 docs alone never produce GO."
 }
