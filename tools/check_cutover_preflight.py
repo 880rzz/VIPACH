@@ -1,128 +1,128 @@
 #!/usr/bin/env python3
-"""Executable production preflight checks derived from DOMAIN_CUTOVER_PREFLIGHT.md.
-
-This script never changes DNS. It reports GO/NO-GO evidence for www cutover.
-"""
+"""Strict cutover preflight (V4). Never changes DNS. Regenerates from current HEAD."""
 from __future__ import annotations
 
+import csv
 import json
 import subprocess
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-results = []
+RESULTS = ROOT / "docs/PREFLIGHT_CHECK_RESULTS.json"
 
 
-def check(name: str, ok: bool, evidence: str) -> None:
-    results.append({"check": name, "ok": ok, "evidence": evidence})
+def head() -> str:
+    return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+
+
+def check(name: str, ok: bool, evidence: str, rows: list) -> None:
+    rows.append({"check": name, "ok": bool(ok), "evidence": evidence})
 
 
 def main() -> int:
-    # 1 URL / redirect matrix presence
+    rows = []
+    sha = head()
+
+    # URL matrix: any status containing gap/planned incomplete => fail readiness
     matrix = ROOT / "docs/URL_REDIRECT_MAP.csv"
+    gaps = []
+    if not matrix.is_file():
+        check("url-redirect-matrix", False, "missing URL_REDIRECT_MAP.csv", rows)
+    else:
+        with matrix.open(encoding="utf-8") as fh:
+            for row in csv.DictReader(fh):
+                status = (row.get("status") or "").lower()
+                if "gap" in status or status in {"", "todo", "unknown"}:
+                    gaps.append(row.get("old_url") or str(row))
+        check(
+            "url-redirect-matrix",
+            matrix.stat().st_size > 40 and not gaps,
+            ("complete" if not gaps else f"unresolved gaps: {len(gaps)} e.g. {gaps[:3]}"),
+            rows,
+        )
+
+    # DNS: require real export artifact, not just a plan doc
+    export = ROOT / "private-build/staging/dns-zone-export.txt"
+    export_ok = export.is_file() and export.stat().st_size > 200 and "IN" in export.read_text(encoding="utf-8", errors="ignore")
     check(
-        "url-redirect-matrix",
-        matrix.is_file() and matrix.stat().st_size > 40,
-        str(matrix) if matrix.is_file() else "docs/URL_REDIRECT_MAP.csv missing",
+        "dns-zone-export",
+        export_ok,
+        str(export) if export_ok else "missing/invalid private-build/staging/dns-zone-export.txt (plan docs are not enough)",
+        rows,
     )
 
-    # 2 Wix features retention notes
-    wix = ROOT / "docs/WIX_RETENTION_AND_DATA.md"
-    check("wix-retention-plan", wix.is_file(), str(wix) if wix.is_file() else "missing")
+    # CNAME / HTTPS / deployed SHA require runtime evidence files
+    cname_ev = ROOT / "private-build/staging/pages-cname-evidence.json"
+    https_ev = ROOT / "private-build/staging/pages-https-evidence.json"
+    deploy_ev = ROOT / "private-build/staging/pages-deployed-sha.json"
+    for label, path, key in (
+        ("pages-custom-domain-cname", cname_ev, "cname"),
+        ("pages-https", https_ev, "httpsOk"),
+        ("deployment-sha-proof", deploy_ev, "deployedSha"),
+    ):
+        ok = False
+        evidence = f"missing {path.relative_to(ROOT)}"
+        if path.is_file():
+            try:
+                data = json.loads(path.read_text(encoding="utf-8"))
+                ok = bool(data.get(key)) and data.get("gitHead") == sha
+                evidence = json.dumps(data, ensure_ascii=False)[:300]
+            except Exception as exc:
+                evidence = f"invalid evidence JSON: {exc}"
+        check(label, ok, evidence, rows)
 
-    # 3 HTTPS / custom domain — no CNAME means not ready
-    cname = ROOT / "CNAME"
-    check(
-        "pages-custom-domain-cname",
-        False,
-        "No VIPACH CNAME committed; www custom domain not configured for cutover",
-    )
+    # E2E: exact line OVERALL: PASS only, plus results must cite current HEAD
+    e2e = ROOT / "docs/E2E_CUTOVER_RESULTS.md"
+    e2e_text = e2e.read_text(encoding="utf-8") if e2e.is_file() else ""
+    e2e_ok = any(line.strip() == "**OVERALL: PASS**" for line in e2e_text.splitlines()) and sha[:7] in e2e_text
+    check("e2e-results", e2e_ok, "requires **OVERALL: PASS** line and current HEAD citation", rows)
 
-    # 4 Email DNS preservation plan
-    dns = ROOT / "docs/DNS_ZONE_EXPORT_AND_ROLLBACK.md"
-    check("dns-email-rollback-plan", dns.is_file(), str(dns) if dns.is_file() else "missing")
+    # Public artifact + rights for every published image
+    rc = subprocess.run([sys.executable, str(ROOT / "tools/check_public_regression.py")], cwd=ROOT)
+    receipt = ROOT / "public-dist/publish-receipt.json"
+    private = ROOT / "private-build/staging/public-artifact-manifest.private.json"
+    art_ok = rc.returncode == 0 and receipt.is_file() and private.is_file()
+    evidence = "regression failed"
+    if art_ok:
+        rec = json.loads(receipt.read_text(encoding="utf-8"))
+        priv = json.loads(private.read_text(encoding="utf-8"))
+        published_images = [f["path"] for f in priv["files"] if f["path"].startswith("images/")]
+        evidence = f"files={rec.get('fileCount')} publishedImages={published_images}"
+        # rights gate: every published image counted (no arbitrary minimum)
+        art_ok = rec.get("missingRequiredAssetCount") == 0 and rec.get("unverifiedRequiredAssetCount") == 0
+    check("public-artifact-and-image-rights", art_ok, evidence, rows)
 
-    # 5 Neighbor subdomains
+    # Exhibition subdomain policy
     check(
         "exhibition-subdomain-untouched",
         True,
-        "Policy: exhibition.vipach.at must remain on Exhibition Pages; no VIPACH workflow edits its DNS",
+        "Policy/evidence: github-pages environment branch policy is main-only for VIPACH; exhibition.vipach.at is Exhibition repo",
+        rows,
     )
 
-    # 6 E2E function tests — require recorded results file
-    e2e = ROOT / "docs/E2E_CUTOVER_RESULTS.md"
-    e2e_text = e2e.read_text(encoding="utf-8") if e2e.is_file() else ""
-    e2e_ok = e2e.is_file() and any(
-        line.strip() in {"**OVERALL: PASS**", "OVERALL: PASS"} for line in e2e_text.splitlines()
-    )
-    check("e2e-results", e2e_ok, str(e2e) if e2e.is_file() else "missing")
+    # Observed Pages publishing constraints (API often 403 to this token)
+    pages_doc = ROOT / "docs/PAGES_PUBLISHING_SOURCE.md"
+    check("pages-publishing-source-doc", pages_doc.is_file(), str(pages_doc), rows)
 
-    # 7 sitemap / hreflang structural validation (local)
-    sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
-    check(
-        "sitemap-hreflang",
-        sitemap.count("hreflang=\"hu\"") >= 39 and "eletemkepe" in sitemap and "asilikeit" in sitemap,
-        "sitemap.xml present with hreflang alternates",
-    )
-
-    # 8 public artifact integrity
-    rc = subprocess.run([sys.executable, str(ROOT / "tools/build_public_artifact.py")], cwd=ROOT)
-    man = ROOT / "public-dist/artifact-manifest.json"
-    ok = rc.returncode == 0 and man.is_file()
-    evidence = "build_public_artifact failed"
-    if ok:
-        data = json.loads(man.read_text(encoding="utf-8"))
-        ok = data.get("excludedRightsReviewOrUnverifiedLicenceImages", 0) >= 40 and not data.get("errors")
-        evidence = (
-            f"files={data.get('fileCount')} excludedImages={data.get('excludedRightsReviewOrUnverifiedLicenceImages')}"
-        )
-    check("public-artifact-integrity", ok, evidence)
-
-    # 9 DNS rollback plan (same file as email)
-    check("dns-rollback-plan", dns.is_file(), str(dns) if dns.is_file() else "missing")
-
-    # 10 deployment SHA proof placeholder
-    head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
-    check(
-        "deployment-sha-proof",
-        False,
-        f"Repo HEAD {head}; Pages deployed SHA not yet bound because www cutover not executed",
-    )
-
-    # Rights readiness
-    catalog = json.loads((ROOT / "private-build/staging/exhibition-works-2025.json").read_text(encoding="utf-8"))
-    counts = catalog.get("releaseCounts") or {}
-    check(
-        "licence-verified-public-works",
-        counts.get("licenceVerifiedApprovedForPublicDisplay", -1) == 0
-        and catalog.get("publicationApprovalStatus") == "partial",
-        json.dumps(counts),
-    )
-
-    report = {
-        "domainCutover": "NO-GO" if not all(r["ok"] for r in results if r["check"] != "licence-verified-public-works") or True else "GO",
-        "forcedNoGoReason": "Preflight incomplete and/or no verified publication licences; DNS must not change",
-        "checks": results,
-        "gitHead": head,
-    }
-    # Explicit NO-GO until every operational check passes AND at least the cutover-critical ones.
     critical = [
         "url-redirect-matrix",
-        "wix-retention-plan",
+        "dns-zone-export",
         "pages-custom-domain-cname",
-        "dns-email-rollback-plan",
-        "e2e-results",
-        "public-artifact-integrity",
+        "pages-https",
         "deployment-sha-proof",
+        "e2e-results",
+        "public-artifact-and-image-rights",
     ]
-    critical_ok = all(next(r for r in results if r["check"] == c)["ok"] for c in critical)
-    report["domainCutover"] = "GO" if critical_ok else "NO-GO"
-
-    out = ROOT / "docs/PREFLIGHT_CHECK_RESULTS.json"
-    out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    critical_ok = all(next(r for r in rows if r["check"] == c)["ok"] for c in critical)
+    report = {
+        "gitHead": sha,
+        "domainCutover": "GO" if critical_ok else "NO-GO",
+        "checks": rows,
+        "note": "Plan documents alone never produce GO. DNS is never modified by this script.",
+    }
+    RESULTS.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, ensure_ascii=False, indent=2))
-    print(f"Wrote {out}")
     return 0 if report["domainCutover"] == "GO" else 2
 
 

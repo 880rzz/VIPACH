@@ -30,5 +30,15 @@ Same-domain hosting move does **not** require Google Search Console Change of Ad
 Technical PR mergeability ≠ domain readiness. Until every row above is evidenced: **NO DOMAIN CUTOVER**.
 
 
-## Executable checks
-Run `python3 tools/check_cutover_preflight.py` and read `docs/PREFLIGHT_CHECK_RESULTS.json`. Current expected outcome: **NO-GO** until CNAME, E2E OVERALL PASS, deployment SHA binding, and verified licences exist.
+## Executable checks (V4 — strict)
+Run `python3 tools/check_cutover_preflight.py` and read `docs/PREFLIGHT_CHECK_RESULTS.json` (regenerated from current HEAD every run).
+
+Fail-closed rules:
+- Any unresolved URL-matrix **gap** ⇒ not PASS
+- DNS **plan docs** do not substitute for `private-build/staging/dns-zone-export.txt`
+- CNAME / HTTPS / deployed SHA require evidence JSON tied to the current HEAD
+- E2E PASS requires the exact line `**OVERALL: PASS**` **and** a citation of the current HEAD
+- Image-rights gate covers **every** published artifact image (no arbitrary minimum)
+- Negative suite: `python3 tools/test_release_gate_negatives.py`
+
+Current expected outcome: **NO-GO** until those evidence files and licences exist. DNS is never modified by these tools.

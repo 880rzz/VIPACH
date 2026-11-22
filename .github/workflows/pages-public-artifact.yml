@@ -1,12 +1,22 @@
-name: Selective public Pages artifact
+name: Selective public Pages artifact (V4)
 
-# Full source-tree GitHub Pages publish is forbidden.
-# PRs always build + prove the allowlisted public-dist artifact.
-# Deploy is manual (workflow_dispatch) until www cutover is intentionally executed.
+# Fail-closed allowlist build. Full source-tree Pages publish is forbidden.
+# PR: build + prove + upload preview tarball (not live Pages).
+# Deploy: workflow_dispatch with RELEASE-GATE-ACK + approved_sha matching this run,
+# E2E OVERALL PASS citing that SHA, private manifest present, github-pages env (main-only).
 
 on:
   pull_request:
   workflow_dispatch:
+    inputs:
+      approved_sha:
+        description: 'Exact git SHA approved for public deploy'
+        required: true
+        type: string
+      confirm_release_gate:
+        description: 'Type RELEASE-GATE-ACK to allow deploy'
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -19,59 +29,75 @@ concurrency:
 
 jobs:
   build-and-prove:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Build selective public-dist artifact
-        run: python3 tools/build_public_artifact.py
-      - name: Prove forbidden paths are absent
+      - name: Fail-closed artifact + regression + negatives
         run: |
-          python3 - <<'PY'
-          import json, hashlib
-          from pathlib import Path
-          root=Path('public-dist')
-          assert root.is_dir()
-          assert not (root/'private-build').exists()
-          for rel in ('review/index.html','en/review/index.html','de/review/index.html'):
-              assert not (root/rel).exists(), rel
-          catalog=json.loads(Path('private-build/staging/exhibition-works-2025.json').read_text(encoding='utf-8'))
-          denied=set(); digests=set()
-          for ex in catalog['exhibitions']:
-              for w in ex['works']:
-                  ok=(w.get('publicationStatus')=='approved-for-public-display'
-                      and w.get('publicReleaseApproved') is True
-                      and w.get('licenseVerificationStatus')=='verified')
-                  if not ok:
-                      denied.add(w['image']['path'].lstrip('/'))
-                      digests.add(w['image']['sha256'])
-          for rel in denied:
-              assert not (root/rel).exists(), rel
-          def sha(p):
-              h=hashlib.sha256(); h.update(p.read_bytes()); return h.hexdigest()
-          found={sha(p):p for p in root.rglob('*') if p.is_file() and p.name!='artifact-manifest.json'}
-          leaked=sorted(d for d in digests if d in found)
-          assert not leaked, leaked[:5]
-          man=json.loads((root/'artifact-manifest.json').read_text(encoding='utf-8'))
-          assert man['excludedRightsReviewOrUnverifiedLicenceImages'] >= 40
-          print('Artifact proof OK', man['fileCount'], 'files;', man['excludedRightsReviewOrUnverifiedLicenceImages'], 'excluded images')
-          PY
-      - name: Upload Pages artifact
-        if: github.event_name == 'workflow_dispatch'
-        uses: actions/upload-pages-artifact@v3
+          python3 tools/build_public_artifact.py
+          python3 tools/check_public_regression.py
+          python3 tools/test_release_gate_negatives.py
+      - uses: actions/upload-artifact@v4
         with:
+          name: public-dist-preview
           path: public-dist
+          retention-days: 7
 
   deploy:
     if: github.event_name == 'workflow_dispatch'
-    needs: build-and-prove
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Enforce release-gate inputs
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event.inputs.confirm_release_gate }}" != "RELEASE-GATE-ACK" ]; then
+            echo "Refusing deploy: confirm_release_gate must be RELEASE-GATE-ACK"
+            exit 1
+          fi
+          APPROVED="${{ github.event.inputs.approved_sha }}"
+          if [ -z "$APPROVED" ]; then
+            echo "Refusing deploy: approved_sha required"
+            exit 1
+          fi
+          if [ "$APPROVED" != "${{ github.sha }}" ]; then
+            echo "Refusing deploy: approved_sha ($APPROVED) != workflow sha (${{ github.sha }})"
+            echo "Re-run workflow_dispatch from the exact approved commit."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.approved_sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Rebuild, prove, and require E2E + private manifest
+        run: |
+          set -euo pipefail
+          python3 tools/build_public_artifact.py
+          python3 tools/check_public_regression.py
+          APPROVED="${{ github.event.inputs.approved_sha }}"
+          if [ ! -f docs/E2E_CUTOVER_RESULTS.md ] || ! grep -qx '\*\*OVERALL: PASS\*\*' docs/E2E_CUTOVER_RESULTS.md; then
+            echo "Refusing deploy: E2E OVERALL PASS required"
+            exit 1
+          fi
+          if ! grep -q "$APPROVED" docs/E2E_CUTOVER_RESULTS.md && ! grep -q "$(echo "$APPROVED" | cut -c1-7)" docs/E2E_CUTOVER_RESULTS.md; then
+            echo "Refusing deploy: E2E results must cite approved SHA"
+            exit 1
+          fi
+          test -f private-build/staging/public-artifact-manifest.private.json
+          test -f public-dist/publish-receipt.json
+          # Public receipt must not expose exclusion digests
+          ! grep -q excludedExhibitionDigests public-dist/publish-receipt.json
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public-dist
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

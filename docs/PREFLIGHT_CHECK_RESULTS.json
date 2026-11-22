@@ -1,62 +1,52 @@
 {
+  "gitHead": "624785a0ed7d95b84a584d254babd2a2618e6f0c",
   "domainCutover": "NO-GO",
-  "forcedNoGoReason": "Preflight incomplete and/or no verified publication licences; DNS must not change",
   "checks": [
     {
       "check": "url-redirect-matrix",
-      "ok": true,
-      "evidence": "/workspace/docs/URL_REDIRECT_MAP.csv"
+      "ok": false,
+      "evidence": "unresolved gaps: 4 e.g. ['https://www.vipach.at/artist/*', 'https://www.vipach.at/blog*', 'https://www.vipach.at/event-details/*']"
     },
     {
-      "check": "wix-retention-plan",
-      "ok": true,
-      "evidence": "/workspace/docs/WIX_RETENTION_AND_DATA.md"
+      "check": "dns-zone-export",
+      "ok": false,
+      "evidence": "missing/invalid private-build/staging/dns-zone-export.txt (plan docs are not enough)"
     },
     {
       "check": "pages-custom-domain-cname",
       "ok": false,
-      "evidence": "No VIPACH CNAME committed; www custom domain not configured for cutover"
+      "evidence": "missing private-build/staging/pages-cname-evidence.json"
     },
     {
-      "check": "dns-email-rollback-plan",
-      "ok": true,
-      "evidence": "/workspace/docs/DNS_ZONE_EXPORT_AND_ROLLBACK.md"
-    },
-    {
-      "check": "exhibition-subdomain-untouched",
-      "ok": true,
-      "evidence": "Policy: exhibition.vipach.at must remain on Exhibition Pages; no VIPACH workflow edits its DNS"
-    },
-    {
-      "check": "e2e-results",
+      "check": "pages-https",
       "ok": false,
-      "evidence": "/workspace/docs/E2E_CUTOVER_RESULTS.md"
-    },
-    {
-      "check": "sitemap-hreflang",
-      "ok": true,
-      "evidence": "sitemap.xml present with hreflang alternates"
-    },
-    {
-      "check": "public-artifact-integrity",
-      "ok": true,
-      "evidence": "files=227 excludedImages=40"
-    },
-    {
-      "check": "dns-rollback-plan",
-      "ok": true,
-      "evidence": "/workspace/docs/DNS_ZONE_EXPORT_AND_ROLLBACK.md"
+      "evidence": "missing private-build/staging/pages-https-evidence.json"
     },
     {
       "check": "deployment-sha-proof",
       "ok": false,
-      "evidence": "Repo HEAD 33bc4f9924e0ad8b4ed288e4b0ebf64f2020b0e4; Pages deployed SHA not yet bound because www cutover not executed"
+      "evidence": "missing private-build/staging/pages-deployed-sha.json"
     },
     {
-      "check": "licence-verified-public-works",
+      "check": "e2e-results",
+      "ok": false,
+      "evidence": "requires **OVERALL: PASS** line and current HEAD citation"
+    },
+    {
+      "check": "public-artifact-and-image-rights",
       "ok": true,
-      "evidence": "{\"totalWorks\": 40, \"licenceVerifiedApprovedForPublicDisplay\": 0, \"priorWixPublicationOnlyLicenseVerificationRequired\": 37, \"rightsReviewRequiredUnidentified\": 3, \"withheldFromPublicArtifact\": 40}"
+      "evidence": "files=69 publishedImages=['images/logo-wikimedia.webp', 'images/logo-wikimedia.jpg', 'images/om-system-partner.svg']"
+    },
+    {
+      "check": "exhibition-subdomain-untouched",
+      "ok": true,
+      "evidence": "Policy/evidence: github-pages environment branch policy is main-only for VIPACH; exhibition.vipach.at is Exhibition repo"
+    },
+    {
+      "check": "pages-publishing-source-doc",
+      "ok": true,
+      "evidence": "/workspace/docs/PAGES_PUBLISHING_SOURCE.md"
     }
   ],
-  "gitHead": "33bc4f9924e0ad8b4ed288e4b0ebf64f2020b0e4"
+  "note": "Plan documents alone never produce GO. DNS is never modified by this script."
 }

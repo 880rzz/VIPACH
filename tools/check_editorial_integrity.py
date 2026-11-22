@@ -144,18 +144,29 @@ for folder in LANGS:
                      "photostudio.html", "kapcsolat.html", "media-megjelenesek.html", "fotokiallitasok.html", "impresszum.html", "adatvedelem.html", "ai-trust.html"):
         p = ROOT / folder / filename
         data = p.read_text(encoding="utf-8")
-        images = re.findall(r'<img[^>]+src="([^"]*logo-wikimedia[.]webp)"', data)
-        if len(images) != 1:
-            errors.append(f"{p}: expected exactly one first-party Commons logo, got {len(images)}")
+        images = re.findall(r'<img[^>]+src="([^"]*logo-wikimedia[.](?:webp|jpg))"', data)
+        if not images:
+            errors.append(f"{p}: missing first-party Commons logo image")
+        # Header mark should appear once as webp; additional logo-wikimedia imgs are allowed only as
+        # rights-safe stand-ins for unverified site photos (hero/events/studio).
+        webp_imgs = [img for img in images if img.endswith(".webp")]
+        if len(webp_imgs) < 1:
+            errors.append(f"{p}: expected at least one logo-wikimedia.webp mark")
         for img in images:
             if not (p.parent / img).resolve().is_file():
                 errors.append(f"{p}: missing logo asset {img}")
+        # Unverified site photos must not remain as <img> targets once retargeted.
+        for banned in ("hero-home.jpg", "photo-events-icerink.jpg", "photo-studio-interior.jpg"):
+            if re.search(rf'<img[^>]+src="[^"]*{re.escape(banned)}"', data):
+                errors.append(f"{p}: unverified site photo still referenced: {banned}")
+            if re.search(rf'content="[^"]*{re.escape(banned)}"', data):
+                errors.append(f"{p}: unverified site photo still used as OG/meta: {banned}")
     for slug in ("eletemkepe", "asilikeit"):
         p = ROOT / folder / slug / "index.html"
         data = p.read_text(encoding="utf-8")
         images = re.findall(r'<img[^>]+src="([^"]*logo-wikimedia[.]webp)"', data)
-        if len(images) != 1:
-            errors.append(f"{p}: expected one official logo image")
+        if len(images) < 1:
+            errors.append(f"{p}: expected at least one official logo image")
         for img in images:
             if not (p.parent / img).resolve().is_file():
                 errors.append(f"{p}: wrong relative logo path: {img}")

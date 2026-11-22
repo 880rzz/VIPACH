@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "1.0",
+  "updatedAt": "2026-11-22",
+  "timezone": "Europe/Vienna",
+  "policy": "Only assets with publicationStatus=approved-for-public-display and licenseVerificationStatus=verified may enter the public Pages artifact. Missing catalogue entries for referenced assets fail the build.",
+  "assets": [
+    {
+      "path": "images/logo-wikimedia.webp",
+      "publicationStatus": "approved-for-public-display",
+      "licenseVerificationStatus": "verified",
+      "licenseType": "CC0-1.0",
+      "copyrightHolder": "VargaZsuzsi1 (released under CC0)",
+      "publicationLicensee": null,
+      "permissionEvidence": "Wikimedia Commons File:VIPACH-logo.jpg CC0; local provenance data/logo-provenance.json",
+      "permissionSource": "wikimedia-commons-cc0",
+      "permissionVerifiedAt": "2026-11-22",
+      "permittedUses": ["public-website-brand-mark", "favicon", "og-image-fallback"]
+    },
+    {
+      "path": "images/logo-wikimedia.jpg",
+      "publicationStatus": "approved-for-public-display",
+      "licenseVerificationStatus": "verified",
+      "licenseType": "CC0-1.0",
+      "copyrightHolder": "VargaZsuzsi1 (released under CC0)",
+      "publicationLicensee": null,
+      "permissionEvidence": "Wikimedia Commons File:VIPACH-logo.jpg CC0; local provenance data/logo-provenance.json",
+      "permissionSource": "wikimedia-commons-cc0",
+      "permissionVerifiedAt": "2026-11-22",
+      "permittedUses": ["public-website-brand-mark", "archival-original"]
+    },
+    {
+      "path": "images/om-system-partner.svg",
+      "publicationStatus": "approved-for-public-display",
+      "licenseVerificationStatus": "verified",
+      "licenseType": "partner-mark-display-authorization",
+      "copyrightHolder": "OM SYSTEM",
+      "publicationLicensee": "Ausztriai Magyar Egyesületek és Szervezetek Központi Szövetsége (ZVR 079797621) as VIPACH programme host",
+      "permissionEvidence": "data/partners.json relationship om-system-vipach; project-owner partnership confirmation 2026-11-20; mark used only as professional-partner acknowledgment",
+      "permissionSource": "partner-registry-om-system-vipach",
+      "permissionVerifiedAt": "2026-11-22",
+      "permittedUses": ["partner-acknowledgment-on-vipach-site"]
+    },
+    {
+      "path": "images/hero-home.jpg",
+      "publicationStatus": "license-verification-required",
+      "licenseVerificationStatus": "license-verification-required",
+      "licenseType": null,
+      "copyrightHolder": null,
+      "publicationLicensee": null,
+      "permissionEvidence": null,
+      "permissionSource": null,
+      "permissionVerifiedAt": null,
+      "permittedUses": [],
+      "note": "Retained in private/repo tree; not publishable until a verified instrument exists. Public pages must not reference this file."
+    },
+    {
+      "path": "images/photo-events-icerink.jpg",
+      "publicationStatus": "license-verification-required",
+      "licenseVerificationStatus": "license-verification-required",
+      "licenseType": null,
+      "copyrightHolder": null,
+      "publicationLicensee": null,
+      "permissionEvidence": null,
+      "permissionSource": null,
+      "permissionVerifiedAt": null,
+      "permittedUses": [],
+      "note": "Retained privately; public pages retargeted to verified brand mark until licence exists."
+    },
+    {
+      "path": "images/photo-studio-interior.jpg",
+      "publicationStatus": "license-verification-required",
+      "licenseVerificationStatus": "license-verification-required",
+      "licenseType": null,
+      "copyrightHolder": null,
+      "publicationLicensee": null,
+      "permissionEvidence": null,
+      "permissionSource": null,
+      "permissionVerifiedAt": null,
+      "permittedUses": [],
+      "note": "Retained privately; public pages retargeted to verified brand mark until licence exists."
+    }
+  ]
+}

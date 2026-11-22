@@ -1,55 +1,62 @@
-name: Mirror published VIPACH Wix images (DISABLED auto)
+name: Mirror published VIPACH Wix images (FROZEN)
 
-# Transition point (2026-11-22): stop automatic Wix mirroring on main pushes.
-# Existing images/wix-mirror remains the local archive. New mirrors require
-# explicit FREEZE-ACK and must not publish rights-review images via Pages.
+# Freeze date: 2026-11-22. No push-to-main trigger. No direct main commits.
+# Emergency FREEZE-ACK opens a branch + PR.
 
 on:
   workflow_dispatch:
     inputs:
       acknowledge_freeze:
-        description: 'Type FREEZE-ACK to run a manual Wix mirror despite the freeze'
+        description: 'Type FREEZE-ACK to run emergency Wix mirror into a branch/PR'
         required: true
         default: ''
 
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
   mirror:
     runs-on: ubuntu-latest
     steps:
-      - name: Enforce mirror freeze
+      - name: Enforce freeze
         run: |
           if [ "${{ github.event.inputs.acknowledge_freeze }}" != "FREEZE-ACK" ]; then
-            echo "Automatic Wix image mirroring is frozen as of 2026-11-22."
-            echo "See docs/WIX_IMAGE_SYNC_TRANSITION.md"
+            echo "Automatic Wix mirroring is frozen (2026-11-22). See docs/WIX_IMAGE_SYNC_TRANSITION.md"
             exit 1
           fi
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install rendered-crawl and image dependencies
+      - name: Install dependencies
         run: |
           npm install --no-save playwright@1.55.0
           npx playwright install --with-deps chromium
           python -m pip install --disable-pip-version-check requests pillow
-      - name: Inventory images from the rendered public Wix site
-        run: node tools/render_wix_image_inventory.mjs || true
-      - name: Download and optimize every discovered Wix image
-        run: python tools/mirror_wix_images.py
-      - name: Commit mirrored image assets and diagnostics
+      - name: Emergency mirror on branch + PR
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          set -euo pipefail
+          BRANCH="cursor/emergency-wix-mirror-$(date -u +%Y%m%d%H%M%S)-419a"
+          git checkout -b "$BRANCH"
+          node tools/render_wix_image_inventory.mjs || true
+          python tools/mirror_wix_images.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f images/wix-mirror
           if git diff --cached --quiet -- images/wix-mirror; then
-            echo 'Published image mirror already current.'
-          else
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m 'Mirror published VIPACH Wix images locally (FREEZE-ACK emergency)'
-            git push
+            echo "Mirror already current."
+            exit 0
           fi
+          git commit -m "Mirror Wix images (FREEZE-ACK emergency branch)"
+          git push -u origin "$BRANCH"
+          gh pr create --base main --head "$BRANCH" \
+            --title "Emergency Wix image mirror (FREEZE-ACK)" \
+            --body "Emergency mirror PR. Human review required. Unverified exhibition images must not enter public-dist."

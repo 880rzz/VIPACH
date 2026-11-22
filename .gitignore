@@ -6,3 +6,6 @@ __pycache__/
 # Selective Pages artifact (built in CI; do not commit)
 public-dist/
 
+# Generated private publish receipt (contains exclusion digests; rebuild locally/CI)
+private-build/staging/public-artifact-manifest.private.json
+
