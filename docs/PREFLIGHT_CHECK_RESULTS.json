@@ -1,0 +1,62 @@
+{
+  "domainCutover": "NO-GO",
+  "forcedNoGoReason": "Preflight incomplete and/or no verified publication licences; DNS must not change",
+  "checks": [
+    {
+      "check": "url-redirect-matrix",
+      "ok": true,
+      "evidence": "/workspace/docs/URL_REDIRECT_MAP.csv"
+    },
+    {
+      "check": "wix-retention-plan",
+      "ok": true,
+      "evidence": "/workspace/docs/WIX_RETENTION_AND_DATA.md"
+    },
+    {
+      "check": "pages-custom-domain-cname",
+      "ok": false,
+      "evidence": "No VIPACH CNAME committed; www custom domain not configured for cutover"
+    },
+    {
+      "check": "dns-email-rollback-plan",
+      "ok": true,
+      "evidence": "/workspace/docs/DNS_ZONE_EXPORT_AND_ROLLBACK.md"
+    },
+    {
+      "check": "exhibition-subdomain-untouched",
+      "ok": true,
+      "evidence": "Policy: exhibition.vipach.at must remain on Exhibition Pages; no VIPACH workflow edits its DNS"
+    },
+    {
+      "check": "e2e-results",
+      "ok": false,
+      "evidence": "/workspace/docs/E2E_CUTOVER_RESULTS.md"
+    },
+    {
+      "check": "sitemap-hreflang",
+      "ok": true,
+      "evidence": "sitemap.xml present with hreflang alternates"
+    },
+    {
+      "check": "public-artifact-integrity",
+      "ok": true,
+      "evidence": "files=227 excludedImages=40"
+    },
+    {
+      "check": "dns-rollback-plan",
+      "ok": true,
+      "evidence": "/workspace/docs/DNS_ZONE_EXPORT_AND_ROLLBACK.md"
+    },
+    {
+      "check": "deployment-sha-proof",
+      "ok": false,
+      "evidence": "Repo HEAD 33bc4f9924e0ad8b4ed288e4b0ebf64f2020b0e4; Pages deployed SHA not yet bound because www cutover not executed"
+    },
+    {
+      "check": "licence-verified-public-works",
+      "ok": true,
+      "evidence": "{\"totalWorks\": 40, \"licenceVerifiedApprovedForPublicDisplay\": 0, \"priorWixPublicationOnlyLicenseVerificationRequired\": 37, \"rightsReviewRequiredUnidentified\": 3, \"withheldFromPublicArtifact\": 40}"
+    }
+  ],
+  "gitHead": "33bc4f9924e0ad8b4ed288e4b0ebf64f2020b0e4"
+}

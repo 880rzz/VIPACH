@@ -1,11 +1,16 @@
-name: Sync images from vipach.at
+name: Sync images from vipach.at (DISABLED auto)
+
+# Transition point (2026-11-22): automatic Wix/live-site image sync is frozen.
+# After www cutover, first-party mirrors in this repo are authoritative; do not
+# pull from Wix. Manual workflow_dispatch remains for emergency recovery only.
 
 on:
-  workflow_dispatch: {}
-  schedule:
-    # Every Monday 04:00 UTC — picks up any new/changed photos on the live
-    # www.vipach.at site automatically.
-    - cron: "0 4 * * 1"
+  workflow_dispatch:
+    inputs:
+      acknowledge_freeze:
+        description: 'Type FREEZE-ACK to run a manual sync despite the Wix-sync freeze'
+        required: true
+        default: ''
 
 permissions:
   contents: write
@@ -14,17 +19,20 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - name: Enforce sync freeze
+        run: |
+          if [ "${{ github.event.inputs.acknowledge_freeze }}" != "FREEZE-ACK" ]; then
+            echo "Automatic/manual Wix image sync is frozen as of 2026-11-22."
+            echo "Documented transition: docs/WIX_IMAGE_SYNC_TRANSITION.md"
+            echo "Re-run with acknowledge_freeze=FREEZE-ACK only for emergency recovery."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
       - name: Pull current images from www.vipach.at
         run: python3 scripts/sync_vipach_images.py
-
       - name: Commit updated images (if any)
         run: |
           git config user.name "vipach-image-sync[bot]"
@@ -33,6 +41,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No image changes — nothing to commit."
           else
-            git commit -m "chore: sync images from www.vipach.at"
+            git commit -m "chore: emergency sync images from www.vipach.at (FREEZE-ACK)"
             git push
           fi

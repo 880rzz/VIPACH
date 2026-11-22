@@ -2,3 +2,7 @@
 Thumbs.db
 *.log
 __pycache__/
+
+# Selective Pages artifact (built in CI; do not commit)
+public-dist/
+

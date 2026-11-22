@@ -1,10 +1,10 @@
 {
-  "schemaVersion": "2.0-publication-rights",
+  "schemaVersion": "3.0-licence-evidence",
   "sourceManifest": "images/wix-mirror/manifest.json",
   "sourceCapturedAt": null,
   "method": "Exclusive image appearance on one of the two Wix gallery pages, removing 14 shared chrome images; artist match by same source artist page",
-  "status": "creator-fields-separated; unidentified-withheld; owner-decision-editorial-only",
-  "publicReleaseApproved": true,
+  "status": "provenance-separated-from-licence; no-verified-licence-instruments-in-repo; partial",
+  "publicReleaseApproved": false,
   "exhibitions": [
     {
       "exhibitionId": "eletemkepe",
@@ -42,10 +42,8 @@
             ]
           },
           "rights": {
-            "model": "separated-fields-v2",
-            "legacyStatus": "creator-identified-archival-display-approved",
-            "summary": "Creator identified as KMD. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
-            "creditRequired": true
+            "model": "separated-fields-v3",
+            "summary": "Creator attributed as KMD. Copyright holder remains the attributed person pending verification. Prior Wix publication is provenance only. No verified publication licence instrument found in-repo; VIPACH brand is not recorded as contracting legal person/licensee."
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -65,9 +63,9 @@
             "status": "source-id-match; curator approval required"
           },
           "creditLine": {
-            "hu": "Alkotó: KMD",
-            "en": "Artist: KMD",
-            "de": "Kunstschaffende: KMD"
+            "hu": "Alkotó: KMD (publikációs licenc ellenőrzés alatt)",
+            "en": "Artist: KMD (publication licence under verification)",
+            "de": "Kunstschaffende: KMD (Publikationslizenz in Prüfung)"
           },
           "creatorName": "KMD",
           "creatorIdentificationStatus": "identified",
@@ -75,25 +73,32 @@
           "editorialApproval": {
             "decidedAt": "2026-11-22",
             "timezone": "Europe/Vienna",
-            "source": "VIPACH project owner editorial instruction",
-            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "source": "VIPACH project owner editorial instruction + professional audit V3",
+            "decision": "Keep creator attribution where identified. Do not treat prior Wix publication as a verified publication licence. Do not invent VIPACH copyright ownership.",
             "role": "editorial",
             "isCopyrightEvidence": false,
-            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+            "isPublicationLicenceEvidence": false
           },
           "copyrightHolder": "KMD",
-          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
-          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
-          "permittedUses": [
-            "archival-public-display-on-vipach-site-with-creator-credit",
-            "no-sublicense-implied",
-            "no-copyright-assignment-to-vipach"
-          ],
-          "permissionEvidence": "wixRecordId:57492be2-49b0-4b70-be4d-3f8564823a59; matchingMediaId:b0aee1_111cc949dd4f468a94dbe304ea1f097f~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
-          "permissionSource": "prior-public-wix-community-exhibition-display",
-          "permissionVerifiedAt": "2026-11-22",
-          "publicationStatus": "approved-for-public-display",
-          "publicReleaseApproved": true
+          "publicationLicensee": null,
+          "licenseType": null,
+          "permittedUses": [],
+          "permissionEvidence": null,
+          "permissionSource": null,
+          "permissionVerifiedAt": null,
+          "publicationStatus": "license-verification-required",
+          "publicReleaseApproved": false,
+          "priorPublicationProvenance": {
+            "observedPriorPublicDisplay": true,
+            "evidenceType": "provenance-only",
+            "evidence": "wixRecordId:57492be2-49b0-4b70-be4d-3f8564823a59; matchingMediaId:b0aee1_111cc949dd4f468a94dbe304ea1f097f~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
+            "source": "prior-wix-community-gallery-and-or-cms-record",
+            "provenanceCheckedAt": "2026-11-22",
+            "note": "Records that the image/creator mapping was observed on prior public VIPACH Wix surfaces. This is not a verified publication licence."
+          },
+          "provenanceVerifiedAt": "2026-11-22",
+          "licenseVerificationStatus": "license-verification-required",
+          "copyrightHolderVerification": "attributed-unverified"
         },
         {
           "id": "eletemkepe-7083c6460bb5",
@@ -122,10 +127,8 @@
             ]
           },
           "rights": {
-            "model": "separated-fields-v2",
-            "legacyStatus": "creator-identified-archival-display-approved",
-            "summary": "Creator identified as Loksi67. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
-            "creditRequired": true
+            "model": "separated-fields-v3",
+            "summary": "Creator attributed as Loksi67. Copyright holder remains the attributed person pending verification. Prior Wix publication is provenance only. No verified publication licence instrument found in-repo; VIPACH brand is not recorded as contracting legal person/licensee."
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -145,9 +148,9 @@
             "status": "source-id-match; curator approval required"
           },
           "creditLine": {
-            "hu": "Alkotó: Loksi67",
-            "en": "Artist: Loksi67",
-            "de": "Kunstschaffende: Loksi67"
+            "hu": "Alkotó: Loksi67 (publikációs licenc ellenőrzés alatt)",
+            "en": "Artist: Loksi67 (publication licence under verification)",
+            "de": "Kunstschaffende: Loksi67 (Publikationslizenz in Prüfung)"
           },
           "creatorName": "Loksi67",
           "creatorIdentificationStatus": "identified",
@@ -155,25 +158,32 @@
           "editorialApproval": {
             "decidedAt": "2026-11-22",
             "timezone": "Europe/Vienna",
-            "source": "VIPACH project owner editorial instruction",
-            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "source": "VIPACH project owner editorial instruction + professional audit V3",
+            "decision": "Keep creator attribution where identified. Do not treat prior Wix publication as a verified publication licence. Do not invent VIPACH copyright ownership.",
             "role": "editorial",
             "isCopyrightEvidence": false,
-            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+            "isPublicationLicenceEvidence": false
           },
           "copyrightHolder": "Loksi67",
-          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
-          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
-          "permittedUses": [
-            "archival-public-display-on-vipach-site-with-creator-credit",
-            "no-sublicense-implied",
-            "no-copyright-assignment-to-vipach"
-          ],
-          "permissionEvidence": "wixRecordId:db723f2c-02e0-4b42-94b7-62b9a4ae58d7; matchingMediaId:b0aee1_1f384ad1f13a48ef82cc8ca83adcb5b6~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
-          "permissionSource": "prior-public-wix-community-exhibition-display",
-          "permissionVerifiedAt": "2026-11-22",
-          "publicationStatus": "approved-for-public-display",
-          "publicReleaseApproved": true
+          "publicationLicensee": null,
+          "licenseType": null,
+          "permittedUses": [],
+          "permissionEvidence": null,
+          "permissionSource": null,
+          "permissionVerifiedAt": null,
+          "publicationStatus": "license-verification-required",
+          "publicReleaseApproved": false,
+          "priorPublicationProvenance": {
+            "observedPriorPublicDisplay": true,
+            "evidenceType": "provenance-only",
+            "evidence": "wixRecordId:db723f2c-02e0-4b42-94b7-62b9a4ae58d7; matchingMediaId:b0aee1_1f384ad1f13a48ef82cc8ca83adcb5b6~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
+            "source": "prior-wix-community-gallery-and-or-cms-record",
+            "provenanceCheckedAt": "2026-11-22",
+            "note": "Records that the image/creator mapping was observed on prior public VIPACH Wix surfaces. This is not a verified publication licence."
+          },
+          "provenanceVerifiedAt": "2026-11-22",
+          "licenseVerificationStatus": "license-verification-required",
+          "copyrightHolderVerification": "attributed-unverified"
         },
         {
           "id": "eletemkepe-e6ef2f123b3b",
@@ -202,10 +212,8 @@
             ]
           },
           "rights": {
-            "model": "separated-fields-v2",
-            "legacyStatus": "creator-identified-archival-display-approved",
-            "summary": "Creator identified as Marianna Visual. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
-            "creditRequired": true
+            "model": "separated-fields-v3",
+            "summary": "Creator attributed as Marianna Visual. Copyright holder remains the attributed person pending verification. Prior Wix publication is provenance only. No verified publication licence instrument found in-repo; VIPACH brand is not recorded as contracting legal person/licensee."
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -225,9 +233,9 @@
             "status": "source-id-match; curator approval required"
           },
           "creditLine": {
-            "hu": "Alkotó: Marianna Visual",
-            "en": "Artist: Marianna Visual",
-            "de": "Kunstschaffende: Marianna Visual"
+            "hu": "Alkotó: Marianna Visual (publikációs licenc ellenőrzés alatt)",
+            "en": "Artist: Marianna Visual (publication licence under verification)",
+            "de": "Kunstschaffende: Marianna Visual (Publikationslizenz in Prüfung)"
           },
           "creatorName": "Marianna Visual",
           "creatorIdentificationStatus": "identified",
@@ -235,25 +243,32 @@
           "editorialApproval": {
             "decidedAt": "2026-11-22",
             "timezone": "Europe/Vienna",
-            "source": "VIPACH project owner editorial instruction",
-            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "source": "VIPACH project owner editorial instruction + professional audit V3",
+            "decision": "Keep creator attribution where identified. Do not treat prior Wix publication as a verified publication licence. Do not invent VIPACH copyright ownership.",
             "role": "editorial",
             "isCopyrightEvidence": false,
-            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+            "isPublicationLicenceEvidence": false
           },
           "copyrightHolder": "Marianna Visual",
-          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
-          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
-          "permittedUses": [
-            "archival-public-display-on-vipach-site-with-creator-credit",
-            "no-sublicense-implied",
-            "no-copyright-assignment-to-vipach"
-          ],
-          "permissionEvidence": "wixRecordId:471fcddd-4b38-4113-9112-47af1d0294c0; matchingMediaId:b0aee1_2239212c15a74440bfa4a939d1531d5d~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
-          "permissionSource": "prior-public-wix-community-exhibition-display",
-          "permissionVerifiedAt": "2026-11-22",
-          "publicationStatus": "approved-for-public-display",
-          "publicReleaseApproved": true
+          "publicationLicensee": null,
+          "licenseType": null,
+          "permittedUses": [],
+          "permissionEvidence": null,
+          "permissionSource": null,
+          "permissionVerifiedAt": null,
+          "publicationStatus": "license-verification-required",
+          "publicReleaseApproved": false,
+          "priorPublicationProvenance": {
+            "observedPriorPublicDisplay": true,
+            "evidenceType": "provenance-only",
+            "evidence": "wixRecordId:471fcddd-4b38-4113-9112-47af1d0294c0; matchingMediaId:b0aee1_2239212c15a74440bfa4a939d1531d5d~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
+            "source": "prior-wix-community-gallery-and-or-cms-record",
+            "provenanceCheckedAt": "2026-11-22",
+            "note": "Records that the image/creator mapping was observed on prior public VIPACH Wix surfaces. This is not a verified publication licence."
+          },
+          "provenanceVerifiedAt": "2026-11-22",
+          "licenseVerificationStatus": "license-verification-required",
+          "copyrightHolderVerification": "attributed-unverified"
         },
         {
           "id": "eletemkepe-371e50673e22",
@@ -282,10 +297,8 @@
             ]
           },
           "rights": {
-            "model": "separated-fields-v2",
-            "legacyStatus": "creator-identified-archival-display-approved",
-            "summary": "Creator identified as Farkas Tamás. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
-            "creditRequired": true
+            "model": "separated-fields-v3",
+            "summary": "Creator attributed as Farkas Tamás. Copyright holder remains the attributed person pending verification. Prior Wix publication is provenance only. No verified publication licence instrument found in-repo; VIPACH brand is not recorded as contracting legal person/licensee."
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -305,9 +318,9 @@
             "status": "source-id-match; curator approval required"
           },
           "creditLine": {
-            "hu": "Alkotó: Farkas Tamás",
-            "en": "Artist: Farkas Tamás",
-            "de": "Kunstschaffende: Farkas Tamás"
+            "hu": "Alkotó: Farkas Tamás (publikációs licenc ellenőrzés alatt)",
+            "en": "Artist: Farkas Tamás (publication licence under verification)",
+            "de": "Kunstschaffende: Farkas Tamás (Publikationslizenz in Prüfung)"
           },
           "creatorName": "Farkas Tamás",
           "creatorIdentificationStatus": "identified",
@@ -315,25 +328,32 @@
           "editorialApproval": {
             "decidedAt": "2026-11-22",
             "timezone": "Europe/Vienna",
-            "source": "VIPACH project owner editorial instruction",
-            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "source": "VIPACH project owner editorial instruction + professional audit V3",
+            "decision": "Keep creator attribution where identified. Do not treat prior Wix publication as a verified publication licence. Do not invent VIPACH copyright ownership.",
             "role": "editorial",
             "isCopyrightEvidence": false,
-            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+            "isPublicationLicenceEvidence": false
           },
           "copyrightHolder": "Farkas Tamás",
-          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
-          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
-          "permittedUses": [
-            "archival-public-display-on-vipach-site-with-creator-credit",
-            "no-sublicense-implied",
-            "no-copyright-assignment-to-vipach"
-          ],
-          "permissionEvidence": "wixRecordId:26bf46aa-80fc-4de9-a112-054eea1eda26; matchingMediaId:b0aee1_321fc00094b44cca9bf20ed3ddf0510a~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
-          "permissionSource": "prior-public-wix-community-exhibition-display",
-          "permissionVerifiedAt": "2026-11-22",
-          "publicationStatus": "approved-for-public-display",
-          "publicReleaseApproved": true
+          "publicationLicensee": null,
+          "licenseType": null,
+          "permittedUses": [],
+          "permissionEvidence": null,
+          "permissionSource": null,
+          "permissionVerifiedAt": null,
+          "publicationStatus": "license-verification-required",
+          "publicReleaseApproved": false,
+          "priorPublicationProvenance": {
+            "observedPriorPublicDisplay": true,
+            "evidenceType": "provenance-only",
+            "evidence": "wixRecordId:26bf46aa-80fc-4de9-a112-054eea1eda26; matchingMediaId:b0aee1_321fc00094b44cca9bf20ed3ddf0510a~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
+            "source": "prior-wix-community-gallery-and-or-cms-record",
+            "provenanceCheckedAt": "2026-11-22",
+            "note": "Records that the image/creator mapping was observed on prior public VIPACH Wix surfaces. This is not a verified publication licence."
+          },
+          "provenanceVerifiedAt": "2026-11-22",
+          "licenseVerificationStatus": "license-verification-required",
+          "copyrightHolderVerification": "attributed-unverified"
         },
         {
           "id": "eletemkepe-f3bbb75370d8",
@@ -362,10 +382,8 @@
             ]
           },
           "rights": {
-            "model": "separated-fields-v2",
-            "legacyStatus": "creator-identified-archival-display-approved",
-            "summary": "Creator identified as Ecaterina. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
-            "creditRequired": true
+            "model": "separated-fields-v3",
+            "summary": "Creator attributed as Ecaterina. Copyright holder remains the attributed person pending verification. Prior Wix publication is provenance only. No verified publication licence instrument found in-repo; VIPACH brand is not recorded as contracting legal person/licensee."
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -385,9 +403,9 @@
             "status": "source-id-match; curator approval required"
           },
           "creditLine": {
-            "hu": "Alkotó: Ecaterina",
-            "en": "Artist: Ecaterina",
-            "de": "Kunstschaffende: Ecaterina"
+            "hu": "Alkotó: Ecaterina (publikációs licenc ellenőrzés alatt)",
+            "en": "Artist: Ecaterina (publication licence under verification)",
+            "de": "Kunstschaffende: Ecaterina (Publikationslizenz in Prüfung)"
           },
           "creatorName": "Ecaterina",
           "creatorIdentificationStatus": "identified",
@@ -395,25 +413,32 @@
           "editorialApproval": {
             "decidedAt": "2026-11-22",
             "timezone": "Europe/Vienna",
-            "source": "VIPACH project owner editorial instruction",
-            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "source": "VIPACH project owner editorial instruction + professional audit V3",
+            "decision": "Keep creator attribution where identified. Do not treat prior Wix publication as a verified publication licence. Do not invent VIPACH copyright ownership.",
             "role": "editorial",
             "isCopyrightEvidence": false,
-            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+            "isPublicationLicenceEvidence": false
           },
           "copyrightHolder": "Ecaterina",
-          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
-          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
-          "permittedUses": [
-            "archival-public-display-on-vipach-site-with-creator-credit",
-            "no-sublicense-implied",
-            "no-copyright-assignment-to-vipach"
-          ],
-          "permissionEvidence": "wixRecordId:e857f201-2214-4fde-91bb-6fa61d2d9306; matchingMediaId:b0aee1_37f1a6b0b3d04c94aaa3ace6178c3a5c~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
-          "permissionSource": "prior-public-wix-community-exhibition-display",
-          "permissionVerifiedAt": "2026-11-22",
-          "publicationStatus": "approved-for-public-display",
-          "publicReleaseApproved": true
+          "publicationLicensee": null,
+          "licenseType": null,
+          "permittedUses": [],
+          "permissionEvidence": null,
+          "permissionSource": null,
+          "permissionVerifiedAt": null,
+          "publicationStatus": "license-verification-required",
+          "publicReleaseApproved": false,
+          "priorPublicationProvenance": {
+            "observedPriorPublicDisplay": true,
+            "evidenceType": "provenance-only",
+            "evidence": "wixRecordId:e857f201-2214-4fde-91bb-6fa61d2d9306; matchingMediaId:b0aee1_37f1a6b0b3d04c94aaa3ace6178c3a5c~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
+            "source": "prior-wix-community-gallery-and-or-cms-record",
+            "provenanceCheckedAt": "2026-11-22",
+            "note": "Records that the image/creator mapping was observed on prior public VIPACH Wix surfaces. This is not a verified publication licence."
+          },
+          "provenanceVerifiedAt": "2026-11-22",
+          "licenseVerificationStatus": "license-verification-required",
+          "copyrightHolderVerification": "attributed-unverified"
         },
         {
           "id": "eletemkepe-5ba6a68d1876",
@@ -442,10 +467,8 @@
             ]
           },
           "rights": {
-            "model": "separated-fields-v2",
-            "legacyStatus": "creator-identified-archival-display-approved",
-            "summary": "Creator identified as Viki Photo Art. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
-            "creditRequired": true
+            "model": "separated-fields-v3",
+            "summary": "Creator attributed as Viki Photo Art. Copyright holder remains the attributed person pending verification. Prior Wix publication is provenance only. No verified publication licence instrument found in-repo; VIPACH brand is not recorded as contracting legal person/licensee."
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -465,9 +488,9 @@
             "status": "source-id-match; curator approval required"
           },
           "creditLine": {
-            "hu": "Alkotó: Viki Photo Art",
-            "en": "Artist: Viki Photo Art",
-            "de": "Kunstschaffende: Viki Photo Art"
+            "hu": "Alkotó: Viki Photo Art (publikációs licenc ellenőrzés alatt)",
+            "en": "Artist: Viki Photo Art (publication licence under verification)",
+            "de": "Kunstschaffende: Viki Photo Art (Publikationslizenz in Prüfung)"
           },
           "creatorName": "Viki Photo Art",
           "creatorIdentificationStatus": "identified",
@@ -475,25 +498,32 @@
           "editorialApproval": {
             "decidedAt": "2026-11-22",
             "timezone": "Europe/Vienna",
-            "source": "VIPACH project owner editorial instruction",
-            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "source": "VIPACH project owner editorial instruction + professional audit V3",
+            "decision": "Keep creator attribution where identified. Do not treat prior Wix publication as a verified publication licence. Do not invent VIPACH copyright ownership.",
             "role": "editorial",
             "isCopyrightEvidence": false,
-            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+            "isPublicationLicenceEvidence": false
           },
           "copyrightHolder": "Viki Photo Art",
-          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
-          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
-          "permittedUses": [
-            "archival-public-display-on-vipach-site-with-creator-credit",
-            "no-sublicense-implied",
-            "no-copyright-assignment-to-vipach"
-          ],
-          "permissionEvidence": "wixRecordId:94bc9eb6-6c48-4559-aaa6-bc149cddbf6f; matchingMediaId:b0aee1_392da882c6b94ecf96f3c2e1efdbb5ff~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
-          "permissionSource": "prior-public-wix-community-exhibition-display",
-          "permissionVerifiedAt": "2026-11-22",
-          "publicationStatus": "approved-for-public-display",
-          "publicReleaseApproved": true
+          "publicationLicensee": null,
+          "licenseType": null,
+          "permittedUses": [],
+          "permissionEvidence": null,
+          "permissionSource": null,
+          "permissionVerifiedAt": null,
+          "publicationStatus": "license-verification-required",
+          "publicReleaseApproved": false,
+          "priorPublicationProvenance": {
+            "observedPriorPublicDisplay": true,
+            "evidenceType": "provenance-only",
+            "evidence": "wixRecordId:94bc9eb6-6c48-4559-aaa6-bc149cddbf6f; matchingMediaId:b0aee1_392da882c6b94ecf96f3c2e1efdbb5ff~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
+            "source": "prior-wix-community-gallery-and-or-cms-record",
+            "provenanceCheckedAt": "2026-11-22",
+            "note": "Records that the image/creator mapping was observed on prior public VIPACH Wix surfaces. This is not a verified publication licence."
+          },
+          "provenanceVerifiedAt": "2026-11-22",
+          "licenseVerificationStatus": "license-verification-required",
+          "copyrightHolderVerification": "attributed-unverified"
         },
         {
           "id": "eletemkepe-c90ec4d760c2",
@@ -522,10 +552,8 @@
             ]
           },
           "rights": {
-            "model": "separated-fields-v2",
-            "legacyStatus": "creator-identified-archival-display-approved",
-            "summary": "Creator identified as Speier Vikó. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
-            "creditRequired": true
+            "model": "separated-fields-v3",
+            "summary": "Creator attributed as Speier Vikó. Copyright holder remains the attributed person pending verification. Prior Wix publication is provenance only. No verified publication licence instrument found in-repo; VIPACH brand is not recorded as contracting legal person/licensee."
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -545,9 +573,9 @@
             "status": "source-id-match; curator approval required"
           },
           "creditLine": {
-            "hu": "Alkotó: Speier Vikó",
-            "en": "Artist: Speier Vikó",
-            "de": "Kunstschaffende: Speier Vikó"
+            "hu": "Alkotó: Speier Vikó (publikációs licenc ellenőrzés alatt)",
+            "en": "Artist: Speier Vikó (publication licence under verification)",
+            "de": "Kunstschaffende: Speier Vikó (Publikationslizenz in Prüfung)"
           },
           "creatorName": "Speier Vikó",
           "creatorIdentificationStatus": "identified",
@@ -555,31 +583,38 @@
           "editorialApproval": {
             "decidedAt": "2026-11-22",
             "timezone": "Europe/Vienna",
-            "source": "VIPACH project owner editorial instruction",
-            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "source": "VIPACH project owner editorial instruction + professional audit V3",
+            "decision": "Keep creator attribution where identified. Do not treat prior Wix publication as a verified publication licence. Do not invent VIPACH copyright ownership.",
             "role": "editorial",
             "isCopyrightEvidence": false,
-            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+            "isPublicationLicenceEvidence": false
           },
           "copyrightHolder": "Speier Vikó",
-          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
-          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
-          "permittedUses": [
-            "archival-public-display-on-vipach-site-with-creator-credit",
-            "no-sublicense-implied",
-            "no-copyright-assignment-to-vipach"
-          ],
-          "permissionEvidence": "wixRecordId:dffd1e1a-1410-4722-9652-8f001932c614; matchingMediaId:b0aee1_66c46500982746aa8bb5be9ab5287de5~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
-          "permissionSource": "prior-public-wix-community-exhibition-display",
-          "permissionVerifiedAt": "2026-11-22",
-          "publicationStatus": "approved-for-public-display",
-          "publicReleaseApproved": true
+          "publicationLicensee": null,
+          "licenseType": null,
+          "permittedUses": [],
+          "permissionEvidence": null,
+          "permissionSource": null,
+          "permissionVerifiedAt": null,
+          "publicationStatus": "license-verification-required",
+          "publicReleaseApproved": false,
+          "priorPublicationProvenance": {
+            "observedPriorPublicDisplay": true,
+            "evidenceType": "provenance-only",
+            "evidence": "wixRecordId:dffd1e1a-1410-4722-9652-8f001932c614; matchingMediaId:b0aee1_66c46500982746aa8bb5be9ab5287de5~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
+            "source": "prior-wix-community-gallery-and-or-cms-record",
+            "provenanceCheckedAt": "2026-11-22",
+            "note": "Records that the image/creator mapping was observed on prior public VIPACH Wix surfaces. This is not a verified publication licence."
+          },
+          "provenanceVerifiedAt": "2026-11-22",
+          "licenseVerificationStatus": "license-verification-required",
+          "copyrightHolderVerification": "attributed-unverified"
         },
         {
           "id": "eletemkepe-6a0485e910a1",
           "artistName": null,
           "artistProfileUrl": null,
-          "creditBasis": "unidentified-creator; withheld-from-public-publication",
+          "creditBasis": "unidentified-creator; withheld",
           "title": {
             "hu": null,
             "en": null,
@@ -600,10 +635,8 @@
             "sourceArtistPages": []
           },
           "rights": {
-            "model": "separated-fields-v2",
-            "legacyStatus": "rights-review-required",
-            "summary": "Creator unidentified. No VIPACH copyright claim. Withheld until separately verified publication authority exists.",
-            "creditRequired": true
+            "model": "separated-fields-v3",
+            "summary": "Creator unidentified. No VIPACH copyright claim. Withheld until creator identity and publication authority are separately verified."
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -623,11 +656,11 @@
           "editorialApproval": {
             "decidedAt": "2026-11-22",
             "timezone": "Europe/Vienna",
-            "source": "VIPACH project owner editorial instruction",
-            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "source": "VIPACH project owner editorial instruction + professional audit V3",
+            "decision": "Keep creator attribution where identified. Do not treat prior Wix publication as a verified publication licence. Do not invent VIPACH copyright ownership.",
             "role": "editorial",
             "isCopyrightEvidence": false,
-            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+            "isPublicationLicenceEvidence": false
           },
           "copyrightHolder": null,
           "publicationLicensee": null,
@@ -637,7 +670,18 @@
           "permissionSource": null,
           "permissionVerifiedAt": null,
           "publicationStatus": "rights-review-required",
-          "publicReleaseApproved": false
+          "publicReleaseApproved": false,
+          "priorPublicationProvenance": {
+            "observedPriorPublicDisplay": true,
+            "evidenceType": "provenance-only",
+            "evidence": "priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
+            "source": "prior-wix-community-gallery-and-or-cms-record",
+            "provenanceCheckedAt": "2026-11-22",
+            "note": "Records that the image/creator mapping was observed on prior public VIPACH Wix surfaces. This is not a verified publication licence."
+          },
+          "provenanceVerifiedAt": "2026-11-22",
+          "licenseVerificationStatus": "absent",
+          "copyrightHolderVerification": "unknown"
         },
         {
           "id": "eletemkepe-3b5ba24c02ef",
@@ -666,10 +710,8 @@
             ]
           },
           "rights": {
-            "model": "separated-fields-v2",
-            "legacyStatus": "creator-identified-archival-display-approved",
-            "summary": "Creator identified as HajNika. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
-            "creditRequired": true
+            "model": "separated-fields-v3",
+            "summary": "Creator attributed as HajNika. Copyright holder remains the attributed person pending verification. Prior Wix publication is provenance only. No verified publication licence instrument found in-repo; VIPACH brand is not recorded as contracting legal person/licensee."
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -689,9 +731,9 @@
             "status": "source-id-match; curator approval required"
           },
           "creditLine": {
-            "hu": "Alkotó: HajNika",
-            "en": "Artist: HajNika",
-            "de": "Kunstschaffende: HajNika"
+            "hu": "Alkotó: HajNika (publikációs licenc ellenőrzés alatt)",
+            "en": "Artist: HajNika (publication licence under verification)",
+            "de": "Kunstschaffende: HajNika (Publikationslizenz in Prüfung)"
           },
           "creatorName": "HajNika",
           "creatorIdentificationStatus": "identified",
@@ -699,25 +741,32 @@
           "editorialApproval": {
             "decidedAt": "2026-11-22",
             "timezone": "Europe/Vienna",
-            "source": "VIPACH project owner editorial instruction",
-            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "source": "VIPACH project owner editorial instruction + professional audit V3",
+            "decision": "Keep creator attribution where identified. Do not treat prior Wix publication as a verified publication licence. Do not invent VIPACH copyright ownership.",
             "role": "editorial",
             "isCopyrightEvidence": false,
-            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+            "isPublicationLicenceEvidence": false
           },
           "copyrightHolder": "HajNika",
-          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
-          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
-          "permittedUses": [
-            "archival-public-display-on-vipach-site-with-creator-credit",
-            "no-sublicense-implied",
-            "no-copyright-assignment-to-vipach"
-          ],
-          "permissionEvidence": "wixRecordId:b07ea181-e937-4b7d-8851-292f689b7de0; matchingMediaId:b0aee1_79d58c3381074d6f92b0a5edfe3f2c91~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
-          "permissionSource": "prior-public-wix-community-exhibition-display",
-          "permissionVerifiedAt": "2026-11-22",
-          "publicationStatus": "approved-for-public-display",
-          "publicReleaseApproved": true
+          "publicationLicensee": null,
+          "licenseType": null,
+          "permittedUses": [],
+          "permissionEvidence": null,
+          "permissionSource": null,
+          "permissionVerifiedAt": null,
+          "publicationStatus": "license-verification-required",
+          "publicReleaseApproved": false,
+          "priorPublicationProvenance": {
+            "observedPriorPublicDisplay": true,
+            "evidenceType": "provenance-only",
+            "evidence": "wixRecordId:b07ea181-e937-4b7d-8851-292f689b7de0; matchingMediaId:b0aee1_79d58c3381074d6f92b0a5edfe3f2c91~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
+            "source": "prior-wix-community-gallery-and-or-cms-record",
+            "provenanceCheckedAt": "2026-11-22",
+            "note": "Records that the image/creator mapping was observed on prior public VIPACH Wix surfaces. This is not a verified publication licence."
+          },
+          "provenanceVerifiedAt": "2026-11-22",
+          "licenseVerificationStatus": "license-verification-required",
+          "copyrightHolderVerification": "attributed-unverified"
         },
         {
           "id": "eletemkepe-1692a0e34a53",
@@ -746,10 +795,8 @@
             ]
           },
           "rights": {
-            "model": "separated-fields-v2",
-            "legacyStatus": "creator-identified-archival-display-approved",
-            "summary": "Creator identified as Mátéfi Dalma. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
-            "creditRequired": true
+            "model": "separated-fields-v3",
+            "summary": "Creator attributed as Mátéfi Dalma. Copyright holder remains the attributed person pending verification. Prior Wix publication is provenance only. No verified publication licence instrument found in-repo; VIPACH brand is not recorded as contracting legal person/licensee."
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -769,9 +816,9 @@
             "status": "source-id-match; curator approval required"
           },
           "creditLine": {
-            "hu": "Alkotó: Mátéfi Dalma",
-            "en": "Artist: Mátéfi Dalma",
-            "de": "Kunstschaffende: Mátéfi Dalma"
+            "hu": "Alkotó: Mátéfi Dalma (publikációs licenc ellenőrzés alatt)",
+            "en": "Artist: Mátéfi Dalma (publication licence under verification)",
+            "de": "Kunstschaffende: Mátéfi Dalma (Publikationslizenz in Prüfung)"
           },
           "creatorName": "Mátéfi Dalma",
           "creatorIdentificationStatus": "identified",
@@ -779,25 +826,32 @@
           "editorialApproval": {
             "decidedAt": "2026-11-22",
             "timezone": "Europe/Vienna",
-            "source": "VIPACH project owner editorial instruction",
-            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "source": "VIPACH project owner editorial instruction + professional audit V3",
+            "decision": "Keep creator attribution where identified. Do not treat prior Wix publication as a verified publication licence. Do not invent VIPACH copyright ownership.",
             "role": "editorial",
             "isCopyrightEvidence": false,
-            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+            "isPublicationLicenceEvidence": false
           },
           "copyrightHolder": "Mátéfi Dalma",
-          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
-          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
-          "permittedUses": [
-            "archival-public-display-on-vipach-site-with-creator-credit",
-            "no-sublicense-implied",
-            "no-copyright-assignment-to-vipach"
-          ],
-          "permissionEvidence": "wixRecordId:92d4fe6d-862f-403e-a208-c74e729d16ea; matchingMediaId:b0aee1_8d96c1daef8645c88b5df22a174333cc~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
-          "permissionSource": "prior-public-wix-community-exhibition-display",
-          "permissionVerifiedAt": "2026-11-22",
-          "publicationStatus": "approved-for-public-display",
-          "publicReleaseApproved": true
+          "publicationLicensee": null,
+          "licenseType": null,
+          "permittedUses": [],
+          "permissionEvidence": null,
+          "permissionSource": null,
+          "permissionVerifiedAt": null,
+          "publicationStatus": "license-verification-required",
+          "publicReleaseApproved": false,
+          "priorPublicationProvenance": {
+            "observedPriorPublicDisplay": true,
+            "evidenceType": "provenance-only",
+            "evidence": "wixRecordId:92d4fe6d-862f-403e-a208-c74e729d16ea; matchingMediaId:b0aee1_8d96c1daef8645c88b5df22a174333cc~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
+            "source": "prior-wix-community-gallery-and-or-cms-record",
+            "provenanceCheckedAt": "2026-11-22",
+            "note": "Records that the image/creator mapping was observed on prior public VIPACH Wix surfaces. This is not a verified publication licence."
+          },
+          "provenanceVerifiedAt": "2026-11-22",
+          "licenseVerificationStatus": "license-verification-required",
+          "copyrightHolderVerification": "attributed-unverified"
         },
         {
           "id": "eletemkepe-eed07d33a4a9",
@@ -826,10 +880,8 @@
             ]
           },
           "rights": {
-            "model": "separated-fields-v2",
-            "legacyStatus": "creator-identified-archival-display-approved",
-            "summary": "Creator identified as Léna Erdős. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
-            "creditRequired": true
+            "model": "separated-fields-v3",
+            "summary": "Creator attributed as Léna Erdős. Copyright holder remains the attributed person pending verification. Prior Wix publication is provenance only. No verified publication licence instrument found in-repo; VIPACH brand is not recorded as contracting legal person/licensee."
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -849,9 +901,9 @@
             "status": "source-id-match; curator approval required"
           },
           "creditLine": {
-            "hu": "Alkotó: Léna Erdős",
-            "en": "Artist: Léna Erdős",
-            "de": "Kunstschaffende: Léna Erdős"
+            "hu": "Alkotó: Léna Erdős (publikációs licenc ellenőrzés alatt)",
+            "en": "Artist: Léna Erdős (publication licence under verification)",
+            "de": "Kunstschaffende: Léna Erdős (Publikationslizenz in Prüfung)"
           },
           "creatorName": "Léna Erdős",
           "creatorIdentificationStatus": "identified",
@@ -859,25 +911,32 @@
           "editorialApproval": {
             "decidedAt": "2026-11-22",
             "timezone": "Europe/Vienna",
-            "source": "VIPACH project owner editorial instruction",
-            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "source": "VIPACH project owner editorial instruction + professional audit V3",
+            "decision": "Keep creator attribution where identified. Do not treat prior Wix publication as a verified publication licence. Do not invent VIPACH copyright ownership.",
             "role": "editorial",
             "isCopyrightEvidence": false,
-            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+            "isPublicationLicenceEvidence": false
           },
           "copyrightHolder": "Léna Erdős",
-          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
-          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
-          "permittedUses": [
-            "archival-public-display-on-vipach-site-with-creator-credit",
-            "no-sublicense-implied",
-            "no-copyright-assignment-to-vipach"
-          ],
-          "permissionEvidence": "wixRecordId:29c74b22-14fd-4b6c-b03a-79bcf53cbd03; matchingMediaId:b0aee1_8ed1c9ecc7bf490e974a6ad683cb359c~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
-          "permissionSource": "prior-public-wix-community-exhibition-display",
-          "permissionVerifiedAt": "2026-11-22",
-          "publicationStatus": "approved-for-public-display",
-          "publicReleaseApproved": true
+          "publicationLicensee": null,
+          "licenseType": null,
+          "permittedUses": [],
+          "permissionEvidence": null,
+          "permissionSource": null,
+          "permissionVerifiedAt": null,
+          "publicationStatus": "license-verification-required",
+          "publicReleaseApproved": false,
+          "priorPublicationProvenance": {
+            "observedPriorPublicDisplay": true,
+            "evidenceType": "provenance-only",
+            "evidence": "wixRecordId:29c74b22-14fd-4b6c-b03a-79bcf53cbd03; matchingMediaId:b0aee1_8ed1c9ecc7bf490e974a6ad683cb359c~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
+            "source": "prior-wix-community-gallery-and-or-cms-record",
+            "provenanceCheckedAt": "2026-11-22",
+            "note": "Records that the image/creator mapping was observed on prior public VIPACH Wix surfaces. This is not a verified publication licence."
+          },
+          "provenanceVerifiedAt": "2026-11-22",
+          "licenseVerificationStatus": "license-verification-required",
+          "copyrightHolderVerification": "attributed-unverified"
         },
         {
           "id": "eletemkepe-ba9b1dccdc28",
@@ -906,10 +965,8 @@
             ]
           },
           "rights": {
-            "model": "separated-fields-v2",
-            "legacyStatus": "creator-identified-archival-display-approved",
-            "summary": "Creator identified as Farkas Tamás. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
-            "creditRequired": true
+            "model": "separated-fields-v3",
+            "summary": "Creator attributed as Farkas Tamás. Copyright holder remains the attributed person pending verification. Prior Wix publication is provenance only. No verified publication licence instrument found in-repo; VIPACH brand is not recorded as contracting legal person/licensee."
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -929,9 +986,9 @@
             "status": "source-id-match; curator approval required"
           },
           "creditLine": {
-            "hu": "Alkotó: Farkas Tamás",
-            "en": "Artist: Farkas Tamás",
-            "de": "Kunstschaffende: Farkas Tamás"
+            "hu": "Alkotó: Farkas Tamás (publikációs licenc ellenőrzés alatt)",
+            "en": "Artist: Farkas Tamás (publication licence under verification)",
+            "de": "Kunstschaffende: Farkas Tamás (Publikationslizenz in Prüfung)"
           },
           "creatorName": "Farkas Tamás",
           "creatorIdentificationStatus": "identified",
@@ -939,31 +996,38 @@
           "editorialApproval": {
             "decidedAt": "2026-11-22",
             "timezone": "Europe/Vienna",
-            "source": "VIPACH project owner editorial instruction",
-            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "source": "VIPACH project owner editorial instruction + professional audit V3",
+            "decision": "Keep creator attribution where identified. Do not treat prior Wix publication as a verified publication licence. Do not invent VIPACH copyright ownership.",
             "role": "editorial",
             "isCopyrightEvidence": false,
-            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+            "isPublicationLicenceEvidence": false
           },
           "copyrightHolder": "Farkas Tamás",
-          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
-          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
-          "permittedUses": [
-            "archival-public-display-on-vipach-site-with-creator-credit",
-            "no-sublicense-implied",
-            "no-copyright-assignment-to-vipach"
-          ],
-          "permissionEvidence": "wixRecordId:26bf46aa-80fc-4de9-a112-054eea1eda26; matchingMediaId:b0aee1_9ccb7a1b95634b2d80b25ec33e815ba1~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
-          "permissionSource": "prior-public-wix-community-exhibition-display",
-          "permissionVerifiedAt": "2026-11-22",
-          "publicationStatus": "approved-for-public-display",
-          "publicReleaseApproved": true
+          "publicationLicensee": null,
+          "licenseType": null,
+          "permittedUses": [],
+          "permissionEvidence": null,
+          "permissionSource": null,
+          "permissionVerifiedAt": null,
+          "publicationStatus": "license-verification-required",
+          "publicReleaseApproved": false,
+          "priorPublicationProvenance": {
+            "observedPriorPublicDisplay": true,
+            "evidenceType": "provenance-only",
+            "evidence": "wixRecordId:26bf46aa-80fc-4de9-a112-054eea1eda26; matchingMediaId:b0aee1_9ccb7a1b95634b2d80b25ec33e815ba1~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
+            "source": "prior-wix-community-gallery-and-or-cms-record",
+            "provenanceCheckedAt": "2026-11-22",
+            "note": "Records that the image/creator mapping was observed on prior public VIPACH Wix surfaces. This is not a verified publication licence."
+          },
+          "provenanceVerifiedAt": "2026-11-22",
+          "licenseVerificationStatus": "license-verification-required",
+          "copyrightHolderVerification": "attributed-unverified"
         },
         {
           "id": "eletemkepe-ac4f36f8a01d",
           "artistName": null,
           "artistProfileUrl": null,
-          "creditBasis": "unidentified-creator; withheld-from-public-publication",
+          "creditBasis": "unidentified-creator; withheld",
           "title": {
             "hu": null,
             "en": null,
@@ -984,10 +1048,8 @@
             "sourceArtistPages": []
           },
           "rights": {
-            "model": "separated-fields-v2",
-            "legacyStatus": "rights-review-required",
-            "summary": "Creator unidentified. No VIPACH copyright claim. Withheld until separately verified publication authority exists.",
-            "creditRequired": true
+            "model": "separated-fields-v3",
+            "summary": "Creator unidentified. No VIPACH copyright claim. Withheld until creator identity and publication authority are separately verified."
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -1007,11 +1069,11 @@
           "editorialApproval": {
             "decidedAt": "2026-11-22",
             "timezone": "Europe/Vienna",
-            "source": "VIPACH project owner editorial instruction",
-            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "source": "VIPACH project owner editorial instruction + professional audit V3",
+            "decision": "Keep creator attribution where identified. Do not treat prior Wix publication as a verified publication licence. Do not invent VIPACH copyright ownership.",
             "role": "editorial",
             "isCopyrightEvidence": false,
-            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+            "isPublicationLicenceEvidence": false
           },
           "copyrightHolder": null,
           "publicationLicensee": null,
@@ -1021,7 +1083,18 @@
           "permissionSource": null,
           "permissionVerifiedAt": null,
           "publicationStatus": "rights-review-required",
-          "publicReleaseApproved": false
+          "publicReleaseApproved": false,
+          "priorPublicationProvenance": {
+            "observedPriorPublicDisplay": true,
+            "evidenceType": "provenance-only",
+            "evidence": "priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
+            "source": "prior-wix-community-gallery-and-or-cms-record",
+            "provenanceCheckedAt": "2026-11-22",
+            "note": "Records that the image/creator mapping was observed on prior public VIPACH Wix surfaces. This is not a verified publication licence."
+          },
+          "provenanceVerifiedAt": "2026-11-22",
+          "licenseVerificationStatus": "absent",
+          "copyrightHolderVerification": "unknown"
         },
         {
           "id": "eletemkepe-5ac35f527809",
@@ -1050,10 +1123,8 @@
             ]
           },
           "rights": {
-            "model": "separated-fields-v2",
-            "legacyStatus": "creator-identified-archival-display-approved",
-            "summary": "Creator identified as HajNika. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
-            "creditRequired": true
+            "model": "separated-fields-v3",
+            "summary": "Creator attributed as HajNika. Copyright holder remains the attributed person pending verification. Prior Wix publication is provenance only. No verified publication licence instrument found in-repo; VIPACH brand is not recorded as contracting legal person/licensee."
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -1073,9 +1144,9 @@
             "status": "source-id-match; curator approval required"
           },
           "creditLine": {
-            "hu": "Alkotó: HajNika",
-            "en": "Artist: HajNika",
-            "de": "Kunstschaffende: HajNika"
+            "hu": "Alkotó: HajNika (publikációs licenc ellenőrzés alatt)",
+            "en": "Artist: HajNika (publication licence under verification)",
+            "de": "Kunstschaffende: HajNika (Publikationslizenz in Prüfung)"
           },
           "creatorName": "HajNika",
           "creatorIdentificationStatus": "identified",
@@ -1083,25 +1154,32 @@
           "editorialApproval": {
             "decidedAt": "2026-11-22",
             "timezone": "Europe/Vienna",
-            "source": "VIPACH project owner editorial instruction",
-            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "source": "VIPACH project owner editorial instruction + professional audit V3",
+            "decision": "Keep creator attribution where identified. Do not treat prior Wix publication as a verified publication licence. Do not invent VIPACH copyright ownership.",
             "role": "editorial",
             "isCopyrightEvidence": false,
-            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+            "isPublicationLicenceEvidence": false
           },
           "copyrightHolder": "HajNika",
-          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
-          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
-          "permittedUses": [
-            "archival-public-display-on-vipach-site-with-creator-credit",
-            "no-sublicense-implied",
-            "no-copyright-assignment-to-vipach"
-          ],
-          "permissionEvidence": "wixRecordId:b07ea181-e937-4b7d-8851-292f689b7de0; matchingMediaId:b0aee1_b44fe1d7e1e74d28a7a5af955eb42b1c~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
-          "permissionSource": "prior-public-wix-community-exhibition-display",
-          "permissionVerifiedAt": "2026-11-22",
-          "publicationStatus": "approved-for-public-display",
-          "publicReleaseApproved": true
+          "publicationLicensee": null,
+          "licenseType": null,
+          "permittedUses": [],
+          "permissionEvidence": null,
+          "permissionSource": null,
+          "permissionVerifiedAt": null,
+          "publicationStatus": "license-verification-required",
+          "publicReleaseApproved": false,
+          "priorPublicationProvenance": {
+            "observedPriorPublicDisplay": true,
+            "evidenceType": "provenance-only",
+            "evidence": "wixRecordId:b07ea181-e937-4b7d-8851-292f689b7de0; matchingMediaId:b0aee1_b44fe1d7e1e74d28a7a5af955eb42b1c~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
+            "source": "prior-wix-community-gallery-and-or-cms-record",
+            "provenanceCheckedAt": "2026-11-22",
+            "note": "Records that the image/creator mapping was observed on prior public VIPACH Wix surfaces. This is not a verified publication licence."
+          },
+          "provenanceVerifiedAt": "2026-11-22",
+          "licenseVerificationStatus": "license-verification-required",
+          "copyrightHolderVerification": "attributed-unverified"
         },
         {
           "id": "eletemkepe-c9ead27cf0d9",
@@ -1130,10 +1208,8 @@
             ]
           },
           "rights": {
-            "model": "separated-fields-v2",
-            "legacyStatus": "creator-identified-archival-display-approved",
-            "summary": "Creator identified as Bödő Viktória. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
-            "creditRequired": true
+            "model": "separated-fields-v3",
+            "summary": "Creator attributed as Bödő Viktória. Copyright holder remains the attributed person pending verification. Prior Wix publication is provenance only. No verified publication licence instrument found in-repo; VIPACH brand is not recorded as contracting legal person/licensee."
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -1153,9 +1229,9 @@
             "status": "source-id-match; curator approval required"
           },
           "creditLine": {
-            "hu": "Alkotó: Bödő Viktória",
-            "en": "Artist: Bödő Viktória",
-            "de": "Kunstschaffende: Bödő Viktória"
+            "hu": "Alkotó: Bödő Viktória (publikációs licenc ellenőrzés alatt)",
+            "en": "Artist: Bödő Viktória (publication licence under verification)",
+            "de": "Kunstschaffende: Bödő Viktória (Publikationslizenz in Prüfung)"
           },
           "creatorName": "Bödő Viktória",
           "creatorIdentificationStatus": "identified",
@@ -1163,25 +1239,32 @@
           "editorialApproval": {
             "decidedAt": "2026-11-22",
             "timezone": "Europe/Vienna",
-            "source": "VIPACH project owner editorial instruction",
-            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "source": "VIPACH project owner editorial instruction + professional audit V3",
+            "decision": "Keep creator attribution where identified. Do not treat prior Wix publication as a verified publication licence. Do not invent VIPACH copyright ownership.",
             "role": "editorial",
             "isCopyrightEvidence": false,
-            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+            "isPublicationLicenceEvidence": false
           },
           "copyrightHolder": "Bödő Viktória",
-          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
-          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
-          "permittedUses": [
-            "archival-public-display-on-vipach-site-with-creator-credit",
-            "no-sublicense-implied",
-            "no-copyright-assignment-to-vipach"
-          ],
-          "permissionEvidence": "wixRecordId:d923de72-88ad-4e56-b6a7-33bf991a5025; matchingMediaId:b0aee1_b666757075be4b71afd6d459297f2226~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
-          "permissionSource": "prior-public-wix-community-exhibition-display",
-          "permissionVerifiedAt": "2026-11-22",
-          "publicationStatus": "approved-for-public-display",
-          "publicReleaseApproved": true
+          "publicationLicensee": null,
+          "licenseType": null,
+          "permittedUses": [],
+          "permissionEvidence": null,
+          "permissionSource": null,
+          "permissionVerifiedAt": null,
+          "publicationStatus": "license-verification-required",
+          "publicReleaseApproved": false,
+          "priorPublicationProvenance": {
+            "observedPriorPublicDisplay": true,
+            "evidenceType": "provenance-only",
+            "evidence": "wixRecordId:d923de72-88ad-4e56-b6a7-33bf991a5025; matchingMediaId:b0aee1_b666757075be4b71afd6d459297f2226~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
+            "source": "prior-wix-community-gallery-and-or-cms-record",
+            "provenanceCheckedAt": "2026-11-22",
+            "note": "Records that the image/creator mapping was observed on prior public VIPACH Wix surfaces. This is not a verified publication licence."
+          },
+          "provenanceVerifiedAt": "2026-11-22",
+          "licenseVerificationStatus": "license-verification-required",
+          "copyrightHolderVerification": "attributed-unverified"
         },
         {
           "id": "eletemkepe-1c7fe16a4194",
@@ -1210,10 +1293,8 @@
             ]
           },
           "rights": {
-            "model": "separated-fields-v2",
-            "legacyStatus": "creator-identified-archival-display-approved",
-            "summary": "Creator identified as Ficho. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
-            "creditRequired": true
+            "model": "separated-fields-v3",
+            "summary": "Creator attributed as Ficho. Copyright holder remains the attributed person pending verification. Prior Wix publication is provenance only. No verified publication licence instrument found in-repo; VIPACH brand is not recorded as contracting legal person/licensee."
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -1233,9 +1314,9 @@
             "status": "source-id-match; curator approval required"
           },
           "creditLine": {
-            "hu": "Alkotó: Ficho",
-            "en": "Artist: Ficho",
-            "de": "Kunstschaffende: Ficho"
+            "hu": "Alkotó: Ficho (publikációs licenc ellenőrzés alatt)",
+            "en": "Artist: Ficho (publication licence under verification)",
+            "de": "Kunstschaffende: Ficho (Publikationslizenz in Prüfung)"
           },
           "creatorName": "Ficho",
           "creatorIdentificationStatus": "identified",
@@ -1243,25 +1324,32 @@
           "editorialApproval": {
             "decidedAt": "2026-11-22",
             "timezone": "Europe/Vienna",
-            "source": "VIPACH project owner editorial instruction",
-            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "source": "VIPACH project owner editorial instruction + professional audit V3",
+            "decision": "Keep creator attribution where identified. Do not treat prior Wix publication as a verified publication licence. Do not invent VIPACH copyright ownership.",
             "role": "editorial",
             "isCopyrightEvidence": false,
-            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+            "isPublicationLicenceEvidence": false
           },
           "copyrightHolder": "Ficho",
-          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
-          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
-          "permittedUses": [
-            "archival-public-display-on-vipach-site-with-creator-credit",
-            "no-sublicense-implied",
-            "no-copyright-assignment-to-vipach"
-          ],
-          "permissionEvidence": "wixRecordId:17b3c8fd-ed18-4795-ba04-2e6dee7d21d9; matchingMediaId:b0aee1_c65a9765151a4765a80b96ec50e45363~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
-          "permissionSource": "prior-public-wix-community-exhibition-display",
-          "permissionVerifiedAt": "2026-11-22",
-          "publicationStatus": "approved-for-public-display",
-          "publicReleaseApproved": true
+          "publicationLicensee": null,
+          "licenseType": null,
+          "permittedUses": [],
+          "permissionEvidence": null,
+          "permissionSource": null,
+          "permissionVerifiedAt": null,
+          "publicationStatus": "license-verification-required",
+          "publicReleaseApproved": false,
+          "priorPublicationProvenance": {
+            "observedPriorPublicDisplay": true,
+            "evidenceType": "provenance-only",
+            "evidence": "wixRecordId:17b3c8fd-ed18-4795-ba04-2e6dee7d21d9; matchingMediaId:b0aee1_c65a9765151a4765a80b96ec50e45363~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
+            "source": "prior-wix-community-gallery-and-or-cms-record",
+            "provenanceCheckedAt": "2026-11-22",
+            "note": "Records that the image/creator mapping was observed on prior public VIPACH Wix surfaces. This is not a verified publication licence."
+          },
+          "provenanceVerifiedAt": "2026-11-22",
+          "licenseVerificationStatus": "license-verification-required",
+          "copyrightHolderVerification": "attributed-unverified"
         },
         {
           "id": "eletemkepe-eac1bee30ec2",
@@ -1290,10 +1378,8 @@
             ]
           },
           "rights": {
-            "model": "separated-fields-v2",
-            "legacyStatus": "creator-identified-archival-display-approved",
-            "summary": "Creator identified as Viki Photo Art. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
-            "creditRequired": true
+            "model": "separated-fields-v3",
+            "summary": "Creator attributed as Viki Photo Art. Copyright holder remains the attributed person pending verification. Prior Wix publication is provenance only. No verified publication licence instrument found in-repo; VIPACH brand is not recorded as contracting legal person/licensee."
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -1313,9 +1399,9 @@
             "status": "source-id-match; curator approval required"
           },
           "creditLine": {
-            "hu": "Alkotó: Viki Photo Art",
-            "en": "Artist: Viki Photo Art",
-            "de": "Kunstschaffende: Viki Photo Art"
+            "hu": "Alkotó: Viki Photo Art (publikációs licenc ellenőrzés alatt)",
+            "en": "Artist: Viki Photo Art (publication licence under verification)",
+            "de": "Kunstschaffende: Viki Photo Art (Publikationslizenz in Prüfung)"
           },
           "creatorName": "Viki Photo Art",
           "creatorIdentificationStatus": "identified",
@@ -1323,25 +1409,32 @@
           "editorialApproval": {
             "decidedAt": "2026-11-22",
             "timezone": "Europe/Vienna",
-            "source": "VIPACH project owner editorial instruction",
-            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "source": "VIPACH project owner editorial instruction + professional audit V3",
+            "decision": "Keep creator attribution where identified. Do not treat prior Wix publication as a verified publication licence. Do not invent VIPACH copyright ownership.",
             "role": "editorial",
             "isCopyrightEvidence": false,
-            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+            "isPublicationLicenceEvidence": false
           },
           "copyrightHolder": "Viki Photo Art",
-          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
-          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
-          "permittedUses": [
-            "archival-public-display-on-vipach-site-with-creator-credit",
-            "no-sublicense-implied",
-            "no-copyright-assignment-to-vipach"
-          ],
-          "permissionEvidence": "wixRecordId:94bc9eb6-6c48-4559-aaa6-bc149cddbf6f; matchingMediaId:b0aee1_d88b93e91d404850b3b4ad9d5322fbfd~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
-          "permissionSource": "prior-public-wix-community-exhibition-display",
-          "permissionVerifiedAt": "2026-11-22",
-          "publicationStatus": "approved-for-public-display",
-          "publicReleaseApproved": true
+          "publicationLicensee": null,
+          "licenseType": null,
+          "permittedUses": [],
+          "permissionEvidence": null,
+          "permissionSource": null,
+          "permissionVerifiedAt": null,
+          "publicationStatus": "license-verification-required",
+          "publicReleaseApproved": false,
+          "priorPublicationProvenance": {
+            "observedPriorPublicDisplay": true,
+            "evidenceType": "provenance-only",
+            "evidence": "wixRecordId:94bc9eb6-6c48-4559-aaa6-bc149cddbf6f; matchingMediaId:b0aee1_d88b93e91d404850b3b4ad9d5322fbfd~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
+            "source": "prior-wix-community-gallery-and-or-cms-record",
+            "provenanceCheckedAt": "2026-11-22",
+            "note": "Records that the image/creator mapping was observed on prior public VIPACH Wix surfaces. This is not a verified publication licence."
+          },
+          "provenanceVerifiedAt": "2026-11-22",
+          "licenseVerificationStatus": "license-verification-required",
+          "copyrightHolderVerification": "attributed-unverified"
         },
         {
           "id": "eletemkepe-8479f727a9ef",
@@ -1370,10 +1463,8 @@
             ]
           },
           "rights": {
-            "model": "separated-fields-v2",
-            "legacyStatus": "creator-identified-archival-display-approved",
-            "summary": "Creator identified as Loksi67. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
-            "creditRequired": true
+            "model": "separated-fields-v3",
+            "summary": "Creator attributed as Loksi67. Copyright holder remains the attributed person pending verification. Prior Wix publication is provenance only. No verified publication licence instrument found in-repo; VIPACH brand is not recorded as contracting legal person/licensee."
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -1393,9 +1484,9 @@
             "status": "source-id-match; curator approval required"
           },
           "creditLine": {
-            "hu": "Alkotó: Loksi67",
-            "en": "Artist: Loksi67",
-            "de": "Kunstschaffende: Loksi67"
+            "hu": "Alkotó: Loksi67 (publikációs licenc ellenőrzés alatt)",
+            "en": "Artist: Loksi67 (publication licence under verification)",
+            "de": "Kunstschaffende: Loksi67 (Publikationslizenz in Prüfung)"
           },
           "creatorName": "Loksi67",
           "creatorIdentificationStatus": "identified",
@@ -1403,25 +1494,32 @@
           "editorialApproval": {
             "decidedAt": "2026-11-22",
             "timezone": "Europe/Vienna",
-            "source": "VIPACH project owner editorial instruction",
-            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "source": "VIPACH project owner editorial instruction + professional audit V3",
+            "decision": "Keep creator attribution where identified. Do not treat prior Wix publication as a verified publication licence. Do not invent VIPACH copyright ownership.",
             "role": "editorial",
             "isCopyrightEvidence": false,
-            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+            "isPublicationLicenceEvidence": false
           },
           "copyrightHolder": "Loksi67",
-          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
-          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
-          "permittedUses": [
-            "archival-public-display-on-vipach-site-with-creator-credit",
-            "no-sublicense-implied",
-            "no-copyright-assignment-to-vipach"
-          ],
-          "permissionEvidence": "wixRecordId:db723f2c-02e0-4b42-94b7-62b9a4ae58d7; matchingMediaId:b0aee1_d8f54aa97bd84d518c943c93e631350c~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
-          "permissionSource": "prior-public-wix-community-exhibition-display",
-          "permissionVerifiedAt": "2026-11-22",
-          "publicationStatus": "approved-for-public-display",
-          "publicReleaseApproved": true
+          "publicationLicensee": null,
+          "licenseType": null,
+          "permittedUses": [],
+          "permissionEvidence": null,
+          "permissionSource": null,
+          "permissionVerifiedAt": null,
+          "publicationStatus": "license-verification-required",
+          "publicReleaseApproved": false,
+          "priorPublicationProvenance": {
+            "observedPriorPublicDisplay": true,
+            "evidenceType": "provenance-only",
+            "evidence": "wixRecordId:db723f2c-02e0-4b42-94b7-62b9a4ae58d7; matchingMediaId:b0aee1_d8f54aa97bd84d518c943c93e631350c~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
+            "source": "prior-wix-community-gallery-and-or-cms-record",
+            "provenanceCheckedAt": "2026-11-22",
+            "note": "Records that the image/creator mapping was observed on prior public VIPACH Wix surfaces. This is not a verified publication licence."
+          },
+          "provenanceVerifiedAt": "2026-11-22",
+          "licenseVerificationStatus": "license-verification-required",
+          "copyrightHolderVerification": "attributed-unverified"
         },
         {
           "id": "eletemkepe-3bbefc05118c",
@@ -1450,10 +1548,8 @@
             ]
           },
           "rights": {
-            "model": "separated-fields-v2",
-            "legacyStatus": "creator-identified-archival-display-approved",
-            "summary": "Creator identified as Edit Gärtner. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
-            "creditRequired": true
+            "model": "separated-fields-v3",
+            "summary": "Creator attributed as Edit Gärtner. Copyright holder remains the attributed person pending verification. Prior Wix publication is provenance only. No verified publication licence instrument found in-repo; VIPACH brand is not recorded as contracting legal person/licensee."
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -1474,9 +1570,9 @@
             "curatorNote": "Artist credit retained from gallery/artist-page match. Wix CMS title pointed at a different exhibition; exhibition page assignment follows the source gallery."
           },
           "creditLine": {
-            "hu": "Alkotó: Edit Gärtner",
-            "en": "Artist: Edit Gärtner",
-            "de": "Kunstschaffende: Edit Gärtner"
+            "hu": "Alkotó: Edit Gärtner (publikációs licenc ellenőrzés alatt)",
+            "en": "Artist: Edit Gärtner (publication licence under verification)",
+            "de": "Kunstschaffende: Edit Gärtner (Publikationslizenz in Prüfung)"
           },
           "creatorName": "Edit Gärtner",
           "creatorIdentificationStatus": "identified",
@@ -1484,25 +1580,32 @@
           "editorialApproval": {
             "decidedAt": "2026-11-22",
             "timezone": "Europe/Vienna",
-            "source": "VIPACH project owner editorial instruction",
-            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "source": "VIPACH project owner editorial instruction + professional audit V3",
+            "decision": "Keep creator attribution where identified. Do not treat prior Wix publication as a verified publication licence. Do not invent VIPACH copyright ownership.",
             "role": "editorial",
             "isCopyrightEvidence": false,
-            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+            "isPublicationLicenceEvidence": false
           },
           "copyrightHolder": "Edit Gärtner",
-          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
-          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
-          "permittedUses": [
-            "archival-public-display-on-vipach-site-with-creator-credit",
-            "no-sublicense-implied",
-            "no-copyright-assignment-to-vipach"
-          ],
-          "permissionEvidence": "wixRecordId:a2414bc4-8fb3-401a-bb3f-e920f5d4e239; matchingMediaId:b0aee1_de6bdf41434946b2a0b1c07d73f5069f~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
-          "permissionSource": "prior-public-wix-community-exhibition-display",
-          "permissionVerifiedAt": "2026-11-22",
-          "publicationStatus": "approved-for-public-display",
-          "publicReleaseApproved": true
+          "publicationLicensee": null,
+          "licenseType": null,
+          "permittedUses": [],
+          "permissionEvidence": null,
+          "permissionSource": null,
+          "permissionVerifiedAt": null,
+          "publicationStatus": "license-verification-required",
+          "publicReleaseApproved": false,
+          "priorPublicationProvenance": {
+            "observedPriorPublicDisplay": true,
+            "evidenceType": "provenance-only",
+            "evidence": "wixRecordId:a2414bc4-8fb3-401a-bb3f-e920f5d4e239; matchingMediaId:b0aee1_de6bdf41434946b2a0b1c07d73f5069f~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
+            "source": "prior-wix-community-gallery-and-or-cms-record",
+            "provenanceCheckedAt": "2026-11-22",
+            "note": "Records that the image/creator mapping was observed on prior public VIPACH Wix surfaces. This is not a verified publication licence."
+          },
+          "provenanceVerifiedAt": "2026-11-22",
+          "licenseVerificationStatus": "license-verification-required",
+          "copyrightHolderVerification": "attributed-unverified"
         },
         {
           "id": "eletemkepe-003afe8992fd",
@@ -1531,10 +1634,8 @@
             ]
           },
           "rights": {
-            "model": "separated-fields-v2",
-            "legacyStatus": "creator-identified-archival-display-approved",
-            "summary": "Creator identified as Léna Erdős. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
-            "creditRequired": true
+            "model": "separated-fields-v3",
+            "summary": "Creator attributed as Léna Erdős. Copyright holder remains the attributed person pending verification. Prior Wix publication is provenance only. No verified publication licence instrument found in-repo; VIPACH brand is not recorded as contracting legal person/licensee."
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -1554,9 +1655,9 @@
             "status": "source-id-match; curator approval required"
           },
           "creditLine": {
-            "hu": "Alkotó: Léna Erdős",
-            "en": "Artist: Léna Erdős",
-            "de": "Kunstschaffende: Léna Erdős"
+            "hu": "Alkotó: Léna Erdős (publikációs licenc ellenőrzés alatt)",
+            "en": "Artist: Léna Erdős (publication licence under verification)",
+            "de": "Kunstschaffende: Léna Erdős (Publikationslizenz in Prüfung)"
           },
           "creatorName": "Léna Erdős",
           "creatorIdentificationStatus": "identified",
@@ -1564,29 +1665,37 @@
           "editorialApproval": {
             "decidedAt": "2026-11-22",
             "timezone": "Europe/Vienna",
-            "source": "VIPACH project owner editorial instruction",
-            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "source": "VIPACH project owner editorial instruction + professional audit V3",
+            "decision": "Keep creator attribution where identified. Do not treat prior Wix publication as a verified publication licence. Do not invent VIPACH copyright ownership.",
             "role": "editorial",
             "isCopyrightEvidence": false,
-            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+            "isPublicationLicenceEvidence": false
           },
           "copyrightHolder": "Léna Erdős",
-          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
-          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
-          "permittedUses": [
-            "archival-public-display-on-vipach-site-with-creator-credit",
-            "no-sublicense-implied",
-            "no-copyright-assignment-to-vipach"
-          ],
-          "permissionEvidence": "wixRecordId:29c74b22-14fd-4b6c-b03a-79bcf53cbd03; matchingMediaId:b0aee1_e3261a5ab7d84511b5348ea82ed49f79~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
-          "permissionSource": "prior-public-wix-community-exhibition-display",
-          "permissionVerifiedAt": "2026-11-22",
-          "publicationStatus": "approved-for-public-display",
-          "publicReleaseApproved": true
+          "publicationLicensee": null,
+          "licenseType": null,
+          "permittedUses": [],
+          "permissionEvidence": null,
+          "permissionSource": null,
+          "permissionVerifiedAt": null,
+          "publicationStatus": "license-verification-required",
+          "publicReleaseApproved": false,
+          "priorPublicationProvenance": {
+            "observedPriorPublicDisplay": true,
+            "evidenceType": "provenance-only",
+            "evidence": "wixRecordId:29c74b22-14fd-4b6c-b03a-79bcf53cbd03; matchingMediaId:b0aee1_e3261a5ab7d84511b5348ea82ed49f79~mv2.jpg; priorPublicGallery:https://www.vipach.at/eletemkepe-gallery",
+            "source": "prior-wix-community-gallery-and-or-cms-record",
+            "provenanceCheckedAt": "2026-11-22",
+            "note": "Records that the image/creator mapping was observed on prior public VIPACH Wix surfaces. This is not a verified publication licence."
+          },
+          "provenanceVerifiedAt": "2026-11-22",
+          "licenseVerificationStatus": "license-verification-required",
+          "copyrightHolderVerification": "attributed-unverified"
         }
       ],
-      "approvedForPublicDisplayCount": 18,
-      "withheldRightsReviewCount": 2
+      "withheldRightsReviewCount": 2,
+      "licenceVerifiedCount": 0,
+      "priorWixPublicationOnlyCount": 18
     },
     {
       "exhibitionId": "asilikeit",
@@ -1624,10 +1733,8 @@
             ]
           },
           "rights": {
-            "model": "separated-fields-v2",
-            "legacyStatus": "creator-identified-archival-display-approved",
-            "summary": "Creator identified as Tamás Pfundt. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
-            "creditRequired": true
+            "model": "separated-fields-v3",
+            "summary": "Creator attributed as Tamás Pfundt. Copyright holder remains the attributed person pending verification. Prior Wix publication is provenance only. No verified publication licence instrument found in-repo; VIPACH brand is not recorded as contracting legal person/licensee."
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -1647,9 +1754,9 @@
             "status": "source-id-match; curator approval required"
           },
           "creditLine": {
-            "hu": "Alkotó: Tamás Pfundt",
-            "en": "Artist: Tamás Pfundt",
-            "de": "Kunstschaffende: Tamás Pfundt"
+            "hu": "Alkotó: Tamás Pfundt (publikációs licenc ellenőrzés alatt)",
+            "en": "Artist: Tamás Pfundt (publication licence under verification)",
+            "de": "Kunstschaffende: Tamás Pfundt (Publikationslizenz in Prüfung)"
           },
           "creatorName": "Tamás Pfundt",
           "creatorIdentificationStatus": "identified",
@@ -1657,25 +1764,32 @@
           "editorialApproval": {
             "decidedAt": "2026-11-22",
             "timezone": "Europe/Vienna",
-            "source": "VIPACH project owner editorial instruction",
-            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "source": "VIPACH project owner editorial instruction + professional audit V3",
+            "decision": "Keep creator attribution where identified. Do not treat prior Wix publication as a verified publication licence. Do not invent VIPACH copyright ownership.",
             "role": "editorial",
             "isCopyrightEvidence": false,
-            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+            "isPublicationLicenceEvidence": false
           },
           "copyrightHolder": "Tamás Pfundt",
-          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
-          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
-          "permittedUses": [
-            "archival-public-display-on-vipach-site-with-creator-credit",
-            "no-sublicense-implied",
-            "no-copyright-assignment-to-vipach"
-          ],
-          "permissionEvidence": "wixRecordId:a15eb83b-4358-446a-a772-427b26d0f131; matchingMediaId:b0aee1_0fd6add270b9489484999cad09297aba~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
-          "permissionSource": "prior-public-wix-community-exhibition-display",
-          "permissionVerifiedAt": "2026-11-22",
-          "publicationStatus": "approved-for-public-display",
-          "publicReleaseApproved": true
+          "publicationLicensee": null,
+          "licenseType": null,
+          "permittedUses": [],
+          "permissionEvidence": null,
+          "permissionSource": null,
+          "permissionVerifiedAt": null,
+          "publicationStatus": "license-verification-required",
+          "publicReleaseApproved": false,
+          "priorPublicationProvenance": {
+            "observedPriorPublicDisplay": true,
+            "evidenceType": "provenance-only",
+            "evidence": "wixRecordId:a15eb83b-4358-446a-a772-427b26d0f131; matchingMediaId:b0aee1_0fd6add270b9489484999cad09297aba~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
+            "source": "prior-wix-community-gallery-and-or-cms-record",
+            "provenanceCheckedAt": "2026-11-22",
+            "note": "Records that the image/creator mapping was observed on prior public VIPACH Wix surfaces. This is not a verified publication licence."
+          },
+          "provenanceVerifiedAt": "2026-11-22",
+          "licenseVerificationStatus": "license-verification-required",
+          "copyrightHolderVerification": "attributed-unverified"
         },
         {
           "id": "asilikeit-ce5b826f4ae3",
@@ -1704,10 +1818,8 @@
             ]
           },
           "rights": {
-            "model": "separated-fields-v2",
-            "legacyStatus": "creator-identified-archival-display-approved",
-            "summary": "Creator identified as Nina. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
-            "creditRequired": true
+            "model": "separated-fields-v3",
+            "summary": "Creator attributed as Nina. Copyright holder remains the attributed person pending verification. Prior Wix publication is provenance only. No verified publication licence instrument found in-repo; VIPACH brand is not recorded as contracting legal person/licensee."
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -1727,9 +1839,9 @@
             "status": "source-id-match; curator approval required"
           },
           "creditLine": {
-            "hu": "Alkotó: Nina",
-            "en": "Artist: Nina",
-            "de": "Kunstschaffende: Nina"
+            "hu": "Alkotó: Nina (publikációs licenc ellenőrzés alatt)",
+            "en": "Artist: Nina (publication licence under verification)",
+            "de": "Kunstschaffende: Nina (Publikationslizenz in Prüfung)"
           },
           "creatorName": "Nina",
           "creatorIdentificationStatus": "identified",
@@ -1737,25 +1849,32 @@
           "editorialApproval": {
             "decidedAt": "2026-11-22",
             "timezone": "Europe/Vienna",
-            "source": "VIPACH project owner editorial instruction",
-            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "source": "VIPACH project owner editorial instruction + professional audit V3",
+            "decision": "Keep creator attribution where identified. Do not treat prior Wix publication as a verified publication licence. Do not invent VIPACH copyright ownership.",
             "role": "editorial",
             "isCopyrightEvidence": false,
-            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+            "isPublicationLicenceEvidence": false
           },
           "copyrightHolder": "Nina",
-          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
-          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
-          "permittedUses": [
-            "archival-public-display-on-vipach-site-with-creator-credit",
-            "no-sublicense-implied",
-            "no-copyright-assignment-to-vipach"
-          ],
-          "permissionEvidence": "wixRecordId:0e891812-1b50-4352-8327-4c0ac911ce53; matchingMediaId:b0aee1_217fff58dd934de18aba6e4804fbdbde~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
-          "permissionSource": "prior-public-wix-community-exhibition-display",
-          "permissionVerifiedAt": "2026-11-22",
-          "publicationStatus": "approved-for-public-display",
-          "publicReleaseApproved": true
+          "publicationLicensee": null,
+          "licenseType": null,
+          "permittedUses": [],
+          "permissionEvidence": null,
+          "permissionSource": null,
+          "permissionVerifiedAt": null,
+          "publicationStatus": "license-verification-required",
+          "publicReleaseApproved": false,
+          "priorPublicationProvenance": {
+            "observedPriorPublicDisplay": true,
+            "evidenceType": "provenance-only",
+            "evidence": "wixRecordId:0e891812-1b50-4352-8327-4c0ac911ce53; matchingMediaId:b0aee1_217fff58dd934de18aba6e4804fbdbde~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
+            "source": "prior-wix-community-gallery-and-or-cms-record",
+            "provenanceCheckedAt": "2026-11-22",
+            "note": "Records that the image/creator mapping was observed on prior public VIPACH Wix surfaces. This is not a verified publication licence."
+          },
+          "provenanceVerifiedAt": "2026-11-22",
+          "licenseVerificationStatus": "license-verification-required",
+          "copyrightHolderVerification": "attributed-unverified"
         },
         {
           "id": "asilikeit-e863ff3082b8",
@@ -1784,10 +1903,8 @@
             ]
           },
           "rights": {
-            "model": "separated-fields-v2",
-            "legacyStatus": "creator-identified-archival-display-approved",
-            "summary": "Creator identified as Zoltan Kondits. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
-            "creditRequired": true
+            "model": "separated-fields-v3",
+            "summary": "Creator attributed as Zoltan Kondits. Copyright holder remains the attributed person pending verification. Prior Wix publication is provenance only. No verified publication licence instrument found in-repo; VIPACH brand is not recorded as contracting legal person/licensee."
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -1807,9 +1924,9 @@
             "status": "source-id-match; curator approval required"
           },
           "creditLine": {
-            "hu": "Alkotó: Zoltan Kondits",
-            "en": "Artist: Zoltan Kondits",
-            "de": "Kunstschaffende: Zoltan Kondits"
+            "hu": "Alkotó: Zoltan Kondits (publikációs licenc ellenőrzés alatt)",
+            "en": "Artist: Zoltan Kondits (publication licence under verification)",
+            "de": "Kunstschaffende: Zoltan Kondits (Publikationslizenz in Prüfung)"
           },
           "creatorName": "Zoltan Kondits",
           "creatorIdentificationStatus": "identified",
@@ -1817,25 +1934,32 @@
           "editorialApproval": {
             "decidedAt": "2026-11-22",
             "timezone": "Europe/Vienna",
-            "source": "VIPACH project owner editorial instruction",
-            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "source": "VIPACH project owner editorial instruction + professional audit V3",
+            "decision": "Keep creator attribution where identified. Do not treat prior Wix publication as a verified publication licence. Do not invent VIPACH copyright ownership.",
             "role": "editorial",
             "isCopyrightEvidence": false,
-            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+            "isPublicationLicenceEvidence": false
           },
           "copyrightHolder": "Zoltan Kondits",
-          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
-          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
-          "permittedUses": [
-            "archival-public-display-on-vipach-site-with-creator-credit",
-            "no-sublicense-implied",
-            "no-copyright-assignment-to-vipach"
-          ],
-          "permissionEvidence": "wixRecordId:15ed1153-d7d2-48fd-afd6-e5a74651af50; matchingMediaId:b0aee1_239eecdcc97a4736a089563bc1c74c96~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
-          "permissionSource": "prior-public-wix-community-exhibition-display",
-          "permissionVerifiedAt": "2026-11-22",
-          "publicationStatus": "approved-for-public-display",
-          "publicReleaseApproved": true
+          "publicationLicensee": null,
+          "licenseType": null,
+          "permittedUses": [],
+          "permissionEvidence": null,
+          "permissionSource": null,
+          "permissionVerifiedAt": null,
+          "publicationStatus": "license-verification-required",
+          "publicReleaseApproved": false,
+          "priorPublicationProvenance": {
+            "observedPriorPublicDisplay": true,
+            "evidenceType": "provenance-only",
+            "evidence": "wixRecordId:15ed1153-d7d2-48fd-afd6-e5a74651af50; matchingMediaId:b0aee1_239eecdcc97a4736a089563bc1c74c96~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
+            "source": "prior-wix-community-gallery-and-or-cms-record",
+            "provenanceCheckedAt": "2026-11-22",
+            "note": "Records that the image/creator mapping was observed on prior public VIPACH Wix surfaces. This is not a verified publication licence."
+          },
+          "provenanceVerifiedAt": "2026-11-22",
+          "licenseVerificationStatus": "license-verification-required",
+          "copyrightHolderVerification": "attributed-unverified"
         },
         {
           "id": "asilikeit-844936de3dd5",
@@ -1864,10 +1988,8 @@
             ]
           },
           "rights": {
-            "model": "separated-fields-v2",
-            "legacyStatus": "creator-identified-archival-display-approved",
-            "summary": "Creator identified as Jupiter. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
-            "creditRequired": true
+            "model": "separated-fields-v3",
+            "summary": "Creator attributed as Jupiter. Copyright holder remains the attributed person pending verification. Prior Wix publication is provenance only. No verified publication licence instrument found in-repo; VIPACH brand is not recorded as contracting legal person/licensee."
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -1887,9 +2009,9 @@
             "status": "source-id-match; curator approval required"
           },
           "creditLine": {
-            "hu": "Alkotó: Jupiter",
-            "en": "Artist: Jupiter",
-            "de": "Kunstschaffende: Jupiter"
+            "hu": "Alkotó: Jupiter (publikációs licenc ellenőrzés alatt)",
+            "en": "Artist: Jupiter (publication licence under verification)",
+            "de": "Kunstschaffende: Jupiter (Publikationslizenz in Prüfung)"
           },
           "creatorName": "Jupiter",
           "creatorIdentificationStatus": "identified",
@@ -1897,25 +2019,32 @@
           "editorialApproval": {
             "decidedAt": "2026-11-22",
             "timezone": "Europe/Vienna",
-            "source": "VIPACH project owner editorial instruction",
-            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "source": "VIPACH project owner editorial instruction + professional audit V3",
+            "decision": "Keep creator attribution where identified. Do not treat prior Wix publication as a verified publication licence. Do not invent VIPACH copyright ownership.",
             "role": "editorial",
             "isCopyrightEvidence": false,
-            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+            "isPublicationLicenceEvidence": false
           },
           "copyrightHolder": "Jupiter",
-          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
-          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
-          "permittedUses": [
-            "archival-public-display-on-vipach-site-with-creator-credit",
-            "no-sublicense-implied",
-            "no-copyright-assignment-to-vipach"
-          ],
-          "permissionEvidence": "wixRecordId:68d4d8b6-3469-4e4b-af71-1d1caa6c4ff4; matchingMediaId:b0aee1_24467de4b7a94976b1ca297f853884ce~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
-          "permissionSource": "prior-public-wix-community-exhibition-display",
-          "permissionVerifiedAt": "2026-11-22",
-          "publicationStatus": "approved-for-public-display",
-          "publicReleaseApproved": true
+          "publicationLicensee": null,
+          "licenseType": null,
+          "permittedUses": [],
+          "permissionEvidence": null,
+          "permissionSource": null,
+          "permissionVerifiedAt": null,
+          "publicationStatus": "license-verification-required",
+          "publicReleaseApproved": false,
+          "priorPublicationProvenance": {
+            "observedPriorPublicDisplay": true,
+            "evidenceType": "provenance-only",
+            "evidence": "wixRecordId:68d4d8b6-3469-4e4b-af71-1d1caa6c4ff4; matchingMediaId:b0aee1_24467de4b7a94976b1ca297f853884ce~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
+            "source": "prior-wix-community-gallery-and-or-cms-record",
+            "provenanceCheckedAt": "2026-11-22",
+            "note": "Records that the image/creator mapping was observed on prior public VIPACH Wix surfaces. This is not a verified publication licence."
+          },
+          "provenanceVerifiedAt": "2026-11-22",
+          "licenseVerificationStatus": "license-verification-required",
+          "copyrightHolderVerification": "attributed-unverified"
         },
         {
           "id": "asilikeit-4789a7c2c1f0",
@@ -1944,10 +2073,8 @@
             ]
           },
           "rights": {
-            "model": "separated-fields-v2",
-            "legacyStatus": "creator-identified-archival-display-approved",
-            "summary": "Creator identified as AndreaWettstein. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
-            "creditRequired": true
+            "model": "separated-fields-v3",
+            "summary": "Creator attributed as AndreaWettstein. Copyright holder remains the attributed person pending verification. Prior Wix publication is provenance only. No verified publication licence instrument found in-repo; VIPACH brand is not recorded as contracting legal person/licensee."
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -1967,9 +2094,9 @@
             "status": "source-id-match; curator approval required"
           },
           "creditLine": {
-            "hu": "Alkotó: AndreaWettstein",
-            "en": "Artist: AndreaWettstein",
-            "de": "Kunstschaffende: AndreaWettstein"
+            "hu": "Alkotó: AndreaWettstein (publikációs licenc ellenőrzés alatt)",
+            "en": "Artist: AndreaWettstein (publication licence under verification)",
+            "de": "Kunstschaffende: AndreaWettstein (Publikationslizenz in Prüfung)"
           },
           "creatorName": "AndreaWettstein",
           "creatorIdentificationStatus": "identified",
@@ -1977,25 +2104,32 @@
           "editorialApproval": {
             "decidedAt": "2026-11-22",
             "timezone": "Europe/Vienna",
-            "source": "VIPACH project owner editorial instruction",
-            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "source": "VIPACH project owner editorial instruction + professional audit V3",
+            "decision": "Keep creator attribution where identified. Do not treat prior Wix publication as a verified publication licence. Do not invent VIPACH copyright ownership.",
             "role": "editorial",
             "isCopyrightEvidence": false,
-            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+            "isPublicationLicenceEvidence": false
           },
           "copyrightHolder": "AndreaWettstein",
-          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
-          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
-          "permittedUses": [
-            "archival-public-display-on-vipach-site-with-creator-credit",
-            "no-sublicense-implied",
-            "no-copyright-assignment-to-vipach"
-          ],
-          "permissionEvidence": "wixRecordId:391a95cf-c7e4-4d07-8aed-ed7beb73151a; matchingMediaId:b0aee1_244c80992b324e5d920744869d1f3478~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
-          "permissionSource": "prior-public-wix-community-exhibition-display",
-          "permissionVerifiedAt": "2026-11-22",
-          "publicationStatus": "approved-for-public-display",
-          "publicReleaseApproved": true
+          "publicationLicensee": null,
+          "licenseType": null,
+          "permittedUses": [],
+          "permissionEvidence": null,
+          "permissionSource": null,
+          "permissionVerifiedAt": null,
+          "publicationStatus": "license-verification-required",
+          "publicReleaseApproved": false,
+          "priorPublicationProvenance": {
+            "observedPriorPublicDisplay": true,
+            "evidenceType": "provenance-only",
+            "evidence": "wixRecordId:391a95cf-c7e4-4d07-8aed-ed7beb73151a; matchingMediaId:b0aee1_244c80992b324e5d920744869d1f3478~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
+            "source": "prior-wix-community-gallery-and-or-cms-record",
+            "provenanceCheckedAt": "2026-11-22",
+            "note": "Records that the image/creator mapping was observed on prior public VIPACH Wix surfaces. This is not a verified publication licence."
+          },
+          "provenanceVerifiedAt": "2026-11-22",
+          "licenseVerificationStatus": "license-verification-required",
+          "copyrightHolderVerification": "attributed-unverified"
         },
         {
           "id": "asilikeit-5020371540fb",
@@ -2024,10 +2158,8 @@
             ]
           },
           "rights": {
-            "model": "separated-fields-v2",
-            "legacyStatus": "creator-identified-archival-display-approved",
-            "summary": "Creator identified as ZZ. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
-            "creditRequired": true
+            "model": "separated-fields-v3",
+            "summary": "Creator attributed as ZZ. Copyright holder remains the attributed person pending verification. Prior Wix publication is provenance only. No verified publication licence instrument found in-repo; VIPACH brand is not recorded as contracting legal person/licensee."
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -2047,9 +2179,9 @@
             "status": "source-id-match; curator approval required"
           },
           "creditLine": {
-            "hu": "Alkotó: ZZ",
-            "en": "Artist: ZZ",
-            "de": "Kunstschaffende: ZZ"
+            "hu": "Alkotó: ZZ (publikációs licenc ellenőrzés alatt)",
+            "en": "Artist: ZZ (publication licence under verification)",
+            "de": "Kunstschaffende: ZZ (Publikationslizenz in Prüfung)"
           },
           "creatorName": "ZZ",
           "creatorIdentificationStatus": "identified",
@@ -2057,25 +2189,32 @@
           "editorialApproval": {
             "decidedAt": "2026-11-22",
             "timezone": "Europe/Vienna",
-            "source": "VIPACH project owner editorial instruction",
-            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "source": "VIPACH project owner editorial instruction + professional audit V3",
+            "decision": "Keep creator attribution where identified. Do not treat prior Wix publication as a verified publication licence. Do not invent VIPACH copyright ownership.",
             "role": "editorial",
             "isCopyrightEvidence": false,
-            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+            "isPublicationLicenceEvidence": false
           },
           "copyrightHolder": "ZZ",
-          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
-          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
-          "permittedUses": [
-            "archival-public-display-on-vipach-site-with-creator-credit",
-            "no-sublicense-implied",
-            "no-copyright-assignment-to-vipach"
-          ],
-          "permissionEvidence": "wixRecordId:6ca63939-6a2b-4368-8ec1-64590a5b3526; matchingMediaId:b0aee1_392fc272831f4b158ea4908fe640319b~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
-          "permissionSource": "prior-public-wix-community-exhibition-display",
-          "permissionVerifiedAt": "2026-11-22",
-          "publicationStatus": "approved-for-public-display",
-          "publicReleaseApproved": true
+          "publicationLicensee": null,
+          "licenseType": null,
+          "permittedUses": [],
+          "permissionEvidence": null,
+          "permissionSource": null,
+          "permissionVerifiedAt": null,
+          "publicationStatus": "license-verification-required",
+          "publicReleaseApproved": false,
+          "priorPublicationProvenance": {
+            "observedPriorPublicDisplay": true,
+            "evidenceType": "provenance-only",
+            "evidence": "wixRecordId:6ca63939-6a2b-4368-8ec1-64590a5b3526; matchingMediaId:b0aee1_392fc272831f4b158ea4908fe640319b~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
+            "source": "prior-wix-community-gallery-and-or-cms-record",
+            "provenanceCheckedAt": "2026-11-22",
+            "note": "Records that the image/creator mapping was observed on prior public VIPACH Wix surfaces. This is not a verified publication licence."
+          },
+          "provenanceVerifiedAt": "2026-11-22",
+          "licenseVerificationStatus": "license-verification-required",
+          "copyrightHolderVerification": "attributed-unverified"
         },
         {
           "id": "asilikeit-a1e2cb005f07",
@@ -2104,10 +2243,8 @@
             ]
           },
           "rights": {
-            "model": "separated-fields-v2",
-            "legacyStatus": "creator-identified-archival-display-approved",
-            "summary": "Creator identified as Eszter. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
-            "creditRequired": true
+            "model": "separated-fields-v3",
+            "summary": "Creator attributed as Eszter. Copyright holder remains the attributed person pending verification. Prior Wix publication is provenance only. No verified publication licence instrument found in-repo; VIPACH brand is not recorded as contracting legal person/licensee."
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -2127,9 +2264,9 @@
             "status": "source-id-match; curator approval required"
           },
           "creditLine": {
-            "hu": "Alkotó: Eszter",
-            "en": "Artist: Eszter",
-            "de": "Kunstschaffende: Eszter"
+            "hu": "Alkotó: Eszter (publikációs licenc ellenőrzés alatt)",
+            "en": "Artist: Eszter (publication licence under verification)",
+            "de": "Kunstschaffende: Eszter (Publikationslizenz in Prüfung)"
           },
           "creatorName": "Eszter",
           "creatorIdentificationStatus": "identified",
@@ -2137,25 +2274,32 @@
           "editorialApproval": {
             "decidedAt": "2026-11-22",
             "timezone": "Europe/Vienna",
-            "source": "VIPACH project owner editorial instruction",
-            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "source": "VIPACH project owner editorial instruction + professional audit V3",
+            "decision": "Keep creator attribution where identified. Do not treat prior Wix publication as a verified publication licence. Do not invent VIPACH copyright ownership.",
             "role": "editorial",
             "isCopyrightEvidence": false,
-            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+            "isPublicationLicenceEvidence": false
           },
           "copyrightHolder": "Eszter",
-          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
-          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
-          "permittedUses": [
-            "archival-public-display-on-vipach-site-with-creator-credit",
-            "no-sublicense-implied",
-            "no-copyright-assignment-to-vipach"
-          ],
-          "permissionEvidence": "wixRecordId:b46adf2e-c651-412d-bcbf-46fc2e65c905; matchingMediaId:b0aee1_5cc2486649384838b674c5c0198e7f07~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
-          "permissionSource": "prior-public-wix-community-exhibition-display",
-          "permissionVerifiedAt": "2026-11-22",
-          "publicationStatus": "approved-for-public-display",
-          "publicReleaseApproved": true
+          "publicationLicensee": null,
+          "licenseType": null,
+          "permittedUses": [],
+          "permissionEvidence": null,
+          "permissionSource": null,
+          "permissionVerifiedAt": null,
+          "publicationStatus": "license-verification-required",
+          "publicReleaseApproved": false,
+          "priorPublicationProvenance": {
+            "observedPriorPublicDisplay": true,
+            "evidenceType": "provenance-only",
+            "evidence": "wixRecordId:b46adf2e-c651-412d-bcbf-46fc2e65c905; matchingMediaId:b0aee1_5cc2486649384838b674c5c0198e7f07~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
+            "source": "prior-wix-community-gallery-and-or-cms-record",
+            "provenanceCheckedAt": "2026-11-22",
+            "note": "Records that the image/creator mapping was observed on prior public VIPACH Wix surfaces. This is not a verified publication licence."
+          },
+          "provenanceVerifiedAt": "2026-11-22",
+          "licenseVerificationStatus": "license-verification-required",
+          "copyrightHolderVerification": "attributed-unverified"
         },
         {
           "id": "asilikeit-8e955fa88e16",
@@ -2184,10 +2328,8 @@
             ]
           },
           "rights": {
-            "model": "separated-fields-v2",
-            "legacyStatus": "creator-identified-archival-display-approved",
-            "summary": "Creator identified as Denise Trajkovska. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
-            "creditRequired": true
+            "model": "separated-fields-v3",
+            "summary": "Creator attributed as Denise Trajkovska. Copyright holder remains the attributed person pending verification. Prior Wix publication is provenance only. No verified publication licence instrument found in-repo; VIPACH brand is not recorded as contracting legal person/licensee."
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -2207,9 +2349,9 @@
             "status": "source-id-match; curator approval required"
           },
           "creditLine": {
-            "hu": "Alkotó: Denise Trajkovska",
-            "en": "Artist: Denise Trajkovska",
-            "de": "Kunstschaffende: Denise Trajkovska"
+            "hu": "Alkotó: Denise Trajkovska (publikációs licenc ellenőrzés alatt)",
+            "en": "Artist: Denise Trajkovska (publication licence under verification)",
+            "de": "Kunstschaffende: Denise Trajkovska (Publikationslizenz in Prüfung)"
           },
           "creatorName": "Denise Trajkovska",
           "creatorIdentificationStatus": "identified",
@@ -2217,31 +2359,38 @@
           "editorialApproval": {
             "decidedAt": "2026-11-22",
             "timezone": "Europe/Vienna",
-            "source": "VIPACH project owner editorial instruction",
-            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "source": "VIPACH project owner editorial instruction + professional audit V3",
+            "decision": "Keep creator attribution where identified. Do not treat prior Wix publication as a verified publication licence. Do not invent VIPACH copyright ownership.",
             "role": "editorial",
             "isCopyrightEvidence": false,
-            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+            "isPublicationLicenceEvidence": false
           },
           "copyrightHolder": "Denise Trajkovska",
-          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
-          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
-          "permittedUses": [
-            "archival-public-display-on-vipach-site-with-creator-credit",
-            "no-sublicense-implied",
-            "no-copyright-assignment-to-vipach"
-          ],
-          "permissionEvidence": "wixRecordId:04cd99c4-1704-4ee6-a350-097e5c4b2dbb; matchingMediaId:b0aee1_62e9deaf34154e71a8eb9bc11143fd79~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
-          "permissionSource": "prior-public-wix-community-exhibition-display",
-          "permissionVerifiedAt": "2026-11-22",
-          "publicationStatus": "approved-for-public-display",
-          "publicReleaseApproved": true
+          "publicationLicensee": null,
+          "licenseType": null,
+          "permittedUses": [],
+          "permissionEvidence": null,
+          "permissionSource": null,
+          "permissionVerifiedAt": null,
+          "publicationStatus": "license-verification-required",
+          "publicReleaseApproved": false,
+          "priorPublicationProvenance": {
+            "observedPriorPublicDisplay": true,
+            "evidenceType": "provenance-only",
+            "evidence": "wixRecordId:04cd99c4-1704-4ee6-a350-097e5c4b2dbb; matchingMediaId:b0aee1_62e9deaf34154e71a8eb9bc11143fd79~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
+            "source": "prior-wix-community-gallery-and-or-cms-record",
+            "provenanceCheckedAt": "2026-11-22",
+            "note": "Records that the image/creator mapping was observed on prior public VIPACH Wix surfaces. This is not a verified publication licence."
+          },
+          "provenanceVerifiedAt": "2026-11-22",
+          "licenseVerificationStatus": "license-verification-required",
+          "copyrightHolderVerification": "attributed-unverified"
         },
         {
           "id": "asilikeit-3c51b19aa027",
           "artistName": null,
           "artistProfileUrl": null,
-          "creditBasis": "unidentified-creator; withheld-from-public-publication",
+          "creditBasis": "unidentified-creator; withheld",
           "title": {
             "hu": null,
             "en": null,
@@ -2262,10 +2411,8 @@
             "sourceArtistPages": []
           },
           "rights": {
-            "model": "separated-fields-v2",
-            "legacyStatus": "rights-review-required",
-            "summary": "Creator unidentified. No VIPACH copyright claim. Withheld until separately verified publication authority exists.",
-            "creditRequired": true
+            "model": "separated-fields-v3",
+            "summary": "Creator unidentified. No VIPACH copyright claim. Withheld until creator identity and publication authority are separately verified."
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -2285,11 +2432,11 @@
           "editorialApproval": {
             "decidedAt": "2026-11-22",
             "timezone": "Europe/Vienna",
-            "source": "VIPACH project owner editorial instruction",
-            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "source": "VIPACH project owner editorial instruction + professional audit V3",
+            "decision": "Keep creator attribution where identified. Do not treat prior Wix publication as a verified publication licence. Do not invent VIPACH copyright ownership.",
             "role": "editorial",
             "isCopyrightEvidence": false,
-            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+            "isPublicationLicenceEvidence": false
           },
           "copyrightHolder": null,
           "publicationLicensee": null,
@@ -2299,7 +2446,18 @@
           "permissionSource": null,
           "permissionVerifiedAt": null,
           "publicationStatus": "rights-review-required",
-          "publicReleaseApproved": false
+          "publicReleaseApproved": false,
+          "priorPublicationProvenance": {
+            "observedPriorPublicDisplay": true,
+            "evidenceType": "provenance-only",
+            "evidence": "priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
+            "source": "prior-wix-community-gallery-and-or-cms-record",
+            "provenanceCheckedAt": "2026-11-22",
+            "note": "Records that the image/creator mapping was observed on prior public VIPACH Wix surfaces. This is not a verified publication licence."
+          },
+          "provenanceVerifiedAt": "2026-11-22",
+          "licenseVerificationStatus": "absent",
+          "copyrightHolderVerification": "unknown"
         },
         {
           "id": "asilikeit-f5ce80663718",
@@ -2328,10 +2486,8 @@
             ]
           },
           "rights": {
-            "model": "separated-fields-v2",
-            "legacyStatus": "creator-identified-archival-display-approved",
-            "summary": "Creator identified as Nagy Márton. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
-            "creditRequired": true
+            "model": "separated-fields-v3",
+            "summary": "Creator attributed as Nagy Márton. Copyright holder remains the attributed person pending verification. Prior Wix publication is provenance only. No verified publication licence instrument found in-repo; VIPACH brand is not recorded as contracting legal person/licensee."
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -2351,9 +2507,9 @@
             "status": "source-id-match; curator approval required"
           },
           "creditLine": {
-            "hu": "Alkotó: Nagy Márton",
-            "en": "Artist: Nagy Márton",
-            "de": "Kunstschaffende: Nagy Márton"
+            "hu": "Alkotó: Nagy Márton (publikációs licenc ellenőrzés alatt)",
+            "en": "Artist: Nagy Márton (publication licence under verification)",
+            "de": "Kunstschaffende: Nagy Márton (Publikationslizenz in Prüfung)"
           },
           "creatorName": "Nagy Márton",
           "creatorIdentificationStatus": "identified",
@@ -2361,25 +2517,32 @@
           "editorialApproval": {
             "decidedAt": "2026-11-22",
             "timezone": "Europe/Vienna",
-            "source": "VIPACH project owner editorial instruction",
-            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "source": "VIPACH project owner editorial instruction + professional audit V3",
+            "decision": "Keep creator attribution where identified. Do not treat prior Wix publication as a verified publication licence. Do not invent VIPACH copyright ownership.",
             "role": "editorial",
             "isCopyrightEvidence": false,
-            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+            "isPublicationLicenceEvidence": false
           },
           "copyrightHolder": "Nagy Márton",
-          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
-          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
-          "permittedUses": [
-            "archival-public-display-on-vipach-site-with-creator-credit",
-            "no-sublicense-implied",
-            "no-copyright-assignment-to-vipach"
-          ],
-          "permissionEvidence": "wixRecordId:0cc463bd-9a69-480d-b7a8-79b9705e7650; matchingMediaId:b0aee1_7a70cc7b022148fcb95323f68e0f2f88~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
-          "permissionSource": "prior-public-wix-community-exhibition-display",
-          "permissionVerifiedAt": "2026-11-22",
-          "publicationStatus": "approved-for-public-display",
-          "publicReleaseApproved": true
+          "publicationLicensee": null,
+          "licenseType": null,
+          "permittedUses": [],
+          "permissionEvidence": null,
+          "permissionSource": null,
+          "permissionVerifiedAt": null,
+          "publicationStatus": "license-verification-required",
+          "publicReleaseApproved": false,
+          "priorPublicationProvenance": {
+            "observedPriorPublicDisplay": true,
+            "evidenceType": "provenance-only",
+            "evidence": "wixRecordId:0cc463bd-9a69-480d-b7a8-79b9705e7650; matchingMediaId:b0aee1_7a70cc7b022148fcb95323f68e0f2f88~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
+            "source": "prior-wix-community-gallery-and-or-cms-record",
+            "provenanceCheckedAt": "2026-11-22",
+            "note": "Records that the image/creator mapping was observed on prior public VIPACH Wix surfaces. This is not a verified publication licence."
+          },
+          "provenanceVerifiedAt": "2026-11-22",
+          "licenseVerificationStatus": "license-verification-required",
+          "copyrightHolderVerification": "attributed-unverified"
         },
         {
           "id": "asilikeit-7f10b8f48731",
@@ -2408,10 +2571,8 @@
             ]
           },
           "rights": {
-            "model": "separated-fields-v2",
-            "legacyStatus": "creator-identified-archival-display-approved",
-            "summary": "Creator identified as NaylivArt. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
-            "creditRequired": true
+            "model": "separated-fields-v3",
+            "summary": "Creator attributed as NaylivArt. Copyright holder remains the attributed person pending verification. Prior Wix publication is provenance only. No verified publication licence instrument found in-repo; VIPACH brand is not recorded as contracting legal person/licensee."
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -2431,9 +2592,9 @@
             "status": "source-id-match; curator approval required"
           },
           "creditLine": {
-            "hu": "Alkotó: NaylivArt",
-            "en": "Artist: NaylivArt",
-            "de": "Kunstschaffende: NaylivArt"
+            "hu": "Alkotó: NaylivArt (publikációs licenc ellenőrzés alatt)",
+            "en": "Artist: NaylivArt (publication licence under verification)",
+            "de": "Kunstschaffende: NaylivArt (Publikationslizenz in Prüfung)"
           },
           "creatorName": "NaylivArt",
           "creatorIdentificationStatus": "identified",
@@ -2441,25 +2602,32 @@
           "editorialApproval": {
             "decidedAt": "2026-11-22",
             "timezone": "Europe/Vienna",
-            "source": "VIPACH project owner editorial instruction",
-            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "source": "VIPACH project owner editorial instruction + professional audit V3",
+            "decision": "Keep creator attribution where identified. Do not treat prior Wix publication as a verified publication licence. Do not invent VIPACH copyright ownership.",
             "role": "editorial",
             "isCopyrightEvidence": false,
-            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+            "isPublicationLicenceEvidence": false
           },
           "copyrightHolder": "NaylivArt",
-          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
-          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
-          "permittedUses": [
-            "archival-public-display-on-vipach-site-with-creator-credit",
-            "no-sublicense-implied",
-            "no-copyright-assignment-to-vipach"
-          ],
-          "permissionEvidence": "wixRecordId:bd5fe81e-baef-495f-abde-41e359807c32; matchingMediaId:b0aee1_7cfbc41107f34f05b49d24f8d7516389~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
-          "permissionSource": "prior-public-wix-community-exhibition-display",
-          "permissionVerifiedAt": "2026-11-22",
-          "publicationStatus": "approved-for-public-display",
-          "publicReleaseApproved": true
+          "publicationLicensee": null,
+          "licenseType": null,
+          "permittedUses": [],
+          "permissionEvidence": null,
+          "permissionSource": null,
+          "permissionVerifiedAt": null,
+          "publicationStatus": "license-verification-required",
+          "publicReleaseApproved": false,
+          "priorPublicationProvenance": {
+            "observedPriorPublicDisplay": true,
+            "evidenceType": "provenance-only",
+            "evidence": "wixRecordId:bd5fe81e-baef-495f-abde-41e359807c32; matchingMediaId:b0aee1_7cfbc41107f34f05b49d24f8d7516389~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
+            "source": "prior-wix-community-gallery-and-or-cms-record",
+            "provenanceCheckedAt": "2026-11-22",
+            "note": "Records that the image/creator mapping was observed on prior public VIPACH Wix surfaces. This is not a verified publication licence."
+          },
+          "provenanceVerifiedAt": "2026-11-22",
+          "licenseVerificationStatus": "license-verification-required",
+          "copyrightHolderVerification": "attributed-unverified"
         },
         {
           "id": "asilikeit-89a64ca4313e",
@@ -2488,10 +2656,8 @@
             ]
           },
           "rights": {
-            "model": "separated-fields-v2",
-            "legacyStatus": "creator-identified-archival-display-approved",
-            "summary": "Creator identified as B.ella. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
-            "creditRequired": true
+            "model": "separated-fields-v3",
+            "summary": "Creator attributed as B.ella. Copyright holder remains the attributed person pending verification. Prior Wix publication is provenance only. No verified publication licence instrument found in-repo; VIPACH brand is not recorded as contracting legal person/licensee."
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -2511,9 +2677,9 @@
             "status": "source-id-match; curator approval required"
           },
           "creditLine": {
-            "hu": "Alkotó: B.ella",
-            "en": "Artist: B.ella",
-            "de": "Kunstschaffende: B.ella"
+            "hu": "Alkotó: B.ella (publikációs licenc ellenőrzés alatt)",
+            "en": "Artist: B.ella (publication licence under verification)",
+            "de": "Kunstschaffende: B.ella (Publikationslizenz in Prüfung)"
           },
           "creatorName": "B.ella",
           "creatorIdentificationStatus": "identified",
@@ -2521,25 +2687,32 @@
           "editorialApproval": {
             "decidedAt": "2026-11-22",
             "timezone": "Europe/Vienna",
-            "source": "VIPACH project owner editorial instruction",
-            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "source": "VIPACH project owner editorial instruction + professional audit V3",
+            "decision": "Keep creator attribution where identified. Do not treat prior Wix publication as a verified publication licence. Do not invent VIPACH copyright ownership.",
             "role": "editorial",
             "isCopyrightEvidence": false,
-            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+            "isPublicationLicenceEvidence": false
           },
           "copyrightHolder": "B.ella",
-          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
-          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
-          "permittedUses": [
-            "archival-public-display-on-vipach-site-with-creator-credit",
-            "no-sublicense-implied",
-            "no-copyright-assignment-to-vipach"
-          ],
-          "permissionEvidence": "wixRecordId:0b9cca44-6041-48f5-9861-2bbb856d47f8; matchingMediaId:b0aee1_89e63d8e9ef34eb6963a2219503c0aed~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
-          "permissionSource": "prior-public-wix-community-exhibition-display",
-          "permissionVerifiedAt": "2026-11-22",
-          "publicationStatus": "approved-for-public-display",
-          "publicReleaseApproved": true
+          "publicationLicensee": null,
+          "licenseType": null,
+          "permittedUses": [],
+          "permissionEvidence": null,
+          "permissionSource": null,
+          "permissionVerifiedAt": null,
+          "publicationStatus": "license-verification-required",
+          "publicReleaseApproved": false,
+          "priorPublicationProvenance": {
+            "observedPriorPublicDisplay": true,
+            "evidenceType": "provenance-only",
+            "evidence": "wixRecordId:0b9cca44-6041-48f5-9861-2bbb856d47f8; matchingMediaId:b0aee1_89e63d8e9ef34eb6963a2219503c0aed~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
+            "source": "prior-wix-community-gallery-and-or-cms-record",
+            "provenanceCheckedAt": "2026-11-22",
+            "note": "Records that the image/creator mapping was observed on prior public VIPACH Wix surfaces. This is not a verified publication licence."
+          },
+          "provenanceVerifiedAt": "2026-11-22",
+          "licenseVerificationStatus": "license-verification-required",
+          "copyrightHolderVerification": "attributed-unverified"
         },
         {
           "id": "asilikeit-accee5c39590",
@@ -2568,10 +2741,8 @@
             ]
           },
           "rights": {
-            "model": "separated-fields-v2",
-            "legacyStatus": "creator-identified-archival-display-approved",
-            "summary": "Creator identified as Norbert Bánhalmi. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
-            "creditRequired": true
+            "model": "separated-fields-v3",
+            "summary": "Creator attributed as Norbert Bánhalmi. Copyright holder remains the attributed person pending verification. Prior Wix publication is provenance only. No verified publication licence instrument found in-repo; VIPACH brand is not recorded as contracting legal person/licensee."
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -2591,9 +2762,9 @@
             "status": "source-id-match; curator approval required"
           },
           "creditLine": {
-            "hu": "Alkotó: Norbert Bánhalmi",
-            "en": "Artist: Norbert Bánhalmi",
-            "de": "Kunstschaffende: Norbert Bánhalmi"
+            "hu": "Alkotó: Norbert Bánhalmi (publikációs licenc ellenőrzés alatt)",
+            "en": "Artist: Norbert Bánhalmi (publication licence under verification)",
+            "de": "Kunstschaffende: Norbert Bánhalmi (Publikationslizenz in Prüfung)"
           },
           "creatorName": "Norbert Bánhalmi",
           "creatorIdentificationStatus": "identified",
@@ -2601,25 +2772,32 @@
           "editorialApproval": {
             "decidedAt": "2026-11-22",
             "timezone": "Europe/Vienna",
-            "source": "VIPACH project owner editorial instruction",
-            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "source": "VIPACH project owner editorial instruction + professional audit V3",
+            "decision": "Keep creator attribution where identified. Do not treat prior Wix publication as a verified publication licence. Do not invent VIPACH copyright ownership.",
             "role": "editorial",
             "isCopyrightEvidence": false,
-            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+            "isPublicationLicenceEvidence": false
           },
           "copyrightHolder": "Norbert Bánhalmi",
-          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
-          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
-          "permittedUses": [
-            "archival-public-display-on-vipach-site-with-creator-credit",
-            "no-sublicense-implied",
-            "no-copyright-assignment-to-vipach"
-          ],
-          "permissionEvidence": "wixRecordId:d19aff1f-5a3c-43a1-9130-d48c34cddd16; matchingMediaId:b0aee1_9980840cbc604f648e14c4d2fbd60b7c~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
-          "permissionSource": "prior-public-wix-community-exhibition-display",
-          "permissionVerifiedAt": "2026-11-22",
-          "publicationStatus": "approved-for-public-display",
-          "publicReleaseApproved": true
+          "publicationLicensee": null,
+          "licenseType": null,
+          "permittedUses": [],
+          "permissionEvidence": null,
+          "permissionSource": null,
+          "permissionVerifiedAt": null,
+          "publicationStatus": "license-verification-required",
+          "publicReleaseApproved": false,
+          "priorPublicationProvenance": {
+            "observedPriorPublicDisplay": true,
+            "evidenceType": "provenance-only",
+            "evidence": "wixRecordId:d19aff1f-5a3c-43a1-9130-d48c34cddd16; matchingMediaId:b0aee1_9980840cbc604f648e14c4d2fbd60b7c~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
+            "source": "prior-wix-community-gallery-and-or-cms-record",
+            "provenanceCheckedAt": "2026-11-22",
+            "note": "Records that the image/creator mapping was observed on prior public VIPACH Wix surfaces. This is not a verified publication licence."
+          },
+          "provenanceVerifiedAt": "2026-11-22",
+          "licenseVerificationStatus": "license-verification-required",
+          "copyrightHolderVerification": "attributed-unverified"
         },
         {
           "id": "asilikeit-844abe713397",
@@ -2648,10 +2826,8 @@
             ]
           },
           "rights": {
-            "model": "separated-fields-v2",
-            "legacyStatus": "creator-identified-archival-display-approved",
-            "summary": "Creator identified as Adamski. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
-            "creditRequired": true
+            "model": "separated-fields-v3",
+            "summary": "Creator attributed as Adamski. Copyright holder remains the attributed person pending verification. Prior Wix publication is provenance only. No verified publication licence instrument found in-repo; VIPACH brand is not recorded as contracting legal person/licensee."
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -2671,9 +2847,9 @@
             "status": "source-id-match; curator approval required"
           },
           "creditLine": {
-            "hu": "Alkotó: Adamski",
-            "en": "Artist: Adamski",
-            "de": "Kunstschaffende: Adamski"
+            "hu": "Alkotó: Adamski (publikációs licenc ellenőrzés alatt)",
+            "en": "Artist: Adamski (publication licence under verification)",
+            "de": "Kunstschaffende: Adamski (Publikationslizenz in Prüfung)"
           },
           "creatorName": "Adamski",
           "creatorIdentificationStatus": "identified",
@@ -2681,25 +2857,32 @@
           "editorialApproval": {
             "decidedAt": "2026-11-22",
             "timezone": "Europe/Vienna",
-            "source": "VIPACH project owner editorial instruction",
-            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "source": "VIPACH project owner editorial instruction + professional audit V3",
+            "decision": "Keep creator attribution where identified. Do not treat prior Wix publication as a verified publication licence. Do not invent VIPACH copyright ownership.",
             "role": "editorial",
             "isCopyrightEvidence": false,
-            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+            "isPublicationLicenceEvidence": false
           },
           "copyrightHolder": "Adamski",
-          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
-          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
-          "permittedUses": [
-            "archival-public-display-on-vipach-site-with-creator-credit",
-            "no-sublicense-implied",
-            "no-copyright-assignment-to-vipach"
-          ],
-          "permissionEvidence": "wixRecordId:42d9cca4-1831-4a5d-b3e1-822f5b224605; matchingMediaId:b0aee1_9fb0a5b7b8a946748e367cdf42bf6b08~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
-          "permissionSource": "prior-public-wix-community-exhibition-display",
-          "permissionVerifiedAt": "2026-11-22",
-          "publicationStatus": "approved-for-public-display",
-          "publicReleaseApproved": true
+          "publicationLicensee": null,
+          "licenseType": null,
+          "permittedUses": [],
+          "permissionEvidence": null,
+          "permissionSource": null,
+          "permissionVerifiedAt": null,
+          "publicationStatus": "license-verification-required",
+          "publicReleaseApproved": false,
+          "priorPublicationProvenance": {
+            "observedPriorPublicDisplay": true,
+            "evidenceType": "provenance-only",
+            "evidence": "wixRecordId:42d9cca4-1831-4a5d-b3e1-822f5b224605; matchingMediaId:b0aee1_9fb0a5b7b8a946748e367cdf42bf6b08~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
+            "source": "prior-wix-community-gallery-and-or-cms-record",
+            "provenanceCheckedAt": "2026-11-22",
+            "note": "Records that the image/creator mapping was observed on prior public VIPACH Wix surfaces. This is not a verified publication licence."
+          },
+          "provenanceVerifiedAt": "2026-11-22",
+          "licenseVerificationStatus": "license-verification-required",
+          "copyrightHolderVerification": "attributed-unverified"
         },
         {
           "id": "asilikeit-f34e5c36d713",
@@ -2728,10 +2911,8 @@
             ]
           },
           "rights": {
-            "model": "separated-fields-v2",
-            "legacyStatus": "creator-identified-archival-display-approved",
-            "summary": "Creator identified as Isa. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
-            "creditRequired": true
+            "model": "separated-fields-v3",
+            "summary": "Creator attributed as Isa. Copyright holder remains the attributed person pending verification. Prior Wix publication is provenance only. No verified publication licence instrument found in-repo; VIPACH brand is not recorded as contracting legal person/licensee."
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -2751,9 +2932,9 @@
             "status": "source-id-match; curator approval required"
           },
           "creditLine": {
-            "hu": "Alkotó: Isa",
-            "en": "Artist: Isa",
-            "de": "Kunstschaffende: Isa"
+            "hu": "Alkotó: Isa (publikációs licenc ellenőrzés alatt)",
+            "en": "Artist: Isa (publication licence under verification)",
+            "de": "Kunstschaffende: Isa (Publikationslizenz in Prüfung)"
           },
           "creatorName": "Isa",
           "creatorIdentificationStatus": "identified",
@@ -2761,25 +2942,32 @@
           "editorialApproval": {
             "decidedAt": "2026-11-22",
             "timezone": "Europe/Vienna",
-            "source": "VIPACH project owner editorial instruction",
-            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "source": "VIPACH project owner editorial instruction + professional audit V3",
+            "decision": "Keep creator attribution where identified. Do not treat prior Wix publication as a verified publication licence. Do not invent VIPACH copyright ownership.",
             "role": "editorial",
             "isCopyrightEvidence": false,
-            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+            "isPublicationLicenceEvidence": false
           },
           "copyrightHolder": "Isa",
-          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
-          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
-          "permittedUses": [
-            "archival-public-display-on-vipach-site-with-creator-credit",
-            "no-sublicense-implied",
-            "no-copyright-assignment-to-vipach"
-          ],
-          "permissionEvidence": "wixRecordId:15679777-257d-4ea8-82b8-1c949256cecd; matchingMediaId:b0aee1_ad91877f287b4f9594ecf0e1776b38fb~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
-          "permissionSource": "prior-public-wix-community-exhibition-display",
-          "permissionVerifiedAt": "2026-11-22",
-          "publicationStatus": "approved-for-public-display",
-          "publicReleaseApproved": true
+          "publicationLicensee": null,
+          "licenseType": null,
+          "permittedUses": [],
+          "permissionEvidence": null,
+          "permissionSource": null,
+          "permissionVerifiedAt": null,
+          "publicationStatus": "license-verification-required",
+          "publicReleaseApproved": false,
+          "priorPublicationProvenance": {
+            "observedPriorPublicDisplay": true,
+            "evidenceType": "provenance-only",
+            "evidence": "wixRecordId:15679777-257d-4ea8-82b8-1c949256cecd; matchingMediaId:b0aee1_ad91877f287b4f9594ecf0e1776b38fb~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
+            "source": "prior-wix-community-gallery-and-or-cms-record",
+            "provenanceCheckedAt": "2026-11-22",
+            "note": "Records that the image/creator mapping was observed on prior public VIPACH Wix surfaces. This is not a verified publication licence."
+          },
+          "provenanceVerifiedAt": "2026-11-22",
+          "licenseVerificationStatus": "license-verification-required",
+          "copyrightHolderVerification": "attributed-unverified"
         },
         {
           "id": "asilikeit-c90dce593fd2",
@@ -2808,10 +2996,8 @@
             ]
           },
           "rights": {
-            "model": "separated-fields-v2",
-            "legacyStatus": "creator-identified-archival-display-approved",
-            "summary": "Creator identified as Jowan Trajkovski. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
-            "creditRequired": true
+            "model": "separated-fields-v3",
+            "summary": "Creator attributed as Jowan Trajkovski. Copyright holder remains the attributed person pending verification. Prior Wix publication is provenance only. No verified publication licence instrument found in-repo; VIPACH brand is not recorded as contracting legal person/licensee."
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -2831,9 +3017,9 @@
             "status": "source-id-match; curator approval required"
           },
           "creditLine": {
-            "hu": "Alkotó: Jowan Trajkovski",
-            "en": "Artist: Jowan Trajkovski",
-            "de": "Kunstschaffende: Jowan Trajkovski"
+            "hu": "Alkotó: Jowan Trajkovski (publikációs licenc ellenőrzés alatt)",
+            "en": "Artist: Jowan Trajkovski (publication licence under verification)",
+            "de": "Kunstschaffende: Jowan Trajkovski (Publikationslizenz in Prüfung)"
           },
           "creatorName": "Jowan Trajkovski",
           "creatorIdentificationStatus": "identified",
@@ -2841,25 +3027,32 @@
           "editorialApproval": {
             "decidedAt": "2026-11-22",
             "timezone": "Europe/Vienna",
-            "source": "VIPACH project owner editorial instruction",
-            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "source": "VIPACH project owner editorial instruction + professional audit V3",
+            "decision": "Keep creator attribution where identified. Do not treat prior Wix publication as a verified publication licence. Do not invent VIPACH copyright ownership.",
             "role": "editorial",
             "isCopyrightEvidence": false,
-            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+            "isPublicationLicenceEvidence": false
           },
           "copyrightHolder": "Jowan Trajkovski",
-          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
-          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
-          "permittedUses": [
-            "archival-public-display-on-vipach-site-with-creator-credit",
-            "no-sublicense-implied",
-            "no-copyright-assignment-to-vipach"
-          ],
-          "permissionEvidence": "wixRecordId:6e727e27-0fc8-41ec-920a-a848cd8fb19d; matchingMediaId:b0aee1_b3d53d44dca24d05a2d03e64293c7d30~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
-          "permissionSource": "prior-public-wix-community-exhibition-display",
-          "permissionVerifiedAt": "2026-11-22",
-          "publicationStatus": "approved-for-public-display",
-          "publicReleaseApproved": true
+          "publicationLicensee": null,
+          "licenseType": null,
+          "permittedUses": [],
+          "permissionEvidence": null,
+          "permissionSource": null,
+          "permissionVerifiedAt": null,
+          "publicationStatus": "license-verification-required",
+          "publicReleaseApproved": false,
+          "priorPublicationProvenance": {
+            "observedPriorPublicDisplay": true,
+            "evidenceType": "provenance-only",
+            "evidence": "wixRecordId:6e727e27-0fc8-41ec-920a-a848cd8fb19d; matchingMediaId:b0aee1_b3d53d44dca24d05a2d03e64293c7d30~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
+            "source": "prior-wix-community-gallery-and-or-cms-record",
+            "provenanceCheckedAt": "2026-11-22",
+            "note": "Records that the image/creator mapping was observed on prior public VIPACH Wix surfaces. This is not a verified publication licence."
+          },
+          "provenanceVerifiedAt": "2026-11-22",
+          "licenseVerificationStatus": "license-verification-required",
+          "copyrightHolderVerification": "attributed-unverified"
         },
         {
           "id": "asilikeit-474a405f62e0",
@@ -2888,10 +3081,8 @@
             ]
           },
           "rights": {
-            "model": "separated-fields-v2",
-            "legacyStatus": "creator-identified-archival-display-approved",
-            "summary": "Creator identified as Tóth Manó. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
-            "creditRequired": true
+            "model": "separated-fields-v3",
+            "summary": "Creator attributed as Tóth Manó. Copyright holder remains the attributed person pending verification. Prior Wix publication is provenance only. No verified publication licence instrument found in-repo; VIPACH brand is not recorded as contracting legal person/licensee."
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -2911,9 +3102,9 @@
             "status": "source-id-match; curator approval required"
           },
           "creditLine": {
-            "hu": "Alkotó: Tóth Manó",
-            "en": "Artist: Tóth Manó",
-            "de": "Kunstschaffende: Tóth Manó"
+            "hu": "Alkotó: Tóth Manó (publikációs licenc ellenőrzés alatt)",
+            "en": "Artist: Tóth Manó (publication licence under verification)",
+            "de": "Kunstschaffende: Tóth Manó (Publikationslizenz in Prüfung)"
           },
           "creatorName": "Tóth Manó",
           "creatorIdentificationStatus": "identified",
@@ -2921,25 +3112,32 @@
           "editorialApproval": {
             "decidedAt": "2026-11-22",
             "timezone": "Europe/Vienna",
-            "source": "VIPACH project owner editorial instruction",
-            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "source": "VIPACH project owner editorial instruction + professional audit V3",
+            "decision": "Keep creator attribution where identified. Do not treat prior Wix publication as a verified publication licence. Do not invent VIPACH copyright ownership.",
             "role": "editorial",
             "isCopyrightEvidence": false,
-            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+            "isPublicationLicenceEvidence": false
           },
           "copyrightHolder": "Tóth Manó",
-          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
-          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
-          "permittedUses": [
-            "archival-public-display-on-vipach-site-with-creator-credit",
-            "no-sublicense-implied",
-            "no-copyright-assignment-to-vipach"
-          ],
-          "permissionEvidence": "wixRecordId:b4115f24-7a26-4bc2-b987-66d23672335a; matchingMediaId:b0aee1_cddbc9bb66db45db9bac607823523667~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
-          "permissionSource": "prior-public-wix-community-exhibition-display",
-          "permissionVerifiedAt": "2026-11-22",
-          "publicationStatus": "approved-for-public-display",
-          "publicReleaseApproved": true
+          "publicationLicensee": null,
+          "licenseType": null,
+          "permittedUses": [],
+          "permissionEvidence": null,
+          "permissionSource": null,
+          "permissionVerifiedAt": null,
+          "publicationStatus": "license-verification-required",
+          "publicReleaseApproved": false,
+          "priorPublicationProvenance": {
+            "observedPriorPublicDisplay": true,
+            "evidenceType": "provenance-only",
+            "evidence": "wixRecordId:b4115f24-7a26-4bc2-b987-66d23672335a; matchingMediaId:b0aee1_cddbc9bb66db45db9bac607823523667~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
+            "source": "prior-wix-community-gallery-and-or-cms-record",
+            "provenanceCheckedAt": "2026-11-22",
+            "note": "Records that the image/creator mapping was observed on prior public VIPACH Wix surfaces. This is not a verified publication licence."
+          },
+          "provenanceVerifiedAt": "2026-11-22",
+          "licenseVerificationStatus": "license-verification-required",
+          "copyrightHolderVerification": "attributed-unverified"
         },
         {
           "id": "asilikeit-e4aba83b9917",
@@ -2968,10 +3166,8 @@
             ]
           },
           "rights": {
-            "model": "separated-fields-v2",
-            "legacyStatus": "creator-identified-archival-display-approved",
-            "summary": "Creator identified as Anett Elek. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
-            "creditRequired": true
+            "model": "separated-fields-v3",
+            "summary": "Creator attributed as Anett Elek. Copyright holder remains the attributed person pending verification. Prior Wix publication is provenance only. No verified publication licence instrument found in-repo; VIPACH brand is not recorded as contracting legal person/licensee."
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -2991,9 +3187,9 @@
             "status": "source-id-match; curator approval required"
           },
           "creditLine": {
-            "hu": "Alkotó: Anett Elek",
-            "en": "Artist: Anett Elek",
-            "de": "Kunstschaffende: Anett Elek"
+            "hu": "Alkotó: Anett Elek (publikációs licenc ellenőrzés alatt)",
+            "en": "Artist: Anett Elek (publication licence under verification)",
+            "de": "Kunstschaffende: Anett Elek (Publikationslizenz in Prüfung)"
           },
           "creatorName": "Anett Elek",
           "creatorIdentificationStatus": "identified",
@@ -3001,25 +3197,32 @@
           "editorialApproval": {
             "decidedAt": "2026-11-22",
             "timezone": "Europe/Vienna",
-            "source": "VIPACH project owner editorial instruction",
-            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "source": "VIPACH project owner editorial instruction + professional audit V3",
+            "decision": "Keep creator attribution where identified. Do not treat prior Wix publication as a verified publication licence. Do not invent VIPACH copyright ownership.",
             "role": "editorial",
             "isCopyrightEvidence": false,
-            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+            "isPublicationLicenceEvidence": false
           },
           "copyrightHolder": "Anett Elek",
-          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
-          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
-          "permittedUses": [
-            "archival-public-display-on-vipach-site-with-creator-credit",
-            "no-sublicense-implied",
-            "no-copyright-assignment-to-vipach"
-          ],
-          "permissionEvidence": "wixRecordId:44a0bd7f-5ab4-4710-90fc-ed08fc02e35f; matchingMediaId:b0aee1_e8ede06599fb4bbdbf0939b5c396c5f8~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
-          "permissionSource": "prior-public-wix-community-exhibition-display",
-          "permissionVerifiedAt": "2026-11-22",
-          "publicationStatus": "approved-for-public-display",
-          "publicReleaseApproved": true
+          "publicationLicensee": null,
+          "licenseType": null,
+          "permittedUses": [],
+          "permissionEvidence": null,
+          "permissionSource": null,
+          "permissionVerifiedAt": null,
+          "publicationStatus": "license-verification-required",
+          "publicReleaseApproved": false,
+          "priorPublicationProvenance": {
+            "observedPriorPublicDisplay": true,
+            "evidenceType": "provenance-only",
+            "evidence": "wixRecordId:44a0bd7f-5ab4-4710-90fc-ed08fc02e35f; matchingMediaId:b0aee1_e8ede06599fb4bbdbf0939b5c396c5f8~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
+            "source": "prior-wix-community-gallery-and-or-cms-record",
+            "provenanceCheckedAt": "2026-11-22",
+            "note": "Records that the image/creator mapping was observed on prior public VIPACH Wix surfaces. This is not a verified publication licence."
+          },
+          "provenanceVerifiedAt": "2026-11-22",
+          "licenseVerificationStatus": "license-verification-required",
+          "copyrightHolderVerification": "attributed-unverified"
         },
         {
           "id": "asilikeit-1ad77d482128",
@@ -3048,10 +3251,8 @@
             ]
           },
           "rights": {
-            "model": "separated-fields-v2",
-            "legacyStatus": "creator-identified-archival-display-approved",
-            "summary": "Creator identified as native pictures. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
-            "creditRequired": true
+            "model": "separated-fields-v3",
+            "summary": "Creator attributed as native pictures. Copyright holder remains the attributed person pending verification. Prior Wix publication is provenance only. No verified publication licence instrument found in-repo; VIPACH brand is not recorded as contracting legal person/licensee."
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -3071,9 +3272,9 @@
             "status": "source-id-match; curator approval required"
           },
           "creditLine": {
-            "hu": "Alkotó: native pictures",
-            "en": "Artist: native pictures",
-            "de": "Kunstschaffende: native pictures"
+            "hu": "Alkotó: native pictures (publikációs licenc ellenőrzés alatt)",
+            "en": "Artist: native pictures (publication licence under verification)",
+            "de": "Kunstschaffende: native pictures (Publikationslizenz in Prüfung)"
           },
           "creatorName": "native pictures",
           "creatorIdentificationStatus": "identified",
@@ -3081,25 +3282,32 @@
           "editorialApproval": {
             "decidedAt": "2026-11-22",
             "timezone": "Europe/Vienna",
-            "source": "VIPACH project owner editorial instruction",
-            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "source": "VIPACH project owner editorial instruction + professional audit V3",
+            "decision": "Keep creator attribution where identified. Do not treat prior Wix publication as a verified publication licence. Do not invent VIPACH copyright ownership.",
             "role": "editorial",
             "isCopyrightEvidence": false,
-            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+            "isPublicationLicenceEvidence": false
           },
           "copyrightHolder": "native pictures",
-          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
-          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
-          "permittedUses": [
-            "archival-public-display-on-vipach-site-with-creator-credit",
-            "no-sublicense-implied",
-            "no-copyright-assignment-to-vipach"
-          ],
-          "permissionEvidence": "wixRecordId:a64b57c9-3201-46b3-95a3-990e927329d7; matchingMediaId:b0aee1_eaf81ebd967844528fb1c2ef2231269e~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
-          "permissionSource": "prior-public-wix-community-exhibition-display",
-          "permissionVerifiedAt": "2026-11-22",
-          "publicationStatus": "approved-for-public-display",
-          "publicReleaseApproved": true
+          "publicationLicensee": null,
+          "licenseType": null,
+          "permittedUses": [],
+          "permissionEvidence": null,
+          "permissionSource": null,
+          "permissionVerifiedAt": null,
+          "publicationStatus": "license-verification-required",
+          "publicReleaseApproved": false,
+          "priorPublicationProvenance": {
+            "observedPriorPublicDisplay": true,
+            "evidenceType": "provenance-only",
+            "evidence": "wixRecordId:a64b57c9-3201-46b3-95a3-990e927329d7; matchingMediaId:b0aee1_eaf81ebd967844528fb1c2ef2231269e~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
+            "source": "prior-wix-community-gallery-and-or-cms-record",
+            "provenanceCheckedAt": "2026-11-22",
+            "note": "Records that the image/creator mapping was observed on prior public VIPACH Wix surfaces. This is not a verified publication licence."
+          },
+          "provenanceVerifiedAt": "2026-11-22",
+          "licenseVerificationStatus": "license-verification-required",
+          "copyrightHolderVerification": "attributed-unverified"
         },
         {
           "id": "asilikeit-ad326a449763",
@@ -3128,10 +3336,8 @@
             ]
           },
           "rights": {
-            "model": "separated-fields-v2",
-            "legacyStatus": "creator-identified-archival-display-approved",
-            "summary": "Creator identified as Liz. Copyright remains with the identified creator. VIPACH is treated only as publication licensee for archival display of a work previously shown in the public community exhibition / Wix gallery, not as copyright owner.",
-            "creditRequired": true
+            "model": "separated-fields-v3",
+            "summary": "Creator attributed as Liz. Copyright holder remains the attributed person pending verification. Prior Wix publication is provenance only. No verified publication licence instrument found in-repo; VIPACH brand is not recorded as contracting legal person/licensee."
           },
           "displayOrder": null,
           "cmsProvenance": {
@@ -3151,9 +3357,9 @@
             "status": "source-id-match; curator approval required"
           },
           "creditLine": {
-            "hu": "Alkotó: Liz",
-            "en": "Artist: Liz",
-            "de": "Kunstschaffende: Liz"
+            "hu": "Alkotó: Liz (publikációs licenc ellenőrzés alatt)",
+            "en": "Artist: Liz (publication licence under verification)",
+            "de": "Kunstschaffende: Liz (Publikationslizenz in Prüfung)"
           },
           "creatorName": "Liz",
           "creatorIdentificationStatus": "identified",
@@ -3161,29 +3367,37 @@
           "editorialApproval": {
             "decidedAt": "2026-11-22",
             "timezone": "Europe/Vienna",
-            "source": "VIPACH project owner editorial instruction",
-            "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+            "source": "VIPACH project owner editorial instruction + professional audit V3",
+            "decision": "Keep creator attribution where identified. Do not treat prior Wix publication as a verified publication licence. Do not invent VIPACH copyright ownership.",
             "role": "editorial",
             "isCopyrightEvidence": false,
-            "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+            "isPublicationLicenceEvidence": false
           },
           "copyrightHolder": "Liz",
-          "publicationLicensee": "VIPACH – Vienna Photo Art & Creative Hub",
-          "licenseType": "all-rights-reserved-by-identified-creator; archival-republication-of-prior-public-community-exhibition-display",
-          "permittedUses": [
-            "archival-public-display-on-vipach-site-with-creator-credit",
-            "no-sublicense-implied",
-            "no-copyright-assignment-to-vipach"
-          ],
-          "permissionEvidence": "wixRecordId:80357add-64d3-4e8d-84a6-277b4565ca94; matchingMediaId:b0aee1_f70a80a44f164556b6b5c8820738cc27~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
-          "permissionSource": "prior-public-wix-community-exhibition-display",
-          "permissionVerifiedAt": "2026-11-22",
-          "publicationStatus": "approved-for-public-display",
-          "publicReleaseApproved": true
+          "publicationLicensee": null,
+          "licenseType": null,
+          "permittedUses": [],
+          "permissionEvidence": null,
+          "permissionSource": null,
+          "permissionVerifiedAt": null,
+          "publicationStatus": "license-verification-required",
+          "publicReleaseApproved": false,
+          "priorPublicationProvenance": {
+            "observedPriorPublicDisplay": true,
+            "evidenceType": "provenance-only",
+            "evidence": "wixRecordId:80357add-64d3-4e8d-84a6-277b4565ca94; matchingMediaId:b0aee1_f70a80a44f164556b6b5c8820738cc27~mv2.jpg; priorPublicGallery:https://www.vipach.at/asilikeit-gallery",
+            "source": "prior-wix-community-gallery-and-or-cms-record",
+            "provenanceCheckedAt": "2026-11-22",
+            "note": "Records that the image/creator mapping was observed on prior public VIPACH Wix surfaces. This is not a verified publication licence."
+          },
+          "provenanceVerifiedAt": "2026-11-22",
+          "licenseVerificationStatus": "license-verification-required",
+          "copyrightHolderVerification": "attributed-unverified"
         }
       ],
-      "approvedForPublicDisplayCount": 19,
-      "withheldRightsReviewCount": 1
+      "withheldRightsReviewCount": 1,
+      "licenceVerifiedCount": 0,
+      "priorWixPublicationOnlyCount": 19
     }
   ],
   "cmsReconciliation": {
@@ -3229,25 +3443,45 @@
     }
   },
   "publicationPolicy": {
-    "rule": "Creator identification is independent from publication permission.",
-    "unidentifiedCreators": "publicationStatus=rights-review-required; do not publish.",
-    "vipachRole": "May be publicationLicensee for archival display; never automatic copyrightHolder.",
-    "ownerDecision": "editorialApproval only; not copyright evidence.",
-    "titleGap": "Missing artwork titles are a data gap, not an automatic rights block.",
-    "publicReleaseApproved": "Derived from per-work publicReleaseApproved for works marked approved-for-public-display; withheld works must not appear on public pages."
+    "priorPublication": "Provenance only; never sufficient alone for publicReleaseApproved.",
+    "licence": "Requires exhibitor declaration / terms / contract / written licence with scope.",
+    "vipachBrand": "Community brand name is not an automatic contracting legal person.",
+    "legalSponsorCandidate": "Ausztriai Magyar Egyesületek és Szervezetek Központi Szövetsége (ZVR 079797621) may be recorded as publicationLicensee only after a verified instrument names it.",
+    "titleGap": "Missing titles remain a data gap, not a licence proof."
   },
   "ownerEditorialDecision": {
     "decidedAt": "2026-11-22",
     "timezone": "Europe/Vienna",
-    "source": "VIPACH project owner editorial instruction",
-    "decision": "Attach documented creators to images. Where no creator can be identified, do not invent VIPACH copyright ownership; keep the work in rights review.",
+    "source": "VIPACH project owner editorial instruction + professional audit V3",
+    "decision": "Keep creator attribution where identified. Do not treat prior Wix publication as a verified publication licence. Do not invent VIPACH copyright ownership.",
     "role": "editorial",
     "isCopyrightEvidence": false,
-    "note": "Preserved as editorial direction only. It must not be treated as proof of copyright ownership, assignment, or publication licence by itself."
+    "isPublicationLicenceEvidence": false
   },
   "releaseCounts": {
     "totalWorks": 40,
-    "approvedForPublicDisplay": 37,
-    "withheldRightsReviewRequired": 3
-  }
+    "licenceVerifiedApprovedForPublicDisplay": 0,
+    "priorWixPublicationOnlyLicenseVerificationRequired": 37,
+    "rightsReviewRequiredUnidentified": 3,
+    "withheldFromPublicArtifact": 40
+  },
+  "licenceInstrumentAudit": {
+    "auditedAt": "2026-11-22",
+    "timezone": "Europe/Vienna",
+    "searchedFor": [
+      "exhibitor declarations",
+      "entry / nomination terms",
+      "artist contracts",
+      "written publication licences",
+      "usage-scope grants"
+    ],
+    "locationsChecked": [
+      "docs/",
+      "private-build/staging/",
+      "data/"
+    ],
+    "verifiableLicenceInstrumentsFound": 0,
+    "conclusion": "No exhibitor declaration, nomination terms, contract, or written licence instrument was found in-repo that proves the scope of ongoing archival republication rights. Prior Wix/community-gallery appearance is retained only as provenance."
+  },
+  "publicationApprovalStatus": "partial"
 }

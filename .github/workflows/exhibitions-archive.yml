@@ -1,68 +1,61 @@
-name: Exhibition archive migration
+name: Exhibition archive validation
+
+# Legacy generator workflow rewritten: it must NOT assume only two exhibitions,
+# must NOT ban historical inventory names, and must NOT auto-commit regenerations
+# that could overwrite the expanded archive on main.
 
 on:
-  push:
-    branches: [main]
+  pull_request:
     paths:
       - data/exhibitions.json
       - tools/generate_exhibitions.py
       - tools/exhibition_postprocess.py
+      - eletemkepe/**
+      - asilikeit/**
+      - en/eletemkepe/**
+      - en/asilikeit/**
+      - de/eletemkepe/**
+      - de/asilikeit/**
       - .github/workflows/exhibitions-archive.yml
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
-  group: vipach-exhibition-archive
+  group: vipach-exhibition-archive-validate
   cancel-in-progress: true
 
 jobs:
-  generate:
+  validate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Generate HU EN DE exhibition archive
-        run: python3 tools/generate_exhibitions.py
-      - name: Normalize cutover paths and legacy artist links
-        run: python3 tools/exhibition_postprocess.py
-      - name: Validate exhibition scope and output
+      - name: Validate expanded exhibition inventory and local detail pages
         run: |
           python3 - <<'PY'
           from pathlib import Path
           import json
-          data=json.loads(Path('data/exhibitions.json').read_text(encoding='utf-8'))['exhibitions']
-          assert [x['slug'] for x in data] == ['eletemkepe','asilikeit']
-          assert len(data[0]['artists']) == 15
-          assert len(data[1]['artists']) == 19
+          data=json.loads(Path('data/exhibitions.json').read_text(encoding='utf-8'))
+          assert data.get('canonicalPublicSource') == 'https://github.com/880rzz/Exhibition'
+          exhibitions=data['exhibitions']
+          slugs={x['slug'] for x in exhibitions}
+          required={'eletemkepe','asilikeit','touch-2-0','en-a-no','famme-fatale','spontan-2026','eletem-kepe-2-0','famme-fatale-2-0'}
+          assert required <= slugs, sorted(required-slugs)
+          # Historical inventory names MUST remain listable on the public index.
           for lang in ('','en/','de/'):
               listing=Path(lang+'fotokiallitasok.html').read_text(encoding='utf-8')
-              assert 'Femme Fatale' not in listing and 'Touch 2.0' not in listing and 'Én a NŐ' not in listing
+              for name in ('Touch 2.0','Én a NŐ','Famme Fatale','As I Like It','SPONTÁN'):
+                  assert name in listing, (lang, name)
+              # Local detail pages for the two Wix-documented 2025 shows.
               for slug in ('eletemkepe','asilikeit'):
                   p=Path(lang+slug+'/index.html')
                   assert p.exists(), p
                   s=p.read_text(encoding='utf-8')
                   assert s.count('<h1') == 1
-                  assert 'publicartists.online' in s
-                  assert 'magyariskola.at' in s
-                  assert 'kozpontiszovetseg.at' in s
-                  assert 'Femme Fatale' not in s and 'Touch 2.0' not in s and 'Én a NŐ' not in s
-          assert 'href="../css/style.css"' in Path('eletemkepe/index.html').read_text(encoding='utf-8')
-          assert 'href="../../css/style.css"' in Path('en/eletemkepe/index.html').read_text(encoding='utf-8')
-          assert 'src="../../js/main.js"' in Path('de/asilikeit/index.html').read_text(encoding='utf-8')
-          s=Path('sitemap.xml').read_text(encoding='utf-8')
-          for url in ('/eletemkepe/','/asilikeit/','/en/eletemkepe/','/en/asilikeit/','/de/eletemkepe/','/de/asilikeit/'):
-              assert url in s, url
-          print('Exhibition archive validation OK')
+                  assert 'vipach-works-gallery:start' in s
+                  assert 'role="list"' not in s
+          spontan=next(x for x in exhibitions if x['slug']=='spontan-2026')
+          assert spontan.get('closingDateStatus')=='open-editorial-question'
+          print('Expanded exhibition archive validation OK (no auto-commit)')
           PY
-      - name: Commit generated exhibition pages
-        run: |
-          if git diff --quiet; then
-            echo "No generated changes required"
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add fotokiallitasok.html eletemkepe.html asilikeit.html eletemkepe/index.html asilikeit/index.html en/fotokiallitasok.html en/eletemkepe.html en/asilikeit.html en/eletemkepe/index.html en/asilikeit/index.html de/fotokiallitasok.html de/eletemkepe.html de/asilikeit.html de/eletemkepe/index.html de/asilikeit/index.html sitemap.xml
-          git commit -m "Publish complete two-exhibition archive"
-          git push

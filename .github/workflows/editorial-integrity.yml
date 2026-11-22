@@ -21,6 +21,8 @@ jobs:
           python-version: '3.12'
       - name: Validate Python archive generators syntax
         run: |
-          python3 -m py_compile tools/generate_exhibitions.py tools/import_commons_logo.py tools/inject_exhibition_works.py tools/remediate_publication_rights.py tools/check_editorial_integrity.py
+          python3 -m py_compile tools/generate_exhibitions.py tools/import_commons_logo.py tools/inject_exhibition_works.py tools/remediate_publication_rights.py tools/remediate_licence_evidence_v3.py tools/build_public_artifact.py tools/check_editorial_integrity.py
       - name: Validate community positioning, languages, archived exhibitions and retired service routes
         run: python3 tools/check_editorial_integrity.py
+      - name: Build and prove selective public artifact excludes private/withheld assets
+        run: python3 tools/build_public_artifact.py

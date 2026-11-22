@@ -1,0 +1,77 @@
+name: Selective public Pages artifact
+
+# Full source-tree GitHub Pages publish is forbidden.
+# PRs always build + prove the allowlisted public-dist artifact.
+# Deploy is manual (workflow_dispatch) until www cutover is intentionally executed.
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: vipach-public-artifact-${{ github.event_name }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-prove:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build selective public-dist artifact
+        run: python3 tools/build_public_artifact.py
+      - name: Prove forbidden paths are absent
+        run: |
+          python3 - <<'PY'
+          import json, hashlib
+          from pathlib import Path
+          root=Path('public-dist')
+          assert root.is_dir()
+          assert not (root/'private-build').exists()
+          for rel in ('review/index.html','en/review/index.html','de/review/index.html'):
+              assert not (root/rel).exists(), rel
+          catalog=json.loads(Path('private-build/staging/exhibition-works-2025.json').read_text(encoding='utf-8'))
+          denied=set(); digests=set()
+          for ex in catalog['exhibitions']:
+              for w in ex['works']:
+                  ok=(w.get('publicationStatus')=='approved-for-public-display'
+                      and w.get('publicReleaseApproved') is True
+                      and w.get('licenseVerificationStatus')=='verified')
+                  if not ok:
+                      denied.add(w['image']['path'].lstrip('/'))
+                      digests.add(w['image']['sha256'])
+          for rel in denied:
+              assert not (root/rel).exists(), rel
+          def sha(p):
+              h=hashlib.sha256(); h.update(p.read_bytes()); return h.hexdigest()
+          found={sha(p):p for p in root.rglob('*') if p.is_file() and p.name!='artifact-manifest.json'}
+          leaked=sorted(d for d in digests if d in found)
+          assert not leaked, leaked[:5]
+          man=json.loads((root/'artifact-manifest.json').read_text(encoding='utf-8'))
+          assert man['excludedRightsReviewOrUnverifiedLicenceImages'] >= 40
+          print('Artifact proof OK', man['fileCount'], 'files;', man['excludedRightsReviewOrUnverifiedLicenceImages'], 'excluded images')
+          PY
+      - name: Upload Pages artifact
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public-dist
+
+  deploy:
+    if: github.event_name == 'workflow_dispatch'
+    needs: build-and-prove
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

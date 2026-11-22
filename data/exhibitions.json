@@ -405,16 +405,17 @@
         "archiveIndex": "https://www.vipach.at/asilikeit/",
         "exhibitionEnginePlanned": "https://exhibition.vipach.at/as-i-like-it-austria/"
       },
-      "rightsStatus": "37-approved-for-public-display; 3-withheld-rights-review-required",
+      "rightsStatus": "0-licence-verified; 37-prior-wix-provenance-only; 3-rights-review-required",
       "missing": [
         "rights-cleared work catalogue",
         "verified which of 19 profiles exhibited works",
         "public image publication clearance per work"
       ],
-      "publicArtworkGallery": "approved-works-only-on-detail-pages",
+      "publicArtworkGallery": "withheld-until-licence-verified",
       "canonicalExhibitionSlug": "as-i-like-it-austria",
       "canonicalRecord": "https://github.com/880rzz/Exhibition/blob/cursor/exhibition-engine-419a/data/exhibitions/as-i-like-it-austria.json",
-      "migrationCompleteness": "partial-historical-archive"
+      "migrationCompleteness": "partial-historical-archive",
+      "publicationApprovalStatus": "partial"
     },
     {
       "slug": "eletemkepe",
@@ -565,16 +566,17 @@
         "VIPACH static record currently uses 2025-12-07 to 2025-12-13.",
         "Wix Events API event \"Életem képe | Közösségi fotókiállítás megnyitó\" ends 2025-12-12T18:00:00Z. Reconcile before claiming a single public closing date."
       ],
-      "rightsStatus": "37-approved-for-public-display; 3-withheld-rights-review-required",
+      "rightsStatus": "0-licence-verified; 37-prior-wix-provenance-only; 3-rights-review-required",
       "missing": [
         "rights-cleared work catalogue",
         "verified installation counts vs 20 claimed works",
         "public image publication clearance per work"
       ],
-      "publicArtworkGallery": "approved-works-only-on-detail-pages",
+      "publicArtworkGallery": "withheld-until-licence-verified",
       "canonicalExhibitionSlug": "eletem-kepe",
       "canonicalRecord": "https://github.com/880rzz/Exhibition/blob/cursor/exhibition-engine-419a/data/exhibitions/eletem-kepe.json",
-      "migrationCompleteness": "partial-historical-archive"
+      "migrationCompleteness": "partial-historical-archive",
+      "publicationApprovalStatus": "partial"
     },
     {
       "exhibitionId": "vipach-exhibition-spontan-2026",

@@ -1,13 +1,16 @@
-name: Mirror published VIPACH Wix images
+name: Mirror published VIPACH Wix images (DISABLED auto)
+
+# Transition point (2026-11-22): stop automatic Wix mirroring on main pushes.
+# Existing images/wix-mirror remains the local archive. New mirrors require
+# explicit FREEZE-ACK and must not publish rights-review images via Pages.
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - tools/render_wix_image_inventory.mjs
-      - tools/mirror_wix_images.py
-      - .github/workflows/mirror-wix-images.yml
+    inputs:
+      acknowledge_freeze:
+        description: 'Type FREEZE-ACK to run a manual Wix mirror despite the freeze'
+        required: true
+        default: ''
 
 permissions:
   contents: write
@@ -16,6 +19,13 @@ jobs:
   mirror:
     runs-on: ubuntu-latest
     steps:
+      - name: Enforce mirror freeze
+        run: |
+          if [ "${{ github.event.inputs.acknowledge_freeze }}" != "FREEZE-ACK" ]; then
+            echo "Automatic Wix image mirroring is frozen as of 2026-11-22."
+            echo "See docs/WIX_IMAGE_SYNC_TRANSITION.md"
+            exit 1
+          fi
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
@@ -40,31 +50,6 @@ jobs:
           else
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m 'Mirror published VIPACH Wix images locally'
+            git commit -m 'Mirror published VIPACH Wix images locally (FREEZE-ACK emergency)'
             git push
-          fi
-      - name: Validate mirror integrity strictly
-        run: |
-          python - <<'PY'
-          import json
-          from pathlib import Path
-          root=Path('.')
-          inv=json.loads((root/'images/wix-mirror/rendered-inventory.json').read_text(encoding='utf-8'))
-          m=json.loads((root/'images/wix-mirror/manifest.json').read_text(encoding='utf-8'))
-          assert inv['imageCount'] > 0, 'no rendered images'
-          assert m['imageCount'] == inv['imageCount'], (m['imageCount'], inv['imageCount'])
-          assert not m['downloadFailures'], m['downloadFailures']
-          assert not m['crawlWarnings'], m['crawlWarnings']
-          for item in m['images']:
-              p=root/item['localPath'].lstrip('/')
-              assert p.exists() and p.stat().st_size == item['bytes'], p
-          print(f"Mirror integrity OK: {m['imageCount']} images across {m['crawledPageCount']} pages")
-          PY
-      - name: Enforce no Wix CDN dependency in static public source
-        run: |
-          if grep -R -n -E 'static\.wixstatic\.com|wix:image://' \
-            --include='*.html' --include='*.css' --include='*.js' \
-            --exclude-dir='.git' --exclude-dir='images/wix-mirror' .; then
-            echo 'Direct Wix image dependency remains in static public source.' >&2
-            exit 1
           fi

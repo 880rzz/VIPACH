@@ -28,3 +28,7 @@ Same-domain hosting move does **not** require Google Search Console Change of Ad
 
 ## Explicit non-permission
 Technical PR mergeability ≠ domain readiness. Until every row above is evidenced: **NO DOMAIN CUTOVER**.
+
+
+## Executable checks
+Run `python3 tools/check_cutover_preflight.py` and read `docs/PREFLIGHT_CHECK_RESULTS.json`. Current expected outcome: **NO-GO** until CNAME, E2E OVERALL PASS, deployment SHA binding, and verified licences exist.

@@ -1,56 +1,25 @@
-# Release Verification Report
+# Release Verification Report (V3)
 
 **Date:** 2026-11-22 (Europe/Vienna)  
-**Domain readiness:** **NO DOMAIN CUTOVER**
+**Domain readiness:** **NO-GO / NO DOMAIN CUTOVER**
 
-## VIPACH — PR #3
-| Field | Value |
-|---|---|
-| PR | https://github.com/880rzz/VIPACH/pull/3 |
-| Branch | `cursor/master-audit-remediation-419a` |
-| HEAD | `dd70ab2` (remediation `9e5f2af` + docs pins). Re-validate CI on this SHA before merge. |
-| Base | `main` |
-| Production URL | https://www.vipach.at/ **still Wix** |
-| CNAME / Pages www | **not configured** |
+## Current HEADs
+Record the SHA **after** the V3 push. Do not present older commit CI (including former green `33bc4f9`) as the result of the newest HEAD.
 
-### CI truthfulness
-- Prior green CI on older SHAs (`7752f52`, `61d818f`) is **not** automatically valid for later commits.
-- `94dabf3` (image credit inject): **Lighthouse failed** — accessibility **0.95** on `/eletemkepe/` and `/asilikeit/` (`aria-required-children` from invalid `role="list"`).
-- `23421ab` (remove invalid list role): validate + editorial green; Lighthouse was in progress / must be re-checked on the **latest** HEAD after this remediation push.
-- Do not claim Lighthouse 100 until the **current** HEAD run is green.
+| Repo | PR | Branch | Notes |
+|---|---|---|---|
+| VIPACH | https://github.com/880rzz/VIPACH/pull/3 | `cursor/master-audit-remediation-419a` | Re-run validate + editorial + lighthouse + public-artifact on newest HEAD |
+| Exhibition | https://github.com/880rzz/Exhibition/pull/78 | `cursor/exhibition-engine-419a` | Public JSON sanitized; detailed licence evidence not published |
 
-### Image publication integrity
-| Metric | Count |
-|---|---|
-| Gallery-specific archive images | 40 |
-| CMS-matched | 37 |
-| Unresolved creator attribution (withheld) | 3 |
-| Approved for public display | 37 |
-| Published on detail pages | approved only |
-
-Rights model: separated fields in `private-build/staging/exhibition-works-2025.json`. Owner decision is editorial only (`isCopyrightEvidence: false`). Unidentified works are `rights-review-required`, not VIPACH-owned.
-
-### Staging protection
-- Removed public `/review/` surfaces.
-- Moved CMS/rights inventories under `private-build/staging/`.
-- Remaining cutover gap: selective Pages publish must omit `private-build/` (see preflight #12).
-
-### Exhibition inventory honesty
-- Historical/planned stubs: `migrationCompleteness` ≠ fully-migrated.
-- SPONTÁN closing date: `closingDateStatus: open-editorial-question` (21 vs 22 Nov 2026).
-
-## Exhibition — PR #78
-| Field | Value |
-|---|---|
-| PR | https://github.com/880rzz/Exhibition/pull/78 |
-| Branch | `cursor/exhibition-engine-419a` |
-| HEAD | `883da32` |
-| Host | https://exhibition.vipach.at/ |
-| Role | **Canonical public exhibition SoT** |
+## Mandatory counts
+1. Licence-verified publication permission: **0**
+2. Prior Wix appearance only (`license-verification-required`): **37**
+3. Withheld unidentified (`rights-review-required`): **3**
+4. Public artifact excludes unverified/withheld exhibition images: **40 digests excluded** (`tools/build_public_artifact.py`)
+5. Legacy workflow conflicts: closed (validate-only archive/cutover; Wix sync/mirror frozen)
+6. CI: must be re-checked on newest HEAD after V3 push
+7. Domain cutover: **NO-GO** (no CNAME, no deployment SHA binding, E2E NOT_RUN, licences unverified)
 
 ## Entity / ZVR
-- `entity.jsonld`: ZVR `079797621` on Központi Szövetség only; VIPACH has `memberOf` Központi; no current school `isPartOf`.
-- HU impresszum aligned: VIPACH not an independent registered legal person; BMI is heritage/programme context, not parentOrganization.
-
-## Remaining blockers (domain)
-See `docs/DOMAIN_CUTOVER_PREFLIGHT.md` items 1–15. Until complete: **NO DOMAIN CUTOVER**.
+- ZVR `079797621` on Központi Szövetség only
+- VIPACH brand is not an automatic contracting legal person / licensee

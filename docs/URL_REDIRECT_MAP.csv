@@ -1,0 +1,21 @@
+old_url,new_url,status,notes
+https://www.vipach.at/,https://www.vipach.at/,keep,Home HU
+https://www.vipach.at/?lang=en-GB,https://www.vipach.at/en/,planned-308,Wix lang query → static EN
+https://www.vipach.at/?lang=de,https://www.vipach.at/de/,planned-308,Wix lang query → static DE-AT
+https://www.vipach.at/eletemkepe,https://www.vipach.at/eletemkepe/,planned-308,Trailing slash detail page
+https://www.vipach.at/eletemkepe-gallery,https://www.vipach.at/eletemkepe/,planned-308,Legacy gallery URL → detail page (no unverified image dump)
+https://www.vipach.at/asilikeit,https://www.vipach.at/asilikeit/,planned-308,Trailing slash detail page
+https://www.vipach.at/fotokiallitasok,https://www.vipach.at/fotokiallitasok.html,planned-308,Extensioned static page
+https://www.vipach.at/fotoklub,https://www.vipach.at/fotoklub.html,planned-308,
+https://www.vipach.at/kapcsolat,https://www.vipach.at/kapcsolat.html,planned-308,
+https://www.vipach.at/bemutatkozas,https://www.vipach.at/bemutatkozas.html,planned-308,
+https://www.vipach.at/media-megjelenesek,https://www.vipach.at/media-megjelenesek.html,planned-308,
+https://www.vipach.at/events,https://www.vipach.at/events.html,planned-308,
+https://www.vipach.at/photostudio,https://www.vipach.at/photostudio.html,planned-308,
+https://www.vipach.at/impresszum,https://www.vipach.at/impresszum.html,planned-308,
+https://www.vipach.at/adatvedelem,https://www.vipach.at/adatvedelem.html,planned-308,
+https://www.vipach.at/ai-trust,https://www.vipach.at/ai-trust.html,planned-308,
+https://www.vipach.at/artist/*,,gap,Dynamic artist profiles incomplete — inventory + redirect policy still required
+https://www.vipach.at/blog*,,gap,Blog/content retention decision required (see WIX_RETENTION_AND_DATA.md)
+https://www.vipach.at/event-details/*,,gap,Wix Events deep links need full crawl before cutover
+https://www.vipach.at/event-list,,gap,Events listing mapping incomplete

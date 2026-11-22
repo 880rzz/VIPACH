@@ -202,17 +202,29 @@ REQUIRED_WORK_FIELDS = (
     "editorialApproval",
     "publicationStatus",
     "publicReleaseApproved",
+    "priorPublicationProvenance",
+    "licenseVerificationStatus",
 )
 if works_catalog.get("exhibitions"):
     editorial = works_catalog.get("ownerEditorialDecision") or {}
     if editorial.get("isCopyrightEvidence") is not False:
         errors.append("Owner editorial decision must be marked isCopyrightEvidence=false")
+    if editorial.get("isPublicationLicenceEvidence") is not False:
+        errors.append("Owner editorial decision must be marked isPublicationLicenceEvidence=false")
+    if works_catalog.get("publicationApprovalStatus") != "partial":
+        errors.append("Catalogue publicationApprovalStatus must be partial until licences are verified")
+    if works_catalog.get("publicReleaseApproved") is not False:
+        errors.append("Catalogue publicReleaseApproved must be false while licence verification is incomplete")
     counts = works_catalog.get("releaseCounts") or {}
-    if counts.get("approvedForPublicDisplay") != 37 or counts.get("withheldRightsReviewRequired") != 3:
-        errors.append(f"Expected 37 approved / 3 withheld works, got {counts}")
-    derived = works_catalog.get("publicReleaseApproved")
-    if derived is not True:
-        errors.append("Derived catalogue publicReleaseApproved should be true when approved works are individually cleared")
+    if counts.get("licenceVerifiedApprovedForPublicDisplay") != 0:
+        errors.append(f"Expected 0 licence-verified public works until instruments exist, got {counts}")
+    if counts.get("priorWixPublicationOnlyLicenseVerificationRequired") != 37:
+        errors.append(f"Expected 37 prior-Wix-only works, got {counts}")
+    if counts.get("rightsReviewRequiredUnidentified") != 3:
+        errors.append(f"Expected 3 unidentified withheld works, got {counts}")
+    audit = works_catalog.get("licenceInstrumentAudit") or {}
+    if audit.get("verifiableLicenceInstrumentsFound") != 0:
+        errors.append("licenceInstrumentAudit must record zero in-repo licence instruments until real docs are added")
 if len(works_catalog.get("exhibitions", [])) not in (0, 2):
     errors.append("Expected both historical exhibition galleries in private catalogue")
 for exhibition in works_catalog.get("exhibitions", []):
@@ -220,8 +232,9 @@ for exhibition in works_catalog.get("exhibitions", []):
         errors.append(f"{exhibition.get('exhibitionId')}: expected 20 gallery-specific images")
     if exhibition.get("commonSiteImagesExcluded") != 14:
         errors.append(f"{exhibition.get('exhibitionId')}: shared site images not filtered")
-    approved_ids = []
-    withheld_ids = []
+    licence_ids = []
+    prior_only_ids = []
+    rights_review_ids = []
     for work in exhibition.get("works", []):
         local = ROOT / work["image"]["path"].lstrip("/")
         if not local.is_file() or local.stat().st_size != work["image"]["bytes"]:
@@ -235,31 +248,52 @@ for exhibition in works_catalog.get("exhibitions", []):
             errors.append(f"Missing trilingual credit line: {work['id']}")
         if work.get("editorialApproval", {}).get("isCopyrightEvidence") is not False:
             errors.append(f"{work.get('id')}: editorialApproval must not count as copyright evidence")
+        prior = work.get("priorPublicationProvenance") or {}
+        if prior.get("evidenceType") != "provenance-only":
+            errors.append(f"{work.get('id')}: prior publication must be labelled provenance-only")
+        # permissionVerifiedAt must not be set from CMS/provenance checks alone.
+        if work.get("permissionVerifiedAt") and work.get("licenseVerificationStatus") != "verified":
+            errors.append(f"{work.get('id')}: permissionVerifiedAt set without verified licence")
         if status == "approved-for-public-display":
-            approved_ids.append(work["id"])
-            if work.get("creatorIdentificationStatus") != "identified" or not work.get("creatorName"):
-                errors.append(f"{work['id']}: approved work requires identified creatorName")
-            if work.get("copyrightHolder") != work.get("creatorName"):
-                errors.append(f"{work['id']}: copyrightHolder must remain the identified creator")
-            if work.get("publicationLicensee") and "VIPACH" not in str(work.get("publicationLicensee")):
-                errors.append(f"{work['id']}: publicationLicensee should name VIPACH as licensee only")
+            licence_ids.append(work["id"])
+            if work.get("licenseVerificationStatus") != "verified":
+                errors.append(f"{work['id']}: approved-for-public-display requires verified licence")
+            if not work.get("permissionEvidence") or not work.get("permittedUses"):
+                errors.append(f"{work['id']}: approved work needs real permissionEvidence and permittedUses")
             if work.get("publicReleaseApproved") is not True:
                 errors.append(f"{work['id']}: approved work must set publicReleaseApproved true")
-            if work.get("titleDataStatus") == "missing" and work.get("publicationStatus") != "approved-for-public-display":
-                errors.append(f"{work['id']}: title gap incorrectly blocking publication status")
-        elif status == "rights-review-required":
-            withheld_ids.append(work["id"])
-            if work.get("creatorIdentificationStatus") != "unidentified":
-                errors.append(f"{work['id']}: withheld unmatched work must be unidentified")
-            if work.get("copyrightHolder") is not None or work.get("publicationLicensee") is not None:
-                errors.append(f"{work['id']}: withheld work must not invent VIPACH ownership/licence")
+            licensee = work.get("publicationLicensee") or ""
+            if "VIPACH" in str(licensee) and "079797621" not in str(licensee) and "Központi" not in str(licensee):
+                errors.append(f"{work['id']}: publicationLicensee must not be VIPACH brand alone")
+        elif status == "license-verification-required":
+            prior_only_ids.append(work["id"])
+            if work.get("creatorIdentificationStatus") != "identified" or not work.get("creatorName"):
+                errors.append(f"{work['id']}: licence-verification-required works need identified creator")
+            if work.get("publicationLicensee") is not None or work.get("permittedUses"):
+                errors.append(f"{work['id']}: unverified licence work must not invent licensee/uses")
+            if work.get("permissionEvidence") or work.get("permissionSource"):
+                errors.append(f"{work['id']}: unverified licence work must not fake permissionEvidence/Source")
             if work.get("publicReleaseApproved") is not False:
-                errors.append(f"{work['id']}: withheld work must not be publicReleaseApproved")
+                errors.append(f"{work['id']}: licence-unverified work must not be publicReleaseApproved")
+            if work.get("copyrightHolder") != work.get("creatorName"):
+                errors.append(f"{work['id']}: attributed copyrightHolder should match creatorName")
+            if work.get("copyrightHolderVerification") != "attributed-unverified":
+                errors.append(f"{work['id']}: copyrightHolderVerification must be attributed-unverified")
+        elif status == "rights-review-required":
+            rights_review_ids.append(work["id"])
+            if work.get("creatorIdentificationStatus") != "unidentified":
+                errors.append(f"{work['id']}: rights-review unmatched work must be unidentified")
+            if work.get("copyrightHolder") is not None or work.get("publicationLicensee") is not None:
+                errors.append(f"{work['id']}: unidentified work must not invent ownership/licence")
+            if work.get("publicReleaseApproved") is not False:
+                errors.append(f"{work['id']}: rights-review work must not be publicReleaseApproved")
         else:
             errors.append(f"{work['id']}: unexpected publicationStatus {status}")
-    if len(withheld_ids) != exhibition.get("withheldRightsReviewCount"):
+    if len(rights_review_ids) != exhibition.get("withheldRightsReviewCount"):
         errors.append(f"{exhibition.get('exhibitionId')}: withheldRightsReviewCount mismatch")
-    # Public pages: gallery present, only approved works, no withheld ids leaked into markup.
+    if len(prior_only_ids) != exhibition.get("priorWixPublicationOnlyCount"):
+        errors.append(f"{exhibition.get('exhibitionId')}: priorWixPublicationOnlyCount mismatch")
+    # Public pages: gallery marker present; no unverified/withheld image filenames.
     for folder in ("", "en", "de"):
         page = (
             ROOT / exhibition["exhibitionId"] / "index.html"
@@ -271,15 +305,17 @@ for exhibition in works_catalog.get("exhibitions", []):
             errors.append(f"{page}: credited works gallery missing")
         if 'role="list"' in body:
             errors.append(f"{page}: invalid role=list on works gallery")
-        for wid in withheld_ids:
-            # Work ids are not necessarily in markup; ensure withheld image filenames are absent.
-            pass
         for work in exhibition.get("works", []):
             fname = Path(work["image"]["path"]).name
-            if work["publicationStatus"] == "rights-review-required" and fname in body:
-                errors.append(f"{page}: withheld image published: {fname}")
-            if work["publicationStatus"] == "approved-for-public-display" and fname not in body:
-                errors.append(f"{page}: approved image missing from gallery: {fname}")
+            publishable = (
+                work.get("publicationStatus") == "approved-for-public-display"
+                and work.get("publicReleaseApproved") is True
+                and work.get("licenseVerificationStatus") == "verified"
+            )
+            if not publishable and fname in body:
+                errors.append(f"{page}: unverified/withheld image published: {fname}")
+            if publishable and fname not in body:
+                errors.append(f"{page}: licence-verified image missing from gallery: {fname}")
 
 # Validate CMS staging exports from the private build tree only.
 wix_stage = json.loads((STAGING / "wix-2025-artworks-staging.json").read_text(encoding="utf-8"))

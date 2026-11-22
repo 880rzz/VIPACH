@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Inject credited artwork galleries for works approved for public display only."""
+"""Inject credited artwork galleries only for licence-verified public works."""
 from __future__ import annotations
 
 import json
@@ -18,13 +18,24 @@ HEADINGS = {
     "en": ("Exhibited works", "Artist"),
     "de": ("Ausgestellte Werke", "Kunstschaffende"),
 }
-
 MARKER_START = "<!-- vipach-works-gallery:start -->"
 MARKER_END = "<!-- vipach-works-gallery:end -->"
 NOTE = {
-    "hu": "Csak a publikálásra jóváhagyott művek jelennek meg. A jogi felülvizsgálat alatt álló képek visszatartva.",
-    "en": "Only works approved for publication are shown. Images under rights review are withheld.",
-    "de": "Nur zur Veröffentlichung freigegebene Werke werden gezeigt. Bilder in der Rechteprüfung bleiben zurückgehalten.",
+    "hu": (
+        "A képek publikálásához ellenőrzött publikációs licenc szükséges. "
+        "A korábbi Wix-megjelenés önmagában provenance, nem licencbizonyíték. "
+        "Jelenleg nincs licenccel igazolt, publikálható mű a katalógusban."
+    ),
+    "en": (
+        "Publication requires a verified publication licence. "
+        "Prior Wix appearance is provenance only, not licence evidence. "
+        "No licence-verified public artworks are currently available."
+    ),
+    "de": (
+        "Für die Veröffentlichung ist eine geprüfte Publikationslizenz erforderlich. "
+        "Frühere Wix-Veröffentlichung ist nur Provenienz, kein Lizenznachweis. "
+        "Derzeit sind keine lizenzgeprüften Werke zur Veröffentlichung freigegeben."
+    ),
 }
 
 
@@ -32,28 +43,23 @@ def load_catalog() -> dict:
     for path in CATALOG_PATHS:
         if path.is_file():
             return json.loads(path.read_text(encoding="utf-8"))
-    raise SystemExit("exhibition works catalogue not found in private-build/staging or data/")
-
-
-def credit_for(work: dict, lang: str) -> str:
-    line = (work.get("creditLine") or {}).get(lang)
-    if line:
-        return line
-    name = work.get("creatorName") or work.get("artistName")
-    return f"{HEADINGS[lang][1]}: {name}" if name else HEADINGS[lang][1]
+    raise SystemExit("exhibition works catalogue not found")
 
 
 def is_public(work: dict) -> bool:
     return (
         work.get("publicationStatus") == "approved-for-public-display"
         and work.get("publicReleaseApproved") is True
+        and work.get("licenseVerificationStatus") == "verified"
         and bool(work.get("creatorName") or work.get("artistName"))
+        and bool(work.get("permissionEvidence"))
+        and bool(work.get("permittedUses"))
     )
 
 
 def gallery_html(exhibition_id: str, lang: str, asset_prefix: str, catalog: dict) -> str:
     group = next(x for x in catalog["exhibitions"] if x["exhibitionId"] == exhibition_id)
-    heading, _ = HEADINGS[lang]
+    heading, artist_label = HEADINGS[lang]
     works = [w for w in group["works"] if is_public(w)]
     figures = []
     for work in sorted(
@@ -64,36 +70,51 @@ def gallery_html(exhibition_id: str, lang: str, asset_prefix: str, catalog: dict
         src = img["path"]
         if src.startswith("/"):
             src = asset_prefix + src.lstrip("/")
-        name = work.get("creatorName") or work.get("artistName") or "VIPACH archive"
-        alt = escape(f"{HEADINGS[lang][1]} — {name}")
-        credit = escape(credit_for(work, lang))
-        holder = escape(work.get("copyrightHolder") or name)
+        name = work.get("creatorName") or work.get("artistName")
+        credit = escape((work.get("creditLine") or {}).get(lang) or f"{artist_label}: {name}")
+        holder = escape(work.get("copyrightHolder") or name or "")
         figures.append(
             "<figure class=\"work-card\" data-publication-status=\""
             + escape(work.get("publicationStatus") or "")
             + "\">"
-            + f'<img src="{escape(src)}" alt="{alt}" width="{img["width"]}" height="{img["height"]}" '
-            + 'loading="lazy" decoding="async">'
+            + f'<img src="{escape(src)}" alt="{escape(artist_label + " — " + str(name))}" '
+            + f'width="{img["width"]}" height="{img["height"]}" loading="lazy" decoding="async">'
             + "<figcaption>"
             + f'<span class="work-credit">{credit}</span>'
             + f'<span class="work-rights-holder">{escape("© ")}{holder}</span>'
             + "</figcaption></figure>"
         )
-    withheld = sum(1 for w in group["works"] if not is_public(w))
     note = escape(NOTE[lang])
-    if withheld:
-        note += " "
-        note += escape(
-            {
-                "hu": f"Visszatartott képek: {withheld}.",
-                "en": f"Withheld images: {withheld}.",
-                "de": f"Zurückgehaltene Bilder: {withheld}.",
-            }[lang]
-        )
+    counts = catalog.get("releaseCounts") or {}
+    note += " "
+    note += escape(
+        {
+            "hu": (
+                f"Licenccel igazolt: {counts.get('licenceVerifiedApprovedForPublicDisplay', 0)}; "
+                f"csak korábbi Wix-provenance: {counts.get('priorWixPublicationOnlyLicenseVerificationRequired', 0)}; "
+                f"azonosítatlan/visszatartott: {counts.get('rightsReviewRequiredUnidentified', 0)}."
+            ),
+            "en": (
+                f"Licence-verified: {counts.get('licenceVerifiedApprovedForPublicDisplay', 0)}; "
+                f"prior Wix provenance only: {counts.get('priorWixPublicationOnlyLicenseVerificationRequired', 0)}; "
+                f"unidentified/withheld: {counts.get('rightsReviewRequiredUnidentified', 0)}."
+            ),
+            "de": (
+                f"Lizenzgeprüft: {counts.get('licenceVerifiedApprovedForPublicDisplay', 0)}; "
+                f"nur frühere Wix-Provenienz: {counts.get('priorWixPublicationOnlyLicenseVerificationRequired', 0)}; "
+                f"unidentifiziert/zurückgehalten: {counts.get('rightsReviewRequiredUnidentified', 0)}."
+            ),
+        }[lang]
+    )
+    gallery = (
+        f'<div class="works-gallery">{"".join(figures)}</div>'
+        if figures
+        else '<div class="works-gallery" data-empty="true"></div>'
+    )
     return (
         f"{MARKER_START}"
         f'<div class="prose"><h2>{escape(heading)}</h2><p class="works-policy">{note}</p></div>'
-        f'<div class="works-gallery">{"".join(figures)}</div>'
+        f"{gallery}"
         f"{MARKER_END}"
     )
 
@@ -137,7 +158,7 @@ def main() -> None:
         if not path.is_file():
             raise SystemExit(f"missing {path}")
         inject(path, exhibition_id, lang, prefix, catalog)
-    print(f"Injected approved-only works galleries into {len(targets)} exhibition pages.")
+    print(f"Injected licence-verified-only galleries into {len(targets)} pages.")
 
 
 if __name__ == "__main__":
