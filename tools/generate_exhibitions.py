@@ -16,6 +16,27 @@ LABELS = {
  'de': {'archive':'Ausstellungen','artists':'Ausstellende Künstler:innen','details':'Ausstellungsdetails','domains':'Verknüpfte Domains und Quellseiten','curator':'Kurator','organizer':'Organisation','venue':'Ort','date':'Zeitraum','admission':'Eintritt','profile':'Künstlerprofil','website':'Webseite','back':'Zurück zu den Ausstellungen','works':'ausgestellte Werke','legacy':'Frühere Projekt-URLs'}
 }
 
+SKIP = {'hu': 'Ugrás a tartalomhoz', 'en': 'Skip to content', 'de': 'Zum Inhalt springen'}
+MENU = {'hu':'Menü megnyitása','en':'Open menu','de':'Menü öffnen'}
+NAV = {'hu':'Fő navigáció','en':'Main navigation','de':'Hauptnavigation'}
+CLUB = {'hu':'Fotóklub','en':'Photo club','de':'Fotoclub'}
+CONTACT = {'hu':'Kapcsolat','en':'Contact','de':'Kontakt'}
+ARCHIVE_COPY = {'en': {'művészettörténész és muzeológus': 'art historian and museologist', 'Bánhalmi Norbert és a Bécsi Magyar Iskola (BMI) Fotoklubjának csapata': 'Norbert Bánhalmi and the Vienna Hungarian School (BMI) Photo Club team', 'díjmentes, regisztrációhoz kötött': 'Free admission; registration required', 'BMI Fotóklub korábbi projekt URL': 'Former BMI Photo Club project page', 'Bécsi Magyar Iskola —': 'Vienna Hungarian School —', 'Központi Szövetség —': 'Central Federation —'}, 'de': {'művészettörténész és muzeológus': 'Kunsthistoriker und Museologe', 'Bánhalmi Norbert és a Bécsi Magyar Iskola (BMI) Fotoklubjának csapata': 'Norbert Bánhalmi und das Fotoclub-Team der Ungarischen Schule Wien (BMI)', 'díjmentes, regisztrációhoz kötött': 'Eintritt frei; Anmeldung erforderlich', 'BMI Fotóklub korábbi projekt URL': 'Frühere Projektseite des BMI-Fotoclubs', 'Bécsi Magyar Iskola —': 'Ungarische Schule Wien —', 'Központi Szövetség —': 'Zentralverband —', '1010 Wien, Austria': '1010 Wien, Österreich'}, 'hu': {'1010 Wien, Austria': '1010 Bécs, Ausztria', 'Fotoklubjának': 'Fotóklubjának', 'provenance-alapú': 'az eredeti közzététellel igazolt', 'provenance': 'forráselőzmény'}}
+
+def local(text, lang):
+    for old, new in ARCHIVE_COPY[lang].items():
+        text = text.replace(old, new)
+    return text
+
+def source_link(d, lang):
+    label = local(d['label']+' —', lang)[:-2]
+    url = d['url']
+    foreign = lang != 'hu' and any(x in url for x in ('bmifotoklub.at/', 'fotinfo.hu'))
+    attrs = ' hreflang="hu"' if foreign else ''
+    note = ' <span lang="hu">(HU)</span>' if foreign else ''
+    domain = url.split('//',1)[-1].split('/',1)[0]
+    return f'<li><a href="{escape(url)}" target="_blank" rel="noopener"{attrs}>{escape(label)} — {escape(domain)}{note}</a></li>'
+
 FAVICON = '<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%2216%22 fill=%22%231d1d1f%22/><text x=%2216%22 y=%2222%22 text-anchor=%22middle%22 font-size=%2218%22 fill=%22white%22>V</text></svg>">'
 
 def rel_prefix(lang): return '../' if lang in ('en','de') else ''
@@ -38,12 +59,12 @@ def nav(lang, depth=0, slug=None):
             target = '/' + ('' if code=='hu' else code+'/') + slug + '/'
         switches.append(f'<a href="{target}" hreflang="{("de-AT" if code=="de" else code)}">{label}</a>')
     logo_src = ("../" if lang == "hu" else "../../") + "images/logo-wikimedia.webp"
-    return f'''<header class="site-header"><div class="wrap nav-bar"><a class="brand" href="{home}"><img class="brand-logo" src="{logo_src}" alt="" width="44" height="44" decoding="async"> V I P A C H</a><button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-nav">☰</button><nav class="nav-links" id="site-nav" aria-label="Primary"><a class="top-link" href="{archive}">{LABELS[lang]['archive']}</a><a class="top-link" href="{p}fotoklub.html">Fotóklub</a><a class="top-link" href="{p}kapcsolat.html">Contact</a><div class="language-links">{' · '.join(switches)}</div></nav></div></header>'''
+    return f'''<header class="site-header"><div class="wrap nav-bar"><a class="brand" href="{home}"><img class="brand-logo" src="{logo_src}" alt="" width="44" height="44" decoding="async"> V I P A C H</a><button class="menu-toggle" type="button" aria-label="{MENU[lang]}" aria-expanded="false" aria-controls="site-nav">☰</button><nav class="nav-links" id="site-nav" aria-label="{NAV[lang]}"><a class="top-link" href="{archive}">{LABELS[lang]['archive']}</a><a class="top-link" href="{p}fotoklub.html">{CLUB[lang]}</a><a class="top-link" href="{p}kapcsolat.html">{CONTACT[lang]}</a><div class="language-links">{' · '.join(switches)}</div></nav></div></header>'''
 
 def head(lang,title,desc,canonical,alts):
     level = '../' if lang == 'hu' else '../../'
     logo_icon = f'<link rel="icon" type="image/webp" href="{level}images/logo-wikimedia.webp">'
-    return f'''<!doctype html><html lang="{'de-AT' if lang=='de' else lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)}</title><meta name="description" content="{escape(desc)}"><meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large"><link rel="canonical" href="{canonical}">{''.join(f'<link rel="alternate" hreflang="{c}" href="{u}">' for c,u in alts.items())}<meta property="og:type" content="article"><meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}"><meta property="og:url" content="{canonical}"><meta property="og:site_name" content="VIPACH – Vienna Photo Art & Creative Hub"><meta name="twitter:card" content="summary">{logo_icon}<link rel="stylesheet" href="{level}css/style.css"></head><body><a class="skip-link" href="#main">Skip to content</a>'''
+    return f'''<!doctype html><html lang="{'de-AT' if lang=='de' else lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)}</title><meta name="description" content="{escape(desc)}"><meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large"><link rel="canonical" href="{canonical}">{''.join(f'<link rel="alternate" hreflang="{c}" href="{u}">' for c,u in alts.items())}<meta property="og:type" content="article"><meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}"><meta property="og:url" content="{canonical}"><meta property="og:site_name" content="VIPACH – Vienna Photo Art & Creative Hub"><meta name="twitter:card" content="summary">{logo_icon}<link rel="stylesheet" href="{level}css/style.css"></head><body><a class="skip-link" href="#main">{SKIP[lang]}</a>'''
 
 def exhibition_schema(ex, lang, canonical):
     c=ex['copy'][lang]
@@ -65,10 +86,12 @@ def page(ex,lang):
     alts['x-default'] = BASE + f'/en/{slug}/'
     artist_cards=[]
     for a in ex['artists']:
-        links=[f'<a href="{escape(a["profile"])}" target="_blank" rel="noopener">{L["profile"]}</a>']
+        src_attrs = ' hreflang="hu"' if lang != 'hu' and 'www.vipach.at/artist/' in a['profile'] else ''
+        src_note = ' <span lang="hu">(HU)</span>' if src_attrs else ''
+        links=[f'<a href="{escape(a["profile"])}" target="_blank" rel="noopener"{src_attrs}>{L["profile"]}{src_note}</a>']
         if a.get('website'): links.append(f'<a href="{escape(a["website"])}" target="_blank" rel="noopener">{L["website"]}: {escape(a["website"].split("//",1)[-1].split("/",1)[0])}</a>')
         artist_cards.append(f'<article class="person"><span class="name">{escape(a["name"])}</span><p>{" · ".join(links)}</p></article>')
-    domains=''.join(f'<li><a href="{escape(d["url"])}" target="_blank" rel="noopener">{escape(d["label"])} — {escape(d["url"].split("//",1)[-1].split("/",1)[0])}</a></li>' for d in ex['domains'])
+    domains=''.join(source_link(d,lang) for d in ex['domains'])
     legacy=''.join(f'<li><code>{escape(u)}</code></li>' for u in ex['legacyUrls'])
     body=''.join(f'<p>{escape(p)}</p>' for p in c['body'])
     date=f'{ex["dateStart"]} – {ex["dateEnd"]}'
@@ -80,7 +103,7 @@ def page(ex,lang):
     }
     count_note = ('<p class="source-note">' + escape(notes[lang]) + ' <a href="' + escape(ex['publicReportExhibitorCountSource']) + '" rel="noopener noreferrer" target="_blank">Rólunk.at</a></p>') if ex.get('artistRegistryCount') else ''
 
-    html=head(lang,f'{c["title"]} | VIPACH',c['lead'],canonical,alts)+nav(lang,1,slug)+f'''<main id="main"><section class="hero" style="min-height:34vh"><div class="wrap hero-content"><span class="eyebrow">{escape(L['archive'])} · 2025</span><h1>{escape(c['title'])}</h1><p class="lead">{escape(c['subtitle'])}</p></div></section><section><div class="wrap"><div class="prose"><p class="lead">{escape(c['lead'])}</p>{body}<h2>{escape(L['details'])}</h2><dl class="contact-info"><dt>{L['date']}</dt><dd>{date}</dd><dt>{L['venue']}</dt><dd>{escape(ex['venue'])}<br>{escape(ex['address'])}</dd><dt>{L['curator']}</dt><dd>{escape(ex['curator'])} — {escape(ex['curatorRole'])}</dd><dt>{L['organizer']}</dt><dd>{escape(ex['organizer'])}</dd><dt>{L['admission']}</dt><dd>{escape(ex['admission'])}</dd></dl>{works}<h2>{escape(L['artists'])}</h2>{count_note}</div><div class="people">{''.join(artist_cards)}</div><div class="prose"><h2>{escape(L['domains'])}</h2><ul>{domains}</ul><h3>{escape(L['legacy'])}</h3><ul>{legacy}</ul><p><a href="../fotokiallitasok.html">← {escape(L['back'])}</a></p></div></div></section></main>{exhibition_schema(ex,lang,canonical)}<script src="{'../' if lang=='hu' else '../../'}js/main.js" defer></script></body></html>'''
+    html=head(lang,f'{c["title"]} | VIPACH',c['lead'],canonical,alts)+nav(lang,1,slug)+f'''<main id="main"><section class="hero" style="min-height:34vh"><div class="wrap hero-content"><span class="eyebrow">{escape(L['archive'])} · 2025</span><h1>{escape(c['title'])}</h1><p class="lead">{escape(c['subtitle'])}</p></div></section><section><div class="wrap"><div class="prose"><p class="lead">{escape(c['lead'])}</p>{body}<h2>{escape(L['details'])}</h2><dl class="contact-info"><dt>{L['date']}</dt><dd>{date}</dd><dt>{L['venue']}</dt><dd>{escape(ex['venue'])}<br>{escape(local(ex['address'],lang))}</dd><dt>{L['curator']}</dt><dd>{escape(ex['curator'])} — {escape(local(ex['curatorRole'],lang))}</dd><dt>{L['organizer']}</dt><dd>{escape(local(ex['organizer'],lang))}</dd><dt>{L['admission']}</dt><dd>{escape(local(ex['admission'],lang))}</dd></dl>{works}<h2>{escape(L['artists'])}</h2>{count_note}</div><div class="people">{''.join(artist_cards)}</div><div class="prose"><h2>{escape(L['domains'])}</h2><ul>{domains}</ul><h3>{escape(L['legacy'])}</h3><ul>{legacy}</ul><p><a href="../fotokiallitasok.html">← {escape(L['back'])}</a></p></div></div></section></main>{exhibition_schema(ex,lang,canonical)}<script src="{'../' if lang=='hu' else '../../'}js/main.js" defer></script></body></html>'''
     out=ROOT/path; out.parent.mkdir(parents=True,exist_ok=True); out.write_text(html,encoding='utf-8')
 
 def listing(lang):
@@ -97,12 +120,13 @@ def listing(lang):
     out=ROOT/(prefix+'fotokiallitasok.html'); out.parent.mkdir(parents=True,exist_ok=True); out.write_text(html,encoding='utf-8')
 
 def redirects():
+    labels={'hu':('Átirányítás','Tovább'),'en':('Redirect','Continue'),'de':('Weiterleitung','Weiter')}
     for ex in DATA:
       for lang in LANGS:
         base=(ROOT/lang) if lang!='hu' else ROOT
         target=f'/{lang}/{ex["slug"]}/' if lang!='hu' else f'/{ex["slug"]}/'
         p=base/f'{ex["slug"]}.html'; p.parent.mkdir(parents=True,exist_ok=True)
-        p.write_text(f'<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="{BASE}{target}"><meta http-equiv="refresh" content="0;url={target}"><title>Redirect</title>{FAVICON}</head><body><a href="{target}">Continue</a></body></html>',encoding='utf-8')
+        p.write_text(f'<!doctype html><html lang="{("de-AT" if lang=="de" else lang)}"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="{BASE}{target}"><meta http-equiv="refresh" content="0;url={target}"><title>{labels[lang][0]}</title>{FAVICON}</head><body><a href="{target}">{labels[lang][1]}</a></body></html>',encoding='utf-8')
 
 def sitemap():
     # One canonical source: public editorials, event pages, legal pages and documented exhibitions.
