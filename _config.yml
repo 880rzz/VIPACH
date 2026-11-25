@@ -1,0 +1,34 @@
+# Defence in depth for a legacy source-root GitHub Pages build.
+# The selective Actions artifact is the intended publishing method. This
+# config does not grant publication, change DNS or anonymize git history.
+# Keep the standard Jekyll exclusions, including for GitHub Pages' Jekyll 3.
+exclude:
+  - .github
+  - .sass-cache
+  - .jekyll-cache
+  - Gemfile
+  - Gemfile.lock
+  - gemfiles
+  - node_modules
+  - vendor/bundle
+  - vendor/cache
+  - vendor/gems
+  - vendor/ruby
+  - private-build
+  - private-review
+  - staging-preview
+  - public-dist
+  - docs
+  - tools
+  - images/wix-mirror
+  - data/business-bridge.json
+  - data/club-editorial.json
+  - data/community-contact.json
+  - data/contact-team.json
+  - data/digital-gallery-vienna.json
+  - data/events-calendar.json
+  - data/heritage-images.json
+  - data/hungarian-photographers.json
+  - build.py
+  - lighthouserc.json
+  - README.md
