@@ -59,7 +59,7 @@ def nav(s,l,p):
 def hero(c,title,lead,links='',time=False):
  return '<section class="hero club-hero"><div class="wrap hero-content"><span class="eyebrow">Vienna Photo Art &amp; Creative Hub</span><h1>'+e(title)+'</h1><p class="lead">'+e(lead)+'</p>'+('<p class="club-time">'+e(c['thu'])+'</p>' if time else '')+('<div class="hero-actions">'+links+'</div>' if links else '')+'</div></section>'
 def block(title,body,id=None,alt=False):
- return '<section class="club-block'+(' section-alt' if alt else '')+'"'+(' id="'+id+'"' if id else '')+'><div class="wrap"><header class="section-head left"><h2>'+e(title)+'</h2></header>'+body+'</div></section>'
+ return '<section class="club-block'+(' section-alt' if alt else '')+'"'+(' id="'+id+'"' if id else '')+'><div class="wrap"><div class="section-head left"><h2>'+e(title)+'</h2></div>'+body+'</div></section>'
 def card(title,desc,links='',tag=None):
  return '<article class="club-card">'+('<p class="eyebrow">'+e(tag)+'</p>' if tag else '')+'<h3>'+e(title)+'</h3><p>'+e(desc)+'</p>'+links+'</article>'
 def para(s):return '<p>'+e(s)+'</p>'
