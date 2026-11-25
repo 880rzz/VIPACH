@@ -9,7 +9,7 @@ ALL = json.loads((ROOT / 'data/exhibitions.json').read_text(encoding='utf-8'))['
 # Historical inventory + planned + Exhibition-hosted SPONTÁN stay listed, not fabricated as local detail pages.
 DATA = [e for e in ALL if e.get('slug') in ('eletemkepe', 'asilikeit') and e.get('artists') and e.get('dateStart') and e.get('curator')]
 BASE = 'https://www.vipach.at'
-LANGS = {'hu':('', 'Magyar'), 'en':('en', 'English'), 'de':('de', 'Deutsch')}
+LANGS = {'en':('en', 'English'), 'de':('de', 'Deutsch'), 'hu':('', 'Magyar')}
 LABELS = {
  'hu': {'archive':'Kiállításaink','artists':'Kiállító művészek','details':'Kiállítás részletei','domains':'Kapcsolódó domainek és forrásoldalak','curator':'Kurátor','organizer':'Szervező','venue':'Helyszín','date':'Időpont','admission':'Részvétel','profile':'Művészprofil','website':'Saját weboldal','back':'Vissza a kiállításokhoz','works':'kiállított mű','legacy':'Korábbi projekt URL-ek'},
  'en': {'archive':'Exhibitions','artists':'Exhibiting artists','details':'Exhibition details','domains':'Related domains and source pages','curator':'Curator','organizer':'Organiser','venue':'Venue','date':'Dates','admission':'Admission','profile':'Artist profile','website':'Website','back':'Back to exhibitions','works':'works exhibited','legacy':'Legacy project URLs'},
@@ -62,7 +62,7 @@ def page(ex,lang):
     path = f'{lang}/{slug}/index.html' if lang!='hu' else f'{slug}/index.html'
     canonical = BASE + (f'/{lang}/{slug}/' if lang!='hu' else f'/{slug}/')
     alts={('de-AT' if code=='de' else code): BASE+(f'/{code}/{slug}/' if code!='hu' else f'/{slug}/') for code in LANGS}
-    alts['x-default'] = BASE + f'/{slug}/'
+    alts['x-default'] = BASE + f'/en/{slug}/'
     artist_cards=[]
     for a in ex['artists']:
         links=[f'<a href="{escape(a["profile"])}" target="_blank" rel="noopener">{L["profile"]}</a>']
@@ -108,7 +108,7 @@ def sitemap():
     # One canonical source: public editorials, event pages, legal pages and documented exhibitions.
     # Never index the retired service routes.
     from html import escape as xml_escape
-    pages=['','bemutatkozas.html','fotokiallitasok.html','media-megjelenesek.html','photostudio.html','events.html','fotoklub.html','kapcsolat.html','impresszum.html','adatvedelem.html','ai-trust.html']
+    pages=['','bemutatkozas.html','fotokiallitasok.html','media-megjelenesek.html','photostudio.html','events.html','fotoklub.html','magyar-fotografusok.html','kapcsolat.html','impresszum.html','adatvedelem.html','ai-trust.html']
     locs=[]
     groups=[]
     for p in pages:
@@ -119,7 +119,7 @@ def sitemap():
         groups.append(group)
     for group in groups:
         alternatives=''.join(f'<xhtml:link rel="alternate" hreflang="{("de-AT" if lang=="de" else lang)}" href="{xml_escape(url)}"/>' for lang,url in group.items())
-        alternatives+=f'<xhtml:link rel="alternate" hreflang="x-default" href="{xml_escape(group["hu"])}"/>'
+        alternatives+=f'<xhtml:link rel="alternate" hreflang="x-default" href="{xml_escape(group["en"])}"/>'
         for url in group.values():
             locs.append(f'<url><loc>{xml_escape(url)}</loc>{alternatives}</url>')
     xml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+'\n'.join(locs)+'\n</urlset>\n'
@@ -133,4 +133,7 @@ for lang in LANGS:
         listing(lang)
     for ex in DATA: page(ex,lang)
 redirects(); sitemap()
+# Keep shared VIPACH navigation on regenerated archive pages.
+import runpy
+runpy.run_path(str(ROOT / 'tools/render_club_editorial.py'))
 print('Generated two-exhibition archive in HU/EN/DE with artists, domains and legacy URLs.')

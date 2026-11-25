@@ -1,0 +1,131 @@
+from pathlib import Path
+from html import escape as e
+import json,re
+
+R=Path(__file__).resolve().parents[1]; D=json.loads((R/'data/club-editorial.json').read_text())
+roster_path=R/'data/hungarian-photographers.json'
+roster=json.loads(roster_path.read_text())['photographers']
+B='https://www.vipach.at'; lang={'hu':'hu','en':'en','de':'de-AT'}
+major=['fotoklub.html','bemutatkozas.html','fotokiallitasok.html','magyar-fotografusok.html','media-megjelenesek.html','kapcsolat.html']
+ex={'hu':'https://exhibition.vipach.at/hu/','en':'https://exhibition.vipach.at/?lang=en','de':'https://exhibition.vipach.at/de/'}
+portfolio={'hu':'https://www.banhalmiphotography.com/hu/','en':'https://www.banhalmiphotography.com/','de':'https://www.banhalmiphotography.com/de-at/'}
+forigin='https://www.kozpontiszovetseg.at/'
+origin_school='https://www.magyariskola.at/'
+def pref(l):return '' if l=='hu' else '/'+l
+def file(l,p):return R/(pref(l).strip('/'))/p
+def href(l,p):return pref(l)+'/'+p
+def ext(url,label,kind='club-inline'):
+ return f'<a class="{kind}" href="{e(url,quote=True)}" rel="noopener noreferrer">{e(label)}</a>'
+def head(title,text,p,l):
+ c=B+href(l,'' if p=='index.html' else p); default=B+href('en','' if p=='index.html' else p)
+ return f'<link rel="canonical" href="{c}">'+''.join(f'<link rel="alternate" hreflang="{lang[k]}" href="{B+href(k,"" if p=="index.html" else p)}">' for k in ('en','de','hu'))+f'<link rel="alternate" hreflang="x-default" href="{default}">'
+def setmeta(s,p,t,desc,l,new=False):
+ title=e(t+' | VIPACH'); text=e(desc,quote=True)
+ s=re.sub(r'<title>.*?</title>',f'<title>{title}</title>',s,count=1,flags=re.S)
+ def change(tag):
+  if re.search(r'\b(?:name="description"|property="og:description")',tag):return re.sub(r'content="[^"]*"',f'content="{text}"',tag)
+  if 'property="og:title"' in tag:return re.sub(r'content="[^"]*"',f'content="{title}"',tag)
+  if new and 'property="og:url"' in tag:return re.sub(r'content="[^"]*"',f'content="{B+href(l,p)}"',tag)
+  return tag
+ s=re.sub(r'<meta[^>]+>',lambda m:change(m[0]),s)
+ if p=='fotoklub.html':
+  url=B+href(l,p)
+  schema={'@context':'https://schema.org','@graph':[{'@type':'WebPage','@id':url+'#webpage','url':url,'name':t,'description':desc,'inLanguage':lang[l],'about':{'@id':B+'/#organization'}},{'@type':'Organization','@id':B+'/#organization','name':'VIPACH','url':B+'/','areaServed':[{'@type':'City','name':'Vienna'},{'@type':'City','name':'Budapest'}]}]}
+  s=re.sub(r'<script type="application/ld\+json">.*?</script>','',s,flags=re.S)
+  s=s.replace('</head>','<script type="application/ld+json">'+json.dumps(schema,ensure_ascii=False)+'</script></head>',1)
+ s=re.sub(r'<link(?=[^>]*(?:rel="canonical"|hreflang=))[^>]*>','',s)
+ s=s.replace('</head>',head(t,desc,p,l)+'</head>',1)
+ if new:
+  s=re.sub(r'<script type="application/ld\+json">.*?</script>','',s,flags=re.S)
+  s=s.replace('</head>',f'<script type="application/ld+json">'+json.dumps({'@context':'https://schema.org','@type':'CollectionPage','@id':B+href(l,p)+'#webpage','url':B+href(l,p),'name':t,'description':desc,'inLanguage':lang[l],'publisher':{'@id':B+'/#organization'}},ensure_ascii=False).replace('<','\\u003c')+'</script></head>')
+ return s
+def nav(s,l,p):
+ c=D['localized'][l]
+ links=''.join(f'<a class="top-link club-nav-label" href="{href(l,x)}"'+(' aria-current="page"' if x==p else '')+f'>{e(y)}</a>' for x,y in zip(major,c['labels']))
+ locales=[]
+ for k in ['en','de','hu']:
+  if p=='index.html':
+   dest=href(k,'')+('?lang=hu' if k=='hu' else '')
+  elif p in ('eletemkepe/index.html','asilikeit/index.html'):dest=href(k,p.split('/')[0]+'/')
+  else:dest=href(k,p)
+  locales.append(f'<a href="{dest}" hreflang="{lang[k]}" lang="{lang[k]}"'+(' aria-current="page"' if k==l else '')+f'>{k.upper()}</a>')
+ aria={'hu':'Fő navigáció','en':'Main navigation','de':'Hauptnavigation'}[l]
+ s=re.sub(r'<nav\b[^>]*id="site-nav"[^>]*>.*?</nav>',f'<nav class="nav-links" id="site-nav" aria-label="{aria}">{links}<div class="language-links">'+ ' · '.join(locales)+'</div></nav>',s,count=1,flags=re.S)
+ s=re.sub(r'(<a class="brand" href=")[^"]*',lambda m:m[1]+(href(l,'')+('?lang=hu' if l=='hu' else '')),s,count=1)
+ s=re.sub(r'<link(?=[^>]*hreflang="x-default")[^>]*>',lambda m:re.sub(r'href="[^"]+"','href="'+B+href('en','' if p=='index.html' else p.replace('/index.html','/'))+'"',m[0]),s)
+ if p=='index.html' and l=='hu' and '/js/entry-language.js' not in s:
+  s=s.replace('</head>','<script src="/js/entry-language.js"></script></head>',1)
+ return s
+def hero(c,title,lead,links='',time=False):
+ return '<section class="hero club-hero"><div class="wrap hero-content"><span class="eyebrow">Vienna Photo Art &amp; Creative Hub</span><h1>'+e(title)+'</h1><p class="lead">'+e(lead)+'</p>'+('<p class="club-time">'+e(c['thu'])+'</p>' if time else '')+('<div class="hero-actions">'+links+'</div>' if links else '')+'</div></section>'
+def block(title,body,id=None,alt=False):
+ return '<section class="club-block'+(' section-alt' if alt else '')+'"'+(' id="'+id+'"' if id else '')+'><div class="wrap"><header class="section-head left"><h2>'+e(title)+'</h2></header>'+body+'</div></section>'
+def card(title,desc,links='',tag=None):
+ return '<article class="club-card">'+('<p class="eyebrow">'+e(tag)+'</p>' if tag else '')+'<h3>'+e(title)+'</h3><p>'+e(desc)+'</p>'+links+'</article>'
+def para(s):return '<p>'+e(s)+'</p>'
+def grid(*children):return '<div class="club-grid">'+''.join(children)+'</div>'
+def join(l,c):
+ note='<p class="club-note">'+e(c['wat'])+' <a href="mailto:office@vipach.at">office@vipach.at</a>.</p>'
+ return block(c['where'],grid(card(c['vienna'],c['wherebody'],ext(D['channels']['vienna'],'WhatsApp · '+c['vienna'],'btn btn-solid')),card(c['budapest'],c['budabody'],ext(D['channels']['budapest'],'WhatsApp · '+c['budapest'],'btn btn-outline')))+note+'<p class="club-note">'+e(c['separateCourse'])+' '+ext('https://www.magyariskola.at/event-details/fotoklub-2026',c['separateCourseLink'])+'</p>','join',True)
+def club(l,c):
+ return hero(c,c['clubTitle'],c['lead'],f'<a class="btn btn-solid" href="#join">{e(c["join"])}</a> '+ext(ex[l],c['gallery'],'btn btn-outline'),True)+join(l,c)+block(c['what'],grid(*(card(t,b) for t,b in c['areas'])))+block(c['learn'],grid(card(c['practice'],c['practicetxt']),card(c['history'],c['historytxt'])),alt=True)+stories(l,c)+about(l,c)
+def stories(l,c):
+ data=D['blog'][l]
+ return block(c['reading'],para(c['examples'])+grid(*(card(title,desc,ext(url,{'en':'Read the report','hu':'Elolvasom a beszámolót','de':'Bericht lesen'}[l]),tag) for tag,title,desc,url in data['stories']))+'<p class="club-note">'+ext(data['category'],c['more'])+'</p>','stories',True)
+def about(l,c):
+ roots=ext(origin_school,'Bécsi Magyar Iskola · BMI')+' '+ext(forigin,'Központi Szövetség')
+ return block(c['root'],para(c['roottext'])+'<p class="club-source-links">'+roots+'</p>'+ext(href(l,'magyar-fotografusok.html'),c['canonLabel']))+block(c['path'],para(c['pathtext'])+ext(portfolio[l],'BANHALMI Photography'),alt=True)
+def photographers(l,c):
+ q='<div class="club-quote"><blockquote><p>'+e(c['quote'])+'</p></blockquote><p>'+e(c['attribution'])+'</p><p>'+e(c['quoteguard'])+'</p><details><summary>'+e(c['sources'])+'</summary><p>'+' · '.join(ext(url,label) for url,label in zip(D['quoteSources'],('Capa Center','Magyar Nemzeti Bank','Virginia Museum of Fine Arts')))+'</p></details></div>'
+ groups={'foundations':{'en':'The pioneers','hu':'Az úttörők','de':'Die Wegbereiter'},'postwar':{'en':'New directions after the war','hu':'Új irányok a háború után','de':'Neue Wege nach dem Krieg'},'contemporary':{'en':'Contemporary voices','hu':'Kortárs alkotók','de':'Zeitgenössische Stimmen'}}
+ g={}
+ for r in roster:
+  tag=groups[r['group']][l]
+  wikiLang=next((x for x in dict.fromkeys((l,'en','hu','de')) if x in r['wikipedia']),None)
+  wiki=ext(r['wikipedia'][wikiLang],c['wiki']+(' · '+wikiLang.upper() if wikiLang!=l else '')) if wikiLang else ''
+  ls='<div class="club-source-links">'+wiki+''.join(ext(x['url'],x['label']) for x in r['sources'])+'</div>'
+  g.setdefault(tag,[]).append(card(r['name'][l],r['description'][l],ls,r['dates'] or None))
+ cards=''.join('<div class="club-cohort"><h2>'+e(k)+'</h2>'+grid(*v)+'</div>' for k,v in g.items())
+ return hero(c,c['canonLabel'],c['canonIntro'])+block(c['root'],q+cards+'<p>'+ext(href(l,'fotoklub.html'),c['return'])+'</p>')
+def body(p,l,c):
+ if p=='index.html':
+  link=f'<a class="btn btn-solid" href="#join">{e(c["join"])}</a> '+ext(ex[l],c['gallery'],'btn btn-outline')
+  overview=grid(card(c['practice'],c['practicetxt']),card(c['history'],c['historytxt']))
+  return hero(c,c['title'],c['lead'],link,True)+join(l,c)+block(c['learn'],overview+'<p>'+ext(href(l,'fotoklub.html'),c['clubTitle'])+'</p>')+stories(l,c)+block(c['root'],para(c['roottext'])+ext(href(l,'magyar-fotografusok.html'),c['canonLabel']))+c['partnerHtml'],c['title'],c['desc']
+ if p=='fotoklub.html':return club(l,c),c['clubTitle'],c['clubDesc']
+ if p=='bemutatkozas.html':return hero(c,c['root'],c['lead'])+about(l,c)+join(l,c)+stories(l,c)+c['partnerHtml'],c['root'],c['desc']
+ if p=='events.html':
+  return hero(c,c['eventTitle'],c['lead'])+join(l,c)+stories(l,c)+block(c['gallery'],para(c['archive'])+ext(ex[l],c['gallery'])),c['eventTitle'],c['desc']
+ if p=='kapcsolat.html':
+  return hero(c,c['contact'],c['wherebody'],ext('mailto:office@vipach.at','office@vipach.at','btn btn-outline'))+join(l,c),c['contact'],c['desc']
+ if p=='photostudio.html':
+  return hero(c,c['photoTool'],c['photoText'],ext('https://photostudio.vipach.at/', 'VIPACH PHOTOSTUDIO','btn btn-solid'))+block(c['what'],para(c['lead'])+ext(href(l,'fotoklub.html'),c['return'])),c['photoTool'],c['photoText']
+ if p=='magyar-fotografusok.html':
+  return photographers(l,c),c['canonLabel'],c['canonIntro']
+ return None
+def setup_link(s,p):
+ def sync_graph(m):
+  try: data=json.loads(m[2])
+  except ValueError: return m[0]
+  for n in (data.get('@graph',[]) if isinstance(data,dict) else data):
+   if n.get('@id')==B+'/#website':n['inLanguage']=['en','de-AT','hu']
+   if n.get('@id')==B+'/#organization':
+    n['description']='Open community photography club in Vienna and Budapest, with Hungarian roots and English as its shared language.'
+  return m[1]+json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+'</script>'
+ s=re.sub(r'(<script type="application/ld\+json">)(.*?)</script>',sync_graph,s,flags=re.S)
+ if '/css/club.css' not in s:s=s.replace('</head>','<link href="/css/club.css" rel="stylesheet"></head>',1)
+ if p!='index.html':s=re.sub(r'<script src="/js/entry-language.js"></script>','',s)
+ return s
+for l,c in D['localized'].items():
+ src=file(l,'index.html').read_text()
+ for p in ['index.html','fotoklub.html','bemutatkozas.html','events.html','kapcsolat.html','photostudio.html','magyar-fotografusok.html']:
+  t=file(l,p)
+  s=t.read_text() if t.exists() else src
+  b,title,description=body(p,l,c)
+  s=re.sub(r'(<main\b[^>]*>).*?</main>',lambda m:m[1]+b+'</main>',s,count=1,flags=re.S)
+  if 'id="main"' not in s:s=re.sub(r'(<main)(?=>)',r'\1 id="main"',s,count=1)
+  s=setmeta(s,p,title,description,l,p=='magyar-fotografusok.html')
+  t.write_text(setup_link(s,p))
+ for p in major+['index.html','events.html','photostudio.html','impresszum.html','adatvedelem.html','ai-trust.html','eletemkepe/index.html','asilikeit/index.html']:
+  t=file(l,p); s=nav(t.read_text(),l,p)
+  t.write_text(setup_link(s,p))

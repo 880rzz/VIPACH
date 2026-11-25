@@ -7,7 +7,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 LANGS = ("", "en/", "de/")
-EDITORIAL = ("index.html", "bemutatkozas.html", "media-megjelenesek.html", "fotokiallitasok.html")
+EDITORIAL = ("index.html", "bemutatkozas.html", "media-megjelenesek.html", "fotokiallitasok.html", "magyar-fotografusok.html")
 LEGACY = ("ajanlatkeres.html", "galeria.html", "csapatepites.html")
 COMMERCIAL = re.compile(r"Szolgáltatásaink|Csapatépítés|Ajánlatot kérek|Team building|VIPACH for Business|Teambuilding", re.I)
 errors = []
@@ -54,9 +54,9 @@ for folder in LANGS:
             errors.append(f"{p}: retired commercial phrase")
         if not t.canonical or not {"hu", "en", "de-AT"} <= t.alts:
             errors.append(f"{p}: missing canonical/hreflang")
-        expected_hu_url = "https://www.vipach.at/" + ("" if file == "index.html" else file)
-        if t.alt_urls.get("x-default") != expected_hu_url:
-            errors.append(f"{p}: x-default must resolve to the HU canonical: {expected_hu_url}")
+        expected_en_url = "https://www.vipach.at/en/" + ("" if file == "index.html" else file)
+        if t.alt_urls.get("x-default") != expected_en_url:
+            errors.append(f"{p}: x-default must resolve to the EN canonical: {expected_en_url}")
         expected_local = "https://www.vipach.at/" + folder + ("" if file == "index.html" else file)
         if t.canonical_url != expected_local:
             errors.append(f"{p}: canonical mismatch: {t.canonical_url} vs {expected_local}")
@@ -83,15 +83,15 @@ try:
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9",
           "x": "http://www.w3.org/1999/xhtml"}
     records = tree.findall("s:url", ns)
-    if len(records) != 39:
-        errors.append(f"Sitemap expected 39 live language URLs, got {len(records)}")
+    if len(records) != 42:
+        errors.append(f"Sitemap expected 42 live language URLs, got {len(records)}")
     for rec in records:
         codes = {x.attrib.get("hreflang") for x in rec.findall("x:link", ns)}
         if not {"hu", "en", "de-AT", "x-default"} <= codes:
             errors.append("Sitemap missing required hreflang alternates")
         alternates = {x.attrib.get("hreflang"): x.attrib.get("href") for x in rec.findall("x:link", ns)}
-        if alternates.get("x-default") != alternates.get("hu"):
-            errors.append("Sitemap x-default must match HU canonical")
+        if alternates.get("x-default") != alternates.get("en"):
+            errors.append("Sitemap x-default must match EN canonical")
 except ET.ParseError as e:
     errors.append(f"Invalid sitemap XML: {e}")
 
@@ -446,4 +446,4 @@ for folder in LANGS:
 if errors:
     print("\n".join(errors))
     raise SystemExit(1)
-print("PASS: three-language editorial/site navigation, 40 curated image candidates, 39 sitemap URLs and authentic Commons logo")
+print("PASS: three-language editorial/site navigation, 40 curated image candidates, 42 sitemap URLs and authentic Commons logo")

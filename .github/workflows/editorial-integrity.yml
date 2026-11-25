@@ -32,6 +32,8 @@ jobs:
             tools/check_cutover_preflight.py \
             tools/test_release_gate_negatives.py \
             tools/check_editorial_integrity.py
+      - name: Validate updated club, language and heritage surfaces
+        run: python3 tools/check_club_editorial.py
       - name: Validate community positioning, languages, archived exhibitions and retired service routes
         run: python3 tools/check_editorial_integrity.py
       - name: Fail-closed public artifact + regression + negative release-gate tests

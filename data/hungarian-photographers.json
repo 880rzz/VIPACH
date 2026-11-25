@@ -1,0 +1,576 @@
+{
+  "quote": {
+    "status": "attributed-to-robert-capa; no contemporaneous original located",
+    "text": {
+      "hu": "Nem elég tehetségesnek lenni, magyarnak is kell lenni.",
+      "en": "It is not enough to have talent, you also have to be Hungarian.",
+      "de": "Es reicht nicht, Talent zu haben. Man muss auch Ungar sein."
+    },
+    "byline": {
+      "hu": "Robert Capának tulajdonított mondás",
+      "en": "Attributed to Robert Capa",
+      "de": "Robert Capa zugeschrieben"
+    },
+    "sources": [
+      {
+        "label": "Magyar Nemzeti Bank · 2013",
+        "url": "https://www.mnb.hu/sajtoszoba/sajtokozlemenyek/2013-evi-sajtokozlemenyek/emlekerme-robert-capa-szuletesenek-100-evforduloja-tiszteletere"
+      },
+      {
+        "label": "Virginia Museum of Fine Arts · exhibition labels",
+        "url": "https://vmfa.museum/exhibitions/wp-content/uploads/sites/7/2024/10/ABH_LargePrintGuide_Web.pdf"
+      },
+      {
+        "label": "Magyar Nemzeti Bank · English",
+        "url": "https://www.mnb.hu/en/banknotes-and-coins/collector-and-commemorative-coins/2013/commemorative-coin-celebrating-the-100th-anniversary-of-the-birth-of-robert-capa"
+      }
+    ],
+    "editorialContext": {
+      "hu": "A mondás önironikus megjegyzés a magyar fotográfusok nemzetközi hatásáról, nem a klub tagságának feltétele.",
+      "en": "A tongue-in-cheek reflection on the international influence of Hungarian photographers, not a condition of club membership.",
+      "de": "Eine augenzwinkernde Bemerkung über den internationalen Einfluss ungarischer Fotografinnen und Fotografen, keine Voraussetzung für eine Clubmitgliedschaft."
+    }
+  },
+  "photographers": [
+    {
+      "id": "robert-capa",
+      "group": "foundations",
+      "name": {
+        "hu": "Robert Capa",
+        "en": "Robert Capa",
+        "de": "Robert Capa"
+      },
+      "dates": "1913–1954",
+      "description": {
+        "hu": "Budapesten Friedmann Endre Ernő néven született. A spanyol polgárháború és a normandiai partraszállás fotóriportere, a Magnum Photos társalapítója.",
+        "en": "Born in Budapest as Endre Ernő Friedmann, he photographed the Spanish Civil War and the Normandy landings and co-founded Magnum Photos.",
+        "de": "In Budapest als Endre Ernő Friedmann geboren, fotografierte er den Spanischen Bürgerkrieg und die Landung in der Normandie und war Mitbegründer von Magnum Photos."
+      },
+      "sources": [
+        {
+          "label": "International Center of Photography",
+          "url": "https://www.icp.org/browse/archive/constituents/robert-capa"
+        },
+        {
+          "label": "Capa Központ",
+          "url": "https://robertcapaexhibition.capacenter.hu/en/biography/"
+        }
+      ],
+      "wikipedia": {
+        "en": "https://en.wikipedia.org/wiki/Robert_Capa",
+        "hu": "https://hu.wikipedia.org/wiki/Robert_Capa",
+        "de": "https://de.wikipedia.org/wiki/Robert_Capa"
+      },
+      "wikidata": "Q152524"
+    },
+    {
+      "id": "andre-kertesz",
+      "group": "foundations",
+      "name": {
+        "hu": "André Kertész",
+        "en": "André Kertész",
+        "de": "André Kertész"
+      },
+      "dates": "1894–1985",
+      "description": {
+        "hu": "A budapesti születésű Kertész Andor Párizsban és New Yorkban alkotott. A hétköznapi jeleneteket és különös nézőpontokat a modern fotográfia nyelvévé formálta; a MoMA 1964-ben önálló kiállítást rendezett műveiből.",
+        "en": "Born in Budapest as Andor Kertész, he worked in Paris and New York, finding new perspectives in ordinary moments. MoMA presented a solo exhibition in 1964.",
+        "de": "In Budapest als Andor Kertész geboren, arbeitete er in Paris und New York und fand neue Blickwinkel im Alltäglichen. Das MoMA zeigte 1964 eine Einzelausstellung."
+      },
+      "sources": [
+        {
+          "label": "International Center of Photography",
+          "url": "https://www.icp.org/exhibitions/andre-kertesz"
+        },
+        {
+          "label": "MoMA",
+          "url": "https://www.moma.org/artists/3072-andre-kertesz"
+        }
+      ],
+      "wikipedia": {
+        "en": "https://en.wikipedia.org/wiki/Andr%C3%A9_Kert%C3%A9sz",
+        "hu": "https://hu.wikipedia.org/wiki/Andr%C3%A9_Kert%C3%A9sz",
+        "de": "https://de.wikipedia.org/wiki/Andr%C3%A9_Kert%C3%A9sz"
+      },
+      "wikidata": "Q241754"
+    },
+    {
+      "id": "brassai",
+      "group": "foundations",
+      "name": {
+        "hu": "Brassaï",
+        "en": "Brassaï",
+        "de": "Brassaï"
+      },
+      "dates": "1899–1984",
+      "description": {
+        "hu": "Halász Gyula Brassóban született, az akkori Magyar Királyság területén, a mai Romániában. A Párizs éjszakai életéről készült Paris de Nuit a városfotográfia meghatározó könyve.",
+        "en": "Born Gyula Halász in Brassó, then in the Kingdom of Hungary and now Brașov, Romania, he made Paris at night the subject of his landmark photobook Paris de Nuit.",
+        "de": "Als Gyula Halász in Brassó geboren, damals Königreich Ungarn und heute Brașov in Rumänien, widmete er dem nächtlichen Paris sein prägendes Fotobuch Paris de Nuit."
+      },
+      "sources": [
+        {
+          "label": "Ludwig Museum",
+          "url": "https://www.ludwigmuseum.hu/en/exhibition/brassai-retrospective"
+        },
+        {
+          "label": "Rijksmuseum Library",
+          "url": "https://www.rijksmuseum.nl/en/collection/publication/Eyewitness-Hungarian-photography-in-the-twentieth-century-Brassai-Capa-Kertesz-Moholy-Nagy-Munkacsi--013f3ae19cf4e26d9d605b1a71d3db4b"
+        }
+      ],
+      "wikipedia": {
+        "en": "https://en.wikipedia.org/wiki/Brassa%C3%AF",
+        "hu": "https://hu.wikipedia.org/wiki/Brassa%C3%AF",
+        "de": "https://de.wikipedia.org/wiki/Brassa%C3%AF"
+      },
+      "wikidata": "Q354804"
+    },
+    {
+      "id": "martin-munkacsi",
+      "group": "foundations",
+      "name": {
+        "hu": "Munkácsi Márton",
+        "en": "Martin Munkácsi",
+        "de": "Martin Munkácsi"
+      },
+      "dates": "1896–1963",
+      "description": {
+        "hu": "Kolozsváron született az akkori Magyar Királyságban, a mai Romániában. Sport- és riportképeinek lendületét a Harper’s Bazaar divatfotóiba is átvitte.",
+        "en": "Born in Kolozsvár, then part of the Kingdom of Hungary and now Cluj-Napoca, Romania, he brought the energy of his sports and reportage photography to Harper’s Bazaar fashion assignments.",
+        "de": "In Kolozsvár geboren, damals Königreich Ungarn und heute Cluj-Napoca in Rumänien, übertrug er die Dynamik seiner Sport- und Reportagefotografie auf Modeaufnahmen für Harper’s Bazaar."
+      },
+      "sources": [
+        {
+          "label": "International Center of Photography",
+          "url": "https://www.icp.org/browse/archive/constituents/martin-munkacsi"
+        },
+        {
+          "label": "SFMOMA",
+          "url": "https://www.sfmoma.org/artist/Martin_Munk%C3%A1csi/"
+        }
+      ],
+      "wikipedia": {
+        "en": "https://en.wikipedia.org/wiki/Martin_Munk%C3%A1csi",
+        "hu": "https://hu.wikipedia.org/wiki/Munk%C3%A1csi_M%C3%A1rton",
+        "de": "https://de.wikipedia.org/wiki/Martin_Munk%C3%A1csi"
+      },
+      "wikidata": "Q708491"
+    },
+    {
+      "id": "laszlo-moholy-nagy",
+      "group": "foundations",
+      "name": {
+        "hu": "Moholy-Nagy László",
+        "en": "László Moholy-Nagy",
+        "de": "László Moholy-Nagy"
+      },
+      "dates": "1895–1946",
+      "description": {
+        "hu": "Magyarországon született Bauhaus-alkotó, aki fotogramokkal és a fény kísérleti használatával új képi lehetőségeket keresett. Chicagóban a New Bauhaust vezette.",
+        "en": "The Hungarian-born Bauhaus artist explored new ways of making images through photograms and experimental light. In Chicago he led the New Bauhaus.",
+        "de": "Der in Ungarn geborene Bauhaus-Künstler erschloss mit Fotogrammen und Lichtexperimenten neue Bildmöglichkeiten. In Chicago leitete er das New Bauhaus."
+      },
+      "sources": [
+        {
+          "label": "Solomon R. Guggenheim Museum",
+          "url": "https://www.guggenheim.org/exhibition/moholy-nagy-future-present"
+        },
+        {
+          "label": "LACMA",
+          "url": "https://www.lacma.org/art/exhibition/moholy-nagy-future-present"
+        }
+      ],
+      "wikipedia": {
+        "en": "https://en.wikipedia.org/wiki/L%C3%A1szl%C3%B3_Moholy-Nagy",
+        "hu": "https://hu.wikipedia.org/wiki/Moholy-Nagy_L%C3%A1szl%C3%B3",
+        "de": "https://de.wikipedia.org/wiki/L%C3%A1szl%C3%B3_Moholy-Nagy"
+      },
+      "wikidata": "Q160448"
+    },
+    {
+      "id": "eva-besnyo",
+      "group": "foundations",
+      "name": {
+        "hu": "Besnyő Éva",
+        "en": "Éva Besnyő",
+        "de": "Éva Besnyő"
+      },
+      "dates": "1910–2003",
+      "description": {
+        "hu": "Budapestről Berlinbe, majd Hollandiába költözött. Képei a holland Nieuwe Fotografie fontos példái, életművét a Berlinische Galerie is bemutatta.",
+        "en": "She moved from Budapest to Berlin and then the Netherlands. Her photographs became part of Dutch Nieuwe Fotografie; the Berlinische Galerie presented a retrospective.",
+        "de": "Sie zog von Budapest nach Berlin und später in die Niederlande. Ihre Bilder gehören zur niederländischen Nieuwe Fotografie; die Berlinische Galerie zeigte eine Retrospektive."
+      },
+      "sources": [
+        {
+          "label": "Berlinische Galerie",
+          "url": "https://berlinischegalerie.de/en/collection/specialised-fields/das-verborgene-museum/eva-besnyoe/"
+        },
+        {
+          "label": "National Museum in Warsaw",
+          "url": "https://mnw.pl/en/temporary-exhibitions/past/en-the-way-they-see-an-overview-of-hungarian-photography"
+        }
+      ],
+      "wikipedia": {
+        "en": "https://en.wikipedia.org/wiki/Eva_Besny%C3%B6",
+        "hu": "https://hu.wikipedia.org/wiki/Besny%C5%91_%C3%89va",
+        "de": "https://de.wikipedia.org/wiki/%C3%89va_Besny%C5%91"
+      },
+      "wikidata": "Q214198"
+    },
+    {
+      "id": "kati-horna",
+      "group": "foundations",
+      "name": {
+        "hu": "Kati Horna",
+        "en": "Kati Horna",
+        "de": "Kati Horna"
+      },
+      "dates": "1912–2000",
+      "description": {
+        "hu": "Magyarországon Deutsch Katalin néven született. A spanyol polgárháború fényképezése után Mexikóban épített új életet, ahol riportjai és szürrealista ihletésű munkái a helyi fotótörténet részévé váltak.",
+        "en": "Born in Hungary as Katalin Deutsch, she photographed the Spanish Civil War and built a new life in Mexico, where her reportage and Surrealist-inflected work became part of the country’s photographic history.",
+        "de": "Als Katalin Deutsch in Ungarn geboren, fotografierte sie den Spanischen Bürgerkrieg und baute sich in Mexiko ein neues Leben auf. Ihre Reportagen und surrealistisch geprägten Arbeiten wurden Teil der dortigen Fotogeschichte."
+      },
+      "sources": [
+        {
+          "label": "MoMA",
+          "url": "https://www.moma.org/artists/6916-kati-horna"
+        },
+        {
+          "label": "Archivo Privado de Fotografía y Gráfica Kati y José Horna",
+          "url": "https://www.katihorna.org/"
+        }
+      ],
+      "wikipedia": {
+        "en": "https://en.wikipedia.org/wiki/Kati_Horna",
+        "hu": "https://hu.wikipedia.org/wiki/Kati_Horna",
+        "de": "https://de.wikipedia.org/wiki/Kati_Horna"
+      },
+      "wikidata": "Q3194117"
+    },
+    {
+      "id": "lucien-herve",
+      "group": "foundations",
+      "name": {
+        "hu": "Lucien Hervé",
+        "en": "Lucien Hervé",
+        "de": "Lucien Hervé"
+      },
+      "dates": "1910–2007",
+      "description": {
+        "hu": "Hódmezővásárhelyen Elkán László néven született, egy évig Bécsben is élt, majd Franciaországban dolgozott. Le Corbusier épületeit az árnyékok és formák viszonyán keresztül mutatta meg.",
+        "en": "Born László Elkán in Hódmezővásárhely, he lived in Vienna for a year before making his career in France. His photographs of Le Corbusier’s buildings emphasised the interplay of shadow and form.",
+        "de": "Als László Elkán in Hódmezővásárhely geboren, lebte er ein Jahr in Wien und arbeitete später in Frankreich. In seinen Aufnahmen von Le Corbusiers Bauten spielen Licht, Schatten und Form eine zentrale Rolle."
+      },
+      "sources": [
+        {
+          "label": "Szépművészeti Múzeum / Museum of Fine Arts, Budapest",
+          "url": "https://www.mfab.hu/exhibitions/lucien-herve-100/"
+        },
+        {
+          "label": "Getty Research Institute",
+          "url": "https://www.getty.edu/research/collections/static/pdf/2002.R.41.pdf"
+        }
+      ],
+      "wikipedia": {
+        "en": "https://en.wikipedia.org/wiki/Lucien_Herv%C3%A9",
+        "hu": "https://hu.wikipedia.org/wiki/Lucien_Herv%C3%A9",
+        "de": "https://de.wikipedia.org/wiki/Lucien_Herv%C3%A9"
+      },
+      "wikidata": "Q248936"
+    },
+    {
+      "id": "cornell-capa",
+      "group": "foundations",
+      "name": {
+        "hu": "Cornell Capa",
+        "en": "Cornell Capa",
+        "de": "Cornell Capa"
+      },
+      "dates": "1918–2008",
+      "description": {
+        "hu": "Budapesten született fotóriporter, Robert Capa öccse. A társadalmi felelősséget vállaló fotográfia örökségének megőrzésére New Yorkban megalapította az International Center of Photographyt.",
+        "en": "Born in Budapest, the photojournalist and younger brother of Robert Capa founded New York’s International Center of Photography to sustain the legacy of socially engaged photography.",
+        "de": "Der in Budapest geborene Fotoreporter und jüngere Bruder Robert Capas gründete in New York das International Center of Photography, um das Erbe der gesellschaftlich engagierten Fotografie zu bewahren."
+      },
+      "sources": [
+        {
+          "label": "International Center of Photography",
+          "url": "https://www.icp.org/browse/archive/constituents/cornell-capa"
+        },
+        {
+          "label": "ICP History",
+          "url": "https://www.icp.org/about"
+        }
+      ],
+      "wikipedia": {
+        "en": "https://en.wikipedia.org/wiki/Cornell_Capa",
+        "hu": "https://hu.wikipedia.org/wiki/Cornell_Capa",
+        "de": "https://de.wikipedia.org/wiki/Cornell_Capa"
+      },
+      "wikidata": "Q504066"
+    },
+    {
+      "id": "peter-korniss",
+      "group": "postwar",
+      "name": {
+        "hu": "Korniss Péter",
+        "en": "Péter Korniss",
+        "de": "Péter Korniss"
+      },
+      "dates": "1937–",
+      "description": {
+        "hu": "A romániai Kolozsváron született magyar dokumentarista fotográfus. Évtizedeken át fényképezte az erdélyi falusi életet, egy ingázó munkás mindennapjait pedig tíz éven át követte.",
+        "en": "The Hungarian documentary photographer was born in Cluj, Romania. He photographed rural life in Transylvania for decades and followed the everyday life of a commuting worker for ten years.",
+        "de": "Der ungarische Dokumentarfotograf wurde in Cluj, Rumänien, geboren. Über Jahrzehnte fotografierte er das ländliche Leben in Siebenbürgen und begleitete zehn Jahre lang den Alltag eines Pendelarbeiters."
+      },
+      "sources": [
+        {
+          "label": "World Photography Organisation",
+          "url": "https://www.worldphoto.org/node/350"
+        },
+        {
+          "label": "KEMKI",
+          "url": "https://kemki.hu/archive-and-documentation-centre/8-Peter_Korniss_Archive"
+        }
+      ],
+      "wikipedia": {
+        "en": "https://en.wikipedia.org/wiki/P%C3%A9ter_Korniss",
+        "hu": "https://hu.wikipedia.org/wiki/Korniss_P%C3%A9ter"
+      },
+      "wikidata": "Q1119168"
+    },
+    {
+      "id": "sylvia-plachy",
+      "group": "postwar",
+      "name": {
+        "hu": "Sylvia Plachy",
+        "en": "Sylvia Plachy",
+        "de": "Sylvia Plachy"
+      },
+      "dates": "1943–",
+      "description": {
+        "hu": "Budapesten született, és az 1956-os forradalom után családjával elhagyta Magyarországot. A Village Voice fotográfusaként New York kultúrájáról és külföldi eseményekről is tudósított; Guggenheim-ösztöndíjban részesült.",
+        "en": "Born in Budapest, she left Hungary with her family after the 1956 Revolution. At the Village Voice she covered New York culture and international events, and she received a Guggenheim Fellowship.",
+        "de": "In Budapest geboren, verließ sie Ungarn mit ihrer Familie nach dem Volksaufstand 1956. Für die Village Voice fotografierte sie New Yorks Kultur und internationale Ereignisse. Sie erhielt ein Guggenheim-Stipendium."
+      },
+      "sources": [
+        {
+          "label": "International Center of Photography",
+          "url": "https://www.icp.org/users/sylvia-plachy"
+        },
+        {
+          "label": "Szépművészeti Múzeum / Museum of Fine Arts, Budapest",
+          "url": "https://www.mfab.hu/exhibitions/kertesz-moholy-nagy-capa-hungarian-photographers-in-america-1914-1989/"
+        }
+      ],
+      "wikipedia": {
+        "en": "https://en.wikipedia.org/wiki/Sylvia_Plachy",
+        "hu": "https://hu.wikipedia.org/wiki/Sylvia_Plachy"
+      },
+      "wikidata": "Q1293014"
+    },
+    {
+      "id": "gabor-kerekes",
+      "group": "postwar",
+      "name": {
+        "hu": "Kerekes Gábor",
+        "en": "Gábor Kerekes",
+        "de": "Gábor Kerekes"
+      },
+      "dates": "1945–2014",
+      "description": {
+        "hu": "Oberhartban született magyar szülők gyermekeként, és Magyarországon alkotott. A Stars and Science sorozatban történeti fotóeljárásokat kapcsolt össze a tudomány képi világával; a sorozatot Torontóban is bemutatták.",
+        "en": "Born in Oberhart to Hungarian parents, he worked in Hungary. In Stars and Science, shown in Toronto, he paired historical photographic processes with imagery drawn from science.",
+        "de": "In Oberhart als Kind ungarischer Eltern geboren, arbeitete er in Ungarn. In der auch in Toronto gezeigten Serie Stars and Science verband er historische Fotoverfahren mit der Bildwelt der Wissenschaft."
+      },
+      "sources": [
+        {
+          "label": "Ludwig Múzeum",
+          "url": "https://www.ludwigmuseum.hu/alkoto/kerekes-gabor"
+        },
+        {
+          "label": "Stephen Bulger Gallery, Toronto",
+          "url": "https://www.bulgergallery.com/exhibitions/38-gabor-kerekes-stars-and-science/press_release_text/"
+        }
+      ],
+      "wikipedia": {
+        "hu": "https://hu.wikipedia.org/wiki/Kerekes_G%C3%A1bor_(fotogr%C3%A1fus)",
+        "de": "https://de.wikipedia.org/wiki/G%C3%A1bor_Kerekes"
+      },
+      "wikidata": "Q21039701"
+    },
+    {
+      "id": "balazs-gardi",
+      "group": "contemporary",
+      "name": {
+        "hu": "Gárdi Balázs",
+        "en": "Balázs Gárdi",
+        "de": "Balázs Gárdi"
+      },
+      "dates": "1975–",
+      "description": {
+        "hu": "Magyar fotóriporter, aki afganisztáni felvételével első díjat nyert a World Press Photo 2008-as General News kategóriájában.",
+        "en": "The Hungarian photojournalist won first prize in General News at the 2008 World Press Photo Contest with a photograph from Afghanistan.",
+        "de": "Der ungarische Fotoreporter gewann mit einer Aufnahme aus Afghanistan beim World Press Photo Contest 2008 den ersten Preis in der Kategorie General News."
+      },
+      "sources": [
+        {
+          "label": "World Press Photo",
+          "url": "https://www.worldpressphoto.org/collection/photo-contest/2008/balazs-gardi-gn/1"
+        },
+        {
+          "label": "Prix Pictet",
+          "url": "https://prix.pictet.com/cycles/storm/balazs-gardi"
+        }
+      ],
+      "wikipedia": {
+        "en": "https://en.wikipedia.org/wiki/Balazs_Gardi",
+        "hu": "https://hu.wikipedia.org/wiki/G%C3%A1rdi_Bal%C3%A1zs"
+      },
+      "wikidata": "Q54934463"
+    },
+    {
+      "id": "esther-horvath",
+      "group": "contemporary",
+      "name": {
+        "hu": "Horváth Eszter",
+        "en": "Esther Horvath",
+        "de": "Esther Horvath"
+      },
+      "dates": "1979–",
+      "description": {
+        "hu": "Magyar dokumentarista fotográfus, aki az Alfred Wegener Intézet sarkvidéki kutatómunkáját is fényképezi. 2020-ban első díjat nyert a World Press Photo környezet kategóriájában.",
+        "en": "The Hungarian documentary photographer covers polar research for the Alfred Wegener Institute and won first prize in Environment at the 2020 World Press Photo Contest.",
+        "de": "Die ungarische Dokumentarfotografin begleitet die Polarforschung des Alfred-Wegener-Instituts. Beim World Press Photo Contest 2020 gewann sie den ersten Preis in der Kategorie Umwelt."
+      },
+      "sources": [
+        {
+          "label": "World Press Photo",
+          "url": "https://www.worldpressphoto.org/collection/photo-contest/2020/esther-horvath/1"
+        },
+        {
+          "label": "Alfred Wegener Institute",
+          "url": "https://www.awi.de/en/about-us/service/press/single-view/world-press-photo-award-fuer-awi-fotografin.html"
+        }
+      ],
+      "wikipedia": {
+        "de": "https://de.wikipedia.org/wiki/Esther_Horvath"
+      },
+      "wikidata": "Q100594807"
+    },
+    {
+      "id": "bence-mate",
+      "group": "contemporary",
+      "name": {
+        "hu": "Máté Bence",
+        "en": "Bence Máté",
+        "de": "Bence Máté"
+      },
+      "dates": "1985–",
+      "description": {
+        "hu": "Magyar természetfotós, aki az állatok megfigyelésére egyirányú üveggel felszerelt fotóleseket fejlesztett. 2010-ben elnyerte a Wildlife Photographer of the Year felnőtt fődíját.",
+        "en": "The Hungarian wildlife photographer developed hides fitted with one-way glass for observing animals. He won the adult grand title of Wildlife Photographer of the Year in 2010.",
+        "de": "Der ungarische Naturfotograf entwickelte Beobachtungsverstecke mit Einwegscheiben. 2010 gewann er den Hauptpreis für Erwachsene beim Wildlife Photographer of the Year."
+      },
+      "sources": [
+        {
+          "label": "Natural History Museum, London",
+          "url": "https://www.nhm.ac.uk/wpy/gallery/2010-a-marvel-of-ants"
+        },
+        {
+          "label": "World Press Photo",
+          "url": "https://www.worldpressphoto.org/bence-mate-bio"
+        }
+      ],
+      "wikipedia": {
+        "en": "https://en.wikipedia.org/wiki/Bence_M%C3%A1t%C3%A9",
+        "hu": "https://hu.wikipedia.org/wiki/M%C3%A1t%C3%A9_Bence",
+        "de": "https://de.wikipedia.org/wiki/Bence_M%C3%A1t%C3%A9"
+      },
+      "wikidata": "Q1212679"
+    },
+    {
+      "id": "eva-szombat",
+      "group": "contemporary",
+      "name": {
+        "hu": "Szombat Éva",
+        "en": "Éva Szombat",
+        "de": "Éva Szombat"
+      },
+      "dates": "",
+      "description": {
+        "hu": "Kortárs magyar fotográfus, a FUTURES európai fotográfiai platform alkotója. I Want Orgasms, Not Roses című munkájával 2021-ben elnyerte a Capa-nagydíjat.",
+        "en": "The contemporary Hungarian photographer is part of the European FUTURES photography platform. Her project I Want Orgasms, Not Roses won the 2021 Capa Grand Prize Hungary.",
+        "de": "Die zeitgenössische ungarische Fotografin ist auf der europäischen Fotografieplattform FUTURES vertreten. Mit I Want Orgasms, Not Roses gewann sie 2021 den ungarischen Capa-Fotopreis."
+      },
+      "sources": [
+        {
+          "label": "Robert Capa Contemporary Photography Center",
+          "url": "https://nagydij.capacenter.hu/en/capa-grand-prize-2021-grand-prize-winner/"
+        },
+        {
+          "label": "FUTURES Photography",
+          "url": "https://www.futures-photography.com/profiles/eva-szombat"
+        }
+      ],
+      "wikipedia": {},
+      "wikidata": null
+    },
+    {
+      "id": "andi-galdi-vinko",
+      "group": "contemporary",
+      "name": {
+        "hu": "Gáldi Vinkó Andi",
+        "en": "Andi Gáldi Vinkó",
+        "de": "Andi Gáldi Vinkó"
+      },
+      "dates": "",
+      "description": {
+        "hu": "Magyar fotográfus, aki az anyaság első éveit személyes képeken dolgozta fel. Sorry I Gave Birth I Disappeared But Now I’m Back című kötete 2023-ban elnyerte a brit Kraszna-Krausz fotókönyvdíjat.",
+        "en": "The Hungarian photographer made a personal photographic account of early motherhood. Her book Sorry I Gave Birth I Disappeared But Now I’m Back won the UK’s 2023 Kraszna-Krausz Photography Book Award.",
+        "de": "Die ungarische Fotografin erzählt in persönlichen Bildern von der ersten Zeit der Mutterschaft. Ihr Buch Sorry I Gave Birth I Disappeared But Now I’m Back gewann 2023 den britischen Kraszna-Krausz-Fotobuchpreis."
+      },
+      "sources": [
+        {
+          "label": "Kraszna-Krausz Foundation",
+          "url": "https://kraszna-krausz.org.uk/winning-titles-are-announced/"
+        },
+        {
+          "label": "Victoria and Albert Museum",
+          "url": "https://www.vam.ac.uk/event/743oO5P4KW/kraszna-krausz-photography-book-award-symposium-2023-onsite"
+        }
+      ],
+      "wikipedia": {},
+      "wikidata": null
+    },
+    {
+      "id": "zsofia-sivak",
+      "group": "contemporary",
+      "name": {
+        "hu": "Sivák Zsófia",
+        "en": "Zsófia Sivák",
+        "de": "Zsófia Sivák"
+      },
+      "dates": "1993–",
+      "description": {
+        "hu": "Egerben született és Kerecsenden nőtt fel. A kelet-magyarországi falusi kocsmákról szóló Hitel nincs sorozata 2026-ban Capa-nagydíjat kapott; bécsi bemutatóját 2027-re jelentették be.",
+        "en": "Born in Eger and raised in Kerecsend, she won the 2026 Capa Grand Prize Hungary with No Credit, a series on rural pubs in eastern Hungary. A Vienna exhibition was announced for 2027.",
+        "de": "Sie wurde in Eger geboren und wuchs in Kerecsend auf. Ihre Serie No Credit über Dorfwirtshäuser in Ostungarn gewann 2026 den ungarischen Capa-Fotopreis. Eine Ausstellung in Wien wurde für 2027 angekündigt."
+      },
+      "sources": [
+        {
+          "label": "Robert Capa Contemporary Photography Center",
+          "url": "https://capacenter.hu/en/the-winner-of-capa-grand-prize-hungary-2026-zsofia-sivak/"
+        },
+        {
+          "label": "MOME",
+          "url": "https://open.mome.hu/teacher/sivak-zsofia/"
+        }
+      ],
+      "wikipedia": {},
+      "wikidata": null
+    }
+  ]
+}

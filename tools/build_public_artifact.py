@@ -22,6 +22,7 @@ ALLOW_EXACT = {
     "bemutatkozas.html",
     "fotokiallitasok.html",
     "fotoklub.html",
+    "magyar-fotografusok.html",
     "kapcsolat.html",
     "media-megjelenesek.html",
     "events.html",
