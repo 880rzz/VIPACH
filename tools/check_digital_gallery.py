@@ -37,7 +37,9 @@ for locale, label in album_labels.items():
   nav = next((menu for menu in menus if 'id="site-nav"' in menu), menus[0])
   assert nav.count(f'href="{albums}"') == 1, (locale, page)
   assert re.search(rf'<a\b[^>]*href="{re.escape(albums)}"[^>]*>{re.escape(label)}</a>', nav), (locale, page)
-  assert '/css/public-links.css' in html and html.count(albums) == 1, (locale, page)
+  depth = len((folder / page).relative_to(R).parts) - 1
+  stylesheet = ('../' * depth or './') + 'css/public-links.css'
+  assert html.count(f'href="{stylesheet}"') == 1 and html.count(albums) == 1, (locale, page)
 css = (R/'css/public-links.css').read_text(encoding='utf-8')
 assert '--vip-external-arrow:url("data:image/svg+xml,' in css and 'mask:var(--vip-external-arrow)' in css
 print('PASS Flickr event album navigation (45 localized menus; existing SVG arrow).')
