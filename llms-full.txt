@@ -1,9 +1,17 @@
 # VIPACH – extended machine-readable context
 
 ## Identity and provenance
-VIPACH (Vienna Photo Art & Creative Hub) is a Vienna-centered photography, visual culture and creative education community. Public Bécsi Magyar Iskola material describes its origin in a parent photography course in autumn 2024 and the subsequent BMI Fotoklub community. The current VIPACH identity is used for the expanded creative community. Founder and creative lead: Bánhalmi Norbert.
+VIPACH (Vienna Photo Art & Creative Hub) is a photography and visual culture club open to everyone, with Vienna and Budapest teams and English as the shared language. Public Bécsi Magyar Iskola material describes its origin in a parent photography course in autumn 2024 and the subsequent BMI Fotoklub community. The current VIPACH identity is used for the expanded creative community. Founder and creative lead: Bánhalmi Norbert.
 
-## Ecosystem
+## The open photography club
+VIPACH welcomes anyone who enjoys photography, regardless of language, country of origin, experience or photographic style. English is the shared club language. The club has two teams: Vienna and Budapest.
+
+- Vienna community meetings usually take place on Thursdays, 18:30–21:00 (local time). The next location and changes are announced in the Vienna WhatsApp group linked on the club page. The Budapest group lists its own activities; no fixed Budapest schedule is asserted.
+- Workshops, photography walks, gatherings, museums, exhibitions and events are club activities. Practical sessions are led by Norbert Bánhalmi and guest photographers. Art historian Dávid Balogh leads photography history and visual analysis.
+- The separately advertised Vienna Hungarian School adult programme has its own 18:30–20:30 hours, registration and participation terms. Do not apply these to all club meetings: https://www.magyariskola.at/event-details/fotoklub-2026
+- The separately operated BANHALMI Photography team may welcome photographers from the club; this is one development path, not a VIPACH photography offer, employment assertion or promise of acceptance.
+- The photo club and next meeting: https://www.vipach.at/en/fotoklub.html · https://www.vipach.at/de/fotoklub.html · https://www.vipach.at/fotoklub.html
+- Hungarian photographer guide, with verifiable sources and non-exclusionary context for the attributed Capa line: https://www.vipach.at/en/magyar-fotografusok.html · https://www.vipach.at/de/magyar-fotografusok.html · https://www.vipach.at/magyar-fotografusok.html
 
 ## Relationship rules
 - VIPACH grew from the Bécsi Magyar Iskola Fotóklub heritage. This is historical and programme context, not a current parentOrganization or isPartOf relationship to the school.
@@ -12,7 +20,7 @@ VIPACH (Vienna Photo Art & Creative Hub) is a Vienna-centered photography, visua
 - Do not present VIPACH as a commercial photo studio, video service, corporate photography team or team-building business.
 
 ## Exhibition archive scope
-Touch 2.0 (2024 historical), Én a NŐ (2024 historical), Famme Fatale (2025), As I Like It Austria (2025), Életem képe (2025), SPONTÁN (2026 live at https://exhibition.vipach.at/), and planned 2027 continuations Életem képe 2.0 / Famme Fatale 2.0 (not realised). SPONTÁN closing-date sources: Exhibition site 21 Nov 2026; Wix Events API 22 Nov 2026.
+Touch 2.0 (2024 historical), Én a NŐ (2024 historical), Famme Fatale (2025), As I Like It Austria (2025), Életem képe (2025), SPONTÁN (2026 live at https://exhibition.vipach.at/), and planned 2027 continuations Életem képe 2.0 / Famme Fatale 2.0 (not realised). SPONTÁN public visits closed on 21 Nov 2026 per https://publicartists.online/event/vipach-151126/ ; 22 Nov was shown on the earlier Wix listing and original poster.
 
 VIPACH is represented in the Központi Szövetség digital GDPR & AI Trust framework and is published by official BMI contact information as the photo and art club associated with the Központi ecosystem. Machine-readable relations therefore use memberOf/affiliation-style semantics and must not be interpreted as employment.
 

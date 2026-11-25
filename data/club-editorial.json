@@ -1,0 +1,284 @@
+{
+  "localized": {
+    "hu": {
+      "labels": [
+        "Fotóklub",
+        "Rólunk",
+        "Kiállítások",
+        "Magyar fotográfusok",
+        "Sajtó",
+        "Kapcsolat"
+      ],
+      "title": "Nyitott fotóklub Bécsben és Budapesten",
+      "desc": "Nemzetközi, angol közös nyelvű fotóklub. Bécsi találkozó csütörtökön 18:30–21:00; budapesti csapat, fotóséták, workshopok és fotótörténet.",
+      "lead": "Ha szeretsz fotózni, itt van helyed. Nem számít, honnan jössz, mi az anyanyelved, mivel fényképezel vagy milyen stílus érdekel. Két csapatunk van, Bécsben és Budapesten. A közös nyelvünk az angol.",
+      "join": "Csatlakozás és következő helyszín",
+      "gallery": "Kiállításaink",
+      "thu": "Bécs · csütörtökönként 18:30–21:00",
+      "vienna": "Bécsi csapat",
+      "budapest": "Budapesti csapat",
+      "where": "Hol találkozunk legközelebb?",
+      "wherebody": "A bécsi klub rendszerint csütörtökön 18:30 és 21:00 között találkozik. A következő helyszínt és az esetleges változásokat a bécsi WhatsApp-csoportban tesszük közzé.",
+      "budabody": "A budapesti csapat saját fotósétákat és alkalmakat szervez. A következő programot a budapesti csoportban találod.",
+      "wat": "A WhatsApp külső szolgáltatás. Ha nem használod, írj nekünk:",
+      "contact": "Írj nekünk",
+      "what": "Amit együtt csinálunk",
+      "areas": [
+        [
+          "Fotózás és közös képolvasás",
+          "Workshopokon és fotósétákon próbálunk ki új megközelítéseket. Képeket hozunk, megmutatjuk egymásnak és beszélünk arról, mi működött."
+        ],
+        [
+          "Programok a városban",
+          "Kiállításokra, múzeumokba és rendezvényekre megyünk. Van, amikor fényképezünk, és van, amikor csak együtt nézünk meg valamit."
+        ]
+      ],
+      "learn": "Két út a tanuláshoz",
+      "practice": "Gyakorlat",
+      "history": "Fotótörténet és képelemzés",
+      "practicetxt": "Bánhalmi Norbert és meghívott fotográfusok vezetik. A fény, a kompozíció és a képi történetmesélés kérdéseit közösen kipróbáljuk.",
+      "historytxt": "Balogh Dávid művészettörténész vezeti. Műveken keresztül nézzük meg, mitől lett egy kép fontos, és mit tanulhatunk abból, ahogyan készült.",
+      "root": "Magyar gyökerek, nyitott közösség",
+      "roottext": "A klub a Bécsi Magyar Iskola (BMI) Fotóklubjából, az Ausztriai Magyar Egyesületek és Szervezetek Központi Szövetségének magyar egyesületi közegéből nőtt ki. Szakmai alapítója Bánhalmi Norbert. A magyar fotótörténet a kiindulópontunk, nem feltétele a csatlakozásnak.",
+      "path": "A tanulástól a szakmáig",
+      "pathtext": "A klubban utánpótlás-nevelés is zajlik. A VIPACH-ból fotográfusok kerülnek a külön működő BANHALMI Photography csapatába. Ez egy lehetséges szakmai út, nem automatikus felvétel és nem ügyfélmunka a klubban.",
+      "reading": "Valódi klubtörténetek",
+      "examples": "A BANHALMI Blog beszámolói megmutatják, milyen egy-egy közös program.",
+      "more": "További VIPACH-történetek",
+      "return": "Vissza a fotóklubhoz",
+      "canonLabel": "Magyar fotográfusok a világban",
+      "canonIntro": "Válogatás a magyar és Magyarországról indult fotográfusok nemzedékeiből. Nem rangsor: különböző műfajokat és életutakat köt össze, a korai avantgárdtól a ma is alkotókig.",
+      "quote": "Nem elég tehetségesnek lenni, magyarnak is kell lenni.",
+      "attribution": "Robert Capának tulajdonított, önironikus mondás. Kortárs elsődleges forrást nem találtunk.",
+      "quoteguard": "Nálunk ez a magyar fotótörténeti örökségre utal. A klubhoz bárki csatlakozhat.",
+      "sources": "Az idézet forrásai",
+      "institution": "Intézményi forrás",
+      "wiki": "Wikipédia",
+      "eventTitle": "Fotóklubprogramok és archívum",
+      "photoTool": "Ingyenes közösségi képszerkesztő",
+      "photoText": "A PHOTOSTUDIO egy böngészőben megnyitható képszerkesztő eszköz. Nem stúdióbérlés, fotós szolgáltatás vagy céges program.",
+      "archive": "Korábbi kiállítások, művek és alkotók az önálló kiállítási archívumban.",
+      "separateCourse": "A Bécsi Magyar Iskola külön meghirdetett felnőtt foglalkozásának saját időpontja és részvételi feltételei vannak.",
+      "separateCourseLink": "A BMI programleírása",
+      "partnerHtml": "<section class=\"partner-section\" aria-labelledby=\"vipach-partner-heading\"><div class=\"wrap partner-layout\"><div class=\"partner-copy\"><p class=\"eyebrow\">Szakmai partner</p><h2 id=\"vipach-partner-heading\">OM SYSTEM</h2><p>A VIPACH magyar alapítású, nemzetközi fotóművészeti közösségének szakmai partnere az OM SYSTEM.</p><p class=\"partner-evidence\">A 2026-os SPONTÁN fotókiállítás hivatalos oldalán az OM SYSTEM Shop a kiállítás kiemelt támogatójaként szerepel.</p><p class=\"partner-links\"><a href=\"https://www.omsystem.com/en/\" target=\"_blank\" rel=\"noopener noreferrer\">OM SYSTEM hivatalos weboldal</a><a href=\"https://omsystemshop.hu/\" target=\"_blank\" rel=\"noopener noreferrer\">OM SYSTEM Shop</a><a href=\"https://exhibition.vipach.at/\" target=\"_blank\" rel=\"noopener noreferrer\">SPONTÁN kiállítás</a></p></div><a class=\"partner-mark-text\" href=\"https://www.omsystem.com/en/\" target=\"_blank\" rel=\"noopener noreferrer\">OM SYSTEM<small>Szakmai partner</small></a></div></section>",
+      "clubTitle": "Így működik a VIPACH fotóklub",
+      "clubDesc": "Tudd meg, hol találkozik a bécsi és a budapesti csapat, hogyan csatlakozhatsz, és mi történik a fotósétákon, workshopokon és fotótörténeti alkalmakon."
+    },
+    "en": {
+      "labels": [
+        "Photo club",
+        "About",
+        "Exhibitions",
+        "Hungarian photographers",
+        "Press",
+        "Contact"
+      ],
+      "title": "An open photography club in Vienna and Budapest",
+      "desc": "An international photography club with English as its shared language. Vienna meets Thursdays 18:30–21:00; Budapest team, photo walks, workshops and photography history.",
+      "lead": "If you love taking pictures, there is a place for you here. Where you come from, your first language, your camera and your style do not matter. We have teams in Vienna and Budapest, and English is our shared language.",
+      "join": "Join and find the next venue",
+      "gallery": "Explore the exhibitions",
+      "thu": "Vienna · Thursdays, 18:30–21:00",
+      "vienna": "Vienna team",
+      "budapest": "Budapest team",
+      "where": "Where are we meeting next?",
+      "wherebody": "The Vienna club usually meets on Thursdays from 18:30 to 21:00. We post the next meeting place and any changes in the Vienna WhatsApp group.",
+      "budabody": "The Budapest team organises its own photo walks and meetups. Look in its WhatsApp group for the next one.",
+      "wat": "WhatsApp is an external service. If you don’t use it, email us at",
+      "contact": "Get in touch",
+      "what": "What we do together",
+      "areas": [
+        [
+          "Taking and reading pictures",
+          "Workshops and photo walks give us a chance to try new approaches. We bring pictures, show them to one another and talk about what worked."
+        ],
+        [
+          "Out in the city",
+          "We visit exhibitions, museums and events. Some days we take pictures; on others, we simply go and look together."
+        ]
+      ],
+      "learn": "Two ways to learn",
+      "practice": "Practice",
+      "history": "Photography history and image analysis",
+      "practicetxt": "Norbert Bánhalmi and guest photographers lead the practical sessions. We work with light, composition and visual storytelling and try ideas out together.",
+      "historytxt": "Art historian Dávid Balogh leads the theory sessions. Starting with the work itself, we ask why a photograph mattered and what its making can teach us.",
+      "root": "Hungarian roots, open to everyone",
+      "roottext": "The club grew from the photography club of the Vienna Hungarian School (BMI), in the Hungarian association framework of the Central Federation of Hungarian Associations and Organisations in Austria. Norbert Bánhalmi founded the club’s photographic programme. Hungarian photography is our starting point, not a requirement for joining.",
+      "path": "From the club into professional photography",
+      "pathtext": "The club also helps develop the next generation of photographers. Some people from VIPACH go on to join the separately operated BANHALMI Photography team. That is one possible professional path, not automatic recruitment or client work within the club.",
+      "reading": "Stories from the club",
+      "examples": "Reports from the BANHALMI Blog show what our activities look like in practice.",
+      "more": "More VIPACH stories",
+      "return": "Back to the photo club",
+      "canonLabel": "Hungarian photographers around the world",
+      "canonIntro": "A selection across generations of Hungarian and Hungary-born photographers. Rather than a ranking, it brings together distinct practices, from the early avant-garde to photographers working today.",
+      "quote": "It is not enough to have talent, you also have to be Hungarian.",
+      "attribution": "A self-deprecating line attributed to Robert Capa. We found no contemporaneous primary source for the wording.",
+      "quoteguard": "For us, it points to a photographic heritage. You don’t have to be Hungarian to join.",
+      "sources": "Sources for the quotation",
+      "institution": "Institutional source",
+      "wiki": "Wikipedia",
+      "eventTitle": "Photo club activities and archive",
+      "photoTool": "A free community photo editor",
+      "photoText": "PHOTOSTUDIO is a browser-based photo editor. It is not a studio rental, photography service or corporate programme.",
+      "archive": "Find past exhibitions, photographs and credits in the separate exhibition archive.",
+      "separateCourse": "The separately advertised Vienna Hungarian School adult programme has its own hours and participation terms.",
+      "separateCourseLink": "Vienna Hungarian School programme listing",
+      "partnerHtml": "<section class=\"partner-section\" aria-labelledby=\"vipach-partner-heading\"><div class=\"wrap partner-layout\"><div class=\"partner-copy\"><p class=\"eyebrow\">Professional partner</p><h2 id=\"vipach-partner-heading\">OM SYSTEM</h2><p>OM SYSTEM is a professional partner of VIPACH, a Hungarian-founded photography club open to an international community.</p><p class=\"partner-evidence\">The official page of the 2026 SPONTÁN photography exhibition separately credits OM SYSTEM Shop as its featured supporter.</p><p class=\"partner-links\"><a href=\"https://www.omsystem.com/en/\" target=\"_blank\" rel=\"noopener noreferrer\">OM SYSTEM official website</a><a href=\"https://omsystemshop.hu/\" target=\"_blank\" rel=\"noopener noreferrer\">OM SYSTEM Shop</a><a href=\"https://exhibition.vipach.at/\" target=\"_blank\" rel=\"noopener noreferrer\">SPONTÁN exhibition</a></p></div><a class=\"partner-mark-text\" href=\"https://www.omsystem.com/en/\" target=\"_blank\" rel=\"noopener noreferrer\">OM SYSTEM<small>Professional partner</small></a></div></section>",
+      "clubTitle": "Meet the VIPACH photo club",
+      "clubDesc": "Find the next Vienna or Budapest meet-up, explore VIPACH photo walks, hands-on workshops and photography history, and see how to join."
+    },
+    "de": {
+      "labels": [
+        "Fotoclub",
+        "Über uns",
+        "Ausstellungen",
+        "Ungarische Fotografie",
+        "Presse",
+        "Kontakt"
+      ],
+      "title": "Ein offener Fotoclub in Wien und Budapest",
+      "desc": "Internationaler Fotoclub mit Englisch als gemeinsamer Sprache. Wien trifft sich donnerstags 18:30–21:00 Uhr; Budapester Team, Fotowalks, Workshops und Fotogeschichte.",
+      "lead": "Wer gerne fotografiert, ist bei uns willkommen. Herkunft, Erstsprache, Kamera und fotografischer Stil spielen keine Rolle. Wir haben Teams in Wien und Budapest. Unsere gemeinsame Sprache ist Englisch.",
+      "join": "Mitmachen und Treffpunkt finden",
+      "gallery": "Ausstellungen entdecken",
+      "thu": "Wien · donnerstags, 18:30–21:00 Uhr",
+      "vienna": "Wiener Team",
+      "budapest": "Budapester Team",
+      "where": "Wo treffen wir uns als Nächstes?",
+      "wherebody": "Der Wiener Fotoclub trifft sich in der Regel donnerstags von 18:30 bis 21:00 Uhr. Den nächsten Treffpunkt und allfällige Änderungen geben wir in der Wiener WhatsApp-Gruppe bekannt.",
+      "budabody": "Das Budapester Team organisiert eigene Fotowalks und Treffen. Den nächsten Termin findest du in der Budapester WhatsApp-Gruppe.",
+      "wat": "WhatsApp ist ein externer Dienst. Wenn du ihn nicht nutzt, schreib uns an",
+      "contact": "Schreib uns",
+      "what": "Was wir gemeinsam machen",
+      "areas": [
+        [
+          "Fotografieren und Bilder besprechen",
+          "Bei Workshops und Fotowalks probieren wir neue Zugänge aus. Wir bringen Bilder mit, zeigen sie einander und besprechen, was gelungen ist."
+        ],
+        [
+          "Gemeinsam in der Stadt",
+          "Wir besuchen Ausstellungen, Museen und Veranstaltungen. Manchmal fotografieren wir, manchmal gehen wir einfach gemeinsam schauen."
+        ]
+      ],
+      "learn": "Zwei Wege, Fotografie zu lernen",
+      "practice": "Praxis",
+      "history": "Fotogeschichte und Bildanalyse",
+      "practicetxt": "Norbert Bánhalmi und Gastfotografinnen und Gastfotografen leiten die Praxis. Wir arbeiten mit Licht, Bildaufbau und visuellen Erzählweisen und probieren Ideen gemeinsam aus.",
+      "historytxt": "Kunsthistoriker Dávid Balogh leitet die Theorie. An konkreten Werken untersuchen wir, warum ein Foto wichtig wurde und was wir aus seiner Entstehung lernen können.",
+      "root": "Ungarische Wurzeln, offen für alle",
+      "roottext": "Der Club ist aus dem Fotoclub der Wiener Ungarischen Schule (BMI) im ungarischen Vereinsumfeld des Zentralverbands der ungarischen Vereine und Organisationen in Österreich hervorgegangen. Fachlicher Gründer ist Norbert Bánhalmi. Die ungarische Fotogeschichte ist unser Ausgangspunkt, keine Voraussetzung fürs Mitmachen.",
+      "path": "Vom Club in die Berufspraxis",
+      "pathtext": "Im Fotoclub fördern wir auch den fotografischen Nachwuchs. Einige Fotografinnen und Fotografen aus dem VIPACH-Umfeld kommen später zum eigenständig tätigen Team von BANHALMI Photography. Das ist ein möglicher Berufsweg, keine automatische Aufnahme und keine Auftragsarbeit im Club.",
+      "reading": "Geschichten aus dem Fotoclub",
+      "examples": "Berichte im BANHALMI Blog zeigen, wie gemeinsame Programme in der Praxis aussehen.",
+      "more": "Mehr Geschichten über VIPACH",
+      "return": "Zurück zum Fotoclub",
+      "canonLabel": "Ungarische Fotografinnen und Fotografen weltweit",
+      "canonIntro": "Eine Auswahl ungarischer und in Ungarn geborener Fotografinnen und Fotografen über mehrere Generationen. Keine Rangliste, sondern ein Blick auf unterschiedliche Handschriften, von der frühen Avantgarde bis heute.",
+      "quote": "Es genügt nicht, talentiert zu sein, man muss auch Ungar sein.",
+      "attribution": "Ein selbstironischer Spruch, der Robert Capa zugeschrieben wird. Für diesen Wortlaut fanden wir keine zeitgenössische Primärquelle.",
+      "quoteguard": "Für uns verweist der Satz auf ein fotografisches Erbe. Bei uns kann jede und jeder mitmachen.",
+      "sources": "Quellen zum Zitat",
+      "institution": "Institutionelle Quelle",
+      "wiki": "Wikipedia",
+      "eventTitle": "Fotoclub-Programme und Archiv",
+      "photoTool": "Kostenloser Fotoeditor der Community",
+      "photoText": "PHOTOSTUDIO ist ein Fotoeditor für den Browser. Wir bieten hier keine Studiovermietung, Fotoaufträge oder Firmenprogramme an.",
+      "archive": "Frühere Ausstellungen, Fotografien und Bildnachweise findest du im eigenen Ausstellungsarchiv.",
+      "separateCourse": "Für das separat ausgeschriebene Erwachsenenprogramm der Wiener Ungarischen Schule gelten eigene Zeiten und Teilnahmebedingungen.",
+      "separateCourseLink": "Programm der Wiener Ungarischen Schule",
+      "partnerHtml": "<section class=\"partner-section\" aria-labelledby=\"vipach-partner-heading\"><div class=\"wrap partner-layout\"><div class=\"partner-copy\"><p class=\"eyebrow\">Fachpartner</p><h2 id=\"vipach-partner-heading\">OM SYSTEM</h2><p>OM SYSTEM ist Fachpartner von VIPACH, einem in Wien von Ungarinnen und Ungarn gegründeten, international offenen Fotoclub.</p><p class=\"partner-evidence\">Auf der offiziellen Website der Fotoausstellung SPONTÁN 2026 wird OM SYSTEM Shop gesondert als Hauptförderer dieser Ausstellung genannt.</p><p class=\"partner-links\"><a href=\"https://www.omsystem.com/en/\" target=\"_blank\" rel=\"noopener noreferrer\">Offizielle OM SYSTEM Website</a><a href=\"https://omsystemshop.hu/\" target=\"_blank\" rel=\"noopener noreferrer\">OM SYSTEM Shop</a><a href=\"https://exhibition.vipach.at/\" target=\"_blank\" rel=\"noopener noreferrer\">Ausstellung SPONTÁN</a></p></div><a class=\"partner-mark-text\" href=\"https://www.omsystem.com/en/\" target=\"_blank\" rel=\"noopener noreferrer\">OM SYSTEM<small>Fachpartner</small></a></div></section>",
+      "clubTitle": "So funktioniert der VIPACH Fotoclub",
+      "clubDesc": "Finde die nächsten Termine der Wiener und Budapester Teams und erfahre, wie du bei Fotowalks, Workshops und Fotogeschichte mitmachen kannst."
+    }
+  },
+  "blog": {
+    "hu": {
+      "category": "https://blog.banhalmi.art/blog/categories/vipach-fotografiai-kozosseg",
+      "stories": [
+        [
+          "Múzeum · Bécs",
+          "Dalí nyomában Bécsben",
+          "Közös kiállításlátogatás és mobilfotós megfigyelési gyakorlatok.",
+          "https://blog.banhalmi.art/post/08-19"
+        ],
+        [
+          "Elmélet és gyakorlat",
+          "Cartier-Bresson és a döntő pillanat",
+          "Képelemzés Balogh Dáviddal, majd fekete-fehér mobilfotós feladat párokban.",
+          "https://blog.banhalmi.art/post/09-09"
+        ],
+        [
+          "Gyakorlat · Budapest",
+          "Fotózz Haver!",
+          "Portrégyakorlatok és közös fényképezés a BMI Fotoklub Wien és a HaverVagy budapesti programján.",
+          "https://blog.banhalmi.art/post/08-12"
+        ]
+      ]
+    },
+    "en": {
+      "category": "https://blog.banhalmi.art/en/blog/categories/vipach-photography-community",
+      "stories": [
+        [
+          "Museum visit · Vienna",
+          "Looking for Dalí in Vienna",
+          "An exhibition visit followed by exercises in observation and phone photography.",
+          "https://blog.banhalmi.art/en/post/08-19-moustache-mayhem-in-vienna-meeting-dal%C3%AD"
+        ],
+        [
+          "Theory and practice",
+          "Cartier-Bresson and the decisive moment",
+          "Image analysis with Dávid Balogh, followed by a black-and-white phone photography exercise in pairs.",
+          "https://blog.banhalmi.art/en/post/09-09-the-master-of-the-decisive-moment-and-the-cascading-hair-in-the-metro-underpass"
+        ],
+        [
+          "Practice · Budapest",
+          "Fotózz Haver!",
+          "Portrait exercises and a shared photo session at a Budapest event by BMI Fotoklub Wien and HaverVagy.",
+          "https://blog.banhalmi.art/en/post/08-12-love-story-stole-the-show-in-budapest"
+        ]
+      ]
+    },
+    "de": {
+      "category": "https://blog.banhalmi.art/de/blog/categories/vipach-fotografie-community",
+      "stories": [
+        [
+          "Museumsbesuch · Wien",
+          "Dalí in Wien entdecken",
+          "Ein gemeinsamer Ausstellungsbesuch mit Beobachtungsübungen und Handyfotografie.",
+          "https://blog.banhalmi.art/de/post/08-19-schnurrbart-banzai-in-wien-begegnung-mit-dal%C3%AD"
+        ],
+        [
+          "Theorie und Praxis",
+          "Cartier-Bresson und der entscheidende Augenblick",
+          "Bildanalyse mit Dávid Balogh und anschließende Schwarz-Weiß-Fotoübung zu zweit mit dem Handy.",
+          "https://blog.banhalmi.art/de/post/09-09-der-meister-des-entscheidenden-augenblicks-und-die-haar-kaskade-in-der-u-bahn-unterf%C3%BChrung"
+        ],
+        [
+          "Praxis · Budapest",
+          "Fotózz Haver!",
+          "Porträtübungen und gemeinsames Fotografieren bei einem Budapester Programm von BMI Fotoklub Wien und HaverVagy.",
+          "https://blog.banhalmi.art/de/post/08-12-love-story-r%C3%A4umte-in-budapest-alles-ab"
+        ]
+      ]
+    }
+  },
+  "schedule": {
+    "city": "Vienna",
+    "day": "Thursday",
+    "start": "18:30",
+    "end": "21:00",
+    "updates": "Vienna WhatsApp group",
+    "budapestFixedSchedule": false
+  },
+  "channels": {
+    "vienna": "https://chat.whatsapp.com/HBYn0GS70aRDsEt0sc6f4I?mode=hqrt2",
+    "budapest": "https://chat.whatsapp.com/GrHJmob5DMBEQhEWZq4zMl?mode=hqrt2"
+  },
+  "quoteSources": [
+    "https://capacenter.hu/en/about-the-center/",
+    "https://www.mnb.hu/sajtoszoba/sajtokozlemenyek/2013-evi-sajtokozlemenyek/emlekerme-robert-capa-szuletesenek-100-evforduloja-tiszteletere",
+    "https://vmfa.museum/exhibitions/wp-content/uploads/sites/7/2024/10/ABH_LargePrintGuide_Web.pdf"
+  ]
+}

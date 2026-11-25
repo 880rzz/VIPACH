@@ -1,0 +1,51 @@
+from pathlib import Path
+from html.parser import HTMLParser
+from urllib.parse import urlsplit
+import json,re,xml.etree.ElementTree as ET
+R=Path(__file__).resolve().parents[1]
+D=json.loads((R/'data/club-editorial.json').read_text())
+H=json.loads((R/'data/hungarian-photographers.json').read_text())
+class Page(HTMLParser):
+ def __init__(self):
+  super().__init__(); self.nav=False; self.links=[]; self.nav_languages=[]; self.als={}; self.h1=0
+ def handle_starttag(self,tag,attrs):
+  a=dict(attrs)
+  if tag=='nav' and a.get('id')=='site-nav':self.nav=True
+  if tag=='h1':self.h1+=1
+  if tag=='a' and 'href' in a:
+   self.links.append(a['href'])
+   if self.nav and a.get('hreflang'):self.nav_languages.append(a['hreflang'])
+  if tag=='link' and a.get('hreflang'):self.als[a['hreflang']]=a['href']
+ def handle_endtag(self,tag):
+  if tag=='nav':self.nav=False
+
+assert len(H['photographers'])==18
+for r in H['photographers']:
+ assert len(r['sources'])>=2 and all(r['description'].get(k) for k in ['en','de','hu'])
+ assert all('wikipedia.org/wiki/' in u for u in r['wikipedia'].values())
+for l in ['en','de','hu']:
+ folder=R/('' if l=='hu' else l)
+ for p in ['index.html','fotoklub.html','bemutatkozas.html','kapcsolat.html','events.html','magyar-fotografusok.html']:
+  s=(folder/p).read_text(); a=Page(); a.feed(s)
+  assert a.h1==1 and a.nav_languages==['en','de-AT','hu'],(l,p,a.h1,a.nav_languages)
+  assert a.als['x-default']==a.als['en'],(l,p,a.als)
+  assert not re.search(r'\b18:30–20:30\b|<form\b',s), (l,p,'old hours or form')
+  for target in a.links:
+   u=urlsplit(target)
+   if u.scheme or not u.path:continue
+   f=(R/u.path.lstrip('/')) if u.path.startswith('/') else (folder/u.path)
+   assert ((f/'index.html') if f.is_dir() else f).exists(), (l,p,target)
+  if p in ['index.html','fotoklub.html','kapcsolat.html','events.html']:
+   assert set(D['channels'].values())<=set(a.links)
+   assert '18:30' in s and '21:00' in s
+   assert 'https://www.magyariskola.at/event-details/fotoklub-2026' in a.links
+  if p in ['index.html','fotoklub.html','events.html']:
+   assert {b[-1] for b in D['blog'][l]['stories']}<=set(a.links)
+  if p=='magyar-fotografusok.html':
+   assert s.count('<h3>')==18
+   assert set(D['quoteSources'])<=set(a.links)
+   for h in H['photographers']:assert {src['url'] for src in h['sources']}<=set(a.links)
+  assert ('id="vipach-entry-language"' in s)==(p=='index.html' and l=='hu')
+s=ET.parse(R/'sitemap.xml').getroot()
+assert len(s)==42 and len({u[0].text for u in s})==42
+print('PASS: localized club layout and schedule, two exact community channels, nine blog examples, 18 photographer cards, 42 sitemap pages.')

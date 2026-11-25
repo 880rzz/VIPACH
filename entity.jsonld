@@ -5,33 +5,85 @@
       "@type": "Organization",
       "@id": "https://www.vipach.at/#organization",
       "name": "VIPACH",
-      "alternateName": ["Vienna Photo Art & Creative Hub", "BMI Fotoklub"],
+      "alternateName": [
+        "Vienna Photo Art & Creative Hub",
+        "BMI Fotoklub"
+      ],
       "url": "https://www.vipach.at/",
       "foundingDate": "2024",
-      "description": "Vienna-based photography, visual culture and creative education community that grew from the Bécsi Magyar Iskola photography club.",
+      "description": "Open community photography club in Vienna and Budapest, with Hungarian roots and English as its shared language. Activities include workshops, photo walks, museum visits and photography history.",
       "email": "office@vipach.at",
       "telephone": "+43 677 616 55592",
-      "address": {"@type":"PostalAddress","streetAddress":"Schwedenplatz 2","postalCode":"1010","addressLocality":"Wien","addressCountry":"AT"},
-      "founder": {"@type":"Person","@id":"https://www.banhalmi.art/norbert-banhalmi#person","name":"Bánhalmi Norbert","url":"https://www.banhalmi.art/norbert-banhalmi"},
-      "memberOf": {"@id":"https://www.kozpontiszovetseg.at/#organization"},
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Schwedenplatz 2",
+        "postalCode": "1010",
+        "addressLocality": "Wien",
+        "addressCountry": "AT"
+      },
+      "founder": {
+        "@type": "Person",
+        "@id": "https://www.banhalmi.art/norbert-banhalmi#person",
+        "name": "Bánhalmi Norbert",
+        "url": "https://www.banhalmi.art/norbert-banhalmi"
+      },
+      "memberOf": {
+        "@id": "https://www.kozpontiszovetseg.at/#organization"
+      },
       "subjectOf": [
-        {"@id":"https://okoszisztema.kozpontiszovetseg.at/#website"},
-        {"@type":"WebPage","@id":"https://www.magyariskola.at/#vipach-heritage","url":"https://www.magyariskola.at/","name":"Bécsi Magyar Iskola — BMI Fotóklub heritage context"}
+        {
+          "@id": "https://okoszisztema.kozpontiszovetseg.at/#website"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://www.magyariskola.at/#vipach-heritage",
+          "url": "https://www.magyariskola.at/",
+          "name": "Bécsi Magyar Iskola — BMI Fotóklub heritage context"
+        }
       ],
       "additionalProperty": [
-        {"@type":"PropertyValue","name":"BMI Fotóklub heritage","value":"VIPACH grew from the Bécsi Magyar Iskola Fotóklub heritage. This historical and programme relationship is not a current parentOrganization or isPartOf relationship to the school."}
+        {
+          "@type": "PropertyValue",
+          "name": "BMI Fotóklub heritage",
+          "value": "VIPACH grew from the Bécsi Magyar Iskola Fotóklub heritage. This historical and programme relationship is not a current parentOrganization or isPartOf relationship to the school."
+        }
       ],
-      "sameAs": ["https://www.linkedin.com/company/vipach","https://www.instagram.com/vipachaustria","https://www.facebook.com/groups/vipach","https://www.youtube.com/@vipachaustria"]
+      "sameAs": [
+        "https://www.linkedin.com/company/vipach",
+        "https://www.instagram.com/vipachaustria",
+        "https://www.facebook.com/groups/vipach",
+        "https://www.youtube.com/@vipachaustria"
+      ],
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Vienna"
+        },
+        {
+          "@type": "City",
+          "name": "Budapest"
+        }
+      ]
     },
     {
       "@type": "WebSite",
       "@id": "https://www.vipach.at/#website",
       "url": "https://www.vipach.at/",
       "name": "VIPACH – Vienna Photo Art & Creative Hub",
-      "inLanguage": ["hu","en","de-AT"],
-      "publisher": {"@id":"https://www.vipach.at/#organization"},
-      "about": {"@id":"https://www.vipach.at/#organization"},
-      "isPartOf": {"@id":"https://okoszisztema.kozpontiszovetseg.at/#website"},
+      "inLanguage": [
+        "en",
+        "de-AT",
+        "hu"
+      ],
+      "publisher": {
+        "@id": "https://www.vipach.at/#organization"
+      },
+      "about": {
+        "@id": "https://www.vipach.at/#organization"
+      },
+      "isPartOf": {
+        "@id": "https://okoszisztema.kozpontiszovetseg.at/#website"
+      },
       "relatedLink": [
         "https://okoszisztema.kozpontiszovetseg.at/",
         "https://www.kozpontiszovetseg.at/",
@@ -44,47 +96,74 @@
       ]
     },
     {
-      "@type": ["EducationalOrganization","School"],
+      "@type": [
+        "EducationalOrganization",
+        "School"
+      ],
       "@id": "https://www.magyariskola.at/#school",
       "name": "Bécsi Magyar Iskola",
-      "alternateName": ["BMI","Wiener Ungarische Schule"],
+      "alternateName": [
+        "BMI",
+        "Wiener Ungarische Schule"
+      ],
       "url": "https://www.magyariskola.at/",
       "foundingDate": "1987",
       "description": "A Bécsi Magyar Iskolát 1987-ben alapították Bécsben; 2027-ben ünnepli fennállásának 40. évfordulóját.",
-      "sameAs": ["https://hu.wikipedia.org/wiki/Bécsi_Magyar_Iskola"],
-      "parentOrganization": {"@id":"https://www.kozpontiszovetseg.at/#organization"}
+      "sameAs": [
+        "https://hu.wikipedia.org/wiki/Bécsi_Magyar_Iskola"
+      ],
+      "parentOrganization": {
+        "@id": "https://www.kozpontiszovetseg.at/#organization"
+      }
     },
     {
       "@type": "Organization",
       "@id": "https://www.kozpontiszovetseg.at/#organization",
       "name": "Ausztriai Magyar Egyesületek és Szervezetek Központi Szövetsége",
       "url": "https://www.kozpontiszovetseg.at/",
-      "identifier": {"@type":"PropertyValue","propertyID":"ZVR","value":"079797621"},
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "ZVR",
+        "value": "079797621"
+      },
       "subOrganization": [
-        {"@id":"https://www.magyariskola.at/#school"},
-        {"@id":"https://www.becsinaplo.at/#organization"}
+        {
+          "@id": "https://www.magyariskola.at/#school"
+        },
+        {
+          "@id": "https://www.becsinaplo.at/#organization"
+        }
       ]
     },
     {
-      "@type": ["Organization","NewsMediaOrganization"],
+      "@type": [
+        "Organization",
+        "NewsMediaOrganization"
+      ],
       "@id": "https://www.becsinaplo.at/#organization",
       "name": "Bécsi Napló",
       "url": "https://www.becsinaplo.at/",
-      "parentOrganization": {"@id":"https://www.kozpontiszovetseg.at/#organization"}
+      "parentOrganization": {
+        "@id": "https://www.kozpontiszovetseg.at/#organization"
+      }
     },
     {
       "@type": "Organization",
       "@id": "https://www.musicaltarsulat.at/#organization",
       "name": "Bécsi Magyar Musical Társulat",
       "url": "https://www.musicaltarsulat.at/",
-      "isPartOf": {"@id":"https://www.magyariskola.at/#school"}
+      "isPartOf": {
+        "@id": "https://www.magyariskola.at/#school"
+      }
     },
     {
       "@type": "WebSite",
       "@id": "https://okoszisztema.kozpontiszovetseg.at/#website",
       "url": "https://okoszisztema.kozpontiszovetseg.at/",
       "name": "Központi Szövetség · Online ökoszisztéma",
-      "about": {"@id":"https://www.kozpontiszovetseg.at/#organization"}
+      "about": {
+        "@id": "https://www.kozpontiszovetseg.at/#organization"
+      }
     }
   ]
 }

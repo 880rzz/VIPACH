@@ -20,7 +20,10 @@ jobs:
       - name: Apply deterministic Wix-to-static migration
         run: python3 tools/wix_clone_migrate.py
       - name: Generate HU EN DE site and weekly photo club
-        run: python3 tools/generate_i18n.py
+        run: |
+          python3 tools/generate_i18n.py
+          python3 tools/render_club_editorial.py
+          python3 tools/check_club_editorial.py
       - name: Validate generated HTML and language surfaces
         run: |
           python3 - <<'PY'
@@ -42,7 +45,7 @@ jobs:
           en=Path('en/fotoklub.html').read_text(encoding='utf-8')
           de=Path('de/fotoklub.html').read_text(encoding='utf-8')
           for s in (hu,en,de):
-              assert '18:30' in s and '20:30' in s and '15' in s
+              assert '18:30' in s and '21:00' in s and '20:30' not in s
               assert 'https://www.magyariskola.at/event-details/fotoklub-2026' in s
           sitemap=Path('sitemap.xml').read_text(encoding='utf-8')
           assert 'hreflang="en"' in sitemap and 'hreflang="de-AT"' in sitemap and 'fotoklub.html' in sitemap
