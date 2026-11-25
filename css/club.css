@@ -33,3 +33,9 @@
 .team-portrait img{display:block;width:min(100%,9rem);height:auto;border-radius:.5rem}
 .team-portrait figcaption,.team-profile-source{font-size:.85rem;color:var(--muted)}
 .team-portrait figcaption a{min-height:0!important}
+
+.club-inquiry-form{max-width:42rem;margin:1.2rem 0}
+.club-inquiry-form>[for]{display:block;margin:.85rem 0 .25rem;font-weight:600}
+.club-inquiry-form>input,.club-inquiry-form>textarea{width:100%;min-height:44px;padding:.6rem .7rem;font:inherit;border:1px solid var(--line);border-radius:.5rem;background:white}
+.club-contact-check{display:flex;align-items:flex-start;gap:.6rem;margin:.75rem 0;min-height:44px}
+.club-contact-check input{margin-top:.28rem;width:1.15rem;height:1.15rem;flex:none}
