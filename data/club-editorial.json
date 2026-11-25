@@ -62,7 +62,15 @@
       "separateCourseLink": "A BMI programleírása",
       "partnerHtml": "<section class=\"partner-section\" aria-labelledby=\"vipach-partner-heading\"><div class=\"wrap partner-layout\"><div class=\"partner-copy\"><p class=\"eyebrow\">Szakmai partner</p><h2 id=\"vipach-partner-heading\">OM SYSTEM</h2><p>A VIPACH magyar alapítású, nemzetközi fotóművészeti közösségének szakmai partnere az OM SYSTEM.</p><p class=\"partner-evidence\">A 2026-os SPONTÁN fotókiállítás hivatalos oldalán az OM SYSTEM Shop a kiállítás kiemelt támogatójaként szerepel.</p><p class=\"partner-links\"><a href=\"https://www.omsystem.com/en/\" target=\"_blank\" rel=\"noopener noreferrer\">OM SYSTEM hivatalos weboldal</a><a href=\"https://omsystemshop.hu/\" target=\"_blank\" rel=\"noopener noreferrer\">OM SYSTEM Shop</a><a href=\"https://exhibition.vipach.at/\" target=\"_blank\" rel=\"noopener noreferrer\">SPONTÁN kiállítás</a></p></div><a class=\"partner-mark-text\" href=\"https://www.omsystem.com/en/\" target=\"_blank\" rel=\"noopener noreferrer\">OM SYSTEM<small>Szakmai partner</small></a></div></section>",
       "clubTitle": "Így működik a VIPACH fotóklub",
-      "clubDesc": "Tudd meg, hol találkozik a bécsi és a budapesti csapat, hogyan csatlakozhatsz, és mi történik a fotósétákon, workshopokon és fotótörténeti alkalmakon."
+      "clubDesc": "Tudd meg, hol találkozik a bécsi és a budapesti csapat, hogyan csatlakozhatsz, és mi történik a fotósétákon, workshopokon és fotótörténeti alkalmakon.",
+      "heritageTitle": "Akikre büszkék vagyunk",
+      "knownFor": "Miről ismert?",
+      "imagePortrait": "Portré",
+      "imageWork": "A fotográfus műve",
+      "imageCredit": "Fotó",
+      "imageSource": "Wikimedia Commons-forrás",
+      "imageEdited": "Webes méret, vágás nélkül.",
+      "heritageNote": "A képaláírás jelzi, hogy portrét vagy az alkotó művét látod. Ahol nincs igazoltan újraközölhető kép, az adatlap szöveges."
     },
     "en": {
       "labels": [
@@ -126,7 +134,15 @@
       "separateCourseLink": "Vienna Hungarian School programme listing",
       "partnerHtml": "<section class=\"partner-section\" aria-labelledby=\"vipach-partner-heading\"><div class=\"wrap partner-layout\"><div class=\"partner-copy\"><p class=\"eyebrow\">Professional partner</p><h2 id=\"vipach-partner-heading\">OM SYSTEM</h2><p>OM SYSTEM is a professional partner of VIPACH, a Hungarian-founded photography club open to an international community.</p><p class=\"partner-evidence\">The official page of the 2026 SPONTÁN photography exhibition separately credits OM SYSTEM Shop as its featured supporter.</p><p class=\"partner-links\"><a href=\"https://www.omsystem.com/en/\" target=\"_blank\" rel=\"noopener noreferrer\">OM SYSTEM official website</a><a href=\"https://omsystemshop.hu/\" target=\"_blank\" rel=\"noopener noreferrer\">OM SYSTEM Shop</a><a href=\"https://exhibition.vipach.at/\" target=\"_blank\" rel=\"noopener noreferrer\">SPONTÁN exhibition</a></p></div><a class=\"partner-mark-text\" href=\"https://www.omsystem.com/en/\" target=\"_blank\" rel=\"noopener noreferrer\">OM SYSTEM<small>Professional partner</small></a></div></section>",
       "clubTitle": "Meet the VIPACH photo club",
-      "clubDesc": "Find the next Vienna or Budapest meet-up, explore VIPACH photo walks, hands-on workshops and photography history, and see how to join."
+      "clubDesc": "Find the next Vienna or Budapest meet-up, explore VIPACH photo walks, hands-on workshops and photography history, and see how to join.",
+      "heritageTitle": "Photographers we are proud of",
+      "knownFor": "Known for",
+      "imagePortrait": "Portrait",
+      "imageWork": "Photograph by the artist",
+      "imageCredit": "Image credit",
+      "imageSource": "Wikimedia Commons source",
+      "imageEdited": "Resized for the web; uncropped.",
+      "heritageNote": "Each caption identifies a portrait or a photograph by the featured artist. Profiles without a verified reusable image remain text-only."
     },
     "de": {
       "labels": [
@@ -190,7 +206,15 @@
       "separateCourseLink": "Programm der Wiener Ungarischen Schule",
       "partnerHtml": "<section class=\"partner-section\" aria-labelledby=\"vipach-partner-heading\"><div class=\"wrap partner-layout\"><div class=\"partner-copy\"><p class=\"eyebrow\">Fachpartner</p><h2 id=\"vipach-partner-heading\">OM SYSTEM</h2><p>OM SYSTEM ist Fachpartner von VIPACH, einem in Wien von Ungarinnen und Ungarn gegründeten, international offenen Fotoclub.</p><p class=\"partner-evidence\">Auf der offiziellen Website der Fotoausstellung SPONTÁN 2026 wird OM SYSTEM Shop gesondert als Hauptförderer dieser Ausstellung genannt.</p><p class=\"partner-links\"><a href=\"https://www.omsystem.com/en/\" target=\"_blank\" rel=\"noopener noreferrer\">Offizielle OM SYSTEM Website</a><a href=\"https://omsystemshop.hu/\" target=\"_blank\" rel=\"noopener noreferrer\">OM SYSTEM Shop</a><a href=\"https://exhibition.vipach.at/\" target=\"_blank\" rel=\"noopener noreferrer\">Ausstellung SPONTÁN</a></p></div><a class=\"partner-mark-text\" href=\"https://www.omsystem.com/en/\" target=\"_blank\" rel=\"noopener noreferrer\">OM SYSTEM<small>Fachpartner</small></a></div></section>",
       "clubTitle": "So funktioniert der VIPACH Fotoclub",
-      "clubDesc": "Finde die nächsten Termine der Wiener und Budapester Teams und erfahre, wie du bei Fotowalks, Workshops und Fotogeschichte mitmachen kannst."
+      "clubDesc": "Finde die nächsten Termine der Wiener und Budapester Teams und erfahre, wie du bei Fotowalks, Workshops und Fotogeschichte mitmachen kannst.",
+      "heritageTitle": "Auf diese Fotografinnen und Fotografen sind wir stolz",
+      "knownFor": "Bekannt für",
+      "imagePortrait": "Porträt",
+      "imageWork": "Fotografie der vorgestellten Person",
+      "imageCredit": "Bildnachweis",
+      "imageSource": "Quelle: Wikimedia Commons",
+      "imageEdited": "Für das Web verkleinert; unbeschnitten.",
+      "heritageNote": "Die Bildunterschrift unterscheidet Porträts von Werken der vorgestellten Person. Wo kein nachweislich nachnutzbares Bild verfügbar ist, bleibt der Steckbrief rein textlich."
     }
   },
   "blog": {

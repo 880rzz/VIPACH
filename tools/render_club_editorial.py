@@ -5,6 +5,9 @@ import json,re
 R=Path(__file__).resolve().parents[1]; D=json.loads((R/'data/club-editorial.json').read_text())
 roster_path=R/'data/hungarian-photographers.json'
 roster=json.loads(roster_path.read_text())['photographers']
+image_path=R/'data/heritage-images.json'
+image_data=json.loads(image_path.read_text())['images'] if image_path.exists() else {}
+
 B='https://www.vipach.at'; lang={'hu':'hu','en':'en','de':'de-AT'}
 major=['fotoklub.html','bemutatkozas.html','fotokiallitasok.html','magyar-fotografusok.html','media-megjelenesek.html','kapcsolat.html']
 ex={'hu':'https://exhibition.vipach.at/hu/','en':'https://exhibition.vipach.at/?lang=en','de':'https://exhibition.vipach.at/de/'}
@@ -77,6 +80,23 @@ def stories(l,c):
 def about(l,c):
  roots=ext(origin_school,'Bécsi Magyar Iskola · BMI')+' '+ext(forigin,'Központi Szövetség')
  return block(c['root'],para(c['roottext'])+'<p class="club-source-links">'+roots+'</p>'+ext(href(l,'magyar-fotografusok.html'),c['canonLabel']))+block(c['path'],para(c['pathtext'])+ext(portfolio[l],'BANHALMI Photography'),alt=True)
+def heritage_figure(r,l,c):
+ asset=image_data.get(r['id'])
+ if not asset:return ''
+ role=c['imagePortrait'] if asset['role']=='portrait' else c['imageWork']
+ prefix='' if l=='hu' else '../'
+ src=prefix+asset['path']
+ attrs='width="'+str(asset['width'])+'" height="'+str(asset['height'])+'" loading="lazy" decoding="async"'
+ title=asset['title']
+ alt=(role+': '+r['name'][l]) if asset['role']=='portrait' else (role+': '+title)
+ return '<figure class="heritage-image"><div class="heritage-frame"><img src="'+e(src,quote=True)+'" alt="'+e(alt,quote=True)+'" '+attrs+'></div><figcaption><strong>'+e(role)+'</strong> · '+e(title)+'<br>'+e(c['imageCredit'])+': '+e(asset['credit'])+' · '+ext(asset['licenseUrl'],asset['license'],'heritage-credit-link')+' · '+ext(asset['source'],c['imageSource'],'heritage-credit-link')+'<br>'+e(c['imageEdited'])+'</figcaption></figure>'
+
+def heritage_profile(r,l,c,links):
+ h='<article class="club-card heritage-profile" id="'+e(r['id'],quote=True)+'"><h3>'+e(r['name'][l])+'</h3>'
+ if r['dates']:h+='<p class="heritage-dates">'+e(r['dates'])+'</p>'
+ h+=heritage_figure(r,l,c)
+ return h+'<p class="heritage-known"><strong>'+e(c['knownFor'])+'</strong><br>'+e(r['description'][l])+'</p>'+links+'</article>'
+
 def photographers(l,c):
  q='<div class="club-quote"><blockquote><p>'+e(c['quote'])+'</p></blockquote><p>'+e(c['attribution'])+'</p><p>'+e(c['quoteguard'])+'</p><details><summary>'+e(c['sources'])+'</summary><p>'+' · '.join(ext(url,label) for url,label in zip(D['quoteSources'],('Capa Center','Magyar Nemzeti Bank','Virginia Museum of Fine Arts')))+'</p></details></div>'
  groups={'foundations':{'en':'The pioneers','hu':'Az úttörők','de':'Die Wegbereiter'},'postwar':{'en':'New directions after the war','hu':'Új irányok a háború után','de':'Neue Wege nach dem Krieg'},'contemporary':{'en':'Contemporary voices','hu':'Kortárs alkotók','de':'Zeitgenössische Stimmen'}}
@@ -86,9 +106,9 @@ def photographers(l,c):
   wikiLang=next((x for x in dict.fromkeys((l,'en','hu','de')) if x in r['wikipedia']),None)
   wiki=ext(r['wikipedia'][wikiLang],c['wiki']+(' · '+wikiLang.upper() if wikiLang!=l else '')) if wikiLang else ''
   ls='<div class="club-source-links">'+wiki+''.join(ext(x['url'],x['label']) for x in r['sources'])+'</div>'
-  g.setdefault(tag,[]).append(card(r['name'][l],r['description'][l],ls,r['dates'] or None))
+  g.setdefault(tag,[]).append(heritage_profile(r,l,c,ls))
  cards=''.join('<div class="club-cohort"><h2>'+e(k)+'</h2>'+grid(*v)+'</div>' for k,v in g.items())
- return hero(c,c['canonLabel'],c['canonIntro'])+block(c['root'],q+cards+'<p>'+ext(href(l,'fotoklub.html'),c['return'])+'</p>')
+ return hero(c,c['heritageTitle'],c['canonIntro'])+block(c['canonLabel'],q+'<p class="club-note heritage-note">'+e(c['heritageNote'])+'</p>'+cards+'<p>'+ext(href(l,'fotoklub.html'),c['return'])+'</p>')
 def body(p,l,c):
  if p=='index.html':
   link=f'<a class="btn btn-solid" href="#join">{e(c["join"])}</a> '+ext(ex[l],c['gallery'],'btn btn-outline')
@@ -103,7 +123,7 @@ def body(p,l,c):
  if p=='photostudio.html':
   return hero(c,c['photoTool'],c['photoText'],ext('https://photostudio.vipach.at/', 'VIPACH PHOTOSTUDIO','btn btn-solid'))+block(c['what'],para(c['lead'])+ext(href(l,'fotoklub.html'),c['return'])),c['photoTool'],c['photoText']
  if p=='magyar-fotografusok.html':
-  return photographers(l,c),c['canonLabel'],c['canonIntro']
+  return photographers(l,c),c['heritageTitle'],c['canonIntro']
  return None
 def setup_link(s,p):
  def sync_graph(m):

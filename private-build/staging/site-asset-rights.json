@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.1",
-  "updatedAt": "2026-11-22",
+  "updatedAt": "2026-11-25",
   "timezone": "Europe/Vienna",
   "policy": "Only assets with publicationStatus=approved-for-public-display and licenseVerificationStatus=verified may enter the public Pages artifact. Partnership existence ≠ logo licence. Missing catalogue entries for referenced assets fail the build.",
   "assets": [
@@ -14,7 +14,11 @@
       "permissionEvidence": "Wikimedia Commons File:VIPACH-logo.jpg CC0; local provenance data/logo-provenance.json",
       "permissionSource": "wikimedia-commons-cc0",
       "permissionVerifiedAt": "2026-11-22",
-      "permittedUses": ["public-website-brand-mark", "favicon", "og-image-brand-mark"]
+      "permittedUses": [
+        "public-website-brand-mark",
+        "favicon",
+        "og-image-brand-mark"
+      ]
     },
     {
       "path": "images/logo-wikimedia.jpg",
@@ -26,7 +30,10 @@
       "permissionEvidence": "Wikimedia Commons File:VIPACH-logo.jpg CC0; local provenance data/logo-provenance.json",
       "permissionSource": "wikimedia-commons-cc0",
       "permissionVerifiedAt": "2026-11-22",
-      "permittedUses": ["public-website-brand-mark", "archival-original"]
+      "permittedUses": [
+        "public-website-brand-mark",
+        "archival-original"
+      ]
     },
     {
       "path": "images/om-system-partner.svg",
@@ -87,6 +94,182 @@
       "permittedUses": [],
       "ownershipSearch": "2026-11-22: no photographer credit or usage licence found. Public photostudio pages use typographic visual-panel instead of logo-as-studio-photo.",
       "note": "Retained privately."
+    },
+    {
+      "path": "images/heritage/peter-korniss.webp",
+      "publicationStatus": "approved-for-public-display",
+      "licenseVerificationStatus": "verified",
+      "licenseType": "CC BY-SA 3.0",
+      "copyrightHolder": "Korniss Péter",
+      "publicationLicensee": null,
+      "permissionEvidence": "https://commons.wikimedia.org/wiki/File:25._Sz%C3%ADnh%C3%A1z_-_Gy%C3%A1sz.jpg · https://creativecommons.org/licenses/by-sa/3.0",
+      "permissionSource": "wikimedia-commons-per-file",
+      "permissionVerifiedAt": "2026-11-25",
+      "permittedUses": [
+        "public-website-editorial-heritage-profile"
+      ],
+      "sha256": "29f7933faea53930ef80d0291ff0fbfc4f0b5d3267cea30f9687383344dd61df",
+      "note": "Exact Wikimedia Commons file and reusable Creative Commons terms verified; resized and converted to WebP, no crop or other intervention."
+    },
+    {
+      "path": "images/heritage/gabor-kerekes.webp",
+      "publicationStatus": "approved-for-public-display",
+      "licenseVerificationStatus": "verified",
+      "licenseType": "CC BY-SA 3.0",
+      "copyrightHolder": "János Eifert",
+      "publicationLicensee": null,
+      "permissionEvidence": "https://commons.wikimedia.org/wiki/File:Kerekes_G%C3%A1bor_(1945-2014).jpg · https://creativecommons.org/licenses/by-sa/3.0",
+      "permissionSource": "wikimedia-commons-per-file",
+      "permissionVerifiedAt": "2026-11-25",
+      "permittedUses": [
+        "public-website-editorial-heritage-profile"
+      ],
+      "sha256": "4557d2bf3a9fbbbfd096ee2ded73fcf2f2750e86e746bc0219ec98a20781bc34",
+      "note": "Exact Wikimedia Commons file and reusable Creative Commons terms verified; resized and converted to WebP, no crop or other intervention."
+    },
+    {
+      "path": "images/heritage/bence-mate.webp",
+      "publicationStatus": "approved-for-public-display",
+      "licenseVerificationStatus": "verified",
+      "licenseType": "CC BY-SA 3.0",
+      "copyrightHolder": "Olasz Csaba",
+      "publicationLicensee": null,
+      "permissionEvidence": "https://commons.wikimedia.org/wiki/File:Portrait_of_Bence_Mate.jpg · https://creativecommons.org/licenses/by-sa/3.0",
+      "permissionSource": "wikimedia-commons-per-file",
+      "permissionVerifiedAt": "2026-11-25",
+      "permittedUses": [
+        "public-website-editorial-heritage-profile"
+      ],
+      "sha256": "cd4f3f6c42eb7280908175f2e4c15c22de67c92840a07bc3c67675b0987dd576",
+      "note": "Exact Wikimedia Commons file and reusable Creative Commons terms verified; resized and converted to WebP, no crop or other intervention."
+    },
+    {
+      "path": "images/heritage/sylvia-plachy.webp",
+      "publicationStatus": "approved-for-public-display",
+      "licenseVerificationStatus": "verified",
+      "licenseType": "CC BY-SA 3.0",
+      "copyrightHolder": "Sylvia Plachy",
+      "publicationLicensee": null,
+      "permissionEvidence": "https://commons.wikimedia.org/wiki/File:Plachy_press_photo.jpg · https://creativecommons.org/licenses/by-sa/3.0",
+      "permissionSource": "wikimedia-commons-per-file",
+      "permissionVerifiedAt": "2026-11-25",
+      "permittedUses": [
+        "public-website-editorial-heritage-profile"
+      ],
+      "sha256": "0042d8a5bc92894bece479353ccaf043bca8adb4433274b7cc7ec1d24edd5432",
+      "note": "Exact Wikimedia Commons file and reusable Creative Commons terms verified; resized and converted to WebP, no crop or other intervention."
+    },
+    {
+      "path": "images/heritage/esther-horvath.webp",
+      "publicationStatus": "approved-for-public-display",
+      "licenseVerificationStatus": "verified",
+      "licenseType": "CC BY-SA 3.0 IGO",
+      "copyrightHolder": "Alfred-Wegener-Institute / Esther Horvath",
+      "publicationLicensee": null,
+      "permissionEvidence": "https://commons.wikimedia.org/wiki/File:Polarstern_shrouded_in_darkness_ESA21521072.jpeg · https://creativecommons.org/licenses/by-sa/3.0/igo/",
+      "permissionSource": "wikimedia-commons-per-file",
+      "permissionVerifiedAt": "2026-11-25",
+      "permittedUses": [
+        "public-website-editorial-heritage-profile"
+      ],
+      "sha256": "4ec47407cf14ab6e02e19145f057f4077036de4b8bf4a2e32a3db85e20a66a83",
+      "note": "Exact Wikimedia Commons file and reusable Creative Commons terms verified; resized and converted to WebP, no crop or other intervention."
+    },
+    {
+      "path": "images/heritage/balazs-gardi.webp",
+      "publicationStatus": "approved-for-public-display",
+      "licenseVerificationStatus": "verified",
+      "licenseType": "CC BY-SA 4.0",
+      "copyrightHolder": "Gárdi Balázs",
+      "publicationLicensee": null,
+      "permissionEvidence": "https://commons.wikimedia.org/wiki/File:Medvepapa-1.jpg · https://creativecommons.org/licenses/by-sa/4.0",
+      "permissionSource": "wikimedia-commons-per-file",
+      "permissionVerifiedAt": "2026-11-25",
+      "permittedUses": [
+        "public-website-editorial-heritage-profile"
+      ],
+      "sha256": "104545e895b1b3c239db3b6c44d4e62c7de4a3aa7bc45718a5f48e6bfde21a81",
+      "note": "Exact Wikimedia Commons file and reusable Creative Commons terms verified; resized and converted to WebP, no crop or other intervention."
+    },
+    {
+      "path": "images/heritage/brassai.webp",
+      "publicationStatus": "approved-for-public-display",
+      "licenseVerificationStatus": "verified",
+      "licenseType": "CC BY-SA 4.0",
+      "copyrightHolder": "Emiel van Moerkerken",
+      "publicationLicensee": null,
+      "permissionEvidence": "https://commons.wikimedia.org/wiki/File:Brassai-1681052842.JPG · https://creativecommons.org/licenses/by-sa/4.0",
+      "permissionSource": "wikimedia-commons-per-file",
+      "permissionVerifiedAt": "2026-11-25",
+      "permittedUses": [
+        "public-website-editorial-heritage-profile"
+      ],
+      "sha256": "106f23d56e60c08442bd24b8e494233240c915daf49aafba487cbc6a75af7b39",
+      "note": "CC BY-SA 4.0; Wikimedia VRT #2023040910004812. Resized, uncropped."
+    },
+    {
+      "path": "images/heritage/andre-kertesz.webp",
+      "publicationStatus": "approved-for-public-display",
+      "licenseVerificationStatus": "verified",
+      "licenseType": "CC BY 3.0",
+      "copyrightHolder": "Wolfgang H. Wögerer, Wien; Commons crop by Svajcr",
+      "publicationLicensee": null,
+      "permissionEvidence": "https://commons.wikimedia.org/wiki/File:Andr%C3%A9_Kert%C3%A9sz_in_1975_a.JPG · https://creativecommons.org/licenses/by/3.0",
+      "permissionSource": "wikimedia-commons-per-file",
+      "permissionVerifiedAt": "2026-11-25",
+      "permittedUses": [
+        "public-website-editorial-heritage-profile"
+      ],
+      "sha256": "ecf13dff1863729d28ad4f84843d2b4a96c6ba0481e5490eae56209dc982dd86",
+      "note": "CC BY 3.0 Unported. The Commons source was already cropped; no additional crop here."
+    },
+    {
+      "path": "images/heritage/lucien-herve.webp",
+      "publicationStatus": "approved-for-public-display",
+      "licenseVerificationStatus": "verified",
+      "licenseType": "CC BY-SA 3.0",
+      "copyrightHolder": "Lucien Hervé / Judith Elkan",
+      "publicationLicensee": null,
+      "permissionEvidence": "https://commons.wikimedia.org/wiki/File:Lucien_Herv%C3%A9_autoportrait.jpg · https://creativecommons.org/licenses/by-sa/3.0",
+      "permissionSource": "wikimedia-commons-per-file",
+      "permissionVerifiedAt": "2026-11-25",
+      "permittedUses": [
+        "public-website-editorial-heritage-profile"
+      ],
+      "sha256": "4a1ba5032fe8281624673c773be3ee5db82563d79131a1ea47b283fcf300476b",
+      "note": "Self-portrait, Commons names Judith Elkan as copyright holder under CC BY-SA 3.0. Resized only if needed."
+    },
+    {
+      "path": "images/heritage/robert-capa.webp",
+      "publicationStatus": "approved-for-public-display",
+      "licenseVerificationStatus": "verified",
+      "licenseType": "CC0",
+      "copyrightHolder": "Anonymous photographer, China; Rijksmuseum, RP-F-2012-140",
+      "publicationLicensee": null,
+      "permissionEvidence": "https://commons.wikimedia.org/wiki/File:War_photographer_Robert_Capa_during_the_Chinese-Japanese_war,_RP-F-2012-140_(cropped).jpg · https://creativecommons.org/publicdomain/zero/1.0/",
+      "permissionSource": "wikimedia-commons-per-file",
+      "permissionVerifiedAt": "2026-11-25",
+      "permittedUses": [
+        "public-website-editorial-heritage-profile"
+      ],
+      "sha256": "152bffdbf666274faaf3e01f4f02b90abbdcd8222a344903c83a8877b19f35fb",
+      "note": "Rijksmuseum public-domain object and CC0 digital resource https://id.rijksmuseum.nl/200550004. Commons source already cropped; no additional cropping."
+    },
+    {
+      "path": "images/heritage/eva-besnyo.webp",
+      "publicationStatus": "approved-for-public-display",
+      "licenseVerificationStatus": "verified",
+      "licenseType": "CC0",
+      "copyrightHolder": "Workshop of Peter Weller, Berlin; Rijksmuseum",
+      "publicationLicensee": null,
+      "permissionEvidence": "https://commons.wikimedia.org/wiki/File:Eva_Besny%C3%B6_1931.jpg · https://creativecommons.org/publicdomain/zero/1.0/",
+      "permissionSource": "wikimedia-commons-per-file",
+      "permissionVerifiedAt": "2026-11-25",
+      "permittedUses": [
+        "public-website-editorial-heritage-profile"
+      ],
+      "sha256": "d463f6060e3ff90d731872762c2b1118587492fd48c0f48ce7a8cbfa5608f161",
+      "note": "Rijksmuseum public-domain object and CC0 digital resource https://id.rijksmuseum.nl/200475254. Resized, uncropped."
     }
   ]
 }

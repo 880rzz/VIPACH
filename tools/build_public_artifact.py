@@ -219,6 +219,9 @@ def main() -> int:
             if rel in approved_site:
                 # Also ensure not an exhibition-denied digest.
                 digest = sha256(path)
+                if rel.startswith("images/heritage/") and approved_site[rel].get("sha256") != digest:
+                    errors.append(f"heritage image bytes do not match the approved Commons record: {rel}")
+                    continue
                 if digest in denied_digests or rel in denied_paths:
                     errors.append(f"approved site asset collides with denied exhibition digest: {rel}")
                     continue
