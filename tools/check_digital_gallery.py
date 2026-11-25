@@ -18,3 +18,26 @@ for l,t in D['localized'].items():
  assert all(query not in s.lower() for query in ('decision case','executive proposal','no client venue yet'))
  assert 'vipach-entry-language' not in s
  print('PASS gallery '+l+' (only approved outward claims, localized navigation, genuine source links).')
+
+# Event albums are an external link, not an embedded Flickr resource.
+albums = 'https://www.flickr.com/photos/vipach/albums/'
+album_labels = {"hu":"Eseményfotók","en":"Event photo albums","de":"Veranstaltungsfotos"}
+album_pages = (
+ 'index.html', 'fotoklub.html', 'bemutatkozas.html', 'events.html',
+ 'kapcsolat.html', 'digital-gallery-vienna.html', 'photostudio.html',
+ 'magyar-fotografusok.html', 'fotokiallitasok.html', 'media-megjelenesek.html',
+ 'impresszum.html', 'adatvedelem.html', 'ai-trust.html',
+ 'eletemkepe/index.html', 'asilikeit/index.html',
+)
+for locale, label in album_labels.items():
+ folder = R if locale == 'hu' else R / locale
+ for page in album_pages:
+  html = (folder / page).read_text(encoding='utf-8')
+  menus = re.findall(r'<nav\b[^>]*>.*?</nav>', html, re.S)
+  nav = next((menu for menu in menus if 'id="site-nav"' in menu), menus[0])
+  assert nav.count(f'href="{albums}"') == 1, (locale, page)
+  assert re.search(rf'<a\b[^>]*href="{re.escape(albums)}"[^>]*>{re.escape(label)}</a>', nav), (locale, page)
+  assert '/css/public-links.css' in html and html.count(albums) == 1, (locale, page)
+css = (R/'css/public-links.css').read_text(encoding='utf-8')
+assert '--vip-external-arrow:url("data:image/svg+xml,' in css and 'mask:var(--vip-external-arrow)' in css
+print('PASS Flickr event album navigation (45 localized menus; existing SVG arrow).')

@@ -20,6 +20,8 @@ forigin='https://www.kozpontiszovetseg.at/'
 origin_school='https://www.magyariskola.at/'
 org_description={'hu': 'Nyitott közösségi fotóklub Bécsben és Budapesten, magyar gyökerekkel és angol közös nyelvvel.', 'en': 'Open community photography club in Vienna and Budapest, with Hungarian roots and English as its shared language.', 'de': 'Offener Gemeinschaftsfotoclub in Wien und Budapest mit ungarischen Wurzeln und Englisch als gemeinsamer Sprache.'}
 gallery_file='digital-gallery-vienna.html'
+event_albums_url='https://www.flickr.com/photos/vipach/albums/'
+event_albums_label={"hu":"Eseményfotók","en":"Event photo albums","de":"Veranstaltungsfotos"}
 blog_history={
  'hu':('Fotótörténelem','https://blog.banhalmi.art/blog/categories/fototortenelem'),
  'en':('Photography History','https://blog.banhalmi.art/en/blog/categories/photography-history'),
@@ -60,7 +62,11 @@ def setmeta(s,p,t,desc,l,new=False):
  return s
 def nav(s,l,p):
  c=D['localized'][l]
- links=''.join(f'<a class="top-link club-nav-label" href="{href(l,x)}"'+(' aria-current="page"' if x==p else '')+f'>{e(y)}</a>' for x,y in zip(major,[*c['labels'][:-1],calendar['localized'][l]['nav'],c['labels'][-1]]))
+ links=''.join(
+  f'<a class="top-link club-nav-label" href="{href(l,x)}"'+(' aria-current="page"' if x==p else '')+f'>{e(y)}</a>'
+  +(ext(event_albums_url,event_albums_label[l],'top-link club-nav-label') if x=='events.html' else '')
+  for x,y in zip(major,[*c['labels'][:-1],calendar['localized'][l]['nav'],c['labels'][-1]])
+ )
  primary=gallery['localized'][l]['nav']
  journal={'en':'VIPACH Blog','de':'VIPACH-Blog','hu':'VIPACH blog'}[l]
  hist,history_url=blog_history[l]
