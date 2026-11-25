@@ -45,7 +45,7 @@ for l in ['en','de','hu']:
    assert s.count('<h3>')==18
    assert set(D['quoteSources'])<=set(a.links)
    for h in H['photographers']:assert {src['url'] for src in h['sources']}<=set(a.links)
-  assert ('/js/entry-language.js' in s)==(p=='index.html' and l=='hu')
+  assert ('id="vipach-entry-language"' in s)==(p=='index.html' and l=='hu')
 s=ET.parse(R/'sitemap.xml').getroot()
 assert len(s)==42 and len({u[0].text for u in s})==42
 print('PASS: localized club layout and schedule, two exact community channels, nine blog examples, 18 photographer cards, 42 sitemap pages.')

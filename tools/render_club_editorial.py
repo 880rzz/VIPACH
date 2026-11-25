@@ -53,8 +53,10 @@ def nav(s,l,p):
  s=re.sub(r'<nav\b[^>]*id="site-nav"[^>]*>.*?</nav>',f'<nav class="nav-links" id="site-nav" aria-label="{aria}">{links}<div class="language-links">'+ ' · '.join(locales)+'</div></nav>',s,count=1,flags=re.S)
  s=re.sub(r'(<a class="brand" href=")[^"]*',lambda m:m[1]+(href(l,'')+('?lang=hu' if l=='hu' else '')),s,count=1)
  s=re.sub(r'<link(?=[^>]*hreflang="x-default")[^>]*>',lambda m:re.sub(r'href="[^"]+"','href="'+B+href('en','' if p=='index.html' else p.replace('/index.html','/'))+'"',m[0]),s)
- if p=='index.html' and l=='hu' and '/js/entry-language.js' not in s:
-  s=s.replace('</head>','<script src="/js/entry-language.js"></script></head>',1)
+ if p=='index.html' and l=='hu':
+  s=re.sub(r'<script (?:src="/js/entry-language.js"|id="vipach-entry-language")>.*?</script>','',s,flags=re.S)
+  entry=(R/'js/entry-language.js').read_text()
+  s=s.replace('</head>','<script id="vipach-entry-language">'+entry+'</script></head>',1)
  return s
 def hero(c,title,lead,links='',time=False):
  return '<section class="hero club-hero"><div class="wrap hero-content"><span class="eyebrow">Vienna Photo Art &amp; Creative Hub</span><h1>'+e(title)+'</h1><p class="lead">'+e(lead)+'</p>'+('<p class="club-time">'+e(c['thu'])+'</p>' if time else '')+('<div class="hero-actions">'+links+'</div>' if links else '')+'</div></section>'

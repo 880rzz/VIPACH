@@ -16,3 +16,5 @@
 .club-cohort+.club-cohort{margin-top:44px}
 .club-cohort h2{font-family:var(--serif);font-weight:500}
 .club-nav-label{white-space:normal}
+/* Inline links are identifiable without relying on their colour. */
+.club-block p a:not(.btn),.club-note a{ text-decoration:underline;text-underline-offset:.18em; }
