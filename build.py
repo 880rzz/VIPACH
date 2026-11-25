@@ -114,7 +114,7 @@ FOOTER = """
       <div>
         <h4>Kapcsolat</h4>
         <p>Schwedenplatz 2, 1010 Wien</p>
-        <a href="tel:+436776165592">+43 677 616 55 92</a>
+        <a href="tel:+4367761655592">+43 677 616 55592</a>
         <a href="mailto:office@vipach.at">office@vipach.at</a>
         <a href="kapcsolat.html">Kapcsolatfelvétel</a>
       </div>
@@ -763,7 +763,7 @@ csapatepites_body = f"""
     <div class="contact-info">
       <dl>
         <dt>Email</dt><dd><a href="mailto:office@vipach.at">office@vipach.at</a></dd>
-        <dt>Telefon (AT)</dt><dd><a href="tel:+436776165592">+43 677 616 55 92</a></dd>
+        <dt>Telefon (AT)</dt><dd><a href="tel:+4367761655592">+43 677 616 55592</a></dd>
         <dt>Telefon (HU)</dt><dd><a href="tel:+36704698397">+36 70 469 83 97</a></dd>
       </dl>
     </div>
@@ -802,7 +802,7 @@ kapcsolat_body = f"""
         <dt>Szervezet</dt><dd>Ausztriai Magyar Egyesületek és Szervezetek Központi Szövetsége</dd>
         <dt>Cím</dt><dd><a href="https://maps.app.goo.gl/4uQeY8p2G1TRAqi86" target="_blank" rel="noopener">Schwedenplatz 2, 1010 Wien, Top 9.</a></dd>
         <dt>Email</dt><dd><a href="mailto:office@vipach.at">office@vipach.at</a></dd>
-        <dt>Telefon</dt><dd><a href="tel:+436776165592">+43 677 616 55 92</a></dd>
+        <dt>Telefon</dt><dd><a href="tel:+4367761655592">+43 677 616 55592</a></dd>
         <dt>Bank</dt><dd>ERSTE S-Bank · Kto-Nr. 4-93066 · BLZ 20111<br>IBAN: AT46 2011 1000 0049 3066 · BIC/SWIFT: GIBAATWWXXX</dd>
         <dt>ZVR-szám</dt><dd>079797621</dd>
       </dl>
@@ -830,7 +830,7 @@ kapcsolat_body = f"""
 page(
     "kapcsolat.html",
     "Kapcsolat | VIPACH – Vienna Photo Art & Creative Hub",
-    "Vegye fel velünk a kapcsolatot: office@vipach.at, +43 677 616 55 92, Schwedenplatz 2, 1010 Wien.",
+    "Vegye fel velünk a kapcsolatot: office@vipach.at, +43 677 616 55592, Schwedenplatz 2, 1010 Wien.",
     "kapcsolat",
     kapcsolat_body,
 )
@@ -854,7 +854,7 @@ impresszum_body = """
     <p><strong>Jogi háttér / fenntartó szervezet:</strong> A VIPACH nem önálló jogi személy, hanem az Ausztriai Magyar Egyesületek és Szervezetek Központi Szövetsége (Zentralverband der ungarischen Vereine und Organisationen in Österreich), azon belül a Bécsi Magyar Iskola (BMI) keretein belül működő szakmai közösség és alkotóműhely.</p>
     <p><strong>Székhely és elérhetőség:</strong> Schwedenplatz 2, 8–9. ajtó, 1010 Bécs (Wien), Ausztria</p>
     <p><strong>Kapcsolattartó / Alapító és vezető:</strong> <a href="https://www.norbertbanhalmi.com" target="_blank" rel="noopener">Bánhalmi Norbert</a><br>
-    Telefon: +43 677 616 55 92 · E-mail: <a href="mailto:office@vipach.at">office@vipach.at</a> · Weboldal: www.vipach.at</p>
+    Telefon: +43 677 616 55592 · E-mail: <a href="mailto:office@vipach.at">office@vipach.at</a> · Weboldal: www.vipach.at</p>
     <p><strong>Hivatalos nyilvántartási adatok (fenntartó szervezet):</strong> ZVR-szám (egyesületi nyilvántartási szám): 079797621<br>
     Illetékes hatóság: Landespolizeidirektion Wien, Referat Vereins-, Versammlungs- und Medienrechtsangelegenheiten.</p>
     <p><strong>Banki adatok:</strong> ERSTE S-Bank · Számlaszám: 4-93066 (BLZ 20111) · IBAN: AT46 2011 1000 0049 3066 · BIC/SWIFT: GIBAATWWXXX</p>

@@ -270,6 +270,22 @@
       ],
       "sha256": "d463f6060e3ff90d731872762c2b1118587492fd48c0f48ce7a8cbfa5608f161",
       "note": "Rijksmuseum public-domain object and CC0 digital resource https://id.rijksmuseum.nl/200475254. Resized, uncropped."
+    },
+    {
+      "path": "images/team/norbert-banhalmi.webp",
+      "publicationStatus": "approved-for-public-display",
+      "licenseVerificationStatus": "verified",
+      "licenseType": "CC BY-SA 4.0",
+      "copyrightHolder": "Bánhalmi Norbert",
+      "publicationLicensee": null,
+      "permissionEvidence": "https://commons.wikimedia.org/wiki/File:Norbert-Banhalmi-self-portrait.jpg · https://creativecommons.org/licenses/by-sa/4.0/",
+      "permissionSource": "wikimedia-commons-per-file",
+      "permissionVerifiedAt": "2026-11-25",
+      "permittedUses": [
+        "public-website-contact-team-portrait"
+      ],
+      "sha256": "2570517538df1e5ef287f26be5cb08318606c1ba8402b43e3ca6e6137551aeec",
+      "note": "Exact original equals SPONTÁN Wix media; resized to 480 px, converted to WebP and metadata removed without cropping."
     }
   ]
 }

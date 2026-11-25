@@ -1,0 +1,134 @@
+{
+  "source": "https://www.vipach.at/kapcsolat",
+  "sourceVerifiedAt": "2026-11-25",
+  "people": [
+    {
+      "id": "norbert-banhalmi",
+      "names": {
+        "hu": "Bánhalmi Norbert",
+        "en": "Norbert Bánhalmi",
+        "de": "Norbert Bánhalmi"
+      },
+      "role": "director",
+      "exhibition": "spontan-2026",
+      "anchor": "norbert-banhalmi-exhibitor",
+      "primary": {
+        "en": "https://www.banhalmi.art/#about",
+        "de": "https://www.banhalmi.art/de-at/#about",
+        "hu": "https://www.banhalmi.art/hu/#about"
+      },
+      "portrait": {
+        "path": "images/team/norbert-banhalmi.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Norbert-Banhalmi-self-portrait.jpg",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "author": "Bánhalmi Norbert",
+        "width": 480,
+        "height": 480
+      }
+    },
+    {
+      "id": "david-balogh",
+      "names": {
+        "hu": "Balogh Dávid",
+        "en": "Dávid Balogh",
+        "de": "Dávid Balogh"
+      },
+      "role": "art",
+      "exhibition": "spontan-2026",
+      "anchor": "balogh-david-exhibitor"
+    },
+    {
+      "id": "viko-speier",
+      "names": {
+        "hu": "Speier Vikó",
+        "en": "Vikó Speier",
+        "de": "Vikó Speier"
+      },
+      "role": "relations",
+      "exhibition": "eletem-kepe",
+      "anchor": "artist-speier-viko"
+    },
+    {
+      "id": "livia-ayadi",
+      "names": {
+        "hu": "Ayadi Lívia",
+        "en": "Lívia Ayadi",
+        "de": "Lívia Ayadi"
+      },
+      "role": "vienna",
+      "exhibition": "spontan-2026",
+      "anchor": "naylivart-exhibitor"
+    },
+    {
+      "id": "denise-trajkovska",
+      "names": {
+        "hu": "Trajkovszka Denise",
+        "en": "Denise Trajkovska",
+        "de": "Denise Trajkovska"
+      },
+      "role": "vienna",
+      "exhibition": "spontan-2026",
+      "anchor": "denise-trajkovska"
+    },
+    {
+      "id": "mariann-kobzi",
+      "names": {
+        "hu": "Kobzi Mariann",
+        "en": "Mariann Kobzi",
+        "de": "Mariann Kobzi"
+      },
+      "role": "budapest",
+      "exhibition": null,
+      "anchor": null
+    },
+    {
+      "id": "eszter-holcz",
+      "names": {
+        "hu": "Hölcz Eszter",
+        "en": "Eszter Hölcz",
+        "de": "Eszter Hölcz"
+      },
+      "role": "social",
+      "exhibition": "spontan-2026",
+      "anchor": "eszter-holcz"
+    }
+  ],
+  "localized": {
+    "hu": {
+      "title": "Akik a klubot működtetik",
+      "director": "Alapító és vezető",
+      "art": "Művészeti vezető",
+      "relations": "Nemzetközi kapcsolatok",
+      "vienna": "Bécsi projektvezetés",
+      "budapest": "Budapesti projektvezető",
+      "social": "Közösségi média",
+      "profileLabel": "Kiállítói adatlap: ",
+      "spontan-2026": "SPONTÁN",
+      "eletem-kepe": "Életem képe"
+    },
+    "en": {
+      "title": "The people behind the club",
+      "director": "Founder and director",
+      "art": "Artistic director",
+      "relations": "International relations",
+      "vienna": "Vienna project lead",
+      "budapest": "Budapest project lead",
+      "social": "Social media",
+      "profileLabel": "Exhibitor profile: ",
+      "spontan-2026": "SPONTÁN",
+      "eletem-kepe": "The Image of My Life"
+    },
+    "de": {
+      "title": "Die Menschen hinter dem Fotoclub",
+      "director": "Gründer und Leiter",
+      "art": "Künstlerischer Leiter",
+      "relations": "Internationale Beziehungen",
+      "vienna": "Projektleitung Wien",
+      "budapest": "Projektleitung Budapest",
+      "social": "Soziale Medien",
+      "profileLabel": "Ausstellungsprofil: ",
+      "spontan-2026": "SPONTÁN",
+      "eletem-kepe": "Das Bild meines Lebens"
+    }
+  }
+}

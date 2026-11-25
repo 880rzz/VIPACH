@@ -7,6 +7,7 @@ import json
 ROOT = Path(__file__).resolve().parents[1]
 PAYMENT = "https://www.magyariskola.at/event-details/fotoklub-2026"
 BASE = "https://www.vipach.at"
+BLOG_CATEGORY = {'hu': 'https://blog.banhalmi.art/blog/categories/vipach-fotografiai-kozosseg', 'en': 'https://blog.banhalmi.art/en/blog/categories/vipach-photography-community', 'de': 'https://blog.banhalmi.art/de/blog/categories/vipach-fotografie-community'}
 
 PAGES = [
     ("index.html", "home"),
@@ -67,7 +68,7 @@ CONTENT = {
 "photography": ("Fotós és videós ajánlatkérés | VIPACH", "Fotózás és videó", "Közel 50 fős szakmai hálózat Ausztriában és Magyarországon portré-, esemény-, brand-, esküvő- és egyéb fotós/videós feladatokra.", [("Személyre szabott párosítás", "Az igényhez illeszkedő szakembert választunk a közösségből."), ("Átlátható együttműködés", "A projekt kereteit, felhasználási jogait, határidőit és díjazását előre rögzítjük.")]),
 "gallery": ("Eseményfotózás Bécsben | VIPACH", "Eseményfotózás", "Vállalati, kulturális és diplomáciai események vizuális dokumentációja Bécsben és Magyarországon.", [("Vizuális történetmesélés", "Nem pusztán dokumentálunk: következetes, elegáns vizuális narratívát készítünk."), ("Szakmai hálózat", "A projekt jellegéhez megfelelő fotóst vagy videóst delegálunk.")]),
 "teambuilding": ("Kreatív céges csapatépítés | VIPACH", "Hozd elő magadból a Művészt", "Fotóalapú, művészeti szemléletű céges csapatépítés Bécsben és Budapesten.", [("Perspektívaváltás", "A kamera eszköz az empátia, a megfigyelés és a kreatív együttműködés fejlesztéséhez."), ("Közös kiállítás", "A program igény szerint közös alkotói folyamattal és céges kiállítással zárható.")]),
-"contact": ("Kapcsolat | VIPACH", "Kapcsolat", "VIPACH — Vienna Photo Art & Creative Hub, Bécs.", [("Cím", "Schwedenplatz 2, 1010 Wien, Ausztria"), ("E-mail", "office@vipach.at"), ("Telefon", "+43 677 616 55 92"), ("Alapító és vezető", "Bánhalmi Norbert")]),
+"contact": ("Kapcsolat | VIPACH", "Kapcsolat", "VIPACH — Vienna Photo Art & Creative Hub, Bécs.", [("Cím", "Schwedenplatz 2, 1010 Wien, Ausztria"), ("E-mail", "office@vipach.at"), ("Telefon", "+43 677 616 55592"), ("Alapító és vezető", "Bánhalmi Norbert")]),
 "legal": ("Impresszum és adatvédelem | VIPACH", "Impresszum, adatvédelem és ÁSZF", "A VIPACH az Ausztriai Magyar Egyesületek és Szervezetek Központi Szövetségének keretében működő szakmai közösség.", [("Fenntartó", "Ausztriai Magyar Egyesületek és Szervezetek Központi Szövetsége · ZVR 079797621."), ("Adatvédelem", "A statikus oldal alapértelmezetten nem használ marketing- vagy analitikai sütit. Külső regisztráció esetén a céloldal adatvédelmi feltételei érvényesek."), ("Kapcsolat", "office@vipach.at")])
 },
 "en": {
@@ -81,7 +82,7 @@ CONTENT = {
 "photography": ("Photography and video enquiries | VIPACH", "Photography and video", "A professional network of nearly 50 photographers and filmmakers in Austria and Hungary for portraits, events, branding, weddings and other assignments.", [("Matched to the brief", "We select a professional whose approach fits the assignment."), ("Clear framework", "Scope, usage rights, deadlines and fees are defined before production.")]),
 "gallery": ("Event photography Vienna | VIPACH", "Event photography", "Visual coverage of corporate, cultural and diplomatic events in Vienna and Hungary.", [("Visual storytelling", "We do more than document an event: we create a coherent and elegant visual narrative."), ("Professional network", "We delegate the photographer or filmmaker best suited to the project.")]),
 "teambuilding": ("Creative corporate team building | VIPACH", "Bring out the Artist in You", "Photography-based creative team building for companies in Vienna and Budapest.", [("Change of perspective", "The camera becomes a tool for empathy, observation and creative collaboration."), ("Shared exhibition", "The programme can culminate in a collective creative process and an exhibition at the company.")]),
-"contact": ("Contact | VIPACH", "Contact", "VIPACH — Vienna Photo Art & Creative Hub, Vienna.", [("Address", "Schwedenplatz 2, 1010 Vienna, Austria"), ("Email", "office@vipach.at"), ("Phone", "+43 677 616 55 92"), ("Founder and lead", "Norbert Bánhalmi")]),
+"contact": ("Contact | VIPACH", "Contact", "VIPACH — Vienna Photo Art & Creative Hub, Vienna.", [("Address", "Schwedenplatz 2, 1010 Vienna, Austria"), ("Email", "office@vipach.at"), ("Phone", "+43 677 616 55592"), ("Founder and lead", "Norbert Bánhalmi")]),
 "legal": ("Legal notice and privacy | VIPACH", "Legal notice, privacy and terms", "VIPACH is a professional community operating within the Central Association of Hungarian Associations and Organisations in Austria.", [("Supporting organisation", "Zentralverband der ungarischen Vereine und Organisationen in Österreich · ZVR 079797621."), ("Privacy", "The static site does not use marketing or analytics cookies by default. External registration pages are governed by the privacy terms of the destination service."), ("Contact", "office@vipach.at")])
 },
 "de": {
@@ -95,7 +96,7 @@ CONTENT = {
 "photography": ("Foto- und Videoanfrage | VIPACH", "Fotografie und Video", "Ein professionelles Netzwerk von fast 50 Fotograf:innen und Filmschaffenden in Österreich und Ungarn für Porträt, Event, Branding, Hochzeit und weitere Produktionen.", [("Passend zum Briefing", "Wir wählen die Fachperson aus, deren Arbeitsweise zum Auftrag passt."), ("Klare Rahmenbedingungen", "Leistungsumfang, Nutzungsrechte, Fristen und Honorar werden vor der Produktion festgelegt.")]),
 "gallery": ("Eventfotografie Wien | VIPACH", "Eventfotografie", "Visuelle Dokumentation von Corporate-, Kultur- und Diplomatieveranstaltungen in Wien und Ungarn.", [("Visuelles Storytelling", "Wir dokumentieren nicht nur, sondern entwickeln eine konsistente und elegante Bildgeschichte."), ("Professionelles Netzwerk", "Für jedes Projekt wählen wir passende Foto- oder Videoprofis aus.")]),
 "teambuilding": ("Kreatives Firmen-Teambuilding | VIPACH", "Entdecke den Künstler in dir", "Fotobasiertes, kreatives Teambuilding für Unternehmen in Wien und Budapest.", [("Perspektivwechsel", "Die Kamera wird zum Werkzeug für Empathie, Beobachtung und kreative Zusammenarbeit."), ("Gemeinsame Ausstellung", "Das Programm kann mit einem gemeinsamen kreativen Prozess und einer Ausstellung im Unternehmen abgeschlossen werden.")]),
-"contact": ("Kontakt | VIPACH", "Kontakt", "VIPACH — Vienna Photo Art & Creative Hub, Wien.", [("Adresse", "Schwedenplatz 2, 1010 Wien, Österreich"), ("E-Mail", "office@vipach.at"), ("Telefon", "+43 677 616 55 92"), ("Gründer und Leitung", "Norbert Bánhalmi")]),
+"contact": ("Kontakt | VIPACH", "Kontakt", "VIPACH — Vienna Photo Art & Creative Hub, Wien.", [("Adresse", "Schwedenplatz 2, 1010 Wien, Österreich"), ("E-Mail", "office@vipach.at"), ("Telefon", "+43 677 616 55592"), ("Gründer und Leitung", "Norbert Bánhalmi")]),
 "legal": ("Impressum und Datenschutz | VIPACH", "Impressum, Datenschutz und AGB", "VIPACH ist eine Fach-Community im Rahmen des Zentralverbands der ungarischen Vereine und Organisationen in Österreich.", [("Trägerorganisation", "Zentralverband der ungarischen Vereine und Organisationen in Österreich · ZVR 079797621."), ("Datenschutz", "Die statische Website verwendet standardmäßig keine Marketing- oder Analytics-Cookies. Für externe Anmeldeseiten gelten die Datenschutzbestimmungen des jeweiligen Zielsystems."), ("Kontakt", "office@vipach.at")])
 }}
 
@@ -136,31 +137,35 @@ def page_url(lang, filename):
 
 def alt_url(lang, filename): return page_url(lang, filename)
 
-def nav(lang):
+def nav(lang, filename):
     c=COMMON[lang]; p=prefix(lang)
     local=lambda f: f
-    home = "./" if lang != "hu" else "index.html"
+    home = "/?lang=hu" if lang == "hu" else f"/{lang}/"
+    links = [(l, alt_url(l,filename) + ('?lang=hu' if l=='hu' and filename=='index.html' else '')) for l in ('hu','en','de')]
+    names = {'hu':'Magyar','en':'English','de':'Deutsch'}
+    switches = ''.join(f'<a href="{url}" hreflang="{COMMON[l]["lang"]}" lang="{COMMON[l]["lang"]}">{names[l]}</a>' for l,url in links)
+    menu_label = {'hu':'Fő navigáció','en':'Main navigation','de':'Hauptnavigation'}[lang]
     return f'''<header class="site-header"><div class="wrap nav-bar">
 <a class="brand" href="{home}"><span class="brand-mark" aria-hidden="true">V</span>V I P A C H</a>
 <button class="menu-toggle" type="button" aria-label="{c['menu']}" aria-expanded="false" aria-controls="site-nav">☰</button>
-<nav class="nav-links" id="site-nav" aria-label="Main navigation">
+<nav class="nav-links" id="site-nav" aria-label="{menu_label}">
 <a class="top-link" href="{local('bemutatkozas.html')}">{c['about']}</a>
-<a class="top-link" href="https://blog.banhalmi.art" target="_blank" rel="noopener">{'Hírek / beszámolók' if lang=='hu' else 'News' if lang=='en' else 'Aktuelles'}</a>
+<a class="top-link" href="{BLOG_CATEGORY[lang]}" target="_blank" rel="noopener">{'Hírek / beszámolók' if lang=='hu' else 'News' if lang=='en' else 'Aktuelles'}</a>
 <a class="top-link" href="{local('events.html')}">{c['events']}</a>
 <a class="top-link" href="{local('fotoklub.html')}">{c['club']}</a>
 <div class="has-sub"><button class="top-link" type="button" aria-expanded="false">{c['services']} ▾</button><div class="sub-menu">
 <a href="{local('ajanlatkeres.html')}">{c['photography']}</a><a href="{local('galeria.html')}">{c['gallery']}</a><a href="{local('csapatepites.html')}">{c['team']}</a><a href="https://business.vipach.at">{c['business']}</a></div></div>
 <a class="top-link" href="{local('kapcsolat.html')}">{c['contact']}</a>
 <div class="has-sub language-switcher"><button class="top-link" type="button" aria-expanded="false">{c['label']} ▾</button><div class="sub-menu">
-<a href="{alt_url('hu','index.html')}" hreflang="hu">Magyar</a><a href="{alt_url('en','index.html')}" hreflang="en">English</a><a href="{alt_url('de','index.html')}" hreflang="de">Deutsch</a></div></div>
+{switches}</div></div>
 </nav></div></header>'''
 
 def footer(lang):
-    c=COMMON[lang]; p=prefix(lang); legal = p+"impresszum.html" if lang != "hu" else "impresszum.html"
-    return f'''<footer class="site-footer"><div class="wrap"><div class="footer-grid"><div><h4>VIPACH</h4><p>{c['footer']}</p></div><div><h4>{c['contact']}</h4><p>Schwedenplatz 2, 1010 Wien</p><a href="mailto:office@vipach.at">office@vipach.at</a><a href="tel:+436776165592">+43 677 616 55 92</a></div><div><h4>{c['club']}</h4><a href="{PAYMENT}">{c['cta']}</a></div><div><h4>{c['legal'].split(' · ')[0]}</h4><a href="{legal}">{c['legal']}</a></div></div><div class="footer-bottom"><span>© 2026 VIPACH · ZVR 079797621</span><span>Vienna · Budapest</span></div></div></footer>'''
+    c=COMMON[lang]; p=prefix(lang); legal = "impresszum.html"
+    return f'''<footer class="site-footer"><div class="wrap"><div class="footer-grid"><div><h4>VIPACH</h4><p>{c['footer']}</p></div><div><h4>{c['contact']}</h4><p>Schwedenplatz 2, 1010 Wien</p><a href="mailto:office@vipach.at">office@vipach.at</a><a href="tel:+4367761655592">+43 677 616 55592</a></div><div><h4>{c['club']}</h4><a href="{PAYMENT}">{c['cta']}</a></div><div><h4>{c['legal'].split(' · ')[0]}</h4><a href="{legal}">{c['legal']}</a></div></div><div class="footer-bottom"><span>© 2026 VIPACH · ZVR 079797621</span><span>Vienna · Budapest</span></div></div></footer>'''
 
 def schemas(lang, key, title, description):
-    org={"@context":"https://schema.org","@type":"Organization","name":"VIPACH – Vienna Photo Art & Creative Hub","url":BASE,"email":"office@vipach.at","telephone":"+43 677 616 55 92","address":{"@type":"PostalAddress","streetAddress":"Schwedenplatz 2","postalCode":"1010","addressLocality":"Wien","addressCountry":"AT"},"sameAs":["https://www.facebook.com/groups/vipach","https://www.linkedin.com/company/vipach","https://www.instagram.com/vipachaustria","https://www.youtube.com/@vipachaustria"]}
+    org={"@context":"https://schema.org","@type":"Organization","name":"VIPACH – Vienna Photo Art & Creative Hub","url":BASE,"email":"office@vipach.at","telephone":"+43 677 616 55592","address":{"@type":"PostalAddress","streetAddress":"Schwedenplatz 2","postalCode":"1010","addressLocality":"Wien","addressCountry":"AT"},"sameAs":["https://www.facebook.com/groups/vipach","https://www.linkedin.com/company/vipach","https://www.instagram.com/vipachaustria","https://www.youtube.com/@vipachaustria"]}
     data=[org]
     if key=="club":
         cl=CLUB[lang]
@@ -313,8 +318,8 @@ def generic_body(lang, key, h1, desc, blocks):
 
 def render(lang, filename, key):
     title,h1,desc,blocks=CONTENT[lang][key]; url=page_url(lang,filename); p=prefix(lang)
-    alternates=''.join(f'<link rel="alternate" hreflang="{("de-AT" if l=="de" else l)}" href="{alt_url(l,filename)}">' for l in ('hu','en','de'))+f'<link rel="alternate" hreflang="x-default" href="{alt_url("hu",filename)}">'
-    return f'''<!doctype html><html lang="{COMMON[lang]['lang']}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)}</title><meta name="description" content="{escape(desc)}"><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1"><link rel="canonical" href="{url}">{alternates}<meta property="og:type" content="website"><meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}"><meta property="og:url" content="{url}"><meta name="twitter:card" content="summary"><link rel="stylesheet" href="{p}css/style.css">{schemas(lang,key,title,desc)}</head><body><a class="skip-link" href="#main">{COMMON[lang]['skip']}</a>{nav(lang)}<main id="main">{generic_body(lang,key,h1,desc,blocks)}</main>{footer(lang)}<script src="{p}js/main.js" defer></script></body></html>'''
+    alternates=''.join(f'<link rel="alternate" hreflang="{("de-AT" if l=="de" else l)}" href="{alt_url(l,filename)}">' for l in ('hu','en','de'))+f'<link rel="alternate" hreflang="x-default" href="{alt_url("en",filename)}">'
+    return f'''<!doctype html><html lang="{COMMON[lang]['lang']}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)}</title><meta name="description" content="{escape(desc)}"><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1"><link rel="canonical" href="{url}">{alternates}<meta property="og:type" content="website"><meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}"><meta property="og:url" content="{url}"><meta name="twitter:card" content="summary"><link rel="stylesheet" href="{p}css/style.css">{schemas(lang,key,title,desc)}</head><body><a class="skip-link" href="#main">{COMMON[lang]['skip']}</a>{nav(lang,filename)}<main id="main">{generic_body(lang,key,h1,desc,blocks)}</main>{footer(lang)}<script src="{p}js/main.js" defer></script></body></html>'''
 
 # Hungarian permanent programme page plus full English/German core-site mirrors.
 # Preserve the canonical Hungarian photo-club page; previous generator output may contain retired navigation.
