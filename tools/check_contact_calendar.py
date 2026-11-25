@@ -11,7 +11,8 @@ for k in ('en','de','hu'):
  for s in home,contact,events:
   assert s.count('class="vipach-wa"')==1
   assert 'href="https://wa.me/4367761655592"' in s
-  assert 'href="/css/public-links.css"' in s
+  css = './css/public-links.css' if k == 'hu' else '../css/public-links.css'
+  assert s.count(f'href="{css}"') == 1
   assert '/events.html"' in s
  assert contact.count('class="club-card contact-team-person"')==7
  assert contact.count('class="team-portrait"')==1

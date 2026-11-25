@@ -5,7 +5,9 @@ language={
  'de':('Norbert per WhatsApp schreiben','Norbert per WhatsApp kontaktieren'),
  'hu':('Írj Norbertnek WhatsAppon','Kapcsolat Norberttel WhatsAppon')}
 def enhance(s,locale,internal,css):
- if f'href="{css}"' not in s:s=s.replace('</head>',f'<link rel="stylesheet" href="{css}"></head>',1)
+ current=re.compile(r'href="(?:/|(?:\.\.?/)*)css/public-links\.css"')
+ if current.search(s):s=current.sub(lambda _: f'href="{css}"',s,count=1)
+ else:s=s.replace('</head>',f'<link rel="stylesheet" href="{css}"></head>',1)
  def mark(m):
   url,head,body=m[2],m[1],m[3]
   if any(url==a or url.startswith(a+'/') or url.startswith(a+'?') or url.startswith(a+'#') for a in internal):return m[0]
@@ -25,5 +27,7 @@ if __name__=='__main__':
    if p.parent!=folder and p.parent.name not in ('eletemkepe','asilikeit'):continue
    s=p.read_text()
    if '<main' not in s or 'http-equiv="refresh"' in s:continue
-   n=enhance(s,loc,['https://www.vipach.at','https://vipach.at'],'/css/public-links.css')
+   depth=len(p.relative_to(root).parts)-1
+   css=('../'*depth or './')+'css/public-links.css'
+   n=enhance(s,loc,['https://www.vipach.at','https://vipach.at'],css)
    if n!=s:p.write_text(n)
