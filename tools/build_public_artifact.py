@@ -243,6 +243,8 @@ def main() -> int:
         mime, _ = mimetypes.guess_type(rel)
         copied.append({"path": rel, "sha256": digest, "bytes": path.stat().st_size, "mime": mime})
 
+    copied.sort(key=lambda item: item["path"])
+
     # Required image closure from published HTML/CSS
     published_html_css = [OUT]
     required = collect_required_local_images([OUT])
@@ -284,8 +286,9 @@ def main() -> int:
         if digest in artifact_digests:
             errors.append(f"denied digest published as {artifact_digests[digest]}")
 
+    git_head = subprocess_head()
     private_manifest = {
-        "gitHead": subprocess_head(),
+        "gitHead": git_head,
         "fileCount": len(copied),
         "files": copied,
         "excludedExhibitionImageCount": len(denied_paths),
@@ -300,7 +303,13 @@ def main() -> int:
     PRIVATE_MANIFEST.write_text(json.dumps(private_manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     # Public receipt: no excluded names/hashes
+    artifact_content = [[f["path"], f["sha256"]] for f in copied]
+    artifact_sha256 = hashlib.sha256(
+        json.dumps(artifact_content, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()
     receipt = {
+        "gitHead": git_head,
+        "artifactContentSha256": artifact_sha256,
         "selectivePublish": True,
         "fullSourceTreePublishForbidden": True,
         "fileCount": len(copied),
@@ -308,7 +317,6 @@ def main() -> int:
         "publishedImagePaths": [f["path"] for f in copied if f["path"].startswith("images/")],
         "missingRequiredAssetCount": len(missing_required),
         "unverifiedRequiredAssetCount": len(unverified_required),
-        "privateManifestPath": "private-build/staging/public-artifact-manifest.private.json",
         "ok": not errors and not missing_required and not unverified_required,
     }
     PUBLIC_RECEIPT.write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
