@@ -34,6 +34,8 @@ jobs:
             tools/check_editorial_integrity.py
       - name: Validate updated club, language and heritage surfaces
         run: python3 tools/check_club_editorial.py
+      - name: Verify image credit and exact asset allowlist
+        run: python3 tools/check_heritage_images.py
       - name: Validate community positioning, languages, archived exhibitions and retired service routes
         run: python3 tools/check_editorial_integrity.py
       - name: Fail-closed public artifact + regression + negative release-gate tests
