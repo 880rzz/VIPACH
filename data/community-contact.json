@@ -1,0 +1,52 @@
+{
+  "endpoint": "https://script.google.com/macros/s/AKfycbxwc7lfLSv1n585BhCN4qPNmF8LMWePJM32GTaZoZwqNz5jsp916_XQUGDoGCTJPljxMQ/exec",
+  "context": "vipach-community-contact-v1",
+  "localized": {
+    "hu": {
+      "title": "Írj a fotóklubnak",
+      "open": "Kapcsolati űrlap megnyitása",
+      "hint": "Az űrlap az egyesületi VIPACH postaládájába továbbít. Megnyitáskor és küldéskor a Google Apps Script szolgáltatása kapcsolati adatokat kap.",
+      "name": "Név",
+      "email": "E-mail",
+      "message": "Üzenet",
+      "accept": "Elolvastam a VIPACH adatvédelmi tájékoztatóját, és kérem, hogy válaszoljatok a megadott e-mail-címemre.",
+      "privacy": "Adatvédelmi tájékoztató",
+      "send": "Érdeklődés küldése",
+      "waiting": "Küldés folyamatban…",
+      "success": "A VIPACH rendszere fogadta az üzenetedet.",
+      "pending": "Nem sikerült igazolni a beérkezést. Újraküldés előtt ellenőrizd, kaptál-e visszaigazolást.",
+      "unavailable": "Az űrlap jelenleg nem érhető el. Írj közvetlenül az irodának:"
+    },
+    "en": {
+      "title": "Send the photo club a message",
+      "open": "Open the contact form",
+      "hint": "This form forwards your inquiry to the VIPACH association inbox. Google Apps Script receives connection data when you open and submit it.",
+      "name": "Name",
+      "email": "Email",
+      "message": "Message",
+      "accept": "I have read the VIPACH privacy notice and would like a reply at my email address.",
+      "privacy": "Privacy notice",
+      "send": "Send inquiry",
+      "waiting": "Sending…",
+      "success": "The VIPACH system received your message.",
+      "pending": "We could not confirm receipt. Check for an acknowledgment before resending.",
+      "unavailable": "The form is currently unavailable. Email the club directly:"
+    },
+    "de": {
+      "title": "Schreib dem Fotoclub",
+      "open": "Kontaktformular öffnen",
+      "hint": "Das Formular leitet deine Anfrage an das VIPACH-Vereinspostfach weiter. Google Apps Script erhält beim Öffnen und Absenden Verbindungsdaten.",
+      "name": "Name",
+      "email": "E-Mail",
+      "message": "Nachricht",
+      "accept": "Ich habe die VIPACH-Datenschutzhinweise gelesen und bitte um eine Antwort an meine E-Mail-Adresse.",
+      "privacy": "Datenschutzhinweise",
+      "send": "Anfrage senden",
+      "waiting": "Wird gesendet…",
+      "success": "Das VIPACH-System hat deine Nachricht erhalten.",
+      "pending": "Der Eingang ließ sich nicht bestätigen. Prüfe vor dem erneuten Senden, ob du eine Bestätigung erhalten hast.",
+      "unavailable": "Das Formular ist derzeit nicht verfügbar. Schreib dem Club direkt:"
+    }
+  },
+  "enabled": false
+}

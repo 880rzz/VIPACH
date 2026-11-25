@@ -29,7 +29,8 @@ for l in ['en','de','hu']:
   s=(folder/p).read_text(); a=Page(); a.feed(s)
   assert a.h1==1 and a.nav_languages==['en','de-AT','hu'],(l,p,a.h1,a.nav_languages)
   assert a.als['x-default']==a.als['en'],(l,p,a.als)
-  assert not re.search(r'\b18:30–20:30\b|<form\b',s), (l,p,'old hours or form')
+  assert '18:30–20:30' not in s,(l,p,'old hours')
+  if p!='kapcsolat.html': assert '<form' not in s,(l,p,'unexpected form')
   for target in a.links:
    u=urlsplit(target)
    if u.scheme or not u.path:continue
@@ -47,5 +48,5 @@ for l in ['en','de','hu']:
    for h in H['photographers']:assert {src['url'] for src in h['sources']}<=set(a.links)
   assert ('id="vipach-entry-language"' in s)==(p=='index.html' and l=='hu')
 s=ET.parse(R/'sitemap.xml').getroot()
-assert len(s)==42 and len({u[0].text for u in s})==42
-print('PASS: localized club layout and schedule, two exact community channels, nine blog examples, 18 photographer cards, 42 sitemap pages.')
+assert len(s)==45 and len({u[0].text for u in s})==45
+print('PASS: localized club layout and schedule, two exact community channels, nine blog examples, 18 photographer cards, 45 sitemap pages.')

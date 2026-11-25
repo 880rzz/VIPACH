@@ -34,6 +34,7 @@ ALLOW_EXACT = {
     "asilikeit.html",
     "ajanlatkeres.html",
     "galeria.html",
+    "digital-gallery-vienna.html",
     "csapatepites.html",
     "sitemap.xml",
     "robots.txt",

@@ -54,13 +54,13 @@
       toggle.setAttribute('aria-expanded', 'false');
       toggle.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
       nav.addEventListener('click', (event) => {
-        if (event.target.closest('a') && window.innerWidth <= 780) setMenu(false);
+        if (event.target.closest('a') && window.innerWidth <= 1240) setMenu(false);
       });
     }
 
     qa('.has-sub > .top-link').forEach((control) => {
       control.addEventListener('click', (event) => {
-        if (window.innerWidth > 780) return;
+        if (window.innerWidth > 1240) return;
         const item = control.closest('.has-sub');
         if (!item) return;
         event.preventDefault();

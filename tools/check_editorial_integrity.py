@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LANGS = ("", "en/", "de/")
 EDITORIAL = ("index.html", "bemutatkozas.html", "media-megjelenesek.html", "fotokiallitasok.html", "magyar-fotografusok.html")
 LEGACY = ("ajanlatkeres.html", "galeria.html", "csapatepites.html")
-COMMERCIAL = re.compile(r"Szolgáltatásaink|Csapatépítés|Ajánlatot kérek|Team building|VIPACH for Business|Teambuilding", re.I)
+COMMERCIAL = re.compile(r"Szolgáltatásaink|Csapatépítés|Ajánlatot kérek|Team building|Teambuilding", re.I)
 errors = []
 
 class CheckHTML(HTMLParser):
@@ -73,6 +73,17 @@ for folder in LANGS:
         if 'noindex,follow' not in s or 'http-equiv="refresh"' not in s:
             errors.append(f"{p}: unsafe legacy landing page")
 
+# Legitimate external Business links are explicit, locale-bound and never club offers.
+BUSINESS={'':'https://business.vipach.at/','en/':'https://business.vipach.at/en/','de/':'https://business.vipach.at/de-at/'}
+for folder,target in BUSINESS.items():
+    homepage=(ROOT/folder/'index.html').read_text(encoding='utf-8')
+    header=re.search(r'<header[^>]*>.*?</header>',homepage,re.S).group()
+    section=re.search(r'<section[^>]*id="vipach-business"[^>]*>.*?</section>',homepage,re.S).group()
+    if 'href="'+target+'"' not in header or 'href="'+target+'"' not in section or 'Banhalmi Norbert e.U.' not in section:
+        errors.append(f'{folder or "hu/"}: Business link or separate legal provider missing')
+    if 'business.vipach.at' in re.sub(r'<(?:header|section(?=[^>]*id="vipach-business"))[^>]*>.*?</(?:header|section)>','',homepage,flags=re.S):
+        errors.append(f'{folder or "hu/"}: Business service spread outside its separate section or link')
+
 # The sitemap must be language-complete and must exclude retired commercial routes.
 import xml.etree.ElementTree as ET
 sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
@@ -83,8 +94,8 @@ try:
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9",
           "x": "http://www.w3.org/1999/xhtml"}
     records = tree.findall("s:url", ns)
-    if len(records) != 42:
-        errors.append(f"Sitemap expected 42 live language URLs, got {len(records)}")
+    if len(records) != 45:
+        errors.append(f"Sitemap expected 45 live language URLs, got {len(records)}")
     for rec in records:
         codes = {x.attrib.get("hreflang") for x in rec.findall("x:link", ns)}
         if not {"hu", "en", "de-AT", "x-default"} <= codes:
@@ -96,7 +107,7 @@ except ET.ParseError as e:
     errors.append(f"Invalid sitemap XML: {e}")
 
 # Navigation must remain usable on narrow screens: the stylesheet hides .nav-links
-# below 780px until the existing menu-toggle JavaScript opens it.
+# below 1240px until the existing menu-toggle JavaScript opens it.
 for folder in LANGS:
     for filename in ("index.html", "bemutatkozas.html", "events.html", "photostudio.html", "fotoklub.html", "kapcsolat.html", "impresszum.html", "adatvedelem.html", "ai-trust.html"):
         p = ROOT / folder / filename
@@ -446,4 +457,4 @@ for folder in LANGS:
 if errors:
     print("\n".join(errors))
     raise SystemExit(1)
-print("PASS: three-language editorial/site navigation, 40 curated image candidates, 42 sitemap URLs and authentic Commons logo")
+print("PASS: three-language editorial/site navigation, 40 curated image candidates, 45 sitemap URLs and authentic Commons logo")

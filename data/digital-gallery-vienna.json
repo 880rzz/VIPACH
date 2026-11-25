@@ -1,0 +1,187 @@
+{
+  "primarySources": {
+    "rege": {
+      "url": "https://www.regegaleria.hu/",
+      "language": "hu"
+    },
+    "regeExhibition": {
+      "url": "https://www.regegaleria.hu/regepalyazat",
+      "language": "hu"
+    },
+    "press": {
+      "url": "https://www.regegaleria.hu/m%C3%A9dia",
+      "language": "hu"
+    },
+    "veol": {
+      "url": "https://www.veol.hu/helyi-kultura/2021/06/digitalis-kiallitas-nyilt-a-tihanyi-apatsagi-galeriaban",
+      "language": "hu"
+    }
+  },
+  "localized": {
+    "hu": {
+      "lang": "hu",
+      "nav": "Digitális galéria",
+      "title": "VIPACH Digitális Galéria Bécs",
+      "description": "Nyitott bécsi kiállítótér terve a VIPACH-tól, a tihanyi Rege Galéria tapasztalataira építve. A cél 2027, a helyszín még nem végleges.",
+      "eyebrow": "VIPACH · Bécs",
+      "lead": "Egy galériáról álmodunk Bécsben, ahol bárhonnan érkező alkotók mutatkozhatnak be, és ahol a művészet a mindennapokban is megtalál minket.",
+      "status": "Kezdeményezés előkészítés alatt. A cél 2027; a bécsi helyszín és a megnyitó időpontja még nincs megerősítve.",
+      "sections": [
+        {
+          "id": "vision",
+          "title": "Művészet út közben",
+          "paragraphs": [
+            "Mi lenne, ha egy hétköznapi útvonalon, akár munkába menet találkoznánk először egy számunkra ismeretlen fotográfus munkájával? A VIPACH olyan fizikai kiállítóteret képzel el Bécsben, ahol a digitálisan bemutatott művek váltakoznak, és ahová érdemes visszatérni.",
+            "A galériát minden nemzet alkotói és közönsége előtt nyitottnak képzeljük el. A bécsi és a nemzetközi alkotók munkái egymás mellé kerülhetnének, és olyanokhoz is eljuthatnának, akik ritkán látogatnak galériába."
+          ]
+        },
+        {
+          "id": "tihany",
+          "title": "A tihanyi előzmény",
+          "paragraphs": [
+            "A tihanyi Rege Galériát Bánhalmi Norbert fotóművész és Oravetz Dániel festőművész közösen hozta létre. Az Apátsági Rege Cukrászdában működő kiállítótérben fotók, grafikák és festmények jelennek meg digitális formában, változó összeállításokban.",
+            "A Rege Galéria 2023 augusztusában például Tihanyról és a Balatonról szóló digitális fotókiállítást mutatott be. Tihany a bécsi terv szakmai előzménye, nem a tervezett galéria helyszíne."
+          ],
+          "sources": [
+            {
+              "key": "rege",
+              "label": "A Rege Galéria hivatalos bemutatkozása"
+            },
+            {
+              "key": "regeExhibition",
+              "label": "A 2023-as tihanyi digitális fotókiállítás"
+            },
+            {
+              "key": "press",
+              "label": "A Rege Galéria sajtóarchívuma"
+            },
+            {
+              "key": "veol",
+              "label": "VEOL: digitális kiállítás a tihanyi apátság galériájában"
+            }
+          ]
+        },
+        {
+          "id": "invitation",
+          "title": "Helyet keresünk a galériának",
+          "paragraphs": [
+            "A VIPACH olyan bécsi helyszíngazdával keres párbeszédet, aki szívesen nyitná meg épülete egy részét a művészet és a közönség előtt. Egy irodaház előcsarnoka is szóba jöhet, ha a helyszín a látogatók számára megközelíthető, és a művek előtt meg lehet állni.",
+            "Ha van erre alkalmas helyszíne, az érdeklődését a VIPACH-nál, a Központi Szövetség keretében jelezheti."
+          ]
+        }
+      ],
+      "contactLabel": "Írok a VIPACH-nak a helyszínről",
+      "contactEmail": "office@vipach.at"
+    },
+    "en": {
+      "lang": "en",
+      "nav": "Digital gallery",
+      "title": "VIPACH Digital Gallery Vienna",
+      "description": "VIPACH’s plans for an open exhibition space in Vienna, drawing on Tihany’s Rege Galéria. The target is 2027; a venue is not yet confirmed.",
+      "eyebrow": "VIPACH · Vienna",
+      "lead": "We dream of a gallery in Vienna where artists from anywhere can show their work, and where art can find us in the middle of everyday life.",
+      "status": "This initiative is in development. The target is 2027; neither a Vienna venue nor an opening date has been confirmed.",
+      "sections": [
+        {
+          "id": "vision",
+          "title": "Art along the way",
+          "paragraphs": [
+            "What if, on a route you take every day, you first encountered the work of a photographer you’d never heard of? VIPACH imagines a physical exhibition space in Vienna where a changing selection of works is shown digitally, with something different to discover on a return visit.",
+            "We envision a gallery open to artists and audiences of every nationality. Work by Vienna-based and international artists could be seen side by side, reaching people who might not usually visit a gallery."
+          ]
+        },
+        {
+          "id": "tihany",
+          "title": "What began in Tihany",
+          "paragraphs": [
+            "Photographer Norbert Bánhalmi and painter Dániel Oravetz created Rege Galéria together in Tihany, Hungary. Housed at the Abbey’s Rege Café, the gallery presents photography, graphic art and painting digitally in changing selections.",
+            "In August 2023, for example, Rege Galéria presented a digital photography exhibition about Tihany and Lake Balaton. Tihany is the precedent for the Vienna proposal, not the location of the planned gallery."
+          ],
+          "sources": [
+            {
+              "key": "rege",
+              "label": "Official introduction to Rege Galéria (Hungarian)"
+            },
+            {
+              "key": "regeExhibition",
+              "label": "The 2023 digital photography exhibition in Tihany (Hungarian)"
+            },
+            {
+              "key": "press",
+              "label": "Rege Galéria press archive (Hungarian)"
+            },
+            {
+              "key": "veol",
+              "label": "VEOL: A digital exhibition at Tihany Abbey (Hungarian)"
+            }
+          ]
+        },
+        {
+          "id": "invitation",
+          "title": "Seeking a home for the gallery",
+          "paragraphs": [
+            "VIPACH would like to hear from venue hosts in Vienna who are interested in opening part of their building to art and the public. An office-building lobby is one possibility, provided visitors can reach it and have room to stop and look.",
+            "If you have a suitable space, please get in touch with VIPACH through the Central Federation of Hungarian Associations and Organisations in Austria."
+          ]
+        }
+      ],
+      "contactLabel": "Contact VIPACH about a venue",
+      "contactEmail": "office@vipach.at"
+    },
+    "de": {
+      "lang": "de-AT",
+      "nav": "Digitale Galerie",
+      "title": "VIPACH Digitale Galerie Wien",
+      "description": "VIPACH plant einen offenen Ausstellungsraum in Wien nach dem Vorbild der Rege Galéria in Tihany. Ziel ist 2027, ein Standort steht noch nicht fest.",
+      "eyebrow": "VIPACH · Wien",
+      "lead": "Wir träumen von einer Galerie in Wien, in der Kunstschaffende aus aller Welt ihre Arbeiten zeigen können und uns Kunst mitten im Alltag begegnet.",
+      "status": "Die Initiative ist in Vorbereitung. Ziel ist 2027; weder der Wiener Standort noch ein Eröffnungstermin stehen fest.",
+      "sections": [
+        {
+          "id": "vision",
+          "title": "Kunst auf dem täglichen Weg",
+          "paragraphs": [
+            "Was wäre, wenn wir auf einem alltäglichen Weg, etwa auf dem Weg zur Arbeit, zum ersten Mal die Werke einer noch unbekannten Fotografin oder eines Fotografen entdeckten? VIPACH stellt sich einen Ausstellungsraum in Wien vor, in dem Werke digital gezeigt werden und die Auswahl wechselt. So gäbe es bei einem weiteren Besuch Neues zu entdecken.",
+            "Die Galerie soll Kunstschaffenden und Publikum aller Nationalitäten offenstehen. Arbeiten aus Wien und anderen Teilen der Welt könnten nebeneinander zu sehen sein und Menschen erreichen, die sonst selten in eine Galerie gehen."
+          ]
+        },
+        {
+          "id": "tihany",
+          "title": "Das Vorbild in Tihany",
+          "paragraphs": [
+            "Der Fotokünstler Norbert Bánhalmi und der Maler Dániel Oravetz haben die Rege Galéria im ungarischen Tihany gemeinsam geschaffen. Im Rege-Café der Abtei zeigt die Galerie Fotografien, Grafiken und Gemälde in wechselnder digitaler Auswahl.",
+            "Im August 2023 zeigte die Rege Galéria etwa eine digitale Fotoausstellung über Tihany und den Plattensee. Tihany ist das Vorbild für das Wiener Projekt, nicht der Standort der geplanten Galerie."
+          ],
+          "sources": [
+            {
+              "key": "rege",
+              "label": "Die offizielle Vorstellung der Rege Galéria (Ungarisch)"
+            },
+            {
+              "key": "regeExhibition",
+              "label": "Die digitale Fotoausstellung 2023 in Tihany (Ungarisch)"
+            },
+            {
+              "key": "press",
+              "label": "Presseberichte zur Rege Galéria (Ungarisch)"
+            },
+            {
+              "key": "veol",
+              "label": "VEOL: Digitale Ausstellung in der Abteigalerie Tihany (Ungarisch)"
+            }
+          ]
+        },
+        {
+          "id": "invitation",
+          "title": "Wir suchen einen Ort für die Galerie",
+          "paragraphs": [
+            "VIPACH sucht das Gespräch mit Gastgeber:innen in Wien, die einen Teil ihres Gebäudes für Kunst und Publikum öffnen möchten. Auch das Foyer eines Bürogebäudes kommt infrage, sofern es für Besucher:innen zugänglich ist und Raum zum Stehenbleiben und Schauen bietet.",
+            "Wenn Sie einen geeigneten Ort haben, melden Sie sich bitte bei VIPACH im Rahmen des Zentralverbands Ungarischer Vereine und Organisationen in Österreich."
+          ]
+        }
+      ],
+      "contactLabel": "VIPACH wegen eines Standorts kontaktieren",
+      "contactEmail": "office@vipach.at"
+    }
+  }
+}

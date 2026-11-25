@@ -164,6 +164,23 @@
       "about": {
         "@id": "https://www.kozpontiszovetseg.at/#organization"
       }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://exhibition.vipach.at/#website",
+      "url": "https://exhibition.vipach.at/",
+      "name": "VIPACH Exhibition",
+      "inLanguage": [
+        "en",
+        "de-AT",
+        "hu"
+      ],
+      "publisher": {
+        "@id": "https://www.vipach.at/#organization"
+      },
+      "about": {
+        "@id": "https://www.vipach.at/#organization"
+      }
     }
   ]
 }
