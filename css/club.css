@@ -181,6 +181,9 @@
   font-size:.9375rem;
 }
 
+#main[tabindex="-1"] {
+  scroll-margin-block-start:calc(var(--vip-masthead-row,60px) + var(--vip-masthead-border,1px) + .75rem);
+}
 .vip-film-description > summary {
   width:fit-content;
   min-height:44px;

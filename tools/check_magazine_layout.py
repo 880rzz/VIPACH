@@ -14,6 +14,8 @@ for locale, strings in D['localized'].items():
         source = re.search(r'<link rel="stylesheet" href="([^"]*spontan-editorial\.css)\?v=vipach-mobile-20261126', markup)[1]
         assert (path.parent / source).resolve() == R / 'css/spontan-editorial.css'
         assert '<strong>' in markup.split('<main',1)[1].split('</main>',1)[0], (locale,page)
+        main_tag = re.search(r'<main\b[^>]+>', markup)[0]
+        assert 'id="main"' in main_tag and 'tabindex="-1"' in main_tag and 'href="#main"' in markup, (locale,page)
         assert markup.count('vip-editorial') == 1, (locale, page)
         for block in re.findall(r'<section class="club-block.*?</section>', markup, re.S):
             assert block.count('vip-chapter-content') == 1, (locale, page)

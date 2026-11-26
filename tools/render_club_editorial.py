@@ -378,15 +378,22 @@ def homepage(l,c):
 
 def layout(s,l,p):
  # One shared typography layer, loaded after any legacy archive or press page styles.
- css=menu_url(l,p,'/css/club.css') + ('?v=film-description-20261126' if p=='index.html' else '?v=20261126-club-copy' if p=='kapcsolat.html' else '?v=newsroom-20261126')
+ css=menu_url(l,p,'/css/club.css')+'?v=accessible-main-20261126'
  source_css=menu_url(l,p,'/css/spontan-editorial.css')+'?v=vipach-mobile-20261126'+('-calendar' if p=='events.html' else '')
  for h in re.findall(r'<link\b[^>]*>',s):
   if re.search(r'\bhref="[^"]*css/(?:club|spontan-editorial)\.css(?:\?[^"]*)?"',h):
    s=s.replace(h,'',1)
  link=f'<link rel="stylesheet" href="{e(css,quote=True)}"><link rel="stylesheet" href="{e(source_css,quote=True)}">'
  s=s.replace('</head>',link+'</head>',1)
+ if p=='media-megjelenesek.html' and 'href="#main"' not in s:
+  skip={'hu':'Ugrás a tartalomhoz','en':'Skip to content','de':'Zum Inhalt springen'}[l]
+  s=re.sub(r'<body\b[^>]*>',lambda m:m[0]+'<a class="skip-link" href="#main">'+e(skip)+'</a>',s,count=1)
  def main(m):
   tag=m[0]
+  if p=='media-megjelenesek.html' and not re.search(r'\bid=',tag):
+   tag=tag[:-1]+' id="main">'
+  if re.search(r'\bid="main"',tag) and not re.search(r'\btabindex=',tag):
+   tag=tag[:-1]+' tabindex="-1">'
   if 'vip-editorial' in tag:return tag
   if 'class="' in tag:return tag.replace('class="','class="vip-editorial ',1)
   return tag[:-1]+' class="vip-editorial">'
