@@ -8,6 +8,7 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+from build_public_artifact import approved_site_assets
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "public-dist"
@@ -37,12 +38,7 @@ def main() -> int:
     site = json.loads(SITE_RIGHTS.read_text(encoding="utf-8"))
     works = json.loads(WORKS.read_text(encoding="utf-8"))
 
-    approved = {
-        a["path"]
-        for a in site["assets"]
-        if a.get("publicationStatus") == "approved-for-public-display"
-        and a.get("licenseVerificationStatus") == "verified"
-    }
+    approved = set(approved_site_assets(site))
 
     # Every published image must be rights-approved.
     for item in private["files"]:

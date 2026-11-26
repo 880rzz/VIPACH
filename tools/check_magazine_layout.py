@@ -25,6 +25,9 @@ for locale, strings in D['localized'].items():
     assert opening[locale][1] in unescape(opening_section)
     feature = body.split('id="featured-exhibitions"',1)[1].split('</section>',1)[0]
     assert feature.count('<article class="vip-exhibition-card">') == 3, locale
+    assert re.findall(r'<img class="vip-exhibition-cover" src="[^"]*/exhibition-covers/([a-z-]+)-2025-cover.webp" width="1000" height="(\d+)" alt="" loading="lazy" decoding="async">', feature) == [
+        ('eletem-kepe', '888'), ('as-i-like-it-austria', '1000')
+    ], locale
     prefix = 'https://exhibition.vipach.at/' + ('' if locale == 'en' else locale + '/')
     assert re.findall(r'href="(https://exhibition.vipach.at/[^"]+)"', feature) == [
         prefix + slug + '/' for slug in ('spontan-2026', 'eletem-kepe', 'as-i-like-it-austria')
