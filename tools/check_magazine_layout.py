@@ -26,7 +26,10 @@ for locale, strings in D['localized'].items():
     assert body.startswith('<section class="vip-opening"')
     story = D['originStory'][locale]
     assert 'Magnum Photos' in opening_section and 'Robert Cap' in opening_section
-    assert opening_section.index('Magnum Photos') < opening_section.index('<video ') < opening_section.index('class="vip-opening-lead"')
+    assert 'Vienna Photo Art & Creative Hub' in unescape(opening_section)
+    assert '<i lang="sa-Latn">vipac</i> (<span lang="sa">विपच्</span>)' in opening_section
+    assert story['homeLead'] in unescape(opening_section) and story['nameOriginHtml'] in opening_section
+    assert opening_section.index('Magnum Photos') < opening_section.index('bemutatkozas.html#origin-story') < opening_section.index('<video ')
     assert 'bemutatkozas.html#origin-story' in opening_section
     about = file(locale, 'bemutatkozas.html').read_text()
     assert about.count('id="origin-story"') == 1 and 'https://www.magyariskola.at/tortenetunk' in about
@@ -36,10 +39,12 @@ for locale, strings in D['localized'].items():
     assert opening_section.count('<video ') == 1
     assert '<video controls playsinline preload="none" width="1280" height="720"' in opening_section
     assert 'autoplay' not in opening_section
-    assert 'aria-details="vipach-film-visual-description"' in opening_section
-    disclosure = re.search(r'<details class="vip-film-description" id="vipach-film-visual-description"><summary>([^<]+)</summary><p>([^<]+)</p></details>', opening_section)
-    assert disclosure and 'VIPACH' in disclosure[2], locale
-    assert opening_section.index('</video>') < disclosure.start() < opening_section.index('</figcaption>'), locale
+    assert 'aria-describedby="vipach-film-visual-description"' in opening_section
+    alternative = re.search(r'<p id="vipach-film-visual-description" hidden>([^<]+)</p>', opening_section)
+    assert alternative and 'VIPACH' in alternative[1], locale
+    assert opening_section.index('</video>') < alternative.start() < opening_section.index('</figure>'), locale
+    assert '<figcaption' not in opening_section and '<details' not in opening_section
+    assert opening_section.endswith('</figure>'), locale
 
     assert re.search(r'poster="(?:\./|\.\./)vipach-film-poster\.webp"', opening_section)
     assert re.search(r'<source src="(?:\./|\.\./)vipach-web\.mp4" type="video/mp4">', opening_section)

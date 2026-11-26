@@ -346,6 +346,70 @@
       ],
       "sha256": "90147edef43237333d1014fa0ed6a03bd1649266b8be81feee3e89cdf3d83c19",
       "sourceUrl": "https://exhibition.vipach.at/assets/om-system-supporter.svg"
+    },
+    {
+      "path": "images/heritage/laszlo-moholy-nagy.webp",
+      "publicationStatus": "approved-for-public-display",
+      "licenseVerificationStatus": "verified",
+      "licenseType": "Public Domain Mark 1.0",
+      "copyrightHolder": "Hugo Erfurth",
+      "publicationLicensee": null,
+      "permissionEvidence": "https://commons.wikimedia.org/wiki/File:L%C3%A1szl%C3%B3_Moholy-Nagy_by_Hugo_Erfurth,_c._1930_.jpg · https://creativecommons.org/publicdomain/mark/1.0/",
+      "permissionSource": "wikimedia-commons-per-file",
+      "permissionVerifiedAt": "2026-11-26",
+      "permittedUses": [
+        "public-website-editorial-heritage-profile"
+      ],
+      "sha256": "6a787bf71480c5ea28e178609a357de2dd48bf21fe035526e251f82b4223723b",
+      "note": "Exact source and reuse terms verified for this file; resized and converted to WebP without further crop."
+    },
+    {
+      "path": "images/heritage/laszlo-moholy-nagy--featured.webp",
+      "publicationStatus": "approved-for-public-display",
+      "licenseVerificationStatus": "verified",
+      "licenseType": "CC0 1.0",
+      "copyrightHolder": "László Moholy-Nagy · The Metropolitan Museum of Art",
+      "publicationLicensee": null,
+      "permissionEvidence": "https://commons.wikimedia.org/wiki/File:Fotogramm_MET_DP103097.jpg · https://creativecommons.org/publicdomain/zero/1.0/",
+      "permissionSource": "wikimedia-commons-per-file",
+      "permissionVerifiedAt": "2026-11-26",
+      "permittedUses": [
+        "public-website-editorial-heritage-profile"
+      ],
+      "sha256": "e8e8987ced601f827e8dd5f54d417f054a2c9f3bbdf466b45693bd228cd932d5",
+      "note": "Exact source and reuse terms verified for this file; resized and converted to WebP without further crop."
+    },
+    {
+      "path": "images/heritage/peter-korniss--portrait.webp",
+      "publicationStatus": "approved-for-public-display",
+      "licenseVerificationStatus": "verified",
+      "licenseType": "CC BY-SA 4.0",
+      "copyrightHolder": "Vogt Gergely",
+      "publicationLicensee": null,
+      "permissionEvidence": "https://commons.wikimedia.org/wiki/File:Korniss_20230311_336-Cr.tif · https://creativecommons.org/licenses/by-sa/4.0/",
+      "permissionSource": "wikimedia-commons-per-file",
+      "permissionVerifiedAt": "2026-11-26",
+      "permittedUses": [
+        "public-website-editorial-heritage-profile"
+      ],
+      "sha256": "ca237f49065b8a3926ab1d8eac7b25b84c09ad52dca8612c3c93a52d337797ef",
+      "note": "Exact source and reuse terms verified for this file; resized and converted to WebP without further crop."
+    },
+    {
+      "path": "images/heritage/balazs-gardi--portrait.webp",
+      "publicationStatus": "approved-for-public-display",
+      "licenseVerificationStatus": "verified",
+      "licenseType": "Public Domain Mark 1.0",
+      "copyrightHolder": "Alexandria Esteban / U.S. Navy · Commons crop",
+      "publicationLicensee": null,
+      "permissionEvidence": "https://commons.wikimedia.org/wiki/File:Balazs_Gardi_on_USS_Rafael_Peralta_(cropped).jpg · https://creativecommons.org/publicdomain/mark/1.0/",
+      "permissionSource": "wikimedia-commons-per-file",
+      "permissionVerifiedAt": "2026-11-26",
+      "permittedUses": [
+        "public-website-editorial-heritage-profile"
+      ],
+      "sha256": "0fc7216805c647f458a1db15b11930db3a40e5d729af5174d41d2391e09ce666",
+      "note": "Exact source and reuse terms verified for this file; resized and converted to WebP without further crop."
     }
   ]
 }

@@ -135,12 +135,12 @@
   .vip-editorial .vip-opening-story > p:not(.vip-kicker) { margin-block-end:.8rem; }
 }
 
-.vip-editorial .vip-opening-film { margin-block-end:0; }
-.vip-editorial .vip-opening-followup {
-  width:min(calc(100% - 2 * var(--mag-gutter, 1rem)),56rem);
-  padding:clamp(.85rem,2vw,1.5rem) 0 clamp(1.5rem,4vw,2.8rem);
+.vip-editorial .vip-opening-brand {
+  margin:0 0 .75rem;
+  color:var(--mag-ink);
+  font-family:var(--mag-sans);
+  font-size:clamp(.875rem,1.3vw,1.0625rem);
+  font-weight:650;
+  line-height:1.35;
 }
-.vip-editorial .vip-opening-followup .vip-opening-lead {
-  margin:0 0 .4rem; max-width:62ch; font-size:var(--vip-copy); line-height:1.55;
-}
-.vip-editorial .vip-opening-followup .vip-opening-links { margin:0; }
+.vip-editorial .vip-opening-title .vip-opening-name-origin { margin-block-start:.7rem; }
