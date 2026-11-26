@@ -317,8 +317,8 @@ def homepage(l,c):
 
 def layout(s,l,p):
  # One shared typography layer, loaded after any legacy archive or press page styles.
- css=menu_url(l,p,'/css/club.css')+'?v=spontan-original'
- source_css=menu_url(l,p,'/css/spontan-editorial.css')+'?v=87122e4'
+ css=menu_url(l,p,'/css/club.css')+'?v=newsroom-20261126'
+ source_css=menu_url(l,p,'/css/spontan-editorial.css')+'?v=87122e4-newsroom'
  for h in re.findall(r'<link\b[^>]*>',s):
   if re.search(r'\bhref="[^"]*css/(?:club|spontan-editorial)\.css(?:\?[^"]*)?"',h):
    s=s.replace(h,'',1)

@@ -3,6 +3,7 @@
  * 87122e43968eb311eee45821490caa5c269a1ad9 (assets/styles.css).
  * Selectors are scoped and mapped to the equivalent club markup; this does
  * not import the exhibition-specific photo hero, animation or navigation.
+ * Newsroom scale: compact display hierarchy with local Georgia and system UI.
  */
 .vip-editorial {
   --ink: #0b0b0c;
@@ -11,9 +12,14 @@
   --line: rgba(11,11,12,.18);
   --max: 1500px;
   --gutter: clamp(20px, 4vw, 72px);
-  --mag-serif: "Iowan Old Style", "Baskerville", "Times New Roman", serif;
+  --mag-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
   --mag-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Helvetica, Arial, sans-serif;
-  --mag-space: clamp(88px,12vw,180px);
+  --mag-space: clamp(2.5rem,5.5vw,4.75rem);
+  --vip-h1: clamp(1.875rem,1.48rem + 1.75vw,2.75rem);
+  --vip-h2: clamp(1.375rem,1.19rem + .8vw,1.875rem);
+  --vip-h3: clamp(1.125rem,1.07rem + .25vw,1.4rem);
+  --vip-copy: clamp(1rem,.97rem + .15vw,1.125rem);
+  --vip-lead: clamp(1.0625rem,.99rem + .3vw,1.25rem);
   --mag-paper: var(--paper);
   --mag-paper-2: var(--paper-2);
   --mag-ink: var(--ink);
@@ -25,33 +31,55 @@
 .vip-editorial :is(.vip-opening-grid,.club-block > .wrap) {
   display:grid;
   grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);
-  gap:clamp(44px,9vw,150px);
+  gap:clamp(28px,5.5vw,90px);
   align-items:start;
 }
 .vip-editorial .vip-opening-story { padding-inline-start:0; border-inline-start:0; }
 .vip-editorial .vip-opening-title { padding-inline-end:0; }
-/* Original .kicker and .display-2 rules. Longer localized headings can hyphenate. */
-.vip-editorial .vip-kicker { margin:0 0 28px; font-size:11px; letter-spacing:.18em; text-transform:uppercase; }
+/* Keep the original editorial alignment, but use article-scale headlines. */
+.vip-editorial .vip-kicker { margin:0 0 .7rem; font-size:.6875rem; letter-spacing:.09em; text-transform:uppercase; }
+.vip-editorial :is(.hero,.ex-hero,.vip-opening) h1 {
+  font-family:var(--mag-serif);
+  font-size:var(--vip-h1);
+  font-weight:700;
+  line-height:1.12;
+  letter-spacing:-.035em;
+  text-wrap:balance;
+}
+.vip-editorial .vip-opening h1 { max-width:22ch; }
+.vip-editorial :is(.hero,.ex-hero) p.lead { font-size:var(--vip-lead); line-height:1.5; }
+.vip-editorial .ex-hero { padding-block:var(--mag-space); }
+.vip-editorial .vip-opening-story { align-self:center; }
 .vip-editorial :is(.club-block,.vip-exhibition-spread,.partner-section) .section-head h2 {
   margin:0;
-  max-width:14ch;
+  max-width:24ch;
   font-family:var(--mag-serif);
-  font-size:clamp(48px,6vw,92px);
-  line-height:.93;
-  letter-spacing:-.045em;
-  font-weight:500;
+  font-size:var(--vip-h2);
+  line-height:1.16;
+  letter-spacing:-.025em;
+  font-weight:700;
   hyphens:auto;
 }
-.vip-editorial .vip-exhibition-spread .section-head h2 { max-width:none; }
+.vip-editorial .vip-exhibition-spread .section-head h2,.vip-editorial #calendar .section-head h2 { max-width:none; }
+.vip-editorial :is(.club-cohort,.prose,.partner-copy,.entry,.ex-grid,.ex-foot) h2 {
+  font-family:var(--mag-serif); font-size:var(--vip-h2); line-height:1.17; font-weight:700;
+}
+.vip-editorial :is(.club-card,.vip-exhibition-card,.prose) h3 {
+  font-family:var(--mag-serif); font-size:var(--vip-h3); line-height:1.24; font-weight:700; letter-spacing:-.015em;
+}
+.vip-editorial :is(.club-card,.vip-exhibition-card,.prose,.intro,.entry,.ex-grid .card) p:not(.vip-kicker,.eyebrow,.meta,.heritage-dates) {
+  line-height:1.58;
+}
+.vip-editorial .club-quote blockquote { font-size:var(--vip-h2); }
 .vip-editorial :is(.vip-opening-story,.vip-chapter-content) > p:not(.vip-kicker,.club-note,.vip-exhibition-more) {
   max-width:720px;
   margin:0 0 1.35em;
-  font-size:clamp(18px,1.55vw,24px);
-  line-height:1.55;
+  font-size:var(--vip-copy);
+  line-height:1.58;
   letter-spacing:-.01em;
 }
 .vip-editorial :is(.vip-opening-story,.vip-chapter-content) > p:last-child { margin-bottom:0; }
-.vip-editorial .vip-opening-story > .vip-opening-lead { font-size:clamp(22px,2.1vw,32px); line-height:1.4; }
+.vip-editorial .vip-opening-story > .vip-opening-lead { font-size:var(--vip-lead); line-height:1.5; }
 .vip-editorial .vip-chapter-content strong,.vip-editorial .vip-opening-story strong,.vip-editorial > :is(.ex-grid,.intro) strong { font-weight:700; }
 .vip-editorial .club-block#heritage { background:#0a0a0b; color:#f4f4f0; border-bottom-color:rgba(255,255,255,.2); }
 .vip-editorial .club-block#calendar > .wrap { display:block; }
@@ -61,17 +89,14 @@
 .vip-editorial #inquiry { scroll-margin-top:76px; }
 
 @media(max-width:980px) {
-  .vip-editorial :is(.vip-opening-grid,.club-block > .wrap) { grid-template-columns:minmax(0,1fr); gap:clamp(26px,5vw,44px); }
+  .vip-editorial :is(.vip-opening-grid,.club-block > .wrap) { grid-template-columns:minmax(0,1fr); gap:clamp(1rem,3vw,1.75rem); }
   .vip-editorial .vip-opening-grid { gap:0; }
-  .vip-editorial .vip-opening-title { padding-block:clamp(40px,8vw,82px) 26px; }
-  .vip-editorial .vip-opening-story { padding-block:26px clamp(40px,8vw,82px); border-top:1px solid var(--line); }
-  .vip-editorial :is(.club-block,.partner-section) .section-head h2 { max-width:13ch; }
+  .vip-editorial .vip-opening-title { padding-block:clamp(2.25rem,5.5vw,4rem) 1.125rem; }
+  .vip-editorial .vip-opening-story { padding-block:1.125rem clamp(2.25rem,5.5vw,4rem); border-top:1px solid var(--line); }
 }
 @media(max-width:680px) {
-  .vip-editorial { --gutter:20px; --mag-space:82px; }
-  .vip-editorial :is(.club-block,.vip-exhibition-spread,.partner-section) .section-head h2 { font-size:clamp(44px,13vw,66px); }
-  .vip-editorial :is(.vip-opening-story,.vip-chapter-content) > p:not(.vip-kicker,.club-note,.vip-exhibition-more) { font-size:18px; }
-  .vip-editorial .vip-opening-story > .vip-opening-lead { font-size:22px; }
+  .vip-editorial { --gutter:20px; --mag-space:clamp(2.25rem,8vw,3rem); }
+  .vip-editorial .vip-opening h1 { max-width:unset; }
 }
 @media(min-width:1920px) { .vip-editorial { --max:1740px; } }
 @media print {

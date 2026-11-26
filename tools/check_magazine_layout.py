@@ -10,7 +10,7 @@ for locale, strings in D['localized'].items():
         assert markup == service_asset(layout(markup, locale, page), locale, page), (locale, page)
         css = re.search(r'<link rel="stylesheet" href="([^"]*club\.css)\?', markup)[1]
         assert (path.parent / css).resolve() == R / 'css/club.css', (locale, page, css)
-        source = re.search(r'<link rel="stylesheet" href="([^"]*spontan-editorial\.css)\?v=87122e4', markup)[1]
+        source = re.search(r'<link rel="stylesheet" href="([^"]*spontan-editorial\.css)\?v=87122e4-newsroom', markup)[1]
         assert (path.parent / source).resolve() == R / 'css/spontan-editorial.css'
         assert '<strong>' in markup.split('<main',1)[1].split('</main>',1)[0], (locale,page)
         assert markup.count('vip-editorial') == 1, (locale, page)
@@ -32,3 +32,9 @@ for locale, strings in D['localized'].items():
     assert body.index('vip-opening-title') < body.index('id="featured-exhibitions"') < body.index('id="learn"')
     assert body.index('id="learn"') < body.index('id="stories"') < body.index('id="join"')
 print('PASS: story-first homepage and shared editorial layout on 45 English, German and Hungarian pages.')
+
+css = (R / 'css/spontan-editorial.css').read_text()
+assert 'Georgia' in css and '@font-face' not in css
+assert '--vip-h1: clamp(1.875rem,1.48rem + 1.75vw,2.75rem)' in css
+assert '--vip-h2: clamp(1.375rem,1.19rem + .8vw,1.875rem)' in css
+assert 'font-size:var(--vip-h1)' in css and 'font-size:var(--vip-h2)' in css
