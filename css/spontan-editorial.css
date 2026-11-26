@@ -123,3 +123,24 @@
   .vip-editorial :is(.vip-opening-grid,.club-block > .wrap) { display:block; }
   .vip-editorial .club-block#heritage { background:white; color:black; }
 }
+
+
+/* Keep the first usable action in the opening viewport without losing the story. */
+.vip-editorial .vip-opening-action { margin:1.15rem 0 0; }
+.vip-editorial .vip-opening-action .btn { min-height:44px; }
+.vip-editorial #join,.vip-editorial #inquiry { scroll-margin-top:6rem; }
+@media(max-width:680px) {
+  .vip-editorial .vip-opening-title { padding-block:1.25rem 1rem; }
+  .vip-editorial .vip-opening-story { padding-block:1rem 1.1rem; }
+  .vip-editorial .vip-opening-story > p:not(.vip-kicker) { margin-block-end:.8rem; }
+}
+
+.vip-editorial .vip-opening-film { margin-block-end:0; }
+.vip-editorial .vip-opening-followup {
+  width:min(calc(100% - 2 * var(--mag-gutter, 1rem)),56rem);
+  padding:clamp(.85rem,2vw,1.5rem) 0 clamp(1.5rem,4vw,2.8rem);
+}
+.vip-editorial .vip-opening-followup .vip-opening-lead {
+  margin:0 0 .4rem; max-width:62ch; font-size:var(--vip-copy); line-height:1.55;
+}
+.vip-editorial .vip-opening-followup .vip-opening-links { margin:0; }

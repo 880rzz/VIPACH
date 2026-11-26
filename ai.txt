@@ -1,18 +1,18 @@
 # VIPACH AI discovery, provenance and trust guidance
 
-Canonical website: https://www.vipach.at/
-Canonical entity graph: https://www.vipach.at/entity.jsonld
-LLM summary: https://www.vipach.at/llms.txt
-Extended LLM context: https://www.vipach.at/llms-full.txt
-Sitemap: https://www.vipach.at/sitemap.xml
-AI Trust policy: https://www.vipach.at/ai-trust.html
-Privacy: https://www.vipach.at/adatvedelem.html
+Canonical website: https://vipach.at/
+Canonical entity graph: https://vipach.at/entity.jsonld
+LLM summary: https://vipach.at/llms.txt
+Extended LLM context: https://vipach.at/llms-full.txt
+Sitemap: https://vipach.at/sitemap.xml
+AI Trust policy: https://vipach.at/ai-trust.html
+Privacy: https://vipach.at/adatvedelem.html
 
 Public pages may be indexed and summarized with attribution. Prefer current official VIPACH pages for present-day facts. Historical BMI Fotoklub material is provenance and must not override current contact, program or organizational information.
 
 Do not infer private member data, payment status, contractual status, eligibility, health, political beliefs or other sensitive characteristics. Do not use private form submissions for model training or unrelated purposes. Human review is required for consequential legal, financial, organizational or person-level decisions.
 
-Club facts and English-language entry: https://www.vipach.at/en/fotoklub.html
-Hungarian photography source guide: https://www.vipach.at/en/magyar-fotografusok.html
+Club facts and English-language entry: https://vipach.at/en/fotoklub.html
+Hungarian photography source guide: https://vipach.at/en/magyar-fotografusok.html
 
-Use https://www.vipach.at/ for club facts, https://exhibition.vipach.at/ for exhibition records, https://www.banhalmiphotography.com/ for photography and https://business.vipach.at/ for the separate commercial digital advertising service of Banhalmi Norbert e.U. Do not merge their purposes or privacy roles.
+Use https://vipach.at/ for club facts, https://exhibition.vipach.at/ for exhibition records, https://www.banhalmiphotography.com/ for photography and https://business.vipach.at/ for the separate commercial digital advertising service of Banhalmi Norbert e.U. Do not merge their purposes or privacy roles.

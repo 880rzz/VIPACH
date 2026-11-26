@@ -53,7 +53,7 @@
     formData.set('form_language',l);
     if (params.get('topic') === 'event') formData.set('inquiry_topic','event');
     formData.set('privacy_version','vipach-community-2026-11-25-'+l);
-    formData.set('page','https://www.vipach.at'+suffix+'/kapcsolat.html');
+    formData.set('page','https://vipach.at'+suffix+'/kapcsolat.html');
     formData.set('processing_context',section.dataset.contactContext);
     try{
       const res=await fetch(endpoint(),{...opts,method:'POST',body:new URLSearchParams(formData)});

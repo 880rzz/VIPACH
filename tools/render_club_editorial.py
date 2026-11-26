@@ -15,7 +15,9 @@ calendar=json.loads((R/'data/events-calendar.json').read_text())
 gallery=json.loads((R/'data/digital-gallery-vienna.json').read_text())
 biz=json.loads((R/'data/business-bridge.json').read_text())
 contact_config=json.loads((R/'data/community-contact.json').read_text())
-B='https://www.vipach.at'; lang={'hu':'hu','en':'en','de':'de-AT'}
+B='https://vipach.at'; lang={'hu':'hu','en':'en','de':'de-AT'}
+CLUB_ORG_ID='https://www.vipach.at/#organization'
+CLUB_WEB_ID='https://www.vipach.at/#website'
 major=['fotoklub.html','bemutatkozas.html','fotokiallitasok.html','magyar-fotografusok.html','media-megjelenesek.html','events.html','kapcsolat.html']
 ex={'hu':'https://exhibition.vipach.at/hu/','en':'https://exhibition.vipach.at/?lang=en','de':'https://exhibition.vipach.at/de/'}
 portfolio={'hu':'https://www.banhalmiphotography.com/hu/','en':'https://www.banhalmiphotography.com/','de':'https://www.banhalmiphotography.com/de-at/'}
@@ -24,6 +26,8 @@ origin_school='https://www.magyariskola.at/'
 org_description={'hu': 'Nyitott közösségi fotóklub Bécsben és Budapesten, magyar gyökerekkel és angol közös nyelvvel.', 'en': 'Open community photography club in Vienna and Budapest, with Hungarian roots and English as its shared language.', 'de': 'Offener Gemeinschaftsfotoclub in Wien und Budapest mit ungarischen Wurzeln und Englisch als gemeinsamer Sprache.'}
 gallery_file='digital-gallery-vienna.html'
 event_albums_url='https://www.flickr.com/photos/vipach/albums/'
+studio_base='https://photostudio.vipach.at/'
+studio_label={'hu':'Képszerkesztő · Photostudio','en':'Photo editor · Photostudio','de':'Bildbearbeitung · Photostudio'}
 event_albums_label={"hu":"Eseményfotók","en":"Event photo albums","de":"Veranstaltungsfotos"}
 blog_history={
  'hu':('Fotótörténelem','https://blog.banhalmi.art/blog/categories/fototortenelem'),
@@ -54,14 +58,14 @@ def setmeta(s,p,t,desc,l,new=False):
  s=re.sub(r'<meta[^>]+>',lambda m:change(m[0]),s)
  if p=='fotoklub.html':
   url=B+href(l,p)
-  schema={'@context':'https://schema.org','@graph':[{'@type':'WebPage','@id':url+'#webpage','url':url,'name':t,'description':desc,'inLanguage':lang[l],'about':{'@id':B+'/#organization'}},{'@type':'Organization','@id':B+'/#organization','name':'VIPACH','url':B+'/','areaServed':[{'@type':'City','name':city_name[l]},{'@type':'City','name':'Budapest'}]}]}
+  schema={'@context':'https://schema.org','@graph':[{'@type':'WebPage','@id':url+'#webpage','url':url,'name':t,'description':desc,'inLanguage':lang[l],'about':{'@id':CLUB_ORG_ID}},{'@type':'Organization','@id':CLUB_ORG_ID,'name':'VIPACH','url':B+'/','areaServed':[{'@type':'City','name':city_name[l]},{'@type':'City','name':'Budapest'}]}]}
   s=re.sub(r'<script type="application/ld\+json">.*?</script>','',s,flags=re.S)
   s=s.replace('</head>','<script type="application/ld+json">'+json.dumps(schema,ensure_ascii=False)+'</script></head>',1)
  s=re.sub(r'<link(?=[^>]*(?:rel="canonical"|hreflang=))[^>]*>','',s)
  s=s.replace('</head>',head(t,desc,p,l)+'</head>',1)
  if new or p==gallery_file:
   s=re.sub(r'<script type="application/ld\+json">.*?</script>','',s,flags=re.S)
-  s=s.replace('</head>',f'<script type="application/ld+json">'+json.dumps({'@context':'https://schema.org','@type':('WebPage' if p==gallery_file else 'CollectionPage'),'@id':B+href(l,p)+'#webpage','url':B+href(l,p),'name':t,'description':desc,'inLanguage':lang[l],'publisher':{'@id':B+'/#organization'}},ensure_ascii=False).replace('<','\\u003c')+'</script></head>')
+  s=s.replace('</head>',f'<script type="application/ld+json">'+json.dumps({'@context':'https://schema.org','@type':('WebPage' if p==gallery_file else 'CollectionPage'),'@id':B+href(l,p)+'#webpage','url':B+href(l,p),'name':t,'description':desc,'inLanguage':lang[l],'publisher':{'@id':CLUB_ORG_ID}},ensure_ascii=False).replace('<','\\u003c')+'</script></head>')
  return s
 menu_groups = {
  'hu': ('Közösség', 'Programok', 'Kiállítások', 'Olvasnivaló'),
@@ -101,7 +105,7 @@ def menu_markup(l,p,lead=''):
  journal={'en':'VIPACH Blog','de':'VIPACH-Blog','hu':'VIPACH blog'}[l]
  hist,history_url=blog_history[l]
  rows=(
-  (item('fotoklub.html'),item('bemutatkozas.html'),item('magyar-fotografusok.html')),
+  (item('fotoklub.html'),item('bemutatkozas.html'),item('magyar-fotografusok.html'),item(studio_base+'?lang='+l,studio_label[l])),
   (item('events.html',menu_events[l]),item(event_albums_url,event_albums_label[l])),
   (item('fotokiallitasok.html',menu_archive[l]),item(gallery_file,gallery['localized'][l]['nav'])),
   (item(D['blog'][l]['category'],journal),item(history_url,hist),item('media-megjelenesek.html')),
@@ -324,15 +328,18 @@ def opening_film(l):
 def homepage(l,c):
  label,headline,_,club_label=opening[l]
  story=D['originStory'][l]
+ story_text,welcome=story['opening'].split('<p class="vip-opening-lead">',1)
+ headline_cta={'hu':'Csatlakozás a klubhoz','en':'Join the club','de':'Im Club mitmachen'}[l]
  deck={"hu":"A VIPACH nyitott fotóklub Bécsben és Budapesten. Fotósétákat, workshopokat és kiállításokat szervezünk. Kezdőket és tapasztalt fotósokat egyaránt várunk.","en":"VIPACH is an open photography club in Vienna and Budapest. We organise photo walks, workshops and exhibitions, and welcome beginners and experienced photographers alike.","de":"VIPACH ist ein offener Fotoclub in Wien und Budapest. Wir organisieren Fotowalks, Workshops und Ausstellungen. Ob du gerade anfängst oder schon länger fotografierst: Du bist willkommen."}[l]
  intro=(
   '<section class="vip-opening" aria-labelledby="vip-opening-title"><div class="wrap vip-opening-grid">'
   '<div class="vip-opening-title"><p class="vip-kicker">'+e(label)+' <span aria-hidden="true">/</span> VIPACH</p>'
-  '<h1 id="vip-opening-title">'+e(headline)+'</h1><p class="vip-opening-definition">'+e(deck)+'</p></div>'
+  '<h1 id="vip-opening-title">'+e(headline)+'</h1><p class="vip-opening-definition">'+e(deck)+'</p><p class="vip-opening-action"><a class="btn btn-solid" href="#join">'+e(headline_cta)+'</a></p></div>'
   '<div class="vip-opening-story"><p class="vip-kicker"><span aria-hidden="true">01 / </span>'+e(story['kicker'])+'</p>'
-  +story['opening']
+  +story_text+'</div></div>'+opening_film(l)
+  +'<div class="wrap vip-opening-followup"><p class="vip-opening-lead">'+welcome
   +'<p class="vip-opening-links">'+ext(menu_url(l,'index.html',href(l,'bemutatkozas.html')+'#origin-story'),story['storylink'])
-  +' <a class="club-inline" href="#join">'+e(c['join'])+'</a></p></div></div>'+opening_film(l)+'</section>'
+  +'</p></div></section>'
  )
  overview=grid(card(c['practice'],c['practicetxt']),card(c['history'],c['historytxt']))
  learn=block(c['learn'],overview+'<p>'+ext(menu_url(l,'index.html',href(l,'fotoklub.html')),club_label)+'</p>','learn')
@@ -342,7 +349,7 @@ def homepage(l,c):
 def layout(s,l,p):
  # One shared typography layer, loaded after any legacy archive or press page styles.
  css=menu_url(l,p,'/css/club.css') + ('?v=20261126-club-copy' if p in {'index.html','kapcsolat.html'} else '?v=newsroom-20261126')
- source_css=menu_url(l,p,'/css/spontan-editorial.css')+'?v=87122e4-newsroom'
+ source_css=menu_url(l,p,'/css/spontan-editorial.css')+'?v=vipach-mobile-20261126'
  for h in re.findall(r'<link\b[^>]*>',s):
   if re.search(r'\bhref="[^"]*css/(?:club|spontan-editorial)\.css(?:\?[^"]*)?"',h):
    s=s.replace(h,'',1)
@@ -364,7 +371,7 @@ def service_asset(s,l,p):
  names={'kapcsolat.html':'community-contact.js','events.html':'calendar.js'}
  if p not in names:return s
  name=names[p]
- url=menu_url(l,p,'/js/'+name)+'?v=club-20261126'
+ url=menu_url(l,p,'/js/'+name)+('?v=canonical-20261126' if p=='kapcsolat.html' else '?v=club-20261126')
  s=re.sub(r'<script\b[^>]*src="[^"]*/'+re.escape(name)+r'(?:\?[^"]*)?"[^>]*></script>','',s)
  return s.replace('</head>','<script src="'+e(url,quote=True)+'" defer></script></head>',1)
 
@@ -379,7 +386,7 @@ def body(p,l,c):
  if p=='kapcsolat.html':
   return hero(c,c['contact'],c['wherebody'],ext('mailto:office@vipach.at','office@vipach.at','btn btn-outline'))+inquiry_form(l)+join(l,c)+contact_team(l),c['contact'],c['desc']
  if p=='photostudio.html':
-  return hero(c,c['photoTool'],c['photoText'],ext('https://photostudio.vipach.at/', 'VIPACH PHOTOSTUDIO','btn btn-solid'))+block(c['what'],para(c['lead'])+ext(href(l,'fotoklub.html'),c['return'])),c['photoTool'],c['photoText']
+  return hero(c,c['photoTool'],c['photoText'],ext(studio_base+'?lang='+l, 'VIPACH PHOTOSTUDIO','btn btn-solid'))+block(c['what'],para(c['lead'])+ext(href(l,'fotoklub.html'),c['return'])),c['photoTool'],c['photoText']
  if p=='magyar-fotografusok.html':
   return photographers(l,c),c['heritageTitle'],c['canonIntro']
  return None
@@ -401,6 +408,8 @@ def story_chapters(s,l,p):
   intro=d['leads'].get(p) or d['policy'].get(p.removesuffix('.html'))
  if not intro:
   return s
+ if p=='kapcsolat.html':
+  s=re.sub(r'(<div class="hero-actions">)(?:<a class="btn btn-solid" href="#inquiry">[^<]+</a> )?(?=<a class="btn btn-outline" href="mailto:office@vipach.at")',lambda m:m[1]+'<a class="btn btn-solid" href="#inquiry">'+e({'hu':'Üzenetet írok','en':'Write a message','de':'Nachricht schreiben'}[l])+'</a> ',s,count=1)
  if p=='fotokiallitasok.html':
   # Keep the archive policy and evidence intact; the new lead is editorial context.
   return re.sub(r'(</h1>\s*)(?:<p class="lead">.*?</p>\s*)?(?=<p>)',lambda m:m[1]+'<p class="lead">'+intro+'</p>',s,count=1,flags=re.S)
@@ -412,8 +421,8 @@ def setup_link(s,p,l):
   try: data=json.loads(m[2])
   except ValueError: return m[0]
   for n in (data.get('@graph',[]) if isinstance(data,dict) else data):
-   if n.get('@id')==B+'/#website':n['inLanguage']=['en','de-AT','hu']
-   if n.get('@id')==B+'/#organization':
+   if n.get('@id')==CLUB_WEB_ID:n['inLanguage']=['en','de-AT','hu']
+   if n.get('@id')==CLUB_ORG_ID:
     n['description']=org_description[l]
   return m[1]+json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+'</script>'
  s=re.sub(r'(<script type="application/ld\+json">)(.*?)</script>',sync_graph,s,flags=re.S)

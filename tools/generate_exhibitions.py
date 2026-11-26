@@ -8,7 +8,7 @@ ALL = json.loads((ROOT / 'data/exhibitions.json').read_text(encoding='utf-8'))['
 # Only fully documented local archive pages are generated here.
 # Historical inventory + planned + Exhibition-hosted SPONTÁN stay listed, not fabricated as local detail pages.
 DATA = [e for e in ALL if e.get('slug') in ('eletemkepe', 'asilikeit') and e.get('artists') and e.get('dateStart') and e.get('curator')]
-BASE = 'https://www.vipach.at'
+BASE = 'https://vipach.at'
 LANGS = {'en':('en', 'English'), 'de':('de', 'Deutsch'), 'hu':('', 'Magyar')}
 LABELS = {
  'hu': {'archive':'Kiállításaink','artists':'Kiállító művészek','details':'Kiállítás részletei','domains':'Kapcsolódó domainek és forrásoldalak','curator':'Kurátor','organizer':'Szervező','venue':'Helyszín','date':'Időpont','admission':'Részvétel','profile':'Művészprofil','website':'Saját weboldal','back':'Vissza a kiállításokhoz','works':'kiállított mű','legacy':'Korábbi projekt URL-ek'},

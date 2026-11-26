@@ -11,7 +11,7 @@ for locale, strings in D['localized'].items():
         assert markup == service_asset(layout(markup, locale, page), locale, page), (locale, page)
         css = re.search(r'<link rel="stylesheet" href="([^"]*club\.css)\?', markup)[1]
         assert (path.parent / css).resolve() == R / 'css/club.css', (locale, page, css)
-        source = re.search(r'<link rel="stylesheet" href="([^"]*spontan-editorial\.css)\?v=87122e4-newsroom', markup)[1]
+        source = re.search(r'<link rel="stylesheet" href="([^"]*spontan-editorial\.css)\?v=vipach-mobile-20261126', markup)[1]
         assert (path.parent / source).resolve() == R / 'css/spontan-editorial.css'
         assert '<strong>' in markup.split('<main',1)[1].split('</main>',1)[0], (locale,page)
         assert markup.count('vip-editorial') == 1, (locale, page)
@@ -24,12 +24,13 @@ for locale, strings in D['localized'].items():
     assert body.startswith('<section class="vip-opening"')
     story = D['originStory'][locale]
     assert 'Magnum Photos' in opening_section and 'Robert Cap' in opening_section
-    assert opening_section.index('Magnum Photos') < opening_section.index('class="vip-opening-lead"') < opening_section.index('<video ')
+    assert opening_section.index('Magnum Photos') < opening_section.index('<video ') < opening_section.index('class="vip-opening-lead"')
     assert 'bemutatkozas.html#origin-story' in opening_section
     about = file(locale, 'bemutatkozas.html').read_text()
     assert about.count('id="origin-story"') == 1 and 'https://www.magyariskola.at/tortenetunk' in about
     assert 'vmfa.museum/exhibitions/' in about
     assert opening[locale][1] in unescape(opening_section)
+    assert opening_section.index('href="#join"') < opening_section.index('Magnum Photos')
     assert opening_section.count('<video ') == 1
     assert '<video controls playsinline preload="none" width="1280" height="720"' in opening_section
     assert 'autoplay' not in opening_section

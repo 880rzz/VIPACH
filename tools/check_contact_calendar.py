@@ -36,10 +36,10 @@ for k in ('en','de','hu'):
  assert re.search(r'<template><iframe\b(?:(?!\bsrc=)[^>])*referrerpolicy="no-referrer"></iframe></template>', events)
  assert 'data-vip-calendar=' in events and '&amp;hl='+k in events and '&amp;mode=AGENDA' in events
  assert re.search(r'<script src="(?:\./|\.\./)js/calendar\.js\?v=club-20261126" defer>',events)
- assert re.search(r'<script src="(?:\./|\.\./)js/community-contact\.js\?v=club-20261126" defer>',contact)
+ assert re.search(r'<script src="(?:\./|\.\./)js/community-contact\.js\?v=canonical-20261126" defer>',contact)
  cta = re.search(r'<p class="vip-event-signup"><a class="btn btn-solid" href="([^"]+)"',events)[1]
  suffix='' if k=='hu' else k+'/'
- for base in ('https://www.vipach.at/','https://880rzz.github.io/VIPACH/'):
+ for base in ('https://vipach.at/','https://880rzz.github.io/VIPACH/'):
   assert urljoin(base+suffix+'events.html',cta) == base+suffix+'kapcsolat.html?topic=event#inquiry'
  assert 'https://www.magyariskola.at/event-details/fotoklub-2026' in events
  assert 'id="inquiry"' in contact and 'data-event-context hidden' in contact and 'data-contact-fallback' in contact

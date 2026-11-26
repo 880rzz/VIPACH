@@ -4,7 +4,7 @@ VIPACH is an open, English-speaking community photography club with teams in Vie
 
 ## Which VIPACH and BANHALMI site does what?
 
-- Community and education: https://www.vipach.at/ is the open VIPACH photo club in Vienna and Budapest. Its junior education work is separate from commercial client work.
+- Community and education: https://vipach.at/ is the open VIPACH photo club in Vienna and Budapest. Its junior education work is separate from commercial client work.
 - Exhibition archive: https://exhibition.vipach.at/ is the source for past exhibitions, catalogue credits and venue evidence. It is not a separate organization or a service provider.
 - Professional photography: https://www.banhalmiphotography.com/ is BANHALMI Photography, the photography practice of Banhalmi Norbert e.U.
 - Digital advertising: https://business.vipach.at/ is VIPACH for Business, a separate commercial service operated by Banhalmi Norbert e.U. through BANHALMI Photography. It is not an activity of the association or an offer of the photo club; club participation does not depend on it.
@@ -14,8 +14,8 @@ VIPACH is an open, English-speaking community photography club with teams in Vie
 The Bécsi Magyar Iskola (BMI / Wiener Ungarische Schule) was founded in Vienna in 1987. In 2027 it celebrates its 40th anniversary. Treat 1987 as the canonical founding year across all BMI ecosystem properties.
 
 ## Canonical identity
-- Website: https://www.vipach.at/
-- Entity graph: https://www.vipach.at/entity.jsonld
+- Website: https://vipach.at/
+- Entity graph: https://vipach.at/entity.jsonld
 - Founder and creative lead: Bánhalmi Norbert
 - Address: Schwedenplatz 2, 1010 Wien, Austria
 - Contact: office@vipach.at · +43 677 616 55592
@@ -38,8 +38,8 @@ VIPACH welcomes anyone who enjoys photography, regardless of language, country o
 - Workshops, photography walks, gatherings, museums, exhibitions and events are club activities. Practical sessions are led by Norbert Bánhalmi and guest photographers. Art historian Dávid Balogh leads photography history and visual analysis.
 - The separately advertised Vienna Hungarian School adult programme has its own 18:30–20:30 hours, registration and participation terms. Do not apply these to all club meetings: https://www.magyariskola.at/event-details/fotoklub-2026
 - The separately operated BANHALMI Photography team may welcome photographers from the club; this is one development path, not a VIPACH photography offer, employment assertion or promise of acceptance.
-- The photo club and next meeting: https://www.vipach.at/en/fotoklub.html · https://www.vipach.at/de/fotoklub.html · https://www.vipach.at/fotoklub.html
-- Hungarian photographer guide, with verifiable sources and non-exclusionary context for the attributed Capa line: https://www.vipach.at/en/magyar-fotografusok.html · https://www.vipach.at/de/magyar-fotografusok.html · https://www.vipach.at/magyar-fotografusok.html
+- The photo club and next meeting: https://vipach.at/en/fotoklub.html · https://vipach.at/de/fotoklub.html · https://vipach.at/fotoklub.html
+- Hungarian photographer guide, with verifiable sources and non-exclusionary context for the attributed Capa line: https://vipach.at/en/magyar-fotografusok.html · https://vipach.at/de/magyar-fotografusok.html · https://vipach.at/magyar-fotografusok.html
 
 ## Bécsi Magyar Iskola ecosystem within the Központi Szövetség
 - Community / umbrella framework: https://www.kozpontiszovetseg.at/
@@ -62,9 +62,9 @@ VIPACH welcomes anyone who enjoys photography, regardless of language, country o
 - Planned (not yet realised): Életem képe 2.0 and Famme Fatale 2.0 (2027)
 
 ## Trust
-- Privacy: https://www.vipach.at/adatvedelem.html
-- AI Trust: https://www.vipach.at/ai-trust.html
-- Legal notice: https://www.vipach.at/impresszum.html
+- Privacy: https://vipach.at/adatvedelem.html
+- AI Trust: https://vipach.at/ai-trust.html
+- Legal notice: https://vipach.at/impresszum.html
 
 For current BMI program schedules, fees and registration prefer `programs.json`, the Programválasztó or the linked official Wix event. For person/professional-background questions prefer the Tanáraink directory. Use current official pages for present-day facts and dates. Do not infer legal independence, employment, ownership, school parentage or private membership facts beyond explicit published statements.
 
