@@ -1,5 +1,7 @@
 from pathlib import Path
 from html import escape as e
+from posixpath import dirname, relpath
+from urllib.parse import urlsplit, urlunsplit
 import json,re
 
 R=Path(__file__).resolve().parents[1]; D=json.loads((R/'data/club-editorial.json').read_text())
@@ -60,30 +62,80 @@ def setmeta(s,p,t,desc,l,new=False):
   s=re.sub(r'<script type="application/ld\+json">.*?</script>','',s,flags=re.S)
   s=s.replace('</head>',f'<script type="application/ld+json">'+json.dumps({'@context':'https://schema.org','@type':('WebPage' if p==gallery_file else 'CollectionPage'),'@id':B+href(l,p)+'#webpage','url':B+href(l,p),'name':t,'description':desc,'inLanguage':lang[l],'publisher':{'@id':B+'/#organization'}},ensure_ascii=False).replace('<','\\u003c')+'</script></head>')
  return s
-def nav(s,l,p):
+menu_groups = {
+ 'hu': ('Közösség', 'Programok', 'Kiállítások', 'Olvasnivaló'),
+ 'en': ('Community', 'Events', 'Exhibitions', 'Explore'),
+ 'de': ('Community', 'Veranstaltungen', 'Ausstellungen', 'Lesestoff'),
+}
+menu_events = {'hu':'Programnaptár','en':'Events calendar','de':'Veranstaltungskalender'}
+menu_archive = {'hu':'Kiállítási archívum','en':'Exhibition archive','de':'Ausstellungsarchiv'}
+menu_aria = {'hu':'Fő navigáció','en':'Main navigation','de':'Hauptnavigation'}
+compact_pages = ('fotokiallitasok.html','media-megjelenesek.html')
+menu_pages = (
+ 'index.html','fotoklub.html','bemutatkozas.html','fotokiallitasok.html','magyar-fotografusok.html',
+ 'media-megjelenesek.html','events.html','kapcsolat.html',gallery_file,'photostudio.html',
+ 'impresszum.html','adatvedelem.html','ai-trust.html','eletemkepe/index.html','asilikeit/index.html',
+)
+def menu_url(l,p,url):
+ # Keep navigation portable between the canonical domain and the Pages project preview.
+ u=urlsplit(url)
+ if not u.path.startswith('/') or u.netloc:return url
+ path=relpath(u.path,dirname(href(l,p)))
+ path=('./' if not path.startswith('.') else '')+path
+ if u.path.endswith('/') and not path.endswith('/'):path+='/'
+ return urlunsplit(('', '', path, u.query, u.fragment))
+
+def menu_markup(l,p,lead=''):
  c=D['localized'][l]
- links=''.join(
-  f'<a class="top-link club-nav-label" href="{href(l,x)}"'+(' aria-current="page"' if x==p else '')+f'>{e(y)}</a>'
-  +(ext(event_albums_url,event_albums_label[l],'top-link club-nav-label') if x=='events.html' else '')
-  for x,y in zip(major,[*c['labels'][:-1],calendar['localized'][l]['nav'],c['labels'][-1]])
- )
- primary=gallery['localized'][l]['nav']
+ titles=dict(zip(major,[*c['labels'][:-1],calendar['localized'][l]['nav'],c['labels'][-1]]))
+ def item(target,label=None,bullet=True):
+  external=target.startswith('https://')
+  url=target if external else menu_url(l,p,href(l,target))
+  current=' aria-current="page"' if not external and target==p else ''
+  rel=' rel="noopener noreferrer"' if external else ''
+  css='vip-nav-sub-link' if bullet else 'top-link vip-nav-direct'
+  mark='<span class="vip-nav-bullet" aria-hidden="true">•</span>' if bullet else ''
+  link=f'<a class="{css}" href="{e(url,quote=True)}"{rel}{current}>{mark}<span>{e(label or titles[target])}</span></a>'
+  return f'<li>{link}</li>' if bullet else link
  journal={'en':'VIPACH Blog','de':'VIPACH-Blog','hu':'VIPACH blog'}[l]
  hist,history_url=blog_history[l]
- links+=f'<a class="top-link club-nav-label" href="{href(l,gallery_file)}"'+(' aria-current="page"' if p==gallery_file else '')+f'>{e(primary)}</a>'
- links+=ext(D['blog'][l]['category'],journal,'top-link club-nav-label')
- links+=ext(history_url,hist,'top-link club-nav-label')
- links+=ext(biz['localized'][l]['url'],'VIPACH for Business','top-link club-nav-label')
+ rows=(
+  (item('fotoklub.html'),item('bemutatkozas.html'),item('magyar-fotografusok.html')),
+  (item('events.html',menu_events[l]),item(event_albums_url,event_albums_label[l])),
+  (item('fotokiallitasok.html',menu_archive[l]),item(gallery_file,gallery['localized'][l]['nav'])),
+  (item(D['blog'][l]['category'],journal),item(history_url,hist),item('media-megjelenesek.html')),
+ )
+ groups=''.join(
+  '<details class="vip-nav-group" name="vipach-navigation"><summary class="top-link vip-nav-summary">'
+  '<span class="vip-nav-plus" aria-hidden="true">+</span>'+e(label)+'</summary>'
+  '<ul class="vip-nav-sub">'+''.join(items)+'</ul></details>'
+  for label,items in zip(menu_groups[l],rows)
+ )
+ standalone=item('kapcsolat.html',bullet=False)+item(biz['localized'][l]['url'],'VIPACH for Business',bullet=False)
  locales=[]
  for k in ['en','de','hu']:
-  if p=='index.html':
-   dest=href(k,'')+('?lang=hu' if k=='hu' else '')
+  if p=='index.html': dest=href(k,'')+('?lang=hu' if k=='hu' else '')
   elif p in ('eletemkepe/index.html','asilikeit/index.html'):dest=href(k,p.split('/')[0]+'/')
   else:dest=href(k,p)
-  locales.append(f'<a href="{dest}" hreflang="{lang[k]}" lang="{lang[k]}"'+(' aria-current="page"' if k==l else '')+f'>{k.upper()}</a>')
- aria={'hu':'Fő navigáció','en':'Main navigation','de':'Hauptnavigation'}[l]
- s=re.sub(r'<nav\b[^>]*id="site-nav"[^>]*>.*?</nav>',f'<nav class="nav-links" id="site-nav" aria-label="{aria}">{links}<div class="language-links">'+ ' · '.join(locales)+'</div></nav>',s,count=1,flags=re.S)
- s=re.sub(r'(<a class="brand" href=")[^"]*',lambda m:m[1]+(href(l,'')+('?lang=hu' if l=='hu' else '')),s,count=1)
+  dest=menu_url(l,p,dest)
+  active=' aria-current="page"' if k==l else ''
+  locales.append(f'<a href="{e(dest,quote=True)}" hreflang="{lang[k]}" lang="{lang[k]}"{active}>{k.upper()}</a>')
+ return lead+groups+standalone+'<div class="language-links">'+' · '.join(locales)+'</div>'
+
+def replace_menu(s,l,p):
+ if p in compact_pages:
+  # Retain the compact header’s original home link/brand without duplicating any menu destination.
+  match=re.search(r'(<nav\b[^>]*>)(<a\b.*?</a>).*?</nav>',s,re.S)
+  if not match:raise ValueError(f'No compact navigation: {l}/{p}')
+  home=match[2]
+  return s[:match.start()]+f'<nav class="vip-nav-compact" aria-label="{menu_aria[l]}">'+menu_markup(l,p,home)+'</nav>'+s[match.end():]
+ s=re.sub(r'<nav\b[^>]*id="site-nav"[^>]*>.*?</nav>',
+  lambda _:f'<nav class="nav-links vip-nav-main" id="site-nav" aria-label="{menu_aria[l]}">'+menu_markup(l,p)+'</nav>',s,count=1,flags=re.S)
+ home=e(menu_url(l,p,href(l,'')+('?lang=hu' if l=='hu' else '')),quote=True)
+ return re.sub(r'(<a class="brand" href=")[^"]*',lambda m:m[1]+home,s,count=1)
+
+def nav(s,l,p):
+ s=replace_menu(s,l,p)
  s=re.sub(r'<link(?=[^>]*hreflang="x-default")[^>]*>',lambda m:re.sub(r'href="[^"]+"','href="'+B+href('en','' if p=='index.html' else p.replace('/index.html','/'))+'"',m[0]),s)
  if p=='index.html' and l=='hu':
   s=re.sub(r'<script (?:src="/js/entry-language.js"|id="vipach-entry-language")>.*?</script>','',s,flags=re.S)
@@ -228,16 +280,17 @@ def setup_link(s,p,l):
  if p=='events.html' and 'src="/js/calendar.js"' not in s:s=s.replace('</head>','<script src="/js/calendar.js" defer></script></head>',1)
  if p!='index.html':s=re.sub(r'<script (?:src="/js/entry-language.js"|id="vipach-entry-language")>.*?</script>','',s,flags=re.S)
  return s
-for l,c in D['localized'].items():
- src=file(l,'index.html').read_text()
- for p in ['index.html','fotoklub.html','bemutatkozas.html','events.html','kapcsolat.html','photostudio.html','magyar-fotografusok.html',gallery_file]:
-  t=file(l,p)
-  s=t.read_text() if t.exists() else src
-  b,title,description=body(p,l,c)
-  s=re.sub(r'(<main\b[^>]*>).*?</main>',lambda m:m[1]+b+'</main>',s,count=1,flags=re.S)
-  if 'id="main"' not in s:s=re.sub(r'(<main)(?=>)',r'\1 id="main"',s,count=1)
-  s=setmeta(s,p,title,description,l,p in ('magyar-fotografusok.html',gallery_file))
-  t.write_text(setup_link(s,p,l))
- for p in major+[gallery_file,'index.html','events.html','photostudio.html','impresszum.html','adatvedelem.html','ai-trust.html','eletemkepe/index.html','asilikeit/index.html']:
-  t=file(l,p); s=nav(t.read_text(),l,p)
-  t.write_text(setup_link(s,p,l))
+if __name__=='__main__':
+ for l,c in D['localized'].items():
+  src=file(l,'index.html').read_text()
+  for p in ['index.html','fotoklub.html','bemutatkozas.html','events.html','kapcsolat.html','photostudio.html','magyar-fotografusok.html',gallery_file]:
+   t=file(l,p)
+   s=t.read_text() if t.exists() else src
+   b,title,description=body(p,l,c)
+   s=re.sub(r'(<main\b[^>]*>).*?</main>',lambda m:m[1]+b+'</main>',s,count=1,flags=re.S)
+   if 'id="main"' not in s:s=re.sub(r'(<main)(?=>)',r'\1 id="main"',s,count=1)
+   s=setmeta(s,p,title,description,l,p in ('magyar-fotografusok.html',gallery_file))
+   t.write_text(setup_link(s,p,l))
+  for p in major+[gallery_file,'index.html','events.html','photostudio.html','impresszum.html','adatvedelem.html','ai-trust.html','eletemkepe/index.html','asilikeit/index.html']:
+   t=file(l,p); s=nav(t.read_text(),l,p)
+   t.write_text(setup_link(s,p,l))

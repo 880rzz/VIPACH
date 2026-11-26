@@ -46,6 +46,7 @@
     const setMenu = (open) => {
       if (!toggle || !nav) return;
       nav.classList.toggle('open', open);
+      if (!open) qa('.vip-nav-group[open]', nav).forEach((group) => { group.open = false; });
       toggle.setAttribute('aria-expanded', String(open));
       document.documentElement.classList.toggle('menu-open', open);
     };
@@ -70,12 +71,24 @@
       });
     });
 
+    document.addEventListener('click', (event) => {
+      if (!nav || nav.contains(event.target)) return;
+      qa('.vip-nav-group[open]', nav).forEach((group) => { group.open = false; });
+    });
+
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') {
-        setMenu(false);
-        qa('.has-sub.open').forEach((item) => item.classList.remove('open'));
-        toggle?.focus();
+      if (event.key !== 'Escape') return;
+      const expanded = nav && q('.vip-nav-group[open]', nav);
+      if (expanded) {
+        expanded.open = false;
+        q('summary', expanded)?.focus();
+        event.preventDefault();
+        return;
       }
+      const mainWasOpen = nav?.classList.contains('open');
+      setMenu(false);
+      qa('.has-sub.open').forEach((item) => item.classList.remove('open'));
+      if (mainWasOpen) toggle?.focus();
     });
 
     // Static hosting: never fake a successful server submission.
