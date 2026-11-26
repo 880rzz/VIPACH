@@ -43,14 +43,7 @@
    ink and neutrals, serif display type, asymmetric columns and hairline dividers.
    The layout is shared by the club and its archives; no copied gallery assets. */
 .vip-editorial {
-  --mag-paper: #f2f2ef;
-  --mag-paper-2: #e7e7e2;
-  --mag-ink: #0b0b0c;
   --mag-muted: #555550;
-  --mag-line: #c5c5be;
-  --mag-serif: "Iowan Old Style","Baskerville",Georgia,serif;
-  --mag-sans: -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Helvetica,Arial,sans-serif;
-  --mag-space: clamp(2.75rem,6vw,6rem);
   font-family:var(--mag-sans);
   background:var(--mag-paper);
   color:var(--mag-ink);
@@ -84,12 +77,7 @@
   color:var(--mag-muted);
 }
 .vip-opening { padding:0; border-bottom:1px solid var(--mag-line); }
-.vip-opening-grid {
-  display:grid;
-  grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);
-}
 .vip-opening-title,.vip-opening-story { padding-block:var(--mag-space); }
-.vip-opening-title { padding-inline-end:clamp(1rem,4vw,3.75rem); }
 .vip-opening h1 {
   margin:.4em 0 0;
   max-width:14ch;
@@ -99,10 +87,6 @@
   text-wrap:balance;
   hyphens:auto;
 }
-.vip-opening-story {
-  padding-inline-start:clamp(1.5rem,5vw,4.5rem);
-  border-inline-start:1px solid var(--mag-line);
-}
 .vip-opening :is(.vip-kicker,.vip-opening-story p) { margin:0 0 1.05rem; }
 .vip-opening-story > p:not(.vip-kicker) { max-width:62ch; font-size:clamp(1rem,1.4vw,1.18rem); line-height:1.62; }
 .vip-opening-story .vip-opening-lead { color:var(--mag-muted); }
@@ -110,19 +94,10 @@
 .vip-opening-links a { display:inline-flex; align-items:center; min-height:44px; text-decoration:underline; }
 .vip-editorial .club-block { padding-block:var(--mag-space); border-block:0; border-bottom:1px solid var(--mag-line); }
 .vip-editorial .section-alt { background:var(--mag-paper-2); }
-.vip-editorial .club-block#heritage { background:var(--mag-ink); color:var(--mag-paper); border-color:#393936; }
 .vip-editorial #heritage a { color:inherit; }
 .vip-editorial #heritage a:focus-visible { outline-color:var(--mag-paper); }
-.vip-editorial .club-block > .wrap {
-  display:grid;
-  grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);
-  column-gap:clamp(1.5rem,5.6vw,5.3rem);
-  align-items:start;
-}
 .vip-editorial .club-block :is(.section-head,.vip-chapter-content) { min-width:0; }
 .vip-editorial .club-block .section-head { margin:0 0 1.15rem; }
-.vip-editorial .club-block .section-head h2 { font-size:clamp(1.8rem,3.55vw,3.35rem); margin:0; }
-.vip-editorial .club-block .vip-chapter-content > p:not(.club-note) { max-width:66ch; margin:.15rem 0 .8rem; }
 .vip-editorial .club-block:has(.club-cohort) > .wrap { display:block; }
 .vip-editorial .club-block:has(.club-cohort) .section-head { margin-bottom:2rem; }
 .vip-editorial .club-grid {
@@ -181,11 +156,6 @@
 .vip-exhibition-card p:last-child { margin:.6rem 0 0; color:var(--mag-muted); line-height:1.5; }
 .vip-exhibition-more { margin:1.1rem 0 0; }
 .vip-exhibition-more a { display:inline-flex; align-items:center; min-height:44px; text-decoration:underline; }
-@media(max-width:790px) {
-  .vip-opening-grid,.vip-editorial .club-block > .wrap { grid-template-columns:minmax(0,1fr); }
-  .vip-opening-title { padding:2.4rem 0 1.4rem; }
-  .vip-opening-story { padding:1.4rem 0 2.5rem; border-inline-start:0; border-top:1px solid var(--mag-line); }
-}
 @media(max-width:700px) {
   .vip-exhibition-grid { grid-template-columns:minmax(0,1fr); }
   .vip-exhibition-card { min-height:0; }

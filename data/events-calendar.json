@@ -1,42 +1,60 @@
 {
-  "url": "https://calendar.google.com/calendar/embed?height=600&wkst=2&ctz=Europe%2FVienna&showPrint=0&src=NzdiMGQ3ZTg1ODczNDc4NTI5NDc4N2UxNWUyMTczMjgzMjdmMmQ4NGZjYjZiYzMyMWMwOWY2MGI2NTYxM2NmZUBncm91cC5jYWxlbmRhci5nb29nbGUuY29t&color=%23616161",
+  "url": "https://calendar.google.com/calendar/embed?height=600&wkst=2&ctz=Europe%2FVienna&showPrint=0&src=NzdiMGQ3ZTg1ODczNDc4NTI5NDc4N2UxNWUyMTczMjgzMjdmMmQ4NGZjYjZiYzMyMWMwOWY2MGI2NTYxM2NmZUBncm91cC5jYWxlbmRhci5nb29nbGUuY29t&color=%23616161&mode=AGENDA&showTabs=0",
   "email": "office@vipach.at",
   "localized": {
     "en": {
       "nav": "Events",
       "title": "VIPACH events calendar",
-      "lead": "Find the club’s upcoming activities in Vienna and Budapest.",
+      "lead": "Public events listed in the VIPACH calendar, in date order. Days without an event are not shown.",
       "email": "Email us to sign up",
       "privacy": "Google Calendar loads only when you choose to open it. Google then receives connection data. Event titles are shown as supplied by the organizers.",
       "show": "Show calendar",
       "hide": "Hide calendar",
       "open": "Open calendar in Google",
       "frame": "Official calendar of VIPACH events",
-      "note": "A calendar entry does not guarantee availability. Include the event name and date in your email."
+      "note": "A calendar entry does not confirm your place. Use the contact form to tell us the event name and date.",
+      "signup": "Sign up for an event",
+      "eventHint": "To sign up, tell us which event you want to attend and include its date.",
+      "eventSubject": "VIPACH event registration",
+      "noteFallback": "A calendar entry does not confirm your place. Include the event name and date when you sign up.",
+      "schoolNote": "For the Vienna Hungarian School’s separate photography course, register on the school’s own event page.",
+      "schoolLink": "BMI course information and registration"
     },
     "de": {
       "nav": "Termine",
       "title": "VIPACH-Veranstaltungskalender",
-      "lead": "Hier findest du die kommenden Aktivitäten des Fotoclubs in Wien und Budapest.",
+      "lead": "Öffentliche Termine aus dem VIPACH-Kalender in zeitlicher Reihenfolge. Tage ohne Eintrag werden nicht angezeigt.",
       "email": "Per E-Mail anmelden",
       "privacy": "Google Kalender wird erst geladen, wenn du ihn öffnest. Dann erhält Google Verbindungsdaten. Veranstaltungstitel erscheinen in der Originalsprache.",
       "show": "Kalender anzeigen",
       "hide": "Kalender ausblenden",
       "open": "Kalender bei Google öffnen",
       "frame": "Offizieller VIPACH-Veranstaltungskalender",
-      "note": "Ein Kalendereintrag garantiert keinen freien Platz. Nenne in deiner E-Mail den Namen und das Datum der Veranstaltung."
+      "note": "Ein Kalendereintrag bestätigt noch keinen Platz. Gib im Kontaktformular den Namen und das Datum der Veranstaltung an.",
+      "signup": "Für eine Veranstaltung anmelden",
+      "eventHint": "Nenne zur Anmeldung den Namen und das Datum der Veranstaltung, an der du teilnehmen möchtest.",
+      "eventSubject": "VIPACH-Veranstaltungsanmeldung",
+      "noteFallback": "Ein Kalendereintrag bestätigt noch keinen Platz. Gib bei der Anmeldung den Namen und das Datum der Veranstaltung an.",
+      "schoolNote": "Die Anmeldung für den eigenen Fotokurs der Wiener Ungarischen Schule erfolgt auf der Veranstaltungsseite der Schule.",
+      "schoolLink": "BMI-Fotokurs und Anmeldung"
     },
     "hu": {
       "nav": "Programok",
       "title": "VIPACH-programnaptár",
-      "lead": "Itt találod a fotóklub következő bécsi és budapesti programjait.",
+      "lead": "A VIPACH naptárába bejegyzett nyilvános programok időrendben. Az üres napok nem jelennek meg.",
       "email": "Jelentkezés e-mailben",
       "privacy": "A Google Naptár csak akkor töltődik be, ha megnyitod. Ekkor a Google kapcsolati adatokat kap. Az eseménycímek a szervezők által megadott nyelven jelennek meg.",
       "show": "Naptár megjelenítése",
       "hide": "Naptár elrejtése",
       "open": "Naptár megnyitása a Google oldalán",
       "frame": "A VIPACH hivatalos programnaptára",
-      "note": "A naptárbejegyzés nem jelent visszaigazolást. Az e-mailben írd meg a program nevét és dátumát."
+      "note": "A naptárbejegyzés nem jelent visszaigazolást. A kapcsolati űrlapon írd meg a program nevét és dátumát.",
+      "signup": "Jelentkezés a programra",
+      "eventHint": "Jelentkezés programra: írd meg, melyik eseményre jönnél, és add meg a dátumot is.",
+      "eventSubject": "VIPACH-programjelentkezés",
+      "noteFallback": "A naptárbejegyzés nem jelent visszaigazolást. A jelentkezéshez írd meg a program nevét és dátumát.",
+      "schoolNote": "A Bécsi Magyar Iskola külön fotós foglalkozására a saját programoldalán lehet jelentkezni.",
+      "schoolLink": "A BMI fotós programja és jelentkezése"
     }
   }
 }

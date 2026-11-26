@@ -27,7 +27,7 @@ a:is([href^="https://"],[href^="http://"]):not([href^="https://www.vipach.at/"],
 .vip-nav-group .vip-nav-sub-link:hover,.vip-nav-group .vip-nav-sub-link[aria-current="page"]{background:#f6f2e8}
 .vip-nav-group .vip-nav-sub-link[aria-current="page"],.vip-nav-direct[aria-current="page"]{font-weight:700}
 .vip-nav-main .language-links,.vip-nav-compact .language-links{white-space:nowrap}
-@media(max-width:1120px){
+@media(max-width:1240px){
  .nav-links.vip-nav-main:not(.open){visibility:hidden}
  .nav-links.vip-nav-main.open{visibility:visible}
  .vip-nav-main .vip-nav-summary{min-height:48px;border-bottom:1px solid #ddd9d0}

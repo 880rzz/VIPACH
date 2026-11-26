@@ -1,7 +1,8 @@
 from pathlib import Path
 from html import escape as e
+from vipach_highlights import highlight
 from posixpath import dirname, relpath
-from urllib.parse import urlsplit, urlunsplit
+from urllib.parse import quote, urlsplit, urlunsplit
 import json,re
 
 R=Path(__file__).resolve().parents[1]; D=json.loads((R/'data/club-editorial.json').read_text())
@@ -213,10 +214,14 @@ def contact_team(l):
 def events_calendar(l):
  c=calendar['localized'][l]
  url=calendar['url']+'&hl='+l
- section='<div class="vip-calendar-shell" data-vip-calendar="'+e(url,quote=True)+'" data-title="'+e(c['frame'],quote=True)+'" data-show="'+e(c['show'],quote=True)+'" data-hide="'+e(c['hide'],quote=True)+'">'
+ signup=menu_url(l,'events.html',href(l,'kapcsolat.html')+'?topic=event#inquiry')
+ section='<p class="vip-event-signup"><a class="btn btn-solid" href="'+e(signup,quote=True)+'">'+e(c['signup'])+'</a></p>'
+ section+='<p class="club-note">'+e((c['note'] if contact_config['enabled'] else c['noteFallback']))+'</p>'
+ section+='<div class="vip-calendar-shell" data-vip-calendar="'+e(url,quote=True)+'" data-show="'+e(c['show'],quote=True)+'" data-hide="'+e(c['hide'],quote=True)+'">'
  section+=para(c['privacy'])+'<button type="button" class="btn btn-outline" data-calendar-toggle aria-expanded="false" aria-controls="vip-calendar-panel" hidden>'+e(c['show'])+'</button> '+ext(url,c['open'])
- section+='<div id="vip-calendar-panel"></div></div>'
- section+='<p class="club-note">'+e(c['note'])+'</p><p><a class="btn btn-solid" href="mailto:'+e(calendar['email'])+'">'+e(c['email'])+'</a></p>'
+ section+='<template><iframe class="vip-calendar-frame" title="'+e(c['frame'],quote=True)+'" referrerpolicy="no-referrer"></iframe></template><div id="vip-calendar-panel"></div></div>'
+ section+=para(c['schoolNote'])+'<p>'+ext('https://www.magyariskola.at/event-details/fotoklub-2026',c['schoolLink'],fallback_lang='hu' if l!='hu' else None)+'</p>'
+ section+='<p><a class="club-inline" href="mailto:'+e(calendar['email'])+'?subject='+quote(c['eventSubject'])+'">'+e(c['email'])+'</a></p>'
  return block(c['title'],section,'calendar',True)
 def digital_gallery(l):
  d=gallery['localized'][l]
@@ -237,16 +242,17 @@ def business_intro(l):
  source='<a class="club-inline" href="'+e(biz['originStory'],quote=True)+'" hreflang="hu" rel="noopener noreferrer">'+e(d['story'])+'</a>'
  return block(d['title'],para(d['lead'])+para(d['community'])+para(d['body'])+'<p class="club-source-links">'+ext(d['url'],d['cta'],'btn btn-outline')+' '+source+'</p>','vipach-business',True)
 def inquiry_form(l):
- d=contact_config['localized'][l]
- data={'vipach-contact':contact_config['endpoint'],'locale':l,'release':'yes' if contact_config['enabled'] else 'no','waiting':d['waiting'],'success':d['success'],'pending':d['pending'],'unavailable':d['unavailable'],'acceptance':d['accept']}
+ d=contact_config['localized'][l]; event=calendar['localized'][l]
+ privacy=menu_url(l,'kapcsolat.html',href(l,'adatvedelem.html'))
+ data={'vipach-contact':contact_config['endpoint'],'contact-context':contact_config['context'],'locale':l,'release':'yes' if contact_config['enabled'] else 'no','waiting':d['waiting'],'success':d['success'],'pending':d['pending'],'unavailable':d['unavailable']}
  attrs=' '.join('data-'+key+'="'+e(val,quote=True)+'"' for key,val in data.items())
  fields='<label for="club-contact-name">'+e(d['name'])+'</label><input id="club-contact-name" name="name" autocomplete="name" maxlength="120" required>'
  fields+='<label for="club-contact-email">'+e(d['email'])+'</label><input id="club-contact-email" name="email" type="email" autocomplete="email" maxlength="254" required>'
  fields+='<label for="club-contact-message">'+e(d['message'])+'</label><textarea id="club-contact-message" name="description" rows="6" maxlength="5000" required></textarea>'
  fields+='<div hidden><label for="club-contact-fax">Fax</label><input id="club-contact-fax" name="website_hp" autocomplete="off" tabindex="-1"></div>'
  fields+='<label class="club-contact-check"><input name="gdpr" value="accepted" type="checkbox" required>'+e(d['accept'])+'</label>'
- fields+='<p><a href="'+href(l,'adatvedelem.html')+'">'+e(d['privacy'])+'</a></p><button type="submit" class="btn btn-solid">'+e(d['send'])+'</button>'
- return block(d['title'],'<div '+attrs+'>'+para(d['hint'])+'<button type="button" class="btn btn-outline" data-contact-open hidden>'+e(d['open'])+'</button><form class="club-inquiry-form" method="post" hidden>'+fields+'</form><p role="status" aria-live="polite"></p><p><a href="mailto:office@vipach.at">office@vipach.at</a></p></div>','inquiry',True)
+ fields+='<p><a href="'+e(privacy,quote=True)+'">'+e(d['privacy'])+'</a></p><button type="submit" class="btn btn-solid">'+e(d['send'])+'</button>'
+ return block(d['title'],'<p class="vip-event-context" data-event-context hidden><strong>'+e(event['eventHint'])+'</strong></p><div '+attrs+'>'+(para(d['hint']) if contact_config['enabled'] else '')+'<button type="button" class="btn btn-outline" data-contact-open hidden>'+e(d['open'])+'</button><form class="club-inquiry-form" method="post" hidden>'+fields+'</form><p role="status" aria-live="polite">'+('' if contact_config['enabled'] else e(d['unavailable']))+'</p><p><a data-contact-fallback data-event-subject="'+e(quote(event['eventSubject']),quote=True)+'" href="mailto:office@vipach.at">office@vipach.at</a></p></div>','inquiry',True)
 # Start the homepage in the voice of the club, not with its navigation or a sign-up pitch.
 opening = {
  'hu': ('A VIPACH története', 'Egy bécsi fotóklubból nyitott közösség nőtt ki.', 'Honnan indultunk', 'Hogyan működik a klub?'),
@@ -311,11 +317,12 @@ def homepage(l,c):
 
 def layout(s,l,p):
  # One shared typography layer, loaded after any legacy archive or press page styles.
- css=menu_url(l,p,'/css/club.css')+'?v=editorial-20261126'
+ css=menu_url(l,p,'/css/club.css')+'?v=spontan-original'
+ source_css=menu_url(l,p,'/css/spontan-editorial.css')+'?v=87122e4'
  for h in re.findall(r'<link\b[^>]*>',s):
-  if re.search(r'\bhref="[^"]*css/club\.css(?:\?[^"]*)?"',h):
+  if re.search(r'\bhref="[^"]*css/(?:club|spontan-editorial)\.css(?:\?[^"]*)?"',h):
    s=s.replace(h,'',1)
- link=f'<link rel="stylesheet" href="{e(css,quote=True)}">'
+ link=f'<link rel="stylesheet" href="{e(css,quote=True)}"><link rel="stylesheet" href="{e(source_css,quote=True)}">'
  s=s.replace('</head>',link+'</head>',1)
  def main(m):
   tag=m[0]
@@ -326,7 +333,16 @@ def layout(s,l,p):
  def chapter(m):
   if m[2].startswith('<div class="vip-chapter-content">'):return m[0]
   return m[1]+'<div class="vip-chapter-content">'+m[2]+'</div>'+m[3]
- return re.sub(r'(<section class="club-block[^>]*><div class="wrap"><div class="section-head left"><h2>.*?</h2></div>)(.*?)(</div></section>)',chapter,s,flags=re.S)
+ s=re.sub(r'(<section class="club-block[^>]*><div class="wrap"><div class="section-head left"><h2>.*?</h2></div>)(.*?)(</div></section>)',chapter,s,flags=re.S)
+ return re.sub(r'(<main\b[^>]*>)(.*?)(</main>)',lambda m:m[1]+highlight(m[2],l)+m[3],s,count=1,flags=re.S)
+
+def service_asset(s,l,p):
+ names={'kapcsolat.html':'community-contact.js','events.html':'calendar.js'}
+ if p not in names:return s
+ name=names[p]
+ url=menu_url(l,p,'/js/'+name)+'?v=club-20261126'
+ s=re.sub(r'<script\b[^>]*src="[^"]*/'+re.escape(name)+r'(?:\?[^"]*)?"[^>]*></script>','',s)
+ return s.replace('</head>','<script src="'+e(url,quote=True)+'" defer></script></head>',1)
 
 def body(p,l,c):
  if p==gallery_file:return digital_gallery(l)
@@ -354,8 +370,7 @@ def setup_link(s,p,l):
   return m[1]+json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+'</script>'
  s=re.sub(r'(<script type="application/ld\+json">)(.*?)</script>',sync_graph,s,flags=re.S)
  s=layout(s,l,p)
- if p=='kapcsolat.html' and 'src="/js/community-contact.js"' not in s:s=s.replace('</head>','<script src="/js/community-contact.js" defer></script></head>',1)
- if p=='events.html' and 'src="/js/calendar.js"' not in s:s=s.replace('</head>','<script src="/js/calendar.js" defer></script></head>',1)
+ s=service_asset(s,l,p)
  if p!='index.html':s=re.sub(r'<script (?:src="/js/entry-language.js"|id="vipach-entry-language")>.*?</script>','',s,flags=re.S)
  return s
 if __name__=='__main__':

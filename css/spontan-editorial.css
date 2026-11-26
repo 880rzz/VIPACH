@@ -1,0 +1,80 @@
+/*
+ * Original SPONTÁN editorial system, 880rzz/Exhibition at
+ * 87122e43968eb311eee45821490caa5c269a1ad9 (assets/styles.css).
+ * Selectors are scoped and mapped to the equivalent club markup; this does
+ * not import the exhibition-specific photo hero, animation or navigation.
+ */
+.vip-editorial {
+  --ink: #0b0b0c;
+  --paper: #f2f2ef;
+  --paper-2: #e7e7e2;
+  --line: rgba(11,11,12,.18);
+  --max: 1500px;
+  --gutter: clamp(20px, 4vw, 72px);
+  --mag-serif: "Iowan Old Style", "Baskerville", "Times New Roman", serif;
+  --mag-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Helvetica, Arial, sans-serif;
+  --mag-space: clamp(88px,12vw,180px);
+  --mag-paper: var(--paper);
+  --mag-paper-2: var(--paper-2);
+  --mag-ink: var(--ink);
+  --mag-line: var(--line);
+}
+.vip-editorial ::selection { background:var(--ink); color:var(--paper); }
+/* Original .section-inner and .editorial-grid, on the two club page primitives. */
+.vip-editorial .wrap { width:min(calc(100% - var(--gutter) * 2),var(--max)); margin:0 auto; }
+.vip-editorial :is(.vip-opening-grid,.club-block > .wrap) {
+  display:grid;
+  grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);
+  gap:clamp(44px,9vw,150px);
+  align-items:start;
+}
+.vip-editorial .vip-opening-story { padding-inline-start:0; border-inline-start:0; }
+.vip-editorial .vip-opening-title { padding-inline-end:0; }
+/* Original .kicker and .display-2 rules. Longer localized headings can hyphenate. */
+.vip-editorial .vip-kicker { margin:0 0 28px; font-size:11px; letter-spacing:.18em; text-transform:uppercase; }
+.vip-editorial :is(.club-block,.vip-exhibition-spread,.partner-section) .section-head h2 {
+  margin:0;
+  max-width:14ch;
+  font-family:var(--mag-serif);
+  font-size:clamp(48px,6vw,92px);
+  line-height:.93;
+  letter-spacing:-.045em;
+  font-weight:500;
+  hyphens:auto;
+}
+.vip-editorial .vip-exhibition-spread .section-head h2 { max-width:none; }
+.vip-editorial :is(.vip-opening-story,.vip-chapter-content) > p:not(.vip-kicker,.club-note,.vip-exhibition-more) {
+  max-width:720px;
+  margin:0 0 1.35em;
+  font-size:clamp(18px,1.55vw,24px);
+  line-height:1.55;
+  letter-spacing:-.01em;
+}
+.vip-editorial :is(.vip-opening-story,.vip-chapter-content) > p:last-child { margin-bottom:0; }
+.vip-editorial .vip-opening-story > .vip-opening-lead { font-size:clamp(22px,2.1vw,32px); line-height:1.4; }
+.vip-editorial .vip-chapter-content strong,.vip-editorial .vip-opening-story strong,.vip-editorial > :is(.ex-grid,.intro) strong { font-weight:700; }
+.vip-editorial .club-block#heritage { background:#0a0a0b; color:#f4f4f0; border-bottom-color:rgba(255,255,255,.2); }
+.vip-editorial .club-block#calendar > .wrap { display:block; }
+.vip-editorial #calendar :is(.section-head,.vip-event-signup) { margin-bottom:clamp(20px,3vw,40px); }
+.vip-editorial .vip-calendar-shell { padding-top:clamp(20px,3vw,36px); border-top:1px solid var(--ink); }
+.vip-editorial .vip-calendar-frame { border-radius:0; }
+.vip-editorial #inquiry { scroll-margin-top:76px; }
+
+@media(max-width:980px) {
+  .vip-editorial :is(.vip-opening-grid,.club-block > .wrap) { grid-template-columns:minmax(0,1fr); gap:clamp(26px,5vw,44px); }
+  .vip-editorial .vip-opening-grid { gap:0; }
+  .vip-editorial .vip-opening-title { padding-block:clamp(40px,8vw,82px) 26px; }
+  .vip-editorial .vip-opening-story { padding-block:26px clamp(40px,8vw,82px); border-top:1px solid var(--line); }
+  .vip-editorial :is(.club-block,.partner-section) .section-head h2 { max-width:13ch; }
+}
+@media(max-width:680px) {
+  .vip-editorial { --gutter:20px; --mag-space:82px; }
+  .vip-editorial :is(.club-block,.vip-exhibition-spread,.partner-section) .section-head h2 { font-size:clamp(44px,13vw,66px); }
+  .vip-editorial :is(.vip-opening-story,.vip-chapter-content) > p:not(.vip-kicker,.club-note,.vip-exhibition-more) { font-size:18px; }
+  .vip-editorial .vip-opening-story > .vip-opening-lead { font-size:22px; }
+}
+@media(min-width:1920px) { .vip-editorial { --max:1740px; } }
+@media print {
+  .vip-editorial :is(.vip-opening-grid,.club-block > .wrap) { display:block; }
+  .vip-editorial .club-block#heritage { background:white; color:black; }
+}
