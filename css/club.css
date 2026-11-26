@@ -59,12 +59,11 @@
 .vip-editorial :is(.hero,.ex-hero) { background:transparent; }
 .vip-editorial .hero .hero-content {
   max-width:var(--max);
-  padding-block:clamp(2.5rem,6vw,5.25rem);
+  padding-block:var(--mag-space);
   text-align:left;
 }
 .vip-editorial .club-hero { min-height:0; }
 .vip-editorial .hero :is(h1,p.lead) { margin-inline:0; }
-.vip-editorial .hero h1 { font-size:clamp(2.15rem,4.5vw,4.25rem); }
 .vip-editorial :is(.hero p.lead,.ex-hero > p,.intro,.club-card p) { color:var(--mag-muted); }
 .vip-editorial .hero-actions { justify-content:flex-start; }
 .vip-editorial :is(.vip-kicker,.eyebrow,.meta) {
@@ -80,9 +79,7 @@
 .vip-opening-title,.vip-opening-story { padding-block:var(--mag-space); }
 .vip-opening h1 {
   margin:.4em 0 0;
-  max-width:14ch;
   color:var(--mag-ink);
-  font:500 clamp(2.55rem,5.1vw,5.1rem)/.99 var(--mag-serif);
   letter-spacing:-.044em;
   text-wrap:balance;
   hyphens:auto;
@@ -111,7 +108,6 @@
   background:transparent;
   border-radius:0;
 }
-.vip-editorial .club-card h3 { font-size:clamp(1.35rem,2.2vw,1.8rem); }
 .vip-editorial .club-quote { text-align:left; margin-inline:0; }
 .vip-editorial .club-quote blockquote { font-family:var(--mag-serif); text-wrap:pretty; }
 .vip-editorial :is(.club-card .btn,.club-block .btn,.hero .btn) { white-space:normal; text-align:center; }
@@ -124,7 +120,6 @@
   background:transparent;
 }
 .vip-editorial .ex-grid .card a { min-height:44px; }
-.vip-editorial :is(.ex-grid h2,.entry h2) { font-size:clamp(1.4rem,2.5vw,2rem); }
 .vip-editorial .ex-grid { column-gap:clamp(1.5rem,5vw,4rem); }
 .vip-editorial .partner-section { background:var(--mag-paper); }
 .vip-exhibition-spread {
@@ -147,7 +142,6 @@
 .vip-exhibition-card .vip-kicker { margin:0; }
 .vip-exhibition-card h3 {
   margin:.6rem 0 .45rem;
-  font:500 clamp(1.45rem,2.8vw,2.3rem)/1.08 var(--mag-serif);
   letter-spacing:-.028em;
   hyphens:auto;
 }

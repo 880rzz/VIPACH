@@ -219,7 +219,7 @@ def events_calendar(l):
  section+='<p class="club-note">'+e((c['note'] if contact_config['enabled'] else c['noteFallback']))+'</p>'
  section+='<div class="vip-calendar-shell" data-vip-calendar="'+e(url,quote=True)+'" data-show="'+e(c['show'],quote=True)+'" data-hide="'+e(c['hide'],quote=True)+'">'
  section+=para(c['privacy'])+'<button type="button" class="btn btn-outline" data-calendar-toggle aria-expanded="false" aria-controls="vip-calendar-panel" hidden>'+e(c['show'])+'</button> '+ext(url,c['open'])
- section+='<template><iframe class="vip-calendar-frame" title="'+e(c['frame'],quote=True)+'" referrerpolicy="no-referrer"></iframe></template><div id="vip-calendar-panel"></div></div>'
+ section+='<template><iframe class="vip-calendar-frame" title="'+e(c['frame'],quote=True)+'" referrerpolicy="no-referrer"></iframe></template><div id="vip-calendar-panel" class="google-calendar-responsive"></div></div>'
  section+=para(c['schoolNote'])+'<p>'+ext('https://www.magyariskola.at/event-details/fotoklub-2026',c['schoolLink'],fallback_lang='hu' if l!='hu' else None)+'</p>'
  section+='<p><a class="club-inline" href="mailto:'+e(calendar['email'])+'?subject='+quote(c['eventSubject'])+'">'+e(c['email'])+'</a></p>'
  return block(c['title'],section,'calendar',True)
@@ -317,8 +317,8 @@ def homepage(l,c):
 
 def layout(s,l,p):
  # One shared typography layer, loaded after any legacy archive or press page styles.
- css=menu_url(l,p,'/css/club.css')+'?v=spontan-original'
- source_css=menu_url(l,p,'/css/spontan-editorial.css')+'?v=87122e4'
+ css=menu_url(l,p,'/css/club.css')+'?v=newsroom-20261126'
+ source_css=menu_url(l,p,'/css/spontan-editorial.css')+'?v=87122e4-newsroom'
  for h in re.findall(r'<link\b[^>]*>',s):
   if re.search(r'\bhref="[^"]*css/(?:club|spontan-editorial)\.css(?:\?[^"]*)?"',h):
    s=s.replace(h,'',1)
