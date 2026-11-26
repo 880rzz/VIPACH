@@ -12,7 +12,11 @@
       "hide": "Hide calendar",
       "open": "Open calendar in Google",
       "frame": "Official calendar of VIPACH events",
-      "note": "A calendar entry does not guarantee availability. Include the event name and date in your email."
+      "note": "A calendar entry does not confirm your place. Use the contact form to tell us the event name and date.",
+      "signup": "Sign up for an event",
+      "eventHint": "To sign up, tell us which event you want to attend and include its date.",
+      "eventSubject": "VIPACH event registration",
+      "noteFallback": "A calendar entry does not confirm your place. Include the event name and date when you sign up."
     },
     "de": {
       "nav": "Termine",
@@ -24,7 +28,11 @@
       "hide": "Kalender ausblenden",
       "open": "Kalender bei Google öffnen",
       "frame": "Offizieller VIPACH-Veranstaltungskalender",
-      "note": "Ein Kalendereintrag garantiert keinen freien Platz. Nenne in deiner E-Mail den Namen und das Datum der Veranstaltung."
+      "note": "Ein Kalendereintrag bestätigt noch keinen Platz. Gib im Kontaktformular den Namen und das Datum der Veranstaltung an.",
+      "signup": "Für eine Veranstaltung anmelden",
+      "eventHint": "Nenne zur Anmeldung den Namen und das Datum der Veranstaltung, an der du teilnehmen möchtest.",
+      "eventSubject": "VIPACH-Veranstaltungsanmeldung",
+      "noteFallback": "Ein Kalendereintrag bestätigt noch keinen Platz. Gib bei der Anmeldung den Namen und das Datum der Veranstaltung an."
     },
     "hu": {
       "nav": "Programok",
@@ -36,7 +44,11 @@
       "hide": "Naptár elrejtése",
       "open": "Naptár megnyitása a Google oldalán",
       "frame": "A VIPACH hivatalos programnaptára",
-      "note": "A naptárbejegyzés nem jelent visszaigazolást. Az e-mailben írd meg a program nevét és dátumát."
+      "note": "A naptárbejegyzés nem jelent visszaigazolást. A kapcsolati űrlapon írd meg a program nevét és dátumát.",
+      "signup": "Jelentkezés a programra",
+      "eventHint": "Jelentkezés programra: írd meg, melyik eseményre jönnél, és add meg a dátumot is.",
+      "eventSubject": "VIPACH-programjelentkezés",
+      "noteFallback": "A naptárbejegyzés nem jelent visszaigazolást. A jelentkezéshez írd meg a program nevét és dátumát."
     }
   }
 }

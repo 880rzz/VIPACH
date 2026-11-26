@@ -5,6 +5,13 @@
   const form = section.querySelector('form');
   const note = section.querySelector('[role=status]');
   const send = form.querySelector('button[type=submit]');
+  const params = new URLSearchParams(location.search);
+  if (params.get('topic') === 'event') {
+    const context = document.querySelector('[data-event-context]');
+    if (context) context.hidden = false;
+    const fallback = section.querySelector('[data-contact-fallback]');
+    if (fallback) fallback.href += '?subject=' + fallback.dataset.eventSubject;
+  }
   let ready = false;
   function endpoint() {
     const url = new URL(section.dataset.vipachContact);
@@ -12,17 +19,18 @@
     return url.href;
   }
   const opts = {mode:'cors', cache:'no-store', referrerPolicy:'no-referrer', credentials:'omit'};
+  if (section.dataset.release !== 'yes') {
+    note.textContent = section.dataset.unavailable;
+    return;
+  }
   open.hidden = false;
   open.addEventListener('click', async () => {
     open.disabled = true;
     note.textContent = '';
-    if (section.dataset.release !== 'yes') {
-      note.textContent = section.dataset.unavailable;
-      open.disabled = false;
-      return;
-    }
     try {
-      const res = await fetch(endpoint(),opts);
+      const probe = new URL(endpoint());
+      probe.searchParams.set('capability', section.dataset.contactContext);
+      const res = await fetch(probe,opts);
       const info = await res.json();
       if (!res.ok || info.ok !== true || info.communityContact !== 'v1') throw Error('unavailable');
       ready = true;
@@ -48,7 +56,7 @@
     formData.set('gdpr_acceptance_text',section.dataset.acceptance);
     formData.set('privacy_version','vipach-community-2026-11-25-'+l);
     formData.set('page','https://www.vipach.at'+suffix+'/kapcsolat.html');
-    formData.set('processing_context','vipach-community-contact-v1');
+    formData.set('processing_context',section.dataset.contactContext);
     try{
       const res=await fetch(endpoint(),{...opts,method:'POST',body:new URLSearchParams(formData)});
       const receipt=await res.json();
