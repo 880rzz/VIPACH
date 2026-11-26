@@ -5,6 +5,7 @@
   if (!video || !shortcut) return;
 
   const gap = 8;
+  const header = document.querySelector('.site-header');
   let frame = 0;
   function dock() {
     const film = video.getBoundingClientRect();
@@ -18,11 +19,13 @@
     if (collides && film.height > 0) {
       // Prefer the space just above the film; on unusually short views, keep
       // the lower playback controls free without placing the link off-screen.
-      target = Math.max(gap, film.top - gap - box.height);
+      const clearHeader = (header?.getBoundingClientRect().bottom || 0) + gap;
+      const minTop = Math.min(clearHeader, Math.max(gap, dockTop));
+      target = Math.max(minTop, film.top - gap - box.height);
     }
     const shift = Math.min(0, target - dockTop);
-    if (shift) shortcut.style.translate = `0 ${shift}px`;
-    else shortcut.style.removeProperty('translate');
+    if (shift) shortcut.style.transform = `translateY(${shift}px)`;
+    else shortcut.style.removeProperty('transform');
   }
   function schedule() {
     if (frame) return;
