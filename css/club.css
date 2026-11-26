@@ -28,8 +28,8 @@
 .heritage-known strong{display:inline-block;margin-bottom:.2rem;color:var(--text);font-size:.86rem}
 .heritage-note{margin:0 0 2rem}
 
-.team-portrait{margin:0 0 .8rem}
-.team-portrait img{display:block;width:min(100%,9rem);height:auto;border-radius:.5rem}
+.team-portrait{margin:1rem 0}
+.team-portrait img{display:block;width:min(100%,11rem);height:auto;aspect-ratio:4/5;object-fit:contain;background:var(--mag-paper-2,#e7e7e2);border-radius:5px}
 .team-portrait figcaption,.team-profile-source{font-size:.85rem;color:var(--muted)}
 .team-portrait figcaption a{min-height:0!important}
 
