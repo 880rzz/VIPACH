@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.1",
-  "updatedAt": "2026-11-22",
+  "updatedAt": "2026-11-26",
   "editorialPolicy": "Separate (1) attested professional partnership from (2) trademark/logo reproduction permission. Do not infer logo licence from partnership confirmation. Do not infer terms, financial value, exclusivity or ambassador status.",
   "relationships": [
     {
@@ -15,12 +15,13 @@
       "partnershipVerificationStatus": "attested",
       "logoReproductionLicenseStatus": "license-verification-required",
       "logoReproductionEvidence": null,
-      "publicDisplay": "text-acknowledgment-only",
+      "publicDisplay": "organizer-attested-exact-mark",
       "publicLabel": {
         "hu": "Szakmai partner",
         "en": "Professional partner",
         "de": "Fachpartner"
-      }
+      },
+      "displayEvidence": "Organizer explicitly requested the exact uploaded Exhibition artwork for the VIPACH professional partner display on 2026-11-26; general trademark licence remains unverified."
     },
     {
       "id": "om-system-shop-spontan-2026",
@@ -40,8 +41,19 @@
         "en": "Featured exhibition supporter",
         "de": "Hauptförderer der Ausstellung"
       }
+    },
+    {
+      "id": "om-system-three-exhibitions",
+      "entityName": "OM SYSTEM",
+      "entityKind": "camera-brand",
+      "role": "exhibition-supporter",
+      "scope": "SPONTÁN 2026, Életem képe 2025 and As I Like It Austria 2025 only",
+      "website": "https://www.omsystemshop.hu/",
+      "evidenceType": "project-owner-confirmation",
+      "evidenceSource": "VIPACH organizer statement, 2026-11-26; exact exhibition hero placements also published",
+      "partnershipVerificationStatus": "attested"
     }
   ],
-  "displayAsset": null,
-  "displayAssetNote": "images/om-system-partner.svg retained in repo but not verified for public mark reproduction; pages use text acknowledgment."
+  "displayAsset": "images/partners/om-system-supporter.svg",
+  "displayAssetNote": "Use this exact Exhibition artwork in the requested club partner placements only. The legacy unverified SVG is still excluded; no separate general logo licence is claimed."
 }

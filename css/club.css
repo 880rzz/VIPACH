@@ -195,3 +195,5 @@
 }
 .vip-editorial .partner-mark-link img{width:100%;height:auto}
 .vip-editorial .partner-mark-link::after{justify-self:end}
+
+.vip-editorial .vip-opening-title .vip-opening-definition { max-width:38ch; margin:.95rem 0 0; color:var(--mag-muted,#515156); font-size:var(--vip-copy); line-height:1.58; }

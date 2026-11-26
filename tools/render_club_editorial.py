@@ -257,9 +257,9 @@ def inquiry_form(l):
  return block(d['title'],'<p class="vip-event-context" data-event-context hidden><strong>'+e(event['eventHint'])+'</strong></p><div '+attrs+'>'+(para(d['hint']) if contact_config['enabled'] else '')+'<button type="button" class="btn btn-outline" data-contact-open hidden>'+e(d['open'])+'</button><form class="club-inquiry-form" method="post" hidden>'+fields+'</form><p role="status" aria-live="polite">'+('' if contact_config['enabled'] else e(d['unavailable']))+'</p><p><a data-contact-fallback data-event-subject="'+e(quote(event['eventSubject']),quote=True)+'" href="mailto:office@vipach.at">office@vipach.at</a></p></div>','inquiry',True)
 # Start the homepage in the voice of the club, not with its navigation or a sign-up pitch.
 opening = {
- 'hu': ('A VIPACH története', 'Egy bécsi fotóklubból nyitott közösség nőtt ki.', 'Honnan indultunk', 'Hogyan működik a klub?'),
- 'en': ('The VIPACH story', 'A Vienna photography club grew into a community open to all.', 'Where we began', 'How the club works'),
- 'de': ('Die Geschichte von VIPACH', 'Aus einem Wiener Fotoclub wurde eine offene Gemeinschaft.', 'Wie alles begann', 'So funktioniert der Fotoclub'),
+ 'hu': ('A VIPACH története', 'Nyitott fotóklub Bécsben és Budapesten', 'Honnan indultunk', 'Hogyan működik a klub?'),
+ 'en': ('The VIPACH story', 'An open photography club in Vienna and Budapest', 'Where we began', 'How the club works'),
+ 'de': ('Die Geschichte von VIPACH', 'Ein offener Fotoclub in Wien und Budapest', 'Wie alles begann', 'So funktioniert der Fotoclub'),
 }
 # Each card points to the corresponding canonical, published Exhibition edition.
 # Keep these published shows distinct from the planned entries in the club archive.
@@ -318,10 +318,11 @@ def opening_film(l):
 
 def homepage(l,c):
  label,headline,origins,club_label=opening[l]
+ deck={"hu":"Fotósétákat, workshopokat és kiállításokat szervezünk. Kezdőket és tapasztalt fotósokat egyaránt várunk.","en":"We organise photo walks, workshops and exhibitions. Beginners and experienced photographers are equally welcome.","de":"Wir organisieren Fotowalks, Workshops und Ausstellungen. Ob du gerade anfängst oder schon länger fotografierst: Du bist willkommen."}[l]
  intro=(
   '<section class="vip-opening" aria-labelledby="vip-opening-title"><div class="wrap vip-opening-grid">'
   '<div class="vip-opening-title"><p class="vip-kicker">'+e(label)+' <span aria-hidden="true">/</span> VIPACH</p>'
-  '<h1 id="vip-opening-title">'+e(headline)+'</h1></div>'
+  '<h1 id="vip-opening-title">'+e(headline)+'</h1><p class="vip-opening-definition">'+e(deck)+'</p></div>'
   '<div class="vip-opening-story"><p class="vip-kicker"><span aria-hidden="true">01 / </span>'+e(origins)+'</p>'
   +para(c['roottext'])+'<p class="vip-opening-lead">'+e(c['lead'])+'</p>'
   +'<p class="vip-opening-links">'+ext(menu_url(l,'index.html',href(l,'bemutatkozas.html')),c['root'])
