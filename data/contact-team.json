@@ -24,6 +24,13 @@
         "author": "Bánhalmi Norbert",
         "width": 480,
         "height": 480
+      },
+      "exhibitionPortrait": {
+        "url": "https://static.wixstatic.com/media/b0aee1_b78663b208cd4e0ba20ff6b02880a6fe~mv2.jpg",
+        "displayUrl": "https://static.wixstatic.com/media/b0aee1_b78663b208cd4e0ba20ff6b02880a6fe~mv2.jpg/v1/fit/w_480,h_600,q_85/norbert-banhalmi.webp",
+        "source": "https://exhibition.vipach.at/hu/spontan-2026/#norbert-banhalmi-exhibitor",
+        "width": 480,
+        "height": 480
       }
     },
     {
@@ -35,7 +42,14 @@
       },
       "role": "art",
       "exhibition": "spontan-2026",
-      "anchor": "balogh-david-exhibitor"
+      "anchor": "balogh-david-exhibitor",
+      "exhibitionPortrait": {
+        "url": "https://static.wixstatic.com/media/801e9e_840e2d9264694d9ba08f09250faeace6~mv2.jpg",
+        "displayUrl": "https://static.wixstatic.com/media/801e9e_840e2d9264694d9ba08f09250faeace6~mv2.jpg/v1/fit/w_480,h_600,q_85/david-balogh.webp",
+        "source": "https://exhibition.vipach.at/hu/spontan-2026/#balogh-david-exhibitor",
+        "width": 450,
+        "height": 600
+      }
     },
     {
       "id": "viko-speier",
@@ -46,7 +60,14 @@
       },
       "role": "relations",
       "exhibition": "eletem-kepe",
-      "anchor": "artist-speier-viko"
+      "anchor": "artist-speier-viko",
+      "exhibitionPortrait": {
+        "url": "https://static.wixstatic.com/media/b0aee1_514011b67ae3450e870bc7b404aae8a5~mv2.jpg",
+        "displayUrl": "https://static.wixstatic.com/media/b0aee1_514011b67ae3450e870bc7b404aae8a5~mv2.jpg/v1/fit/w_480,h_600,q_85/viko-speier.webp",
+        "source": "https://exhibition.vipach.at/hu/eletem-kepe/#artist-speier-viko",
+        "width": 479,
+        "height": 479
+      }
     },
     {
       "id": "livia-ayadi",
@@ -57,7 +78,14 @@
       },
       "role": "vienna",
       "exhibition": "spontan-2026",
-      "anchor": "naylivart-exhibitor"
+      "anchor": "naylivart-exhibitor",
+      "exhibitionPortrait": {
+        "url": "https://static.wixstatic.com/media/771ca8_5170f5420be84a6982ae42566f010516~mv2.jpg",
+        "displayUrl": "https://static.wixstatic.com/media/771ca8_5170f5420be84a6982ae42566f010516~mv2.jpg/v1/fit/w_480,h_600,q_85/livia-ayadi.webp",
+        "source": "https://exhibition.vipach.at/hu/spontan-2026/#naylivart-exhibitor",
+        "width": 480,
+        "height": 320
+      }
     },
     {
       "id": "denise-trajkovska",
@@ -68,18 +96,14 @@
       },
       "role": "vienna",
       "exhibition": "spontan-2026",
-      "anchor": "denise-trajkovska"
-    },
-    {
-      "id": "mariann-kobzi",
-      "names": {
-        "hu": "Kobzi Mariann",
-        "en": "Mariann Kobzi",
-        "de": "Mariann Kobzi"
-      },
-      "role": "budapest",
-      "exhibition": null,
-      "anchor": null
+      "anchor": "denise-trajkovska",
+      "exhibitionPortrait": {
+        "url": "https://static.wixstatic.com/media/cc69dd_fa8a2bfb1d28446b89afccc2901a353a~mv2.jpg",
+        "displayUrl": "https://static.wixstatic.com/media/cc69dd_fa8a2bfb1d28446b89afccc2901a353a~mv2.jpg/v1/fit/w_480,h_600,q_85/denise-trajkovska.webp",
+        "source": "https://exhibition.vipach.at/hu/spontan-2026/#denise-trajkovska",
+        "width": 399,
+        "height": 600
+      }
     },
     {
       "id": "eszter-holcz",
@@ -90,7 +114,14 @@
       },
       "role": "social",
       "exhibition": "spontan-2026",
-      "anchor": "eszter-holcz"
+      "anchor": "eszter-holcz",
+      "exhibitionPortrait": {
+        "url": "https://static.wixstatic.com/media/cc56a5_e80d4dbe53fa4e8a9affead277f735e5~mv2.png",
+        "displayUrl": "https://static.wixstatic.com/media/cc56a5_e80d4dbe53fa4e8a9affead277f735e5~mv2.png/v1/fit/w_480,h_600,q_85/eszter-holcz.webp",
+        "source": "https://exhibition.vipach.at/hu/spontan-2026/#eszter-holcz",
+        "width": 480,
+        "height": 534
+      }
     }
   ],
   "localized": {
@@ -130,5 +161,9 @@
       "spontan-2026": "SPONTÁN",
       "eletem-kepe": "Das Bild meines Lebens"
     }
+  },
+  "portraitUse": {
+    "scope": "VIPACH contact team section in HU, EN and DE only",
+    "authority": "VIPACH organizer requested display of the exact published Exhibition portraits, 2026-11-26. No change to licence or reuse rights."
   }
 }

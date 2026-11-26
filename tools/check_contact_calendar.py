@@ -16,13 +16,20 @@ for k in ('en','de','hu'):
   css = './css/public-links.css' if k == 'hu' else '../css/public-links.css'
   assert s.count(f'href="{css}"') == 1
   assert '/events.html"' in s
- assert contact.count('class="club-card contact-team-person"')==7
- assert contact.count('class="team-portrait"')==1
+ assert contact.count('class="club-card contact-team-person"')==6
+ assert contact.count('class="team-portrait"')==6
+ assert 'mariann-kobzi' not in contact
  prefix='' if k=='en' else k+'/'
  for p in data['people']:
-  if p['exhibition']:
-   url='https://exhibition.vipach.at/'+prefix+p['exhibition']+'/#'+p['anchor']
-   assert url in contact
+  url='https://exhibition.vipach.at/'+prefix+p['exhibition']+'/#'+p['anchor']
+  assert url in contact
+  card=re.search(r'<article class="club-card contact-team-person" id="team-'+re.escape(p['id'])+r'">(.*?)</article>',contact,re.S)[1]
+  assert re.search(r'</h3>\s*<figure class="team-portrait"><img\b[^>]*>',card)
+  assert card.index('</figure>') < card.index('<p>')
+  if p.get('portrait'):
+   assert p['portrait']['path'] in card and 'CC BY-SA 4.0' in card
+  else:
+   assert p['exhibitionPortrait']['displayUrl'] in card and 'referrerpolicy="no-referrer"' in card
  assert data['people'][0]['primary'][k] in contact
  assert 'office@vipach.at' in events and events.count('<iframe')==1
  assert '<div id="vip-calendar-panel" class="google-calendar-responsive"></div>' in events
@@ -40,7 +47,7 @@ for k in ('en','de','hu'):
  assert ('data-release="yes"' in contact) == contact_config['enabled']
  assert 'data-contact-context="vipach-community-contact-v1"' in contact
  assert calendar['localized'][k]['title'] in events
-print('PASS: seven live-sourced roles, exact profile links in three languages, independently licensed portrait, opt-in calendar and direct WhatsApp.')
+print('PASS: six live-sourced roles, exact profile links and portraits in three languages, opt-in calendar and direct WhatsApp.')
 
 calendar_css=(root/'css/spontan-editorial.css').read_text()
 assert 'aspect-ratio:4 / 3' in calendar_css and 'aspect-ratio:10 / 13' in calendar_css

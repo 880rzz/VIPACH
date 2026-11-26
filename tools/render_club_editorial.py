@@ -210,7 +210,12 @@ def contact_team(l):
   if pic:
    src=('' if l=='hu' else '../')+pic['path']
    figure='<figure class="team-portrait"><img src="'+e(src,quote=True)+'" width="'+str(pic['width'])+'" height="'+str(pic['height'])+'" loading="lazy" decoding="async" alt=""><figcaption>'+e(photo+': '+pic['author'])+' · '+ext(pic['source'],'Commons')+' · '+ext(pic['license'],'CC BY-SA 4.0')+'<br>'+e(changes)+'</figcaption></figure>'
-  entries.append('<article class="club-card contact-team-person" id="team-'+e(person['id'],quote=True)+'">'+figure+'<h3>'+heading+'</h3><p>'+e(c[person['role']])+'</p>'+profile+'</article>')
+  elif person.get('exhibitionPortrait'):
+   portrait=person['exhibitionPortrait']
+   # The verified display URL is a sized derivative of the same public portrait.
+   assert re.fullmatch(r'https://static[.]wixstatic[.]com/media/[a-zA-Z0-9_~.-]+/v1/fit/w_480,h_600,q_85/[a-z-]+[.]webp',portrait['displayUrl'])
+   figure='<figure class="team-portrait"><img src="'+e(portrait['displayUrl'],quote=True)+'" width="'+str(portrait['width'])+'" height="'+str(portrait['height'])+'" loading="lazy" decoding="async" alt="" referrerpolicy="no-referrer"></figure>'
+  entries.append('<article class="club-card contact-team-person" id="team-'+e(person['id'],quote=True)+'"><h3>'+heading+'</h3>'+figure+'<p>'+e(c[person['role']])+'</p>'+profile+'</article>')
  return block(c['title'],grid(*entries),'club-team')
 def events_calendar(l):
  c=calendar['localized'][l]
@@ -257,9 +262,9 @@ def inquiry_form(l):
  return block(d['title'],'<p class="vip-event-context" data-event-context hidden><strong>'+e(event['eventHint'])+'</strong></p><div '+attrs+'>'+(para(d['hint']) if contact_config['enabled'] else '')+'<button type="button" class="btn btn-outline" data-contact-open hidden>'+e(d['open'])+'</button><form class="club-inquiry-form" method="post" hidden>'+fields+'</form><p role="status" aria-live="polite">'+('' if contact_config['enabled'] else e(d['unavailable']))+'</p><p><a data-contact-fallback data-event-subject="'+e(quote(event['eventSubject']),quote=True)+'" href="mailto:office@vipach.at">office@vipach.at</a></p></div>','inquiry',True)
 # Start the homepage in the voice of the club, not with its navigation or a sign-up pitch.
 opening = {
- 'hu': ('A VIPACH története', 'Nyitott fotóklub Bécsben és Budapesten', 'Honnan indultunk', 'Hogyan működik a klub?'),
- 'en': ('The VIPACH story', 'An open photography club in Vienna and Budapest', 'Where we began', 'How the club works'),
- 'de': ('Die Geschichte von VIPACH', 'Ein offener Fotoclub in Wien und Budapest', 'Wie alles begann', 'So funktioniert der Fotoclub'),
+ 'hu': ('A VIPACH története', 'A fotográfia összehoz.', 'Honnan indultunk', 'Hogyan működik a klub?'),
+ 'en': ('The VIPACH story', 'Photography brings us together.', 'Where we began', 'How the club works'),
+ 'de': ('Die Geschichte von VIPACH', 'Fotografie verbindet.', 'Wie alles begann', 'So funktioniert der Fotoclub'),
 }
 # Each card points to the corresponding canonical, published Exhibition edition.
 # Keep these published shows distinct from the planned entries in the club archive.
@@ -318,7 +323,7 @@ def opening_film(l):
 
 def homepage(l,c):
  label,headline,origins,club_label=opening[l]
- deck={"hu":"Fotósétákat, workshopokat és kiállításokat szervezünk. Kezdőket és tapasztalt fotósokat egyaránt várunk.","en":"We organise photo walks, workshops and exhibitions. Beginners and experienced photographers are equally welcome.","de":"Wir organisieren Fotowalks, Workshops und Ausstellungen. Ob du gerade anfängst oder schon länger fotografierst: Du bist willkommen."}[l]
+ deck={"hu":"A VIPACH nyitott fotóklub Bécsben és Budapesten. Fotósétákat, workshopokat és kiállításokat szervezünk. Kezdőket és tapasztalt fotósokat egyaránt várunk.","en":"VIPACH is an open photography club in Vienna and Budapest. We organise photo walks, workshops and exhibitions, and welcome beginners and experienced photographers alike.","de":"VIPACH ist ein offener Fotoclub in Wien und Budapest. Wir organisieren Fotowalks, Workshops und Ausstellungen. Ob du gerade anfängst oder schon länger fotografierst: Du bist willkommen."}[l]
  intro=(
   '<section class="vip-opening" aria-labelledby="vip-opening-title"><div class="wrap vip-opening-grid">'
   '<div class="vip-opening-title"><p class="vip-kicker">'+e(label)+' <span aria-hidden="true">/</span> VIPACH</p>'
@@ -335,7 +340,7 @@ def homepage(l,c):
 
 def layout(s,l,p):
  # One shared typography layer, loaded after any legacy archive or press page styles.
- css=menu_url(l,p,'/css/club.css') + ('?v=20261126-media' if p=='index.html' else '?v=newsroom-20261126')
+ css=menu_url(l,p,'/css/club.css') + ('?v=20261126-club-copy' if p in {'index.html','kapcsolat.html'} else '?v=newsroom-20261126')
  source_css=menu_url(l,p,'/css/spontan-editorial.css')+'?v=87122e4-newsroom'
  for h in re.findall(r'<link\b[^>]*>',s):
   if re.search(r'\bhref="[^"]*css/(?:club|spontan-editorial)\.css(?:\?[^"]*)?"',h):
