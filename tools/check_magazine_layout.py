@@ -1,7 +1,8 @@
 """Layout parity for the SPONTÁN-inspired VIPACH community publishing surface."""
 from html import unescape
+from home_sections import COPY, IDS, DRAWINGS
 import re
-from render_club_editorial import D, R, file, homepage, layout, menu_pages, opening, service_asset, story_chapters
+from render_club_editorial import D, R, blog_history, file, homepage, layout, menu_pages, opening, service_asset, story_chapters
 
 for locale, strings in D['localized'].items():
     for page in menu_pages:
@@ -35,7 +36,7 @@ for locale, strings in D['localized'].items():
     assert about.count('id="origin-story"') == 1 and 'https://www.magyariskola.at/tortenetunk' in about
     assert 'vmfa.museum/exhibitions/' in about
     assert opening[locale][1] in unescape(opening_section)
-    assert opening_section.index('href="#join"') < opening_section.index('Magnum Photos')
+    assert opening_section.index('events.html#join') < opening_section.index('Magnum Photos')
     assert opening_section.count('<video ') == 1
     assert '<video controls playsinline preload="none" width="1280" height="720"' in opening_section
     assert 'autoplay' not in opening_section
@@ -48,17 +49,34 @@ for locale, strings in D['localized'].items():
 
     assert re.search(r'poster="(?:\./|\.\./)vipach-film-poster\.webp"', opening_section)
     assert re.search(r'<source src="(?:\./|\.\./)vipach-web\.mp4" type="video/mp4">', opening_section)
-    feature = body.split('id="featured-exhibitions"',1)[1].split('</section>',1)[0]
-    assert feature.count('<article class="vip-exhibition-card">') == 3, locale
-    assert re.findall(r'<img class="vip-exhibition-cover" src="[^"]*/exhibition-covers/([a-z-]+)-(?:2025-|2026-)?cover[.]webp" width="(800|1000)" height="([0-9]+)" alt="" loading="lazy" decoding="async">', feature) == [
-        ('spontan', '800', '800'), ('eletem-kepe', '1000', '888'), ('as-i-like-it-austria', '1000', '1000')
+    assert opening_section.index(COPY[locale]['how']) < opening_section.index('<video ')
+    assert opening_section.index(COPY[locale]['meet'].split('.')[0]) < opening_section.index('<video ')
+    assert opening_section.index(COPY[locale]['activities'].split('.')[0]) < opening_section.index('<video ')
+    first, directory = body.split('</section>', 1)
+    assert directory.startswith('<section class="vip-home-directory"') and directory.endswith('</section>')
+    assert re.search(r'</main>\s*<footer\b', home)
+    assert directory.count('<section ') == 1 and '<video' not in directory and '<iframe' not in body
+    tiles = re.findall(r'<a class="vip-home-tile" data-topic="([^"]+)" href="([^"]+)"[^>]*>(.*?)</a>', directory, re.S)
+    assert tuple(t[0] for t in tiles) == IDS, (locale, tiles)
+    assert [t[1] for t in tiles] == [
+        './magyar-fotografusok.html', './fotokiallitasok.html', './events.html',
+        D['blog'][locale]['category'], blog_history[locale][1], './kapcsolat.html'
     ], locale
-    prefix = 'https://exhibition.vipach.at/' + ('' if locale == 'en' else locale + '/')
-    assert re.findall(r'href="(https://exhibition.vipach.at/[^"]+)"', feature) == [
-        prefix + slug + '/' for slug in ('spontan-2026', 'eletem-kepe', 'as-i-like-it-austria')
-    ], locale
-    assert body.index('vip-opening-title') < body.index('id="featured-exhibitions"') < body.index('id="learn"')
-    assert body.index('id="learn"') < body.index('id="stories"') < body.index('id="join"')
+    for (key, url, content), title, desc in zip(tiles, COPY[locale]['labels'], COPY[locale]['descriptions'], strict=True):
+        assert DRAWINGS[key] in content and content.count('<svg') == 2
+        assert title in unescape(content) and desc in unescape(content), (locale,key)
+        assert 'aria-hidden="true"' in content and '<img ' not in content
+    archive = file(locale, 'fotokiallitasok.html').read_text()
+    covers = re.findall(r'<img class="vip-archive-cover" src="[^"]*/exhibition-covers/([^"]+)" width="(800|1000)" height="([0-9]+)" alt=""', archive)
+    assert covers == [
+        ('as-i-like-it-austria-2025-cover.webp', '1000', '1000'),
+        ('eletem-kepe-2025-cover.webp', '1000', '888'),
+        ('spontan-2026-cover.webp', '800', '800')
+    ], (locale, covers)
+    calendar = file(locale, 'events.html').read_text().split('<main',1)[1].split('</main>',1)[0]
+    assert calendar.index('id="calendar"') < calendar.index('id="join"')
+    assert set(D['channels'].values()) <= set(re.findall(r'href="([^"]+)"', calendar))
+    assert 'kapcsolat.html?topic=event#inquiry' in calendar
 print('PASS: story-first homepage and shared editorial layout on 45 English, German and Hungarian pages.')
 
 css = (R / 'css/spontan-editorial.css').read_text()
