@@ -2,6 +2,7 @@ from pathlib import Path
 from html import escape as e
 from vipach_highlights import highlight
 from heritage_exhibitions import editorial_note, venues_for
+from heritage_featured import FEATURED, additional_work, featured_work, portrait_source
 from posixpath import dirname, relpath
 from urllib.parse import quote, urlsplit, urlunsplit
 import json,re
@@ -174,22 +175,33 @@ def about(l,c):
  roots=ext(origin_school,school_label[l]+' · BMI')+' '+ext(forigin,federation_label[l])
  origin_heading={"hu":"A bécsi fotóklubtól a VIPACH-ig","en":"From a local photo club to VIPACH","de":"Vom Wiener Fotoclub zu VIPACH"}[l]
  return block(origin_heading,para(c['roottext'])+'<p class="club-source-links">'+roots+'</p>'+ext(href(l,'magyar-fotografusok.html'),c['canonLabel']))+block(c['path'],para(c['pathtext'])+ext(portfolio[l],'BANHALMI Photography'),alt=True)
-def heritage_figure(r,l,c):
- asset=image_data.get(r['id'])
+def heritage_figure(r,l,c,asset=None,self_portrait=False):
  if not asset:return ''
- role=c['imagePortrait'] if asset['role']=='portrait' else c['imageWork']
+ role=({'hu':'Önarckép','en':'Self-portrait','de':'Selbstporträt'}[l] if self_portrait else c['imagePortrait']) if asset['role']=='portrait' or self_portrait else c['imageWork']
  prefix='' if l=='hu' else '../'
  src=prefix+asset['path']
  attrs='width="'+str(asset['width'])+'" height="'+str(asset['height'])+'" loading="lazy" decoding="async"'
  title=asset['title']
- alt=(role+': '+r['name'][l]) if asset['role']=='portrait' else (role+': '+title)
+ alt=(role+': '+r['name'][l]) if asset['role']=='portrait' or self_portrait else (role+': '+title)
  return '<figure class="heritage-image"><img src="'+e(src,quote=True)+'" alt="'+e(alt,quote=True)+'" '+attrs+'><figcaption><strong>'+e(role)+'</strong> · '+e(title)+'<br>'+e(c['imageCredit'])+': '+e(asset['credit'])+' · '+ext(asset['licenseUrl'],asset['license'],'heritage-credit-link')+' · '+ext(asset['source'],c['imageSource'],'heritage-credit-link')+'<br>'+e(c['imageEdited'])+'</figcaption></figure>'
 
 def heritage_profile(r,l,c,links):
  h='<article class="club-card heritage-profile" id="'+e(r['id'],quote=True)+'"><h3>'+e(r['name'][l])+'</h3>'
  if r['dates']:h+='<p class="heritage-dates">'+e(r['dates'])+'</p>'
- h+=heritage_figure(r,l,c)
- return h+'<p class="heritage-known"><strong>'+e(c['knownFor'])+'</strong><br>'+e(r['description'][l])+'</p>'+venues_for(r['id'],l,ext)+links+'</article>'
+ ident=r['id']
+ former=image_data.get(ident)
+ is_self_portrait=ident=='lucien-herve'
+ portrait=image_data.get(ident+'--portrait') or (former if former and (former['role']=='portrait' or is_self_portrait) else None)
+ local_work=image_data.get(ident+'--featured')
+ extra=''
+ if not local_work and former and former['role']=='work' and not is_self_portrait:
+  if FEATURED[ident]['work'].get('useExistingImage'):
+   local_work=former
+  else:
+   extra=heritage_figure(r,l,c,former)
+ h+=heritage_figure(r,l,c,portrait,self_portrait=is_self_portrait) if portrait else portrait_source(ident,l,ext,r['name'][l])
+ h+='<p class="heritage-known"><strong>'+e(c['knownFor'])+'</strong><br>'+e(r['description'][l])+'</p>'
+ return h+featured_work(ident,l,ext,heritage_figure(r,l,c,local_work))+additional_work(l,extra)+venues_for(ident,l,ext)+links+'</article>'
 
 def photographers(l,c):
  q='<div class="club-quote"><blockquote><p>'+e(c['quote'])+'</p></blockquote><p>'+e(c['attribution'])+'</p><p>'+e(c['quoteguard'])+'</p><details><summary>'+e(c['sources'])+'</summary><p>'+' · '.join(ext(url,label) for url,label in zip(D['quoteSources'],('Capa Center','Magyar Nemzeti Bank','Virginia Museum of Fine Arts')))+'</p></details></div>'
@@ -336,37 +348,32 @@ def exhibition_cards(l):
  )
 
 def opening_film(l):
- titles={'hu':'A VIPACH fotóklub bemutatkozó filmje','en':'Meet the VIPACH photography club','de':'Der VIPACH-Fotoclub stellt sich vor'}
+ titles={'hu':'A VIPACH fotóklub bemutatkozó filmje','en':'An introduction to the VIPACH photography club','de':'Vorstellungsfilm des VIPACH-Fotoclubs'}
  links={'hu':'A klubfilm megnyitása','en':'Open the club film','de':'Clubfilm öffnen'}
  descriptions={
-  'hu':('Mi látható a filmben?', 'Fotósok portrékat készítenek egy stúdióban és a szabadban. A következő képeken egy bécsi körhinta látszik, majd egy kiállítótérben összegyűlt látogatók. A képeken megjelenik a VIPACH felirat.'),
-  'en':('What’s shown in the film?', 'Photographers take portraits in a studio and outdoors. The montage cuts to a Viennese carousel and then to visitors gathered at an exhibition. The name VIPACH appears over the footage.'),
-  'de':('Was ist im Film zu sehen?', 'Fotografinnen und Fotografen machen Porträts im Studio und im Freien. Nach Szenen bei einem Wiener Karussell zeigt der Film Besucherinnen und Besucher auf einer Ausstellung. Über den Bildern erscheint der Schriftzug VIPACH.'),
+  'hu':'A film képei: fotósok portrékat készítenek egy stúdióban és a szabadban. Egy bécsi körhinta, majd egy kiállítás látogatói látszanak. A képeken megjelenik a VIPACH felirat.',
+  'en':'The film shows photographers taking portraits in a studio and outdoors, a Viennese carousel and visitors at an exhibition. The name VIPACH appears over the footage.',
+  'de':'Der Film zeigt Porträtaufnahmen im Studio und im Freien, ein Wiener Karussell und Besucherinnen und Besucher einer Ausstellung. Über den Bildern erscheint der Schriftzug VIPACH.',
  }
- label,description=descriptions[l]
  video=menu_url(l,'index.html','/vipach-web.mp4')
  poster=menu_url(l,'index.html','/vipach-film-poster.webp')
- return (f'<figure class="vip-opening-film"><video controls playsinline preload="none" width="1280" height="720" poster="{poster}" aria-label="{e(titles[l],quote=True)}" aria-details="vipach-film-visual-description">'
+ return (f'<figure class="vip-opening-film"><video controls playsinline preload="none" width="1280" height="720" poster="{poster}" aria-label="{e(titles[l],quote=True)}" aria-describedby="vipach-film-visual-description">'
          f'<source src="{video}" type="video/mp4"><a href="{video}">{e(links[l])}</a></video>'
-         f'<figcaption>{e(titles[l])} <span aria-hidden="true">·</span> 0:33'
-         f'<details class="vip-film-description" id="vipach-film-visual-description"><summary>{e(label)}</summary>'
-         f'<p>{e(description)}</p></details></figcaption></figure>')
+         f'<p id="vipach-film-visual-description" hidden>{e(descriptions[l])}</p></figure>')
 
 def homepage(l,c):
- label,headline,_,club_label=opening[l]
+ _,headline,_,club_label=opening[l]
  story=D['originStory'][l]
- story_text,welcome=story['opening'].split('<p class="vip-opening-lead">',1)
  headline_cta={'hu':'Csatlakozás a klubhoz','en':'Join the club','de':'Im Club mitmachen'}[l]
- deck={"hu":"A VIPACH nyitott fotóklub Bécsben és Budapesten. Fotósétákat, workshopokat és kiállításokat szervezünk. Kezdőket és tapasztalt fotósokat egyaránt várunk.","en":"VIPACH is an open photography club in Vienna and Budapest. We organise photo walks, workshops and exhibitions, and welcome beginners and experienced photographers alike.","de":"VIPACH ist ein offener Fotoclub in Wien und Budapest. Wir organisieren Fotowalks, Workshops und Ausstellungen. Ob du gerade anfängst oder schon länger fotografierst: Du bist willkommen."}[l]
  intro=(
   '<section class="vip-opening" aria-labelledby="vip-opening-title"><div class="wrap vip-opening-grid">'
-  '<div class="vip-opening-title"><p class="vip-kicker">'+e(label)+' <span aria-hidden="true">/</span> VIPACH</p>'
-  '<h1 id="vip-opening-title">'+e(headline)+'</h1><p class="vip-opening-definition">'+e(deck)+'</p><p class="vip-opening-action"><a class="btn btn-solid" href="#join">'+e(headline_cta)+'</a></p></div>'
+  '<div class="vip-opening-title"><p class="vip-opening-brand" lang="en">VIPACH <span aria-hidden="true">/</span> Vienna Photo Art &amp; Creative Hub</p>'
+  '<h1 id="vip-opening-title">'+e(headline)+'</h1><p class="vip-opening-definition">'+e(story['homeLead'])+'</p>'
+  '<p class="vip-opening-action"><a class="btn btn-solid" href="#join">'+e(headline_cta)+'</a></p>'
+  '<p class="vip-opening-definition vip-opening-name-origin">'+story['nameOriginHtml']+'</p></div>'
   '<div class="vip-opening-story"><p class="vip-kicker"><span aria-hidden="true">01 / </span>'+e(story['kicker'])+'</p>'
-  +story_text+'</div></div>'+opening_film(l)
-  +'<div class="wrap vip-opening-followup"><p class="vip-opening-lead">'+welcome
-  +'<p class="vip-opening-links">'+ext(menu_url(l,'index.html',href(l,'bemutatkozas.html')+'#origin-story'),story['storylink'])
-  +'</p></div></section>'
+  +story['opening']+'<p class="vip-opening-links">'+ext(menu_url(l,'index.html',href(l,'bemutatkozas.html')+'#origin-story'),story['storylink'])
+  +'</p></div></div>'+opening_film(l)+'</section>'
  )
  summary={
   'hu':'A klub alkalmain együtt fotózunk, képeket elemzünk, és a fotótörténetből merítünk ötleteket a saját munkáinkhoz.',
@@ -379,8 +386,8 @@ def homepage(l,c):
 
 def layout(s,l,p):
  # One shared typography layer, loaded after any legacy archive or press page styles.
- css=menu_url(l,p,'/css/club.css')+('?v=heritage-venues-20261126' if p=='magyar-fotografusok.html' else '?v=accessible-main-20261126')
- source_css=menu_url(l,p,'/css/spontan-editorial.css')+'?v=vipach-mobile-20261126'+('-calendar' if p=='events.html' else '')
+ css=menu_url(l,p,'/css/club.css')+('?v=heritage-works-20261126' if p=='magyar-fotografusok.html' else '?v=heritage-home-20261126' if p=='index.html' else '?v=accessible-main-20261126')
+ source_css=menu_url(l,p,'/css/spontan-editorial.css')+'?v=vipach-mobile-20261126'+('-calendar' if p=='events.html' else '-hero' if p=='index.html' else '')
  for h in re.findall(r'<link\b[^>]*>',s):
   if re.search(r'\bhref="[^"]*css/(?:club|spontan-editorial)\.css(?:\?[^"]*)?"',h):
    s=s.replace(h,'',1)

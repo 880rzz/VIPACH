@@ -26,6 +26,11 @@
 .heritage-credit-link{font-size:inherit;text-decoration:none}
 .heritage-known strong{display:inline-block;margin-bottom:.2rem;color:var(--text);font-size:.86rem}
 .heritage-note{margin:0 0 1rem}
+.heritage-featured{margin:1.1rem 0 1.25rem;padding:.75rem 0 .45rem;border-top:1px solid var(--mag-line)}
+.heritage-featured h4{margin:0 0 .4rem;font:700 .9rem/1.4 var(--mag-sans);color:var(--mag-ink)}
+.heritage-featured .heritage-featured-title{margin:.35rem 0 .4rem;color:var(--mag-ink)}
+.heritage-featured .heritage-featured-description{margin:.45rem 0 .15rem}
+.heritage-featured-link,.heritage-portrait-source{font-size:.86rem;line-height:1.35;overflow-wrap:anywhere}
 .heritage-visit-note{margin:0 0 2rem;color:var(--mag-muted);font-size:.9rem}
 .heritage-venues{margin:1rem 0;padding:.75rem .8rem;border-inline-start:2px solid var(--accent,#765812);background:var(--mag-paper-2,#e7e7e2);min-width:0}
 .heritage-venues-heading{margin:0 0 .45rem;font:700 .9rem/1.4 var(--mag-sans);color:var(--mag-ink)}
@@ -184,26 +189,9 @@
   object-fit:contain;
   background:#111;
 }
-.vip-opening-film figcaption {
-  padding-block:.65rem;
-  border-bottom:1px solid var(--mag-line);
-  color:var(--mag-muted);
-  font-size:.9375rem;
-}
-
 #main[tabindex="-1"] {
   scroll-margin-block-start:calc(var(--vip-masthead-row,60px) + var(--vip-masthead-border,1px) + .75rem);
 }
-.vip-film-description > summary {
-  width:fit-content;
-  min-height:44px;
-  align-content:center;
-  color:var(--mag-ink);
-  cursor:pointer;
-}
-.vip-film-description > summary:focus-visible { outline:2px solid var(--mag-ink); outline-offset:2px; }
-.vip-film-description > p { max-width:62ch; margin:0 0 .65rem; line-height:1.55; }
-
 /* Keep headings and blocks distinct without flattening the editorial hierarchy. */
 .vip-editorial :is(.vip-opening-title,.vip-opening-story,.vip-chapter-content,.partner-copy,.vip-exhibition-card){min-width:0}
 .vip-editorial .vip-exhibition-card{display:flex;flex-direction:column}

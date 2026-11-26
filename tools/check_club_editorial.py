@@ -72,7 +72,7 @@ for l in ['en','de','hu']:
    assert f'<h1>{title}</h1>' in s and f'<title>{title} | VIPACH</title>' in s
    assert re.findall(r'<article class="club-card heritage-profile" id="([^"]+)">',s)==profiles
    assert 'class="heritage-frame"' not in s
-   assert s.count('<figure class="heritage-image"><img ')==11
+   assert s.count('<div class="heritage-featured"><h4>')==18
    assert s.count('class="heritage-venues"')==18
    assert s.count('heritage-exhibitions.js')==1
    for profile,article in re.findall(r'<article class="club-card heritage-profile" id="([^"]+)">(.*?)</article>',s,re.S):

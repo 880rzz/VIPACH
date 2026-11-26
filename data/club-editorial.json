@@ -70,7 +70,7 @@
       "imageCredit": "Fotó",
       "imageSource": "Wikimedia Commons-forrás",
       "imageEdited": "Webes méret, vágás nélkül.",
-      "heritageNote": "A 18 alkotó adatlapja a legkorábban született fotográfustól a legfiatalabbig követi egymást. A képaláírás jelzi, hogy portrét vagy az alkotó művét látod. Ahol nincs igazoltan újraközölhető kép, az adatlap szöveges.",
+      "heritageNote": "A 18 alkotó adatlapja a legkorábban született fotográfustól a legfiatalabbig követi egymást. A képaláírás jelzi, hogy portrét vagy az alkotó művét látod. Ahol egy képet itt nem közölhetünk újra, a mű vagy a portré forrásoldalára linkelünk.",
       "chronologyHeading": "Születési sorrendben"
     },
     "en": {
@@ -143,7 +143,7 @@
       "imageCredit": "Image credit",
       "imageSource": "Wikimedia Commons source",
       "imageEdited": "Resized for the web; uncropped.",
-      "heritageNote": "The 18 profiles are arranged by date of birth, from the earliest-born photographer to the youngest. Each caption identifies a portrait or a photograph by the featured artist. Profiles without a verified reusable image remain text-only.",
+      "heritageNote": "The 18 profiles are arranged by date of birth, from the earliest-born photographer to the youngest. Each caption identifies a portrait or a photograph by the featured artist. Where we cannot reproduce an image here, we link to the source for the work or portrait.",
       "chronologyHeading": "In order of birth"
     },
     "de": {
@@ -216,7 +216,7 @@
       "imageCredit": "Bildnachweis",
       "imageSource": "Quelle: Wikimedia Commons",
       "imageEdited": "Für das Web verkleinert; unbeschnitten.",
-      "heritageNote": "Die 18 Porträts sind nach Geburtsdatum geordnet, von der frühesten Geburt bis zur jüngsten Person. Die Bildunterschrift unterscheidet Porträts von Werken der vorgestellten Person. Wo kein nachweislich nachnutzbares Bild verfügbar ist, bleibt der Steckbrief rein textlich.",
+      "heritageNote": "Die 18 Porträts sind nach Geburtsdatum geordnet, von der frühesten Geburt bis zur jüngsten Person. Die Bildunterschrift unterscheidet Porträts von Werken der vorgestellten Person. Wenn wir ein Bild hier nicht wiedergeben können, verlinken wir zur Quelle des Werks oder des Porträts.",
       "chronologyHeading": "Nach Geburtsdatum"
     }
   },
@@ -310,7 +310,9 @@
   ],
   "originStory": {
     "hu": {
-      "opening": "<p>A fotóklub ötlete <strong>New Yorkban</strong> született. Bánhalmi Norbert visszaemlékezése szerint ott tanult fotográfiát, amikor egy nemzetközi csoporttal ellátogatott a Magnum Photoshoz. A tanár egy Robert Capának tulajdonított tréfával kezdett: <em>„Nem elég tehetségesnek lenni, magyarnak is kell lenni.”</em></p><p>Aztán Norbertre mutatott. A magyar fotográfia örökségéről beszélt: jó dolog kapni belőle, és felelősség továbbadni. Norbert ott határozta el, hogy <strong>annyit tanul, amennyit csak tud, és megosztja másokkal, amit megtanult</strong>.</p><p class=\"vip-opening-lead\">Ebből lett a VIPACH: <strong>magyar gyökerű, mindenkinek nyitott fotóklub</strong>. A közös nyelvünk az angol. Telefonnal is jöhetsz, fényképezőgéppel is. A saját látásmódodra vagyunk kíváncsiak.</p>",
+      "homeLead": "A VIPACH magyar gyökerű, mindenki előtt nyitott fotóklub Bécsben és Budapesten. Fotósétákon, műhelyeken és kiállításokon tanulunk egymástól. Akár telefonnal, akár fényképezőgéppel fotózol, kezdőként és tapasztalt fotósként is várunk. A közös nyelvünk az angol.",
+      "nameOriginHtml": "A név a szanszkrit <i lang=\"sa-Latn\">vipac</i> (<span lang=\"sa\">विपच्</span>) igére is utal: megérik, kibontakozik, gyümölcsöt hoz. Nálunk ez azt jelenti, hogy időt adunk egymásnak a tanulásra és a saját látásmódunk megtalálására.",
+      "opening": "<p>A fotóklub ötlete <strong>New Yorkban</strong> született. Bánhalmi Norbert visszaemlékezése szerint ott tanult fotográfiát, amikor egy nemzetközi csoporttal ellátogatott a Magnum Photoshoz. A tanár egy Robert Capának tulajdonított tréfával kezdett: <em>„Nem elég tehetségesnek lenni, magyarnak is kell lenni.”</em></p><p>Aztán Norbertre mutatott. A magyar fotográfia örökségéről beszélt: jó dolog kapni belőle, és felelősség továbbadni. Norbert ott határozta el, hogy <strong>annyit tanul, amennyit csak tud, és megosztja másokkal, amit megtanult</strong>.</p>",
       "kicker": "Egy mondat New Yorkban",
       "storylink": "A New York-i történet",
       "aboutLead": "Egy New York-i találkozásból indult a gondolat. Ma <strong>Bécsben és Budapesten</strong> találkozunk, angolul beszélgetünk, és egymástól tanulunk látni.",
@@ -340,7 +342,9 @@
       "archiveAccess": "Az archívum adatai"
     },
     "en": {
-      "opening": "<p>The idea for the club began in <strong>New York</strong>. Norbert Bánhalmi was studying photography when he visited Magnum Photos with an international group. He remembers their teacher opening with a joke attributed to Robert Capa: <em>“It’s not enough to have talent; you also have to be Hungarian.”</em></p><p>Then he pointed to Norbert. He spoke about the Hungarian photographic tradition and what it means to inherit something worth passing on. That was when Norbert decided to <strong>learn as much as he could and share what he learnt</strong>.</p><p class=\"vip-opening-lead\">That idea became VIPACH: <strong>a photography club with Hungarian roots, open to everyone</strong>. Our shared language is English. Bring a phone or a camera. We’re interested in what you see.</p>",
+      "homeLead": "VIPACH is a photography club with Hungarian roots, open to everyone in Vienna and Budapest. We learn from one another on photo walks, in workshops and through exhibitions. Beginners and experienced photographers are equally welcome, with a phone or a camera. Our shared language is English.",
+      "nameOriginHtml": "Our name also draws on the Sanskrit verb <i lang=\"sa-Latn\">vipac</i> (<span lang=\"sa\">विपच्</span>): to ripen, develop or bear fruit. For us, that means giving one another time to learn and find our own way of seeing.",
+      "opening": "<p>The idea for the club began in <strong>New York</strong>. Norbert Bánhalmi was studying photography when he visited Magnum Photos with an international group. He remembers their teacher opening with a joke attributed to Robert Capa: <em>“It’s not enough to have talent; you also have to be Hungarian.”</em></p><p>Then he pointed to Norbert. He spoke about the Hungarian photographic tradition and what it means to inherit something worth passing on. That was when Norbert decided to <strong>learn as much as he could and share what he learnt</strong>.</p>",
       "kicker": "A line that stayed with him",
       "storylink": "Read the New York story",
       "aboutLead": "The idea began with a visit in New York. Today we meet in <strong>Vienna and Budapest</strong>, speak English and learn to see things through one another’s eyes.",
@@ -370,7 +374,9 @@
       "archiveAccess": "About the archive"
     },
     "de": {
-      "opening": "<p>Die Idee für den Club entstand in <strong>New York</strong>. Norbert Bánhalmi studierte dort Fotografie und besuchte mit einer internationalen Gruppe Magnum Photos. Seiner Erinnerung nach begann der Kursleiter mit einem Scherz, der Robert Capa zugeschrieben wird: <em>„Es reicht nicht, talentiert zu sein. Man muss auch Ungar sein.“</em></p><p>Dann zeigte er auf Norbert. Er sprach über das Erbe der ungarischen Fotografie und darüber, was es heißt, etwas Wertvolles weiterzugeben. Norbert nahm sich vor, <strong>so viel wie möglich zu lernen und sein Wissen zu teilen</strong>.</p><p class=\"vip-opening-lead\">Aus dieser Idee wurde VIPACH: <strong>ein Fotoclub mit ungarischen Wurzeln, offen für alle</strong>. Unsere gemeinsame Sprache ist Englisch. Komm mit dem Handy oder mit der Kamera. Uns interessiert, was du siehst.</p>",
+      "homeLead": "VIPACH ist ein Fotoclub mit ungarischen Wurzeln, offen für alle in Wien und Budapest. Bei Fotowalks, Workshops und Ausstellungen lernen wir voneinander. Ob du gerade anfängst oder schon länger fotografierst, mit dem Handy oder mit der Kamera: Du bist willkommen. Unsere gemeinsame Sprache ist Englisch.",
+      "nameOriginHtml": "Unser Name geht auch auf das Sanskrit-Verb <i lang=\"sa-Latn\">vipac</i> (<span lang=\"sa\">विपच्</span>) zurück: reifen, sich entwickeln oder Früchte tragen. Für uns heißt das: Wir geben einander Zeit, zu lernen und unseren eigenen Blick zu entwickeln.",
+      "opening": "<p>Die Idee für den Club entstand in <strong>New York</strong>. Norbert Bánhalmi studierte dort Fotografie und besuchte mit einer internationalen Gruppe Magnum Photos. Seiner Erinnerung nach begann der Kursleiter mit einem Scherz, der Robert Capa zugeschrieben wird: <em>„Es reicht nicht, talentiert zu sein. Man muss auch Ungar sein.“</em></p><p>Dann zeigte er auf Norbert. Er sprach über das Erbe der ungarischen Fotografie und darüber, was es heißt, etwas Wertvolles weiterzugeben. Norbert nahm sich vor, <strong>so viel wie möglich zu lernen und sein Wissen zu teilen</strong>.</p>",
       "kicker": "Ein Satz in New York",
       "storylink": "Die Geschichte aus New York",
       "aboutLead": "Die Idee begann mit einem Besuch in New York. Heute treffen wir uns in <strong>Wien und Budapest</strong>, sprechen Englisch und lernen, die Welt auch mit den Augen der anderen zu sehen.",
