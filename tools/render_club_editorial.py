@@ -322,15 +322,16 @@ def opening_film(l):
          f'<figcaption>{e(titles[l])} <span aria-hidden="true">·</span> 0:33</figcaption></figure>')
 
 def homepage(l,c):
- label,headline,origins,club_label=opening[l]
+ label,headline,_,club_label=opening[l]
+ story=D['originStory'][l]
  deck={"hu":"A VIPACH nyitott fotóklub Bécsben és Budapesten. Fotósétákat, workshopokat és kiállításokat szervezünk. Kezdőket és tapasztalt fotósokat egyaránt várunk.","en":"VIPACH is an open photography club in Vienna and Budapest. We organise photo walks, workshops and exhibitions, and welcome beginners and experienced photographers alike.","de":"VIPACH ist ein offener Fotoclub in Wien und Budapest. Wir organisieren Fotowalks, Workshops und Ausstellungen. Ob du gerade anfängst oder schon länger fotografierst: Du bist willkommen."}[l]
  intro=(
   '<section class="vip-opening" aria-labelledby="vip-opening-title"><div class="wrap vip-opening-grid">'
   '<div class="vip-opening-title"><p class="vip-kicker">'+e(label)+' <span aria-hidden="true">/</span> VIPACH</p>'
   '<h1 id="vip-opening-title">'+e(headline)+'</h1><p class="vip-opening-definition">'+e(deck)+'</p></div>'
-  '<div class="vip-opening-story"><p class="vip-kicker"><span aria-hidden="true">01 / </span>'+e(origins)+'</p>'
-  +para(c['roottext'])+'<p class="vip-opening-lead">'+e(c['lead'])+'</p>'
-  +'<p class="vip-opening-links">'+ext(menu_url(l,'index.html',href(l,'bemutatkozas.html')),c['root'])
+  '<div class="vip-opening-story"><p class="vip-kicker"><span aria-hidden="true">01 / </span>'+e(story['kicker'])+'</p>'
+  +story['opening']
+  +'<p class="vip-opening-links">'+ext(menu_url(l,'index.html',href(l,'bemutatkozas.html')+'#origin-story'),story['storylink'])
   +' <a class="club-inline" href="#join">'+e(c['join'])+'</a></p></div></div>'+opening_film(l)+'</section>'
  )
  overview=grid(card(c['practice'],c['practicetxt']),card(c['history'],c['historytxt']))
@@ -382,7 +383,31 @@ def body(p,l,c):
  if p=='magyar-fotografusok.html':
   return photographers(l,c),c['heritageTitle'],c['canonIntro']
  return None
+
+def story_chapters(s,l,p):
+ """Refresh each page's opening without changing its factual or legal sections."""
+ if p=='index.html':
+  return s
+ d=D['originStory'][l]
+ if p=='bemutatkozas.html':
+  source=ext('https://vmfa.museum/exhibitions/wp-content/uploads/sites/7/2024/10/ABH_LargePrintGuide_Web.pdf',d['source'],fallback_lang='en' if l!='en' else None)
+  learning=ext(menu_url(l,p,href(l,'fotoklub.html')),d['learn'])
+  chapter=block(d['chapter'],'<div class="vip-chapter-content">'+d['chapterBody']+'<p class="club-source-links">'+source+' '+learning+'</p></div>','origin-story')
+  s=re.sub(r'<section class="club-block[^>]* id="origin-story">.*?</section>','',s,count=1,flags=re.S)
+  s=re.sub(r'(<section class="hero club-hero">.*?</section>)',lambda m:m[1]+chapter,s,count=1,flags=re.S)
+  s=re.sub(r'(<section class="club-block"><div class="wrap"><div class="section-head left"><h2>[^<]+</h2></div>(?:<div class="vip-chapter-content">)?)<p>.*?</p>(<p class="club-source-links">)',lambda m:m[1]+'<p>'+d['bmi']+'</p>'+m[2]+ext('https://www.magyariskola.at/tortenetunk',d['schoolSource'],fallback_lang='hu' if l!='hu' else None)+' ',s,count=1,flags=re.S) if 'https://www.magyariskola.at/tortenetunk' not in s else s
+  intro=d['aboutLead']
+ else:
+  intro=d['leads'].get(p) or d['policy'].get(p.removesuffix('.html'))
+ if not intro:
+  return s
+ if p=='fotokiallitasok.html':
+  # Keep the archive policy and evidence intact; the new lead is editorial context.
+  return re.sub(r'(</h1>\s*)(?:<p class="lead">.*?</p>\s*)?(?=<p>)',lambda m:m[1]+'<p class="lead">'+intro+'</p>',s,count=1,flags=re.S)
+ return re.sub(r'(</h1>\s*)(?:<p class="lead">.*?</p>)?',lambda m:m[1]+'<p class="lead">'+intro+'</p>',s,count=1,flags=re.S)
+
 def setup_link(s,p,l):
+ s=story_chapters(s,l,p)
  def sync_graph(m):
   try: data=json.loads(m[2])
   except ValueError: return m[0]

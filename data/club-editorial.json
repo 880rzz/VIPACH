@@ -304,5 +304,97 @@
     "https://capacenter.hu/en/about-the-center/",
     "https://www.mnb.hu/sajtoszoba/sajtokozlemenyek/2013-evi-sajtokozlemenyek/emlekerme-robert-capa-szuletesenek-100-evforduloja-tiszteletere",
     "https://vmfa.museum/exhibitions/wp-content/uploads/sites/7/2024/10/ABH_LargePrintGuide_Web.pdf"
-  ]
+  ],
+  "originStory": {
+    "hu": {
+      "opening": "<p>A fotóklub ötlete <strong>New Yorkban</strong> született. Bánhalmi Norbert visszaemlékezése szerint ott tanult fotográfiát, amikor egy nemzetközi csoporttal ellátogatott a Magnum Photoshoz. A tanár egy Robert Capának tulajdonított tréfával kezdett: <em>„Nem elég tehetségesnek lenni, magyarnak is kell lenni.”</em></p><p>Aztán Norbertre mutatott. A magyar fotográfia örökségéről beszélt: jó dolog kapni belőle, és felelősség továbbadni. Norbert ott határozta el, hogy <strong>annyit tanul, amennyit csak tud, és megosztja másokkal, amit megtanult</strong>.</p><p class=\"vip-opening-lead\">Ebből lett a VIPACH: <strong>magyar gyökerű, mindenkinek nyitott fotóklub</strong>. A közös nyelvünk az angol. Telefonnal is jöhetsz, fényképezőgéppel is. A saját látásmódodra vagyunk kíváncsiak.</p>",
+      "kicker": "Egy mondat New Yorkban",
+      "storylink": "A New York-i történet",
+      "aboutLead": "Egy New York-i találkozásból indult a gondolat. Ma <strong>Bécsben és Budapesten</strong> találkozunk, angolul beszélgetünk, és egymástól tanulunk látni.",
+      "chapter": "A mondat, amit Norbert hazahozott",
+      "chapterBody": "<p>Bánhalmi Norbert New Yorkban tanult fotográfiát, amikor egy nemzetközi csoporttal ellátogatott a <strong>Magnum Photoshoz</strong>. Úgy emlékszik, a tanár egy Robert Capának tulajdonított, önironikus mondattal nyitott: <em>„Nem elég tehetségesnek lenni, magyarnak is kell lenni.”</em></p><p>A tanár Norbertre mutatott, és a futballhoz hasonlította, amit a nagy magyar fotográfusoktól örököltünk: aki sokat tanult a játékról, más szemmel mutatja meg annak, aki most kezdi. Norbertnek az maradt meg ebből, hogy az örökség egyszerre ajándék és felelősség. Ott határozta el, hogy <strong>a lehető legtöbbet tanulja meg a fotográfiáról, és amit megtanul, továbbadja</strong>.</p><p>Ez az elhatározás él tovább a VIPACH-ban. A fotográfia mestereinek képein gyakoroljuk, hogyan figyeljünk jobban. A fotósétákon és a műhelyekben aztán kipróbáljuk, hogyan működik mindez a saját képeinken, akár új eszközökkel is. Helye van a régi mestereknek és az új ötleteknek, és <strong>mindenkinek van tere megtalálni a saját hangját</strong>.</p><p>Fiatalabbak és idősebbek is járnak hozzánk: diákok, vezetők, irodában dolgozók és fizikai munkát végzők. A közös képolvasásnál abból indulunk ki, ki mit vett észre, és abban segítünk egymásnak, hogy ezt a saját képeinken is meg tudjuk mutatni.</p>",
+      "source": "A Capa-mondás a Virginia Museum of Fine Arts kiállítási anyagában",
+      "learn": "A közös tanulás",
+      "leads": {
+        "fotoklub.html": "Egy fotósétán ugyanazt az utcát járjuk végig, mégis más képekkel jövünk haza. Megnézzük egymás képeit, kérdezünk, és segítünk, hogy ki-ki megtalálja a <strong>saját hangját</strong>. Telefonnal és fényképezőgéppel is jöhetsz. A közös nyelvünk Bécsben és Budapesten is az angol.",
+        "events.html": "Egy közös fotóséta vagy kiállításlátogatás jó első találkozás a klubbal. Itt időrendben találod a VIPACH <strong>nyilvános programjait</strong>.",
+        "kapcsolat.html": "Most ismerkedsz a fotózással, vagy szeretnél találkozni másokkal, akik ugyanúgy szeretnek képeket készíteni? <strong>Írj nekünk</strong>, segítünk megtalálni az első alkalmat. A bécsi klub rendszerint csütörtökön <strong>18:30 és 21:00</strong> között találkozik; a helyszínt a bécsi WhatsApp-csoportban tesszük közzé.",
+        "photostudio.html": "Egy közös fotóséta után jó újra ránézni a képeinkre: mit változtat egy szűkebb kivágás, vagy mi történik, ha eltűnnek a színek? A <strong>PHOTOSTUDIO</strong> a klub böngészőben használható képszerkesztője. Nem stúdióbérlés vagy fotós szolgáltatás.",
+        "media-megjelenesek.html": "Az első közös fotózásoktól a kiállításokig sokféle ember és történet alakította a VIPACH-ot. Itt azok a <strong>cikkek és beszámolók</strong> olvashatók, amelyek kívülről mutatják meg a klub életét.",
+        "magyar-fotografusok.html": "Egy jó képnél érdemes megállni, és megnézni, mit vett észre az alkotó, amit mi talán észre sem vennénk. Ez a <strong>válogatás magyar és Magyarországról indult fotográfusokból</strong> az avantgárdtól a ma is alkotókig ad ehhez kiindulópontot. Nem rangsor.",
+        "digital-gallery-vienna.html": "Egy fotó akkor is megállíthat egy pillanatra, ha csak átsétálsz egy aulán. <strong>Olyan digitális galériáról álmodunk Bécsben</strong>, ahol bármelyik országból érkező alkotók bemutatkozhatnak, és ahol a művészettel a hétköznapokban is találkozhatunk.",
+        "fotokiallitasok.html": "Egy klubkiállításon többféle válasz születik ugyanarra a kérdésre. Az archívumban a VIPACH és elődje, a BMI Fotóklub tárlatain keresztül követheted, <strong>ki hogyan látta ugyanazt a témát</strong>.",
+        "eletemkepe/index.html": "Közösségi fotókiállítás arról az egyetlen képről, amelyben egy fotográfus magára ismer.",
+        "asilikeit/index.html": "Közösségi fotókiállítás arról, milyen sokféleképpen lehet otthonra találni Ausztriában."
+      },
+      "policy": {
+        "impresszum": "Itt találod, ki áll a <strong>VIPACH</strong> mögött, és milyen szabályok szerint működik az oldal.",
+        "adatvedelem": "Itt elolvashatod, milyen adatokat kezelünk, ha írsz nekünk vagy programra jelentkezel, és hogyan élhetsz a <strong>jogaiddal</strong>.",
+        "ai-trust": "Itt leírjuk, mire használhatunk <strong>mesterséges intelligenciát</strong>, mit ellenőrzünk mi magunk, és hogyan óvjuk a résztvevők adatait."
+      },
+      "bmi": "A bécsi folytatás 2024 őszén indult a <strong>Bécsi Magyar Iskola</strong> szülőknek tartott fotótanfolyamán, az Ausztriai Magyar Egyesületek és Szervezetek Központi Szövetségének közösségében. Ebből nőtt ki a BMI Fotóklub, majd a VIPACH. Magyarok alapították, és <strong>bárhonnan érkező fotózni szerető embereket várunk</strong>.",
+      "schoolSource": "A Bécsi Magyar Iskola története",
+      "archiveAccess": "Az archívum adatai"
+    },
+    "en": {
+      "opening": "<p>The idea for the club began in <strong>New York</strong>. Norbert Bánhalmi was studying photography when he visited Magnum Photos with an international group. He remembers their teacher opening with a joke attributed to Robert Capa: <em>“It’s not enough to have talent; you also have to be Hungarian.”</em></p><p>Then he pointed to Norbert. He spoke about the Hungarian photographic tradition and what it means to inherit something worth passing on. That was when Norbert decided to <strong>learn as much as he could and share what he learnt</strong>.</p><p class=\"vip-opening-lead\">That idea became VIPACH: <strong>a photography club with Hungarian roots, open to everyone</strong>. Our shared language is English. Bring a phone or a camera. We’re interested in what you see.</p>",
+      "kicker": "A line that stayed with him",
+      "storylink": "Read the New York story",
+      "aboutLead": "The idea began with a visit in New York. Today we meet in <strong>Vienna and Budapest</strong>, speak English and learn to see things through one another’s eyes.",
+      "chapter": "The line Norbert brought home",
+      "chapterBody": "<p>Norbert Bánhalmi was studying photography in New York when he visited <strong>Magnum Photos</strong> with an international group. As he recalls it, their teacher opened with a wry line attributed to Robert Capa: <em>“It’s not enough to have talent; you also have to be Hungarian.”</em></p><p>The teacher pointed to Norbert and reached for a football analogy: someone who has spent years playing the game can show a beginner things they wouldn’t otherwise see. That was how he talked about the legacy of the great Hungarian photographers. Norbert took it as both a gift and a responsibility. He decided then to <strong>learn as much as he could about photography and pass on what he learnt</strong>.</p><p>That decision lives on at VIPACH. We look at the work of photography’s masters to practise paying closer attention. Then, on walks and in workshops, we see what those lessons do for our own pictures, sometimes with tools the masters never had. We make room for old work, new ideas and <strong>everyone’s own voice</strong>.</p><p>Our members span ages and walks of life: students, senior leaders, office workers and people who work with their hands. When we look at a picture together, we start with what each person noticed and help one another show more of that in our own photographs.</p>",
+      "source": "The Capa quote in the Virginia Museum of Fine Arts exhibition guide",
+      "learn": "How we learn together",
+      "leads": {
+        "fotoklub.html": "On a photo walk we take the same route and come home with different pictures. We look at them together, ask questions and help one another find <strong>our own voice</strong>. Bring a phone or a camera. English is our shared language in both Vienna and Budapest.",
+        "events.html": "A photo walk or a visit to an exhibition is a good way to meet the club for the first time. Find our <strong>public events</strong> here in date order.",
+        "kapcsolat.html": "Just getting started, or looking for other people who love taking pictures? <strong>Write to us</strong> and we’ll help you find a first event. The Vienna club usually meets on Thursdays from <strong>18:30 to 21:00</strong>; we post the venue in the Vienna WhatsApp group.",
+        "photostudio.html": "After a photo walk, take another look at what you made. What changes if you crop closer or take the colour away? <strong>PHOTOSTUDIO</strong> is the club’s browser-based editing tool. It isn’t a studio rental or a photography service.",
+        "media-megjelenesek.html": "From our first gatherings to our exhibitions, many hands have shaped VIPACH. These <strong>articles and reports</strong> tell the story of the club from outside it.",
+        "magyar-fotografusok.html": "Pause at a photograph and ask what its maker noticed that you might have walked past. This <strong>selection of Hungarian photographers and photographers who started out in Hungary</strong> gives you a place to begin, from the early avant-garde to artists working today. It isn’t a ranking.",
+        "digital-gallery-vienna.html": "A photograph can make you stop for a moment even when you’re just crossing a lobby. We’re <strong>imagining a digital gallery in Vienna</strong> where artists from any country could share their work and people could encounter it in the middle of an ordinary day.",
+        "fotokiallitasok.html": "In a club exhibition, the same question can lead to very different pictures. The archive of VIPACH and its predecessor, the BMI Photography Club, lets you follow <strong>how each photographer saw the theme</strong>.",
+        "eletemkepe/index.html": "A community photography exhibition about the one image in which a photographer recognises something of themselves.",
+        "asilikeit/index.html": "A community photography exhibition about the many ways a place can come to feel like home in Austria."
+      },
+      "policy": {
+        "impresszum": "Find out who is responsible for <strong>VIPACH</strong> and which rules apply to this website.",
+        "adatvedelem": "Find out what information we handle when you write to us or sign up for an event, and how to exercise <strong>your rights</strong>.",
+        "ai-trust": "We explain here how we may use AI, <strong>what people review</strong> and how we protect participants’ information."
+      },
+      "bmi": "The Vienna chapter began in autumn 2024 with a photography course for parents at the <strong>Vienna Hungarian School</strong>, within the Central Federation of Hungarian Associations and Organisations in Austria. It grew into the BMI Photography Club and later VIPACH. Founded by Hungarians, <strong>the club welcomes people from anywhere who love photography</strong>.",
+      "schoolSource": "The Vienna Hungarian School’s history",
+      "archiveAccess": "About the archive"
+    },
+    "de": {
+      "opening": "<p>Die Idee für den Club entstand in <strong>New York</strong>. Norbert Bánhalmi studierte dort Fotografie und besuchte mit einer internationalen Gruppe Magnum Photos. Seiner Erinnerung nach begann der Kursleiter mit einem Scherz, der Robert Capa zugeschrieben wird: <em>„Es reicht nicht, talentiert zu sein. Man muss auch Ungar sein.“</em></p><p>Dann zeigte er auf Norbert. Er sprach über das Erbe der ungarischen Fotografie und darüber, was es heißt, etwas Wertvolles weiterzugeben. Norbert nahm sich vor, <strong>so viel wie möglich zu lernen und sein Wissen zu teilen</strong>.</p><p class=\"vip-opening-lead\">Aus dieser Idee wurde VIPACH: <strong>ein Fotoclub mit ungarischen Wurzeln, offen für alle</strong>. Unsere gemeinsame Sprache ist Englisch. Komm mit dem Handy oder mit der Kamera. Uns interessiert, was du siehst.</p>",
+      "kicker": "Ein Satz in New York",
+      "storylink": "Die Geschichte aus New York",
+      "aboutLead": "Die Idee begann mit einem Besuch in New York. Heute treffen wir uns in <strong>Wien und Budapest</strong>, sprechen Englisch und lernen, die Welt auch mit den Augen der anderen zu sehen.",
+      "chapter": "Der Satz, den Norbert mit nach Hause nahm",
+      "chapterBody": "<p>Norbert Bánhalmi studierte in New York Fotografie, als er mit einer internationalen Gruppe <strong>Magnum Photos</strong> besuchte. Seiner Erinnerung nach begann der Kursleiter mit einem selbstironischen Satz, der Robert Capa zugeschrieben wird: <em>„Es reicht nicht, talentiert zu sein. Man muss auch Ungar sein.“</em></p><p>Der Kursleiter zeigte auf Norbert und zog einen Vergleich zum Fußball: Wer jahrelang gespielt hat, kann jemandem, der gerade erst anfängt, Dinge zeigen, die sonst leicht übersehen werden. So sprach er über das Erbe der großen ungarischen Fotografen. Für Norbert lag darin ein Geschenk und zugleich eine Verantwortung. Er nahm sich vor, <strong>so viel wie möglich über Fotografie zu lernen und sein Wissen weiterzugeben</strong>.</p><p>Dieser Entschluss lebt bei VIPACH weiter. An den Bildern prägender Fotografinnen und Fotografen üben wir, genauer hinzuschauen. Bei Fotowalks und in Workshops probieren wir das Gelernte an unseren eigenen Bildern aus, auch mit neuen Werkzeugen. Die alten Meister und neue Ideen haben hier Platz. Und alle sollen <strong>ihre eigene Bildsprache</strong> finden können.</p><p>Zu uns kommen jüngere und ältere Menschen: Schülerinnen und Schüler, Führungskräfte und Menschen, die im Büro oder mit den Händen arbeiten. Wenn wir gemeinsam Bilder anschauen, fragen wir zuerst, was den Einzelnen aufgefallen ist. Dann helfen wir einander, diesen Blick in den eigenen Fotos sichtbar zu machen.</p>",
+      "source": "Das Capa-Zitat im Ausstellungsführer des Virginia Museum of Fine Arts",
+      "learn": "Wie wir gemeinsam lernen",
+      "leads": {
+        "fotoklub.html": "Bei einem Fotowalk gehen wir denselben Weg und kommen mit verschiedenen Bildern zurück. Wir schauen sie gemeinsam an, stellen Fragen und helfen einander, <strong>unsere eigene Bildsprache</strong> zu finden. Komm mit dem Handy oder mit der Kamera. Unsere gemeinsame Sprache in Wien und Budapest ist Englisch.",
+        "events.html": "Bei einem Fotowalk oder Ausstellungsbesuch kannst du den Club gut kennenlernen. Hier findest du unsere <strong>öffentlichen Termine</strong> in zeitlicher Reihenfolge.",
+        "kapcsolat.html": "Fängst du gerade mit dem Fotografieren an, oder möchtest du Menschen treffen, die genauso gern Bilder machen? <strong>Schreib uns</strong>, wir helfen dir, einen passenden Einstieg zu finden. In Wien treffen wir uns in der Regel donnerstags von <strong>18:30 bis 21:00 Uhr</strong>; den Treffpunkt geben wir in der Wiener WhatsApp-Gruppe bekannt.",
+        "photostudio.html": "Nach einem Fotowalk lohnt sich ein zweiter Blick auf die Bilder. Was ändert ein engerer Ausschnitt? Wie wirkt das Bild ohne Farbe? <strong>PHOTOSTUDIO</strong> ist das Bildbearbeitungswerkzeug des Clubs im Browser. Es ist kein Mietstudio und kein Fotodienst.",
+        "media-megjelenesek.html": "Von den ersten gemeinsamen Fototerminen bis zu den Ausstellungen haben viele Menschen VIPACH geprägt. Diese <strong>Artikel und Berichte</strong> zeigen das Clubleben aus der Sicht anderer.",
+        "magyar-fotografusok.html": "Bleib bei einem Foto kurz stehen und frag dich, was jemand gesehen hat, woran du vielleicht vorbeigegangen wärst. Diese <strong>Auswahl ungarischer Fotografinnen und Fotografen sowie solcher, die in Ungarn begonnen haben</strong>, reicht von der frühen Avantgarde bis heute. Sie ist keine Rangliste.",
+        "digital-gallery-vienna.html": "Ein Foto kann dich mitten im Alltag kurz zum Stehen bringen, selbst auf dem Weg durch ein Foyer. Wir träumen von einer <strong>digitalen Galerie in Wien</strong>, in der Kunstschaffende aus jedem Land ihre Arbeiten zeigen können.",
+        "fotokiallitasok.html": "Bei einer Clubausstellung kann dieselbe Frage zu sehr unterschiedlichen Bildern führen. Im Archiv von VIPACH und seinem Vorgänger, dem BMI-Fotoclub, kannst du nachvollziehen, <strong>wie die einzelnen Beteiligten das Thema gesehen haben</strong>.",
+        "eletemkepe/index.html": "Eine gemeinsame Fotoausstellung über das eine Bild, in dem man etwas von sich selbst wiedererkennt.",
+        "asilikeit/index.html": "Eine gemeinsame Fotoausstellung darüber, auf wie viele Arten Österreich ein Stück Heimat werden kann."
+      },
+      "policy": {
+        "impresszum": "Hier erfährst du, wer für <strong>VIPACH</strong> verantwortlich ist und welche Regeln für diese Website gelten.",
+        "adatvedelem": "Hier erfährst du, welche Daten wir verarbeiten, wenn du uns schreibst oder dich anmeldest, und wie du <strong>deine Rechte</strong> ausüben kannst.",
+        "ai-trust": "Hier erklären wir, wofür wir KI einsetzen können, <strong>was Menschen überprüfen</strong> und wie wir die Daten der Teilnehmenden schützen."
+      },
+      "bmi": "In Wien ging es im Herbst 2024 mit einem Fotokurs für Eltern an der <strong>Wiener Ungarischen Schule</strong> weiter, im Umfeld des Zentralverbands der ungarischen Vereine und Organisationen in Österreich. Daraus wurde erst der BMI-Fotoclub und dann VIPACH. Der Club wurde von Ungarinnen und Ungarn gegründet und <strong>steht allen offen, die gern fotografieren</strong>.",
+      "schoolSource": "Die Geschichte der Wiener Ungarischen Schule",
+      "archiveAccess": "Zum Archiv"
+    }
+  }
 }
