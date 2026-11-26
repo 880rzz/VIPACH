@@ -128,7 +128,7 @@
 /* Keep the first usable action in the opening viewport without losing the story. */
 .vip-editorial .vip-opening-action { margin:1.15rem 0 0; }
 .vip-editorial .vip-opening-action .btn { min-height:44px; }
-.vip-editorial #join,.vip-editorial #inquiry { scroll-margin-top:6rem; }
+.vip-editorial #join,.vip-editorial #inquiry,.vip-editorial #calendar { scroll-margin-top:6rem; }
 @media(max-width:680px) {
   .vip-editorial .vip-opening-title { padding-block:1.25rem 1rem; }
   .vip-editorial .vip-opening-story { padding-block:1rem 1.1rem; }

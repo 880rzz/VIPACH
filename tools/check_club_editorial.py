@@ -36,11 +36,11 @@ for l in ['en','de','hu']:
    if u.scheme or not u.path:continue
    f=(R/u.path.lstrip('/')) if u.path.startswith('/') else (folder/u.path)
    assert ((f/'index.html') if f.is_dir() else f).exists(), (l,p,target)
-  if p in ['index.html','fotoklub.html','kapcsolat.html','events.html']:
+  if p in ['index.html','fotoklub.html']:
    assert set(D['channels'].values())<=set(a.links)
    assert '18:30' in s and '21:00' in s
    assert 'https://www.magyariskola.at/event-details/fotoklub-2026' in a.links
-  if p in ['index.html','fotoklub.html','events.html']:
+  if p in ['index.html','fotoklub.html']:
    assert {b[-1] for b in D['blog'][l]['stories']}<=set(a.links)
   if p=='magyar-fotografusok.html':
    assert s.count('<h3>')==18
