@@ -1,12 +1,13 @@
 """Layout parity for the SPONTÁN-inspired VIPACH community publishing surface."""
 from html import unescape
 import re
-from render_club_editorial import D, R, file, homepage, layout, menu_pages, opening, service_asset
+from render_club_editorial import D, R, file, homepage, layout, menu_pages, opening, service_asset, story_chapters
 
 for locale, strings in D['localized'].items():
     for page in menu_pages:
         path = file(locale, page)
         markup = path.read_text()
+        assert markup == service_asset(layout(story_chapters(markup, locale, page), locale, page), locale, page), (locale, page, 'story copy must be idempotent')
         assert markup == service_asset(layout(markup, locale, page), locale, page), (locale, page)
         css = re.search(r'<link rel="stylesheet" href="([^"]*club\.css)\?', markup)[1]
         assert (path.parent / css).resolve() == R / 'css/club.css', (locale, page, css)
@@ -21,7 +22,13 @@ for locale, strings in D['localized'].items():
     assert body == layout('<head></head><main>'+homepage(locale, strings)+'</main>', locale, 'index.html').split('<main class="vip-editorial">',1)[1].removesuffix('</main>')
     opening_section = body.split('</section>', 1)[0].replace('<strong>','').replace('</strong>','')
     assert body.startswith('<section class="vip-opening"')
-    assert unescape(opening_section).index(strings['roottext']) < unescape(opening_section).index(strings['lead'])
+    story = D['originStory'][locale]
+    assert 'Magnum Photos' in opening_section and 'Robert Cap' in opening_section
+    assert opening_section.index('Magnum Photos') < opening_section.index('class="vip-opening-lead"') < opening_section.index('<video ')
+    assert 'bemutatkozas.html#origin-story' in opening_section
+    about = file(locale, 'bemutatkozas.html').read_text()
+    assert about.count('id="origin-story"') == 1 and 'https://www.magyariskola.at/tortenetunk' in about
+    assert 'vmfa.museum/exhibitions/' in about
     assert opening[locale][1] in unescape(opening_section)
     assert opening_section.count('<video ') == 1
     assert '<video controls playsinline preload="none" width="1280" height="720"' in opening_section
