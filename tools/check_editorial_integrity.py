@@ -434,12 +434,12 @@ else:
         errors.append("OM SYSTEM professional partner role missing")
     if brand.get("logoReproductionLicenseStatus") != "license-verification-required":
         errors.append("OM SYSTEM logo reproduction must remain license-verification-required until an instrument exists")
-    if brand.get("publicDisplay") != "text-acknowledgment-only":
-        errors.append("OM SYSTEM public display must be text-acknowledgment-only while logo licence is unverified")
+    if brand.get("publicDisplay") != "organizer-attested-exact-mark" or not brand.get("displayEvidence"):
+        errors.append("OM SYSTEM official artwork requires the exact organizer display record")
     if rels.get("om-system-shop-spontan-2026", {}).get("role") != "featured-exhibition-supporter":
         errors.append("SPONTÁN event sponsor has been conflated with the brand partner")
-    if partner_data.get("displayAsset") not in (None, ""):
-        errors.append("partners.json displayAsset must be null while logo licence is unverified")
+    if partner_data.get("displayAsset") != "images/partners/om-system-supporter.svg":
+        errors.append("Only the exact authorized Exhibition SVG is eligible for the club partner display")
 
 mark_file = ROOT / "images/om-system-partner.svg"
 if not mark_file.exists() or 'aria-label="OM SYSTEM"' not in mark_file.read_text(encoding="utf-8"):
@@ -453,10 +453,10 @@ for folder in LANGS:
             errors.append(f"{path}: partner block absent or duplicated")
         if "om-system-partner.svg" in body:
             errors.append(f"{path}: OM SYSTEM SVG must not be embedded without verified logo licence")
-        if "partner-mark-text" not in body or "https://www.omsystem.com/en/" not in body:
-            errors.append(f"{path}: text partner acknowledgment / official brand destination missing")
-        if "https://omsystemshop.hu/" not in body or "https://exhibition.vipach.at/" not in body:
-            errors.append(f"{path}: distinct SPONTÁN supporter evidence missing")
+        if 'class="partner-mark-link" href="https://www.omsystemshop.hu/"' not in body or "images/partners/om-system-supporter.svg" not in body or "https://www.omsystem.com/en/" not in body:
+            errors.append(f"{path}: exact partner artwork, shop link, or official brand link missing")
+        if "https://exhibition.vipach.at/" not in body:
+            errors.append(f"{path}: distinct exhibition supporter evidence missing")
     index_html = (ROOT / folder / "fotokiallitasok.html").read_text(encoding="utf-8")
     if "SPONTÁN" not in index_html or "https://omsystemshop.hu/" not in index_html:
         errors.append(f"{folder} exhibition index missing SPONTÁN sponsor attribution")

@@ -63,3 +63,10 @@ a.btn,button.btn{border-radius:5px!important}
  .vip-nav-compact .vip-nav-group{flex:1 1 8.5rem}
  .vip-nav-compact .vip-nav-group[open]{flex-basis:100%}
 }
+
+/* Shared media and readability defaults across the club and gallery pages. */
+body img,body video,body picture,body .google-calendar-responsive:not(:empty){border-radius:5px!important}
+.google-calendar-responsive{overflow:hidden}
+main :where(h1,h2,h3,h4,p,li,dd,figcaption){overflow-wrap:anywhere}
+main :where(h1,h2,h3,h4){line-break:auto}
+main :where(p,li,dd,figcaption) :where(a,strong,em){overflow-wrap:anywhere}

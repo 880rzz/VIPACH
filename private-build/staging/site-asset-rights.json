@@ -2,7 +2,7 @@
   "schemaVersion": "1.1",
   "updatedAt": "2026-11-26",
   "timezone": "Europe/Vienna",
-  "policy": "Only assets with publicationStatus=approved-for-public-display and licenseVerificationStatus=verified may enter the public Pages artifact. Partnership existence ≠ logo licence. Missing catalogue entries for referenced assets fail the build. The two exact organizer-supplied 2025 editorial covers are separately hash- and homepage-scoped; no other assets qualify by organizer attestation here.",
+  "policy": "Only assets with publicationStatus=approved-for-public-display and licenseVerificationStatus=verified may enter the public Pages artifact. Partnership existence ≠ logo licence. Missing catalogue entries for referenced assets fail the build. The three exact organizer-supplied 2025 editorial covers are separately hash- and homepage-scoped; the exact organizer-specified OM SYSTEM mark is allowed separately for its homepage and About partner placement only. No general reuse right is inferred.",
   "assets": [
     {
       "path": "images/logo-wikimedia.webp",
@@ -316,6 +316,36 @@
       ],
       "sha256": "04da2d75c6d70d1149be1693eeec4bb1709fa34f1d6b607946025dbe9b77e590",
       "sourceSha256": "6412c46d49f0f2ff6a131fb06257726dba1ab404396f5d2f370f0da1219e6ee0"
+    },
+    {
+      "path": "images/exhibition-covers/spontan-2026-cover.webp",
+      "publicationStatus": "approved-for-public-display",
+      "licenseVerificationStatus": "organizer-attested-exact-cover-use",
+      "licenseType": null,
+      "copyrightHolder": null,
+      "publicationLicensee": "VIPACH",
+      "permissionEvidence": "2026-11-26: owner instructed use of the existing square SPONTÁN exhibition cover on the VIPACH homepage card only. No independent copyright or reuse verification.",
+      "permissionSource": "vipach-organizer-cover-submission",
+      "permittedUses": [
+        "club-homepage-exhibition-card"
+      ],
+      "sha256": "b8f23e84e9fe4a6512bf5f69db46b16142e91bb9548909334395c2dd17235135",
+      "sourceSha256": "6fe6155e1d4d0ef0ed28785ab37e7490335a1042d95d9df1fcf042847b6e07b0"
+    },
+    {
+      "path": "images/partners/om-system-supporter.svg",
+      "publicationStatus": "approved-for-public-display",
+      "licenseVerificationStatus": "organizer-attested-exact-partner-mark-use",
+      "licenseType": null,
+      "copyrightHolder": "OM SYSTEM",
+      "publicationLicensee": "VIPACH",
+      "permissionEvidence": "2026-11-26: owner explicitly instructed use of the existing uploaded Exhibition mark in the VIPACH homepage and About professional-partner sections. No independent trademark licence or redistribution permission asserted.",
+      "permissionSource": "vipach-organizer-exhibition-mark",
+      "permittedUses": [
+        "club-home-and-about-professional-partner"
+      ],
+      "sha256": "90147edef43237333d1014fa0ed6a03bd1649266b8be81feee3e89cdf3d83c19",
+      "sourceUrl": "https://exhibition.vipach.at/assets/om-system-supporter.svg"
     }
   ]
 }

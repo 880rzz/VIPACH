@@ -30,8 +30,8 @@ for locale, strings in D['localized'].items():
     assert re.search(r'<source src="(?:\./|\.\./)vipach-web\.mp4" type="video/mp4">', opening_section)
     feature = body.split('id="featured-exhibitions"',1)[1].split('</section>',1)[0]
     assert feature.count('<article class="vip-exhibition-card">') == 3, locale
-    assert re.findall(r'<img class="vip-exhibition-cover" src="[^"]*/exhibition-covers/([a-z-]+)-2025-cover.webp" width="1000" height="(\d+)" alt="" loading="lazy" decoding="async">', feature) == [
-        ('eletem-kepe', '888'), ('as-i-like-it-austria', '1000')
+    assert re.findall(r'<img class="vip-exhibition-cover" src="[^"]*/exhibition-covers/([a-z-]+)-(?:2025-|2026-)?cover[.]webp" width="(800|1000)" height="([0-9]+)" alt="" loading="lazy" decoding="async">', feature) == [
+        ('spontan', '800', '800'), ('eletem-kepe', '1000', '888'), ('as-i-like-it-austria', '1000', '1000')
     ], locale
     prefix = 'https://exhibition.vipach.at/' + ('' if locale == 'en' else locale + '/')
     assert re.findall(r'href="(https://exhibition.vipach.at/[^"]+)"', feature) == [
@@ -57,3 +57,5 @@ for loc in D['localized']:
     home = file(loc, 'index.html').read_text()
     wa = re.findall(r'<a class="vipach-wa" [^>]*>', home)
     assert len(wa) == 1 and 'aria-label=' in wa[0] and 'href="https://wa.me/' in wa[0], loc
+
+assert 'img,body video' in links_css and 'border-radius:5px!important' in links_css
