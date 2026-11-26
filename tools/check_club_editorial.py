@@ -20,6 +20,12 @@ class Page(HTMLParser):
   if tag=='nav':self.nav=False
 
 assert len(H['photographers'])==18
+birth_order=lambda r:r.get('birthDate',r['dates'][:4])
+assert all(re.fullmatch(r'\d{4}(?:-\d{2}-\d{2})?',birth_order(r)) and birth_order(r)[:4]==r['dates'][:4] for r in H['photographers'])
+assert H['photographers']==sorted(H['photographers'],key=birth_order)
+profiles=[r['id'] for r in H['photographers']]
+assert len(set(profiles))==18
+assert profiles.index('eva-besnyo') < profiles.index('lucien-herve')
 for r in H['photographers']:
  assert len(r['sources'])>=2 and all(r['description'].get(k) for k in ['en','de','hu'])
  assert all('wikipedia.org/wiki/' in u for u in r['wikipedia'].values())
@@ -44,6 +50,11 @@ for l in ['en','de','hu']:
    assert {b[-1] for b in D['blog'][l]['stories']}<=set(a.links)
   if p=='magyar-fotografusok.html':
    assert s.count('<h3>')==18
+   title=D['localized'][l]['heritageTitle']
+   assert f'<h1>{title}</h1>' in s and f'<title>{title} | VIPACH</title>' in s
+   assert re.findall(r'<article class="club-card heritage-profile" id="([^"]+)">',s)==profiles
+   assert 'class="heritage-frame"' not in s
+   assert s.count('<figure class="heritage-image"><img ')==11
    assert set(D['quoteSources'])<=set(a.links)
    for h in H['photographers']:assert {src['url'] for src in h['sources']}<=set(a.links)
   assert ('id="vipach-entry-language"' in s)==(p=='index.html' and l=='hu')

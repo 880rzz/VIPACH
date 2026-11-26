@@ -33,37 +33,6 @@
   },
   "photographers": [
     {
-      "id": "robert-capa",
-      "group": "foundations",
-      "name": {
-        "hu": "Robert Capa",
-        "en": "Robert Capa",
-        "de": "Robert Capa"
-      },
-      "dates": "1913–1954",
-      "description": {
-        "hu": "Budapesten Friedmann Endre Ernő néven született. A spanyol polgárháború és a normandiai partraszállás fotóriportere, a Magnum Photos társalapítója.",
-        "en": "Born in Budapest as Endre Ernő Friedmann, he photographed the Spanish Civil War and the Normandy landings and co-founded Magnum Photos.",
-        "de": "In Budapest als Endre Ernő Friedmann geboren, fotografierte er den Spanischen Bürgerkrieg und die Landung in der Normandie und war Mitbegründer von Magnum Photos."
-      },
-      "sources": [
-        {
-          "label": "International Center of Photography",
-          "url": "https://www.icp.org/browse/archive/constituents/robert-capa"
-        },
-        {
-          "label": "Capa Központ",
-          "url": "https://robertcapaexhibition.capacenter.hu/en/biography/"
-        }
-      ],
-      "wikipedia": {
-        "en": "https://en.wikipedia.org/wiki/Robert_Capa",
-        "hu": "https://hu.wikipedia.org/wiki/Robert_Capa",
-        "de": "https://de.wikipedia.org/wiki/Robert_Capa"
-      },
-      "wikidata": "Q152524"
-    },
-    {
       "id": "andre-kertesz",
       "group": "foundations",
       "name": {
@@ -93,68 +62,6 @@
         "de": "https://de.wikipedia.org/wiki/Andr%C3%A9_Kert%C3%A9sz"
       },
       "wikidata": "Q241754"
-    },
-    {
-      "id": "brassai",
-      "group": "foundations",
-      "name": {
-        "hu": "Brassaï",
-        "en": "Brassaï",
-        "de": "Brassaï"
-      },
-      "dates": "1899–1984",
-      "description": {
-        "hu": "Halász Gyula Brassóban született, az akkori Magyar Királyság területén, a mai Romániában. A Párizs éjszakai életéről készült Paris de Nuit a városfotográfia meghatározó könyve.",
-        "en": "Born Gyula Halász in Brassó, then in the Kingdom of Hungary and now Brașov, Romania, he made Paris at night the subject of his landmark photobook Paris de Nuit.",
-        "de": "Als Gyula Halász in Brassó geboren, damals Königreich Ungarn und heute Brașov in Rumänien, widmete er dem nächtlichen Paris sein prägendes Fotobuch Paris de Nuit."
-      },
-      "sources": [
-        {
-          "label": "Ludwig Museum",
-          "url": "https://www.ludwigmuseum.hu/en/exhibition/brassai-retrospective"
-        },
-        {
-          "label": "Rijksmuseum Library",
-          "url": "https://www.rijksmuseum.nl/en/collection/publication/Eyewitness-Hungarian-photography-in-the-twentieth-century-Brassai-Capa-Kertesz-Moholy-Nagy-Munkacsi--013f3ae19cf4e26d9d605b1a71d3db4b"
-        }
-      ],
-      "wikipedia": {
-        "en": "https://en.wikipedia.org/wiki/Brassa%C3%AF",
-        "hu": "https://hu.wikipedia.org/wiki/Brassa%C3%AF",
-        "de": "https://de.wikipedia.org/wiki/Brassa%C3%AF"
-      },
-      "wikidata": "Q354804"
-    },
-    {
-      "id": "martin-munkacsi",
-      "group": "foundations",
-      "name": {
-        "hu": "Munkácsi Márton",
-        "en": "Martin Munkácsi",
-        "de": "Martin Munkácsi"
-      },
-      "dates": "1896–1963",
-      "description": {
-        "hu": "Kolozsváron született az akkori Magyar Királyságban, a mai Romániában. Sport- és riportképeinek lendületét a Harper’s Bazaar divatfotóiba is átvitte.",
-        "en": "Born in Kolozsvár, then part of the Kingdom of Hungary and now Cluj-Napoca, Romania, he brought the energy of his sports and reportage photography to Harper’s Bazaar fashion assignments.",
-        "de": "In Kolozsvár geboren, damals Königreich Ungarn und heute Cluj-Napoca in Rumänien, übertrug er die Dynamik seiner Sport- und Reportagefotografie auf Modeaufnahmen für Harper’s Bazaar."
-      },
-      "sources": [
-        {
-          "label": "International Center of Photography",
-          "url": "https://www.icp.org/browse/archive/constituents/martin-munkacsi"
-        },
-        {
-          "label": "SFMOMA",
-          "url": "https://www.sfmoma.org/artist/Martin_Munk%C3%A1csi/"
-        }
-      ],
-      "wikipedia": {
-        "en": "https://en.wikipedia.org/wiki/Martin_Munk%C3%A1csi",
-        "hu": "https://hu.wikipedia.org/wiki/Munk%C3%A1csi_M%C3%A1rton",
-        "de": "https://de.wikipedia.org/wiki/Martin_Munk%C3%A1csi"
-      },
-      "wikidata": "Q708491"
     },
     {
       "id": "laszlo-moholy-nagy",
@@ -188,6 +95,68 @@
       "wikidata": "Q160448"
     },
     {
+      "id": "martin-munkacsi",
+      "group": "foundations",
+      "name": {
+        "hu": "Munkácsi Márton",
+        "en": "Martin Munkácsi",
+        "de": "Martin Munkácsi"
+      },
+      "dates": "1896–1963",
+      "description": {
+        "hu": "Kolozsváron született az akkori Magyar Királyságban, a mai Romániában. Sport- és riportképeinek lendületét a Harper’s Bazaar divatfotóiba is átvitte.",
+        "en": "Born in Kolozsvár, then part of the Kingdom of Hungary and now Cluj-Napoca, Romania, he brought the energy of his sports and reportage photography to Harper’s Bazaar fashion assignments.",
+        "de": "In Kolozsvár geboren, damals Königreich Ungarn und heute Cluj-Napoca in Rumänien, übertrug er die Dynamik seiner Sport- und Reportagefotografie auf Modeaufnahmen für Harper’s Bazaar."
+      },
+      "sources": [
+        {
+          "label": "International Center of Photography",
+          "url": "https://www.icp.org/browse/archive/constituents/martin-munkacsi"
+        },
+        {
+          "label": "SFMOMA",
+          "url": "https://www.sfmoma.org/artist/Martin_Munk%C3%A1csi/"
+        }
+      ],
+      "wikipedia": {
+        "en": "https://en.wikipedia.org/wiki/Martin_Munk%C3%A1csi",
+        "hu": "https://hu.wikipedia.org/wiki/Munk%C3%A1csi_M%C3%A1rton",
+        "de": "https://de.wikipedia.org/wiki/Martin_Munk%C3%A1csi"
+      },
+      "wikidata": "Q708491"
+    },
+    {
+      "id": "brassai",
+      "group": "foundations",
+      "name": {
+        "hu": "Brassaï",
+        "en": "Brassaï",
+        "de": "Brassaï"
+      },
+      "dates": "1899–1984",
+      "description": {
+        "hu": "Halász Gyula Brassóban született, az akkori Magyar Királyság területén, a mai Romániában. A Párizs éjszakai életéről készült Paris de Nuit a városfotográfia meghatározó könyve.",
+        "en": "Born Gyula Halász in Brassó, then in the Kingdom of Hungary and now Brașov, Romania, he made Paris at night the subject of his landmark photobook Paris de Nuit.",
+        "de": "Als Gyula Halász in Brassó geboren, damals Königreich Ungarn und heute Brașov in Rumänien, widmete er dem nächtlichen Paris sein prägendes Fotobuch Paris de Nuit."
+      },
+      "sources": [
+        {
+          "label": "Ludwig Museum",
+          "url": "https://www.ludwigmuseum.hu/en/exhibition/brassai-retrospective"
+        },
+        {
+          "label": "Rijksmuseum Library",
+          "url": "https://www.rijksmuseum.nl/en/collection/publication/Eyewitness-Hungarian-photography-in-the-twentieth-century-Brassai-Capa-Kertesz-Moholy-Nagy-Munkacsi--013f3ae19cf4e26d9d605b1a71d3db4b"
+        }
+      ],
+      "wikipedia": {
+        "en": "https://en.wikipedia.org/wiki/Brassa%C3%AF",
+        "hu": "https://hu.wikipedia.org/wiki/Brassa%C3%AF",
+        "de": "https://de.wikipedia.org/wiki/Brassa%C3%AF"
+      },
+      "wikidata": "Q354804"
+    },
+    {
       "id": "eva-besnyo",
       "group": "foundations",
       "name": {
@@ -209,6 +178,10 @@
         {
           "label": "National Museum in Warsaw",
           "url": "https://mnw.pl/en/temporary-exhibitions/past/en-the-way-they-see-an-overview-of-hungarian-photography"
+        },
+        {
+          "label": "Das Verborgene Museum · chronology",
+          "url": "https://dasverborgenemuseum.de/artists/besny%C3%B6-eva-en"
         }
       ],
       "wikipedia": {
@@ -216,7 +189,40 @@
         "hu": "https://hu.wikipedia.org/wiki/Besny%C5%91_%C3%89va",
         "de": "https://de.wikipedia.org/wiki/%C3%89va_Besny%C5%91"
       },
-      "wikidata": "Q214198"
+      "wikidata": "Q214198",
+      "birthDate": "1910-04-29"
+    },
+    {
+      "id": "lucien-herve",
+      "group": "foundations",
+      "name": {
+        "hu": "Lucien Hervé",
+        "en": "Lucien Hervé",
+        "de": "Lucien Hervé"
+      },
+      "dates": "1910–2007",
+      "description": {
+        "hu": "Hódmezővásárhelyen Elkán László néven született, egy évig Bécsben is élt, majd Franciaországban dolgozott. Le Corbusier épületeit az árnyékok és formák viszonyán keresztül mutatta meg.",
+        "en": "Born László Elkán in Hódmezővásárhely, he lived in Vienna for a year before making his career in France. His photographs of Le Corbusier’s buildings emphasised the interplay of shadow and form.",
+        "de": "Als László Elkán in Hódmezővásárhely geboren, lebte er ein Jahr in Wien und arbeitete später in Frankreich. In seinen Aufnahmen von Le Corbusiers Bauten spielen Licht, Schatten und Form eine zentrale Rolle."
+      },
+      "sources": [
+        {
+          "label": "Szépművészeti Múzeum / Museum of Fine Arts, Budapest",
+          "url": "https://www.mfab.hu/exhibitions/lucien-herve-100/"
+        },
+        {
+          "label": "Getty Research Institute",
+          "url": "https://www.getty.edu/research/collections/static/pdf/2002.R.41.pdf"
+        }
+      ],
+      "wikipedia": {
+        "en": "https://en.wikipedia.org/wiki/Lucien_Herv%C3%A9",
+        "hu": "https://hu.wikipedia.org/wiki/Lucien_Herv%C3%A9",
+        "de": "https://de.wikipedia.org/wiki/Lucien_Herv%C3%A9"
+      },
+      "wikidata": "Q248936",
+      "birthDate": "1910-08-07"
     },
     {
       "id": "kati-horna",
@@ -250,35 +256,35 @@
       "wikidata": "Q3194117"
     },
     {
-      "id": "lucien-herve",
+      "id": "robert-capa",
       "group": "foundations",
       "name": {
-        "hu": "Lucien Hervé",
-        "en": "Lucien Hervé",
-        "de": "Lucien Hervé"
+        "hu": "Robert Capa",
+        "en": "Robert Capa",
+        "de": "Robert Capa"
       },
-      "dates": "1910–2007",
+      "dates": "1913–1954",
       "description": {
-        "hu": "Hódmezővásárhelyen Elkán László néven született, egy évig Bécsben is élt, majd Franciaországban dolgozott. Le Corbusier épületeit az árnyékok és formák viszonyán keresztül mutatta meg.",
-        "en": "Born László Elkán in Hódmezővásárhely, he lived in Vienna for a year before making his career in France. His photographs of Le Corbusier’s buildings emphasised the interplay of shadow and form.",
-        "de": "Als László Elkán in Hódmezővásárhely geboren, lebte er ein Jahr in Wien und arbeitete später in Frankreich. In seinen Aufnahmen von Le Corbusiers Bauten spielen Licht, Schatten und Form eine zentrale Rolle."
+        "hu": "Budapesten Friedmann Endre Ernő néven született. A spanyol polgárháború és a normandiai partraszállás fotóriportere, a Magnum Photos társalapítója.",
+        "en": "Born in Budapest as Endre Ernő Friedmann, he photographed the Spanish Civil War and the Normandy landings and co-founded Magnum Photos.",
+        "de": "In Budapest als Endre Ernő Friedmann geboren, fotografierte er den Spanischen Bürgerkrieg und die Landung in der Normandie und war Mitbegründer von Magnum Photos."
       },
       "sources": [
         {
-          "label": "Szépművészeti Múzeum / Museum of Fine Arts, Budapest",
-          "url": "https://www.mfab.hu/exhibitions/lucien-herve-100/"
+          "label": "International Center of Photography",
+          "url": "https://www.icp.org/browse/archive/constituents/robert-capa"
         },
         {
-          "label": "Getty Research Institute",
-          "url": "https://www.getty.edu/research/collections/static/pdf/2002.R.41.pdf"
+          "label": "Capa Központ",
+          "url": "https://robertcapaexhibition.capacenter.hu/en/biography/"
         }
       ],
       "wikipedia": {
-        "en": "https://en.wikipedia.org/wiki/Lucien_Herv%C3%A9",
-        "hu": "https://hu.wikipedia.org/wiki/Lucien_Herv%C3%A9",
-        "de": "https://de.wikipedia.org/wiki/Lucien_Herv%C3%A9"
+        "en": "https://en.wikipedia.org/wiki/Robert_Capa",
+        "hu": "https://hu.wikipedia.org/wiki/Robert_Capa",
+        "de": "https://de.wikipedia.org/wiki/Robert_Capa"
       },
-      "wikidata": "Q248936"
+      "wikidata": "Q152524"
     },
     {
       "id": "cornell-capa",
@@ -461,6 +467,37 @@
       "wikidata": "Q100594807"
     },
     {
+      "id": "andi-galdi-vinko",
+      "group": "contemporary",
+      "name": {
+        "hu": "Gáldi Vinkó Andi",
+        "en": "Andi Gáldi Vinkó",
+        "de": "Andi Gáldi Vinkó"
+      },
+      "dates": "1982–",
+      "description": {
+        "hu": "Magyar fotográfus, aki az anyaság első éveit személyes képeken dolgozta fel. Sorry I Gave Birth I Disappeared But Now I’m Back című kötete 2023-ban elnyerte a brit Kraszna-Krausz fotókönyvdíjat.",
+        "en": "The Hungarian photographer made a personal photographic account of early motherhood. Her book Sorry I Gave Birth I Disappeared But Now I’m Back won the UK’s 2023 Kraszna-Krausz Photography Book Award.",
+        "de": "Die ungarische Fotografin erzählt in persönlichen Bildern von der ersten Zeit der Mutterschaft. Ihr Buch Sorry I Gave Birth I Disappeared But Now I’m Back gewann 2023 den britischen Kraszna-Krausz-Fotobuchpreis."
+      },
+      "sources": [
+        {
+          "label": "Kraszna-Krausz Foundation",
+          "url": "https://kraszna-krausz.org.uk/winning-titles-are-announced/"
+        },
+        {
+          "label": "Victoria and Albert Museum",
+          "url": "https://www.vam.ac.uk/event/743oO5P4KW/kraszna-krausz-photography-book-award-symposium-2023-onsite"
+        },
+        {
+          "label": "Fotomuseum Winterthur",
+          "url": "https://www.fotomuseum.ch/en/photographer-post/andi-galdi-vinko/"
+        }
+      ],
+      "wikipedia": {},
+      "wikidata": null
+    },
+    {
       "id": "bence-mate",
       "group": "contemporary",
       "name": {
@@ -499,7 +536,7 @@
         "en": "Éva Szombat",
         "de": "Éva Szombat"
       },
-      "dates": "",
+      "dates": "1987–",
       "description": {
         "hu": "Kortárs magyar fotográfus, a FUTURES európai fotográfiai platform alkotója. I Want Orgasms, Not Roses című munkájával 2021-ben elnyerte a Capa-nagydíjat.",
         "en": "The contemporary Hungarian photographer is part of the European FUTURES photography platform. Her project I Want Orgasms, Not Roses won the 2021 Capa Grand Prize Hungary.",
@@ -513,33 +550,10 @@
         {
           "label": "FUTURES Photography",
           "url": "https://www.futures-photography.com/profiles/eva-szombat"
-        }
-      ],
-      "wikipedia": {},
-      "wikidata": null
-    },
-    {
-      "id": "andi-galdi-vinko",
-      "group": "contemporary",
-      "name": {
-        "hu": "Gáldi Vinkó Andi",
-        "en": "Andi Gáldi Vinkó",
-        "de": "Andi Gáldi Vinkó"
-      },
-      "dates": "",
-      "description": {
-        "hu": "Magyar fotográfus, aki az anyaság első éveit személyes képeken dolgozta fel. Sorry I Gave Birth I Disappeared But Now I’m Back című kötete 2023-ban elnyerte a brit Kraszna-Krausz fotókönyvdíjat.",
-        "en": "The Hungarian photographer made a personal photographic account of early motherhood. Her book Sorry I Gave Birth I Disappeared But Now I’m Back won the UK’s 2023 Kraszna-Krausz Photography Book Award.",
-        "de": "Die ungarische Fotografin erzählt in persönlichen Bildern von der ersten Zeit der Mutterschaft. Ihr Buch Sorry I Gave Birth I Disappeared But Now I’m Back gewann 2023 den britischen Kraszna-Krausz-Fotobuchpreis."
-      },
-      "sources": [
-        {
-          "label": "Kraszna-Krausz Foundation",
-          "url": "https://kraszna-krausz.org.uk/winning-titles-are-announced/"
         },
         {
-          "label": "Victoria and Albert Museum",
-          "url": "https://www.vam.ac.uk/event/743oO5P4KW/kraszna-krausz-photography-book-award-symposium-2023-onsite"
+          "label": "Secondary Archive",
+          "url": "https://secondaryarchive.org/artists/eva-szombat/"
         }
       ],
       "wikipedia": {},

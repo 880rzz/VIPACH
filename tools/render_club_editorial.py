@@ -7,7 +7,7 @@ import json,re
 
 R=Path(__file__).resolve().parents[1]; D=json.loads((R/'data/club-editorial.json').read_text())
 roster_path=R/'data/hungarian-photographers.json'
-roster=json.loads(roster_path.read_text())['photographers']
+roster=sorted(json.loads(roster_path.read_text())['photographers'],key=lambda r:r.get('birthDate',r['dates'][:4]))
 image_path=R/'data/heritage-images.json'
 image_data=json.loads(image_path.read_text())['images'] if image_path.exists() else {}
 
@@ -182,7 +182,7 @@ def heritage_figure(r,l,c):
  attrs='width="'+str(asset['width'])+'" height="'+str(asset['height'])+'" loading="lazy" decoding="async"'
  title=asset['title']
  alt=(role+': '+r['name'][l]) if asset['role']=='portrait' else (role+': '+title)
- return '<figure class="heritage-image"><div class="heritage-frame"><img src="'+e(src,quote=True)+'" alt="'+e(alt,quote=True)+'" '+attrs+'></div><figcaption><strong>'+e(role)+'</strong> · '+e(title)+'<br>'+e(c['imageCredit'])+': '+e(asset['credit'])+' · '+ext(asset['licenseUrl'],asset['license'],'heritage-credit-link')+' · '+ext(asset['source'],c['imageSource'],'heritage-credit-link')+'<br>'+e(c['imageEdited'])+'</figcaption></figure>'
+ return '<figure class="heritage-image"><img src="'+e(src,quote=True)+'" alt="'+e(alt,quote=True)+'" '+attrs+'><figcaption><strong>'+e(role)+'</strong> · '+e(title)+'<br>'+e(c['imageCredit'])+': '+e(asset['credit'])+' · '+ext(asset['licenseUrl'],asset['license'],'heritage-credit-link')+' · '+ext(asset['source'],c['imageSource'],'heritage-credit-link')+'<br>'+e(c['imageEdited'])+'</figcaption></figure>'
 
 def heritage_profile(r,l,c,links):
  h='<article class="club-card heritage-profile" id="'+e(r['id'],quote=True)+'"><h3>'+e(r['name'][l])+'</h3>'
@@ -201,7 +201,7 @@ def photographers(l,c):
   ls='<div class="club-source-links">'+wiki+''.join(ext(x['url'],x['label']) for x in r['sources'])+'</div>'
   g.setdefault(tag,[]).append(heritage_profile(r,l,c,ls))
  cards=''.join('<div class="club-cohort"><h2>'+e(k)+'</h2>'+grid(*v)+'</div>' for k,v in g.items())
- return hero(c,c['heritageTitle'],c['canonIntro'])+block(c['canonLabel'],q+'<p class="club-note heritage-note">'+e(c['heritageNote'])+'</p>'+cards+'<p>'+ext(href(l,'fotoklub.html'),c['return'])+'</p>')
+ return hero(c,c['heritageTitle'],c['canonIntro'])+block(c['chronologyHeading'],q+'<p class="club-note heritage-note">'+e(c['heritageNote'])+'</p>'+cards+'<p>'+ext(href(l,'fotoklub.html'),c['return'])+'</p>')
 def contact_team(l):
  data=json.loads((R/'data/contact-team.json').read_text()); c=data['localized'][l]
  photo={'en':'Photo','hu':'Fotó','de':'Foto'}[l]
@@ -373,12 +373,12 @@ def homepage(l,c):
   'de':'Im Club fotografieren wir gemeinsam, betrachten Bilder genauer und holen uns Anregungen aus der Fotogeschichte für unsere eigene Arbeit.',
  }[l]
  learn=block(c['learn'],para(summary)+'<p>'+ext(menu_url(l,'index.html',href(l,'fotoklub.html')),club_label)+'</p>','learn')
- heritage=block(c['canonLabel'],ext(menu_url(l,'index.html',href(l,'magyar-fotografusok.html')),c['heritageTitle'])+' · '+ext(ex[l],c['gallery']),'heritage')
+ heritage=block(c['canonLabel'],ext(menu_url(l,'index.html',href(l,'magyar-fotografusok.html')),{'hu':'Adatlapok böngészése','en':'Explore the profiles','de':'Zu den Porträts'}[l])+' · '+ext(ex[l],c['gallery']),'heritage')
  return intro+exhibition_cards(l)+learn+stories(l,c)+join(l,c)+heritage+business_intro(l)+c['partnerHtml']
 
 def layout(s,l,p):
  # One shared typography layer, loaded after any legacy archive or press page styles.
- css=menu_url(l,p,'/css/club.css')+'?v=accessible-main-20261126'
+ css=menu_url(l,p,'/css/club.css')+('?v=heritage-20261126' if p=='magyar-fotografusok.html' else '?v=accessible-main-20261126')
  source_css=menu_url(l,p,'/css/spontan-editorial.css')+'?v=vipach-mobile-20261126'+('-calendar' if p=='events.html' else '')
  for h in re.findall(r'<link\b[^>]*>',s):
   if re.search(r'\bhref="[^"]*css/(?:club|spontan-editorial)\.css(?:\?[^"]*)?"',h):
