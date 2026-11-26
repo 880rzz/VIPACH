@@ -253,6 +253,46 @@ opening = {
  'en': ('The VIPACH story', 'A Vienna photography club grew into a community open to all.', 'Where we began', 'How the club works'),
  'de': ('Die Geschichte von VIPACH', 'Aus einem Wiener Fotoclub wurde eine offene Gemeinschaft.', 'Wie alles begann', 'So funktioniert der Fotoclub'),
 }
+# Each card points to the corresponding canonical, published Exhibition edition.
+# Keep these published shows distinct from the planned entries in the club archive.
+exhibition_shows = (
+ ('spontan-2026', '2026', {
+  'hu': ('SPONTÁN', 'Tizenhat fotográfus húsz műve a váratlan pillanatról.'),
+  'en': ('SPONTANEOUS', 'Twenty works by sixteen photographers, each looking at the unexpected moment.'),
+  'de': ('SPONTAN', 'Zwanzig Werke von sechzehn Fotografinnen und Fotografen über den unerwarteten Augenblick.'),
+ }),
+ ('eletem-kepe', '2025', {
+  'hu': ('Életem képe', 'Egyetlen kép, amelyben egy életút vagy egy fordulópont sűrűsödik össze.'),
+  'en': ('The Image of My Life', 'One photograph that holds a lifetime or a turning point.'),
+  'de': ('Das Bild meines Lebens', 'Ein einziges Foto, in dem sich ein Lebensweg oder ein Wendepunkt verdichtet.'),
+ }),
+ ('as-i-like-it-austria', '2025', {
+  'hu': ('As I Like It Austria', 'Személyes nézőpontok Ausztriáról, Bécsről és a találkozásokról.'),
+  'en': ('As I Like It Austria', 'Personal perspectives on Austria, Vienna and the encounters along the way.'),
+  'de': ('As I Like It Austria', 'Persönliche Blicke auf Österreich, Wien und die Begegnungen dort.'),
+ }),
+)
+def exhibition_cards(l):
+ title,archive={
+  'hu':('Három kiállítás, három nézőpont', 'A teljes kiállítási archívum'),
+  'en':('Three exhibitions, three perspectives', 'Explore the full exhibition archive'),
+  'de':('Drei Ausstellungen, drei Perspektiven', 'Zum vollständigen Ausstellungsarchiv'),
+ }[l]
+ cards=[]
+ for slug,year,labels in exhibition_shows:
+  name,summary=labels[l]
+  url='https://exhibition.vipach.at/'+('' if l=='en' else l+'/')+slug+'/'
+  cards.append(
+   '<article class="vip-exhibition-card"><p class="vip-kicker"><time datetime="'+year+'">'+year+'</time> · CITYgalleryVIENNA</p>'
+   '<h3>'+ext(url,name,'vip-exhibition-link')+'</h3>'+para(summary)+'</article>'
+  )
+ return (
+  '<section class="vip-exhibition-spread" id="featured-exhibitions" aria-labelledby="featured-exhibitions-title"><div class="wrap">'
+  '<div class="section-head left"><h2 id="featured-exhibitions-title">'+e(title)+'</h2></div>'
+  '<div class="vip-exhibition-grid">'+''.join(cards)+'</div><p class="vip-exhibition-more">'+
+  ext(menu_url(l,'index.html',href(l,'fotokiallitasok.html')),archive)+'</p></div></section>'
+ )
+
 def homepage(l,c):
  label,headline,origins,club_label=opening[l]
  intro=(
@@ -267,7 +307,7 @@ def homepage(l,c):
  overview=grid(card(c['practice'],c['practicetxt']),card(c['history'],c['historytxt']))
  learn=block(c['learn'],overview+'<p>'+ext(menu_url(l,'index.html',href(l,'fotoklub.html')),club_label)+'</p>','learn')
  heritage=block(c['canonLabel'],ext(menu_url(l,'index.html',href(l,'magyar-fotografusok.html')),c['heritageTitle'])+' · '+ext(ex[l],c['gallery']),'heritage')
- return intro+learn+stories(l,c)+join(l,c)+heritage+business_intro(l)+c['partnerHtml']
+ return intro+exhibition_cards(l)+learn+stories(l,c)+join(l,c)+heritage+business_intro(l)+c['partnerHtml']
 
 def layout(s,l,p):
  # One shared typography layer, loaded after any legacy archive or press page styles.
