@@ -1,0 +1,24 @@
+"""Layout parity for the SPONTÁN-inspired VIPACH community publishing surface."""
+from html import unescape
+import re
+from render_club_editorial import D, R, file, homepage, layout, menu_pages, opening
+
+for locale, strings in D['localized'].items():
+    for page in menu_pages:
+        path = file(locale, page)
+        markup = path.read_text()
+        assert markup == layout(markup, locale, page), (locale, page)
+        css = re.search(r'<link rel="stylesheet" href="([^"]*club\.css)\?', markup)[1]
+        assert (path.parent / css).resolve() == R / 'css/club.css', (locale, page, css)
+        assert markup.count('vip-editorial') == 1, (locale, page)
+        for block in re.findall(r'<section class="club-block.*?</section>', markup, re.S):
+            assert block.count('vip-chapter-content') == 1, (locale, page)
+    home = file(locale, 'index.html').read_text()
+    body = re.search(r'<main\b[^>]*>(.*?)</main>', home, re.S)[1]
+    assert body == layout('<head></head><main>'+homepage(locale, strings)+'</main>', locale, 'index.html').split('<main class="vip-editorial">',1)[1].removesuffix('</main>')
+    opening_section = body.split('</section>', 1)[0]
+    assert body.startswith('<section class="vip-opening"')
+    assert unescape(opening_section).index(strings['roottext']) < unescape(opening_section).index(strings['lead'])
+    assert opening[locale][1] in unescape(opening_section)
+    assert body.index('id="learn"') < body.index('id="stories"') < body.index('id="join"')
+print('PASS: story-first homepage and shared editorial layout on 45 English, German and Hungarian pages.')

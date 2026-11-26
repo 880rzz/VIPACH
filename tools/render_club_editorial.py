@@ -247,12 +247,50 @@ def inquiry_form(l):
  fields+='<label class="club-contact-check"><input name="gdpr" value="accepted" type="checkbox" required>'+e(d['accept'])+'</label>'
  fields+='<p><a href="'+href(l,'adatvedelem.html')+'">'+e(d['privacy'])+'</a></p><button type="submit" class="btn btn-solid">'+e(d['send'])+'</button>'
  return block(d['title'],'<div '+attrs+'>'+para(d['hint'])+'<button type="button" class="btn btn-outline" data-contact-open hidden>'+e(d['open'])+'</button><form class="club-inquiry-form" method="post" hidden>'+fields+'</form><p role="status" aria-live="polite"></p><p><a href="mailto:office@vipach.at">office@vipach.at</a></p></div>','inquiry',True)
+# Start the homepage in the voice of the club, not with its navigation or a sign-up pitch.
+opening = {
+ 'hu': ('A VIPACH története', 'Egy bécsi fotóklubból nyitott közösség nőtt ki.', 'Honnan indultunk', 'Hogyan működik a klub?'),
+ 'en': ('The VIPACH story', 'A Vienna photography club grew into a community open to all.', 'Where we began', 'How the club works'),
+ 'de': ('Die Geschichte von VIPACH', 'Aus einem Wiener Fotoclub wurde eine offene Gemeinschaft.', 'Wie alles begann', 'So funktioniert der Fotoclub'),
+}
+def homepage(l,c):
+ label,headline,origins,club_label=opening[l]
+ intro=(
+  '<section class="vip-opening" aria-labelledby="vip-opening-title"><div class="wrap vip-opening-grid">'
+  '<div class="vip-opening-title"><p class="vip-kicker">'+e(label)+' <span aria-hidden="true">/</span> VIPACH</p>'
+  '<h1 id="vip-opening-title">'+e(headline)+'</h1></div>'
+  '<div class="vip-opening-story"><p class="vip-kicker"><span aria-hidden="true">01 / </span>'+e(origins)+'</p>'
+  +para(c['roottext'])+'<p class="vip-opening-lead">'+e(c['lead'])+'</p>'
+  +'<p class="vip-opening-links">'+ext(menu_url(l,'index.html',href(l,'bemutatkozas.html')),c['root'])
+  +' <a class="club-inline" href="#join">'+e(c['join'])+'</a></p></div></div></section>'
+ )
+ overview=grid(card(c['practice'],c['practicetxt']),card(c['history'],c['historytxt']))
+ learn=block(c['learn'],overview+'<p>'+ext(menu_url(l,'index.html',href(l,'fotoklub.html')),club_label)+'</p>','learn')
+ heritage=block(c['canonLabel'],ext(menu_url(l,'index.html',href(l,'magyar-fotografusok.html')),c['heritageTitle'])+' · '+ext(ex[l],c['gallery']),'heritage')
+ return intro+learn+stories(l,c)+join(l,c)+heritage+business_intro(l)+c['partnerHtml']
+
+def layout(s,l,p):
+ # One shared typography layer, loaded after any legacy archive or press page styles.
+ css=menu_url(l,p,'/css/club.css')+'?v=editorial-20261126'
+ for h in re.findall(r'<link\b[^>]*>',s):
+  if re.search(r'\bhref="[^"]*css/club\.css(?:\?[^"]*)?"',h):
+   s=s.replace(h,'',1)
+ link=f'<link rel="stylesheet" href="{e(css,quote=True)}">'
+ s=s.replace('</head>',link+'</head>',1)
+ def main(m):
+  tag=m[0]
+  if 'vip-editorial' in tag:return tag
+  if 'class="' in tag:return tag.replace('class="','class="vip-editorial ',1)
+  return tag[:-1]+' class="vip-editorial">'
+ s=re.sub(r'<main\b[^>]*>',main,s,count=1)
+ def chapter(m):
+  if m[2].startswith('<div class="vip-chapter-content">'):return m[0]
+  return m[1]+'<div class="vip-chapter-content">'+m[2]+'</div>'+m[3]
+ return re.sub(r'(<section class="club-block[^>]*><div class="wrap"><div class="section-head left"><h2>.*?</h2></div>)(.*?)(</div></section>)',chapter,s,flags=re.S)
+
 def body(p,l,c):
  if p==gallery_file:return digital_gallery(l)
- if p=='index.html':
-  link=f'<a class="btn btn-solid" href="#join">{e(c["join"])}</a> '+ext(ex[l],c['gallery'],'btn btn-outline')
-  overview=grid(card(c['practice'],c['practicetxt']),card(c['history'],c['historytxt']))
-  return hero(c,c['title'],c['lead'],link,True)+join(l,c)+block(c['learn'],overview+'<p>'+ext(href(l,'fotoklub.html'),c['clubTitle'])+'</p>')+stories(l,c)+block(c['root'],para(c['roottext'])+ext(href(l,'magyar-fotografusok.html'),c['canonLabel']))+business_intro(l)+c['partnerHtml'],c['title'],c['desc']
+ if p=='index.html':return homepage(l,c),c['title'],c['desc']
  if p=='fotoklub.html':return club(l,c),c['clubTitle'],c['clubDesc']
  if p=='bemutatkozas.html':return hero(c,c['root'],c['lead'])+about(l,c)+join(l,c)+stories(l,c)+c['partnerHtml'],c['root'],c['desc']
  if p=='events.html':
@@ -275,7 +313,7 @@ def setup_link(s,p,l):
     n['description']=org_description[l]
   return m[1]+json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+'</script>'
  s=re.sub(r'(<script type="application/ld\+json">)(.*?)</script>',sync_graph,s,flags=re.S)
- if '/css/club.css' not in s:s=s.replace('</head>','<link href="/css/club.css" rel="stylesheet"></head>',1)
+ s=layout(s,l,p)
  if p=='kapcsolat.html' and 'src="/js/community-contact.js"' not in s:s=s.replace('</head>','<script src="/js/community-contact.js" defer></script></head>',1)
  if p=='events.html' and 'src="/js/calendar.js"' not in s:s=s.replace('</head>','<script src="/js/calendar.js" defer></script></head>',1)
  if p!='index.html':s=re.sub(r'<script (?:src="/js/entry-language.js"|id="vipach-entry-language")>.*?</script>','',s,flags=re.S)
