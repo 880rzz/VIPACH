@@ -6,7 +6,7 @@ import json
 
 ROOT = Path(__file__).resolve().parents[1]
 PAYMENT = "https://www.magyariskola.at/event-details/fotoklub-2026"
-BASE = "https://www.vipach.at"
+BASE = "https://vipach.at"
 BLOG_CATEGORY = {'hu': 'https://blog.banhalmi.art/blog/categories/vipach-fotografiai-kozosseg', 'en': 'https://blog.banhalmi.art/en/blog/categories/vipach-photography-community', 'de': 'https://blog.banhalmi.art/de/blog/categories/vipach-fotografie-community'}
 
 PAGES = [

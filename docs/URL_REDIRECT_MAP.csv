@@ -1,21 +1,58 @@
 old_url,new_url,status,notes
-https://www.vipach.at/,https://www.vipach.at/,keep,Home HU
-https://www.vipach.at/?lang=en-GB,https://www.vipach.at/en/,planned-308,Wix lang query → static EN
-https://www.vipach.at/?lang=de,https://www.vipach.at/de/,planned-308,Wix lang query → static DE-AT
-https://www.vipach.at/eletemkepe,https://www.vipach.at/eletemkepe/,planned-308,Trailing slash detail page
-https://www.vipach.at/eletemkepe-gallery,https://www.vipach.at/eletemkepe/,planned-308,Legacy gallery URL → detail page (no unverified image dump)
-https://www.vipach.at/asilikeit,https://www.vipach.at/asilikeit/,planned-308,Trailing slash detail page
-https://www.vipach.at/fotokiallitasok,https://www.vipach.at/fotokiallitasok.html,planned-308,Extensioned static page
-https://www.vipach.at/fotoklub,https://www.vipach.at/fotoklub.html,planned-308,
-https://www.vipach.at/kapcsolat,https://www.vipach.at/kapcsolat.html,planned-308,
-https://www.vipach.at/bemutatkozas,https://www.vipach.at/bemutatkozas.html,planned-308,
-https://www.vipach.at/media-megjelenesek,https://www.vipach.at/media-megjelenesek.html,planned-308,
-https://www.vipach.at/events,https://www.vipach.at/events.html,planned-308,
-https://www.vipach.at/photostudio,https://www.vipach.at/photostudio.html,planned-308,
-https://www.vipach.at/impresszum,https://www.vipach.at/impresszum.html,planned-308,
-https://www.vipach.at/adatvedelem,https://www.vipach.at/adatvedelem.html,planned-308,
-https://www.vipach.at/ai-trust,https://www.vipach.at/ai-trust.html,planned-308,
-https://www.vipach.at/artist/*,,gap,Dynamic artist profiles incomplete — inventory + redirect policy still required
-https://www.vipach.at/blog*,,gap,Blog/content retention decision required (see WIX_RETENTION_AND_DATA.md)
-https://www.vipach.at/event-details/*,,gap,Wix Events deep links need full crawl before cutover
-https://www.vipach.at/event-list,,gap,Events listing mapping incomplete
+https://www.vipach.at/,https://vipach.at/,host-301,Current GitHub Pages canonical host
+https://www.vipach.at/adatvedelem,https://vipach.at/adatvedelem.html,static-instant-forward,Exact historical destination; not a server-side 301/308.
+https://www.vipach.at/ai-trust,https://vipach.at/ai-trust.html,static-instant-forward,Exact historical destination; not a server-side 301/308.
+https://www.vipach.at/artist/adamski,https://exhibition.vipach.at/hu/as-i-like-it-austria/#artist-adamski,static-instant-forward,Exact historical destination; not a server-side 301/308.
+https://www.vipach.at/artist/andreawettstein,https://exhibition.vipach.at/hu/as-i-like-it-austria/#artist-andreawettstein,static-instant-forward,Exact historical destination; not a server-side 301/308.
+https://www.vipach.at/artist/anettelek,https://exhibition.vipach.at/hu/as-i-like-it-austria/#artist-anett-elek,static-instant-forward,Exact historical destination; not a server-side 301/308.
+https://www.vipach.at/artist/bella,https://exhibition.vipach.at/hu/as-i-like-it-austria/#artist-b-ella,static-instant-forward,Exact historical destination; not a server-side 301/308.
+https://www.vipach.at/artist/bodoviktoria,https://exhibition.vipach.at/hu/eletem-kepe/#artist-bodo-viktoria,static-instant-forward,Exact historical destination; not a server-side 301/308.
+https://www.vipach.at/artist/denisetrajkovska,https://exhibition.vipach.at/hu/eletem-kepe/#artist-denise-trajkovska,static-instant-forward,Exact historical destination; not a server-side 301/308.
+https://www.vipach.at/artist/ecaterina,https://exhibition.vipach.at/hu/eletem-kepe/#artist-ecaterina,static-instant-forward,Exact historical destination; not a server-side 301/308.
+https://www.vipach.at/artist/editgaertner,https://exhibition.vipach.at/hu/eletem-kepe/#artist-edit-gartner,static-instant-forward,Exact historical destination; not a server-side 301/308.
+https://www.vipach.at/artist/eszter,https://exhibition.vipach.at/hu/as-i-like-it-austria/#artist-eszter,static-instant-forward,Exact historical destination; not a server-side 301/308.
+https://www.vipach.at/artist/farkastamas,https://exhibition.vipach.at/hu/eletem-kepe/#artist-farkas-tamas,static-instant-forward,Exact historical destination; not a server-side 301/308.
+https://www.vipach.at/artist/ficho,https://exhibition.vipach.at/hu/eletem-kepe/#artist-ficho,static-instant-forward,Exact historical destination; not a server-side 301/308.
+https://www.vipach.at/artist/hajnika,https://exhibition.vipach.at/hu/eletem-kepe/#artist-hajnika,static-instant-forward,Exact historical destination; not a server-side 301/308.
+https://www.vipach.at/artist/isa,https://exhibition.vipach.at/hu/as-i-like-it-austria/#artist-isa,static-instant-forward,Exact historical destination; not a server-side 301/308.
+https://www.vipach.at/artist/jowantrajkovski,https://exhibition.vipach.at/hu/as-i-like-it-austria/#artist-jowan-trajkovski,static-instant-forward,Exact historical destination; not a server-side 301/308.
+https://www.vipach.at/artist/jupiter,https://exhibition.vipach.at/hu/as-i-like-it-austria/#artist-jupiter,static-instant-forward,Exact historical destination; not a server-side 301/308.
+https://www.vipach.at/artist/kmd,https://exhibition.vipach.at/hu/eletem-kepe/#artist-kmd,static-instant-forward,Exact historical destination; not a server-side 301/308.
+https://www.vipach.at/artist/lenaerdos,https://exhibition.vipach.at/hu/eletem-kepe/#artist-lena-erdos,static-instant-forward,Exact historical destination; not a server-side 301/308.
+https://www.vipach.at/artist/liz,https://exhibition.vipach.at/hu/as-i-like-it-austria/#artist-liz,static-instant-forward,Exact historical destination; not a server-side 301/308.
+https://www.vipach.at/artist/loksi67,https://exhibition.vipach.at/hu/eletem-kepe/#artist-loksi67,static-instant-forward,Exact historical destination; not a server-side 301/308.
+https://www.vipach.at/artist/manototh,https://exhibition.vipach.at/hu/as-i-like-it-austria/#artist-toth-mano,static-instant-forward,Exact historical destination; not a server-side 301/308.
+https://www.vipach.at/artist/mariannvisual,https://exhibition.vipach.at/hu/eletem-kepe/#artist-marianna-visual,static-instant-forward,Exact historical destination; not a server-side 301/308.
+https://www.vipach.at/artist/matefidalma,https://exhibition.vipach.at/hu/eletem-kepe/#artist-matefi-dalma,static-instant-forward,Exact historical destination; not a server-side 301/308.
+https://www.vipach.at/artist/nagymarton,https://exhibition.vipach.at/hu/as-i-like-it-austria/#artist-nagy-marton,static-instant-forward,Exact historical destination; not a server-side 301/308.
+https://www.vipach.at/artist/nativepictures,https://exhibition.vipach.at/hu/as-i-like-it-austria/#artist-native-pictures,static-instant-forward,Exact historical destination; not a server-side 301/308.
+https://www.vipach.at/artist/naylivart,https://exhibition.vipach.at/hu/as-i-like-it-austria/#artist-naylivart,static-instant-forward,Exact historical destination; not a server-side 301/308.
+https://www.vipach.at/artist/nina,https://exhibition.vipach.at/hu/as-i-like-it-austria/#artist-nina,static-instant-forward,Exact historical destination; not a server-side 301/308.
+https://www.vipach.at/artist/norbertbanhalmi,https://exhibition.vipach.at/hu/eletem-kepe/#artist-norbert-banhalmi,static-instant-forward,Exact historical destination; not a server-side 301/308.
+https://www.vipach.at/artist/speierviko,https://exhibition.vipach.at/hu/eletem-kepe/#artist-speier-viko,static-instant-forward,Exact historical destination; not a server-side 301/308.
+https://www.vipach.at/artist/tamaspfundt,https://exhibition.vipach.at/hu/as-i-like-it-austria/#artist-tamas-pfundt,static-instant-forward,Exact historical destination; not a server-side 301/308.
+https://www.vipach.at/artist/vikiphotoart,https://exhibition.vipach.at/hu/eletem-kepe/#artist-viki-photo-art,static-instant-forward,Exact historical destination; not a server-side 301/308.
+https://www.vipach.at/artist/zoltankondits,https://exhibition.vipach.at/hu/as-i-like-it-austria/#artist-zoltan-kondits,static-instant-forward,Exact historical destination; not a server-side 301/308.
+https://www.vipach.at/artist/zz,https://exhibition.vipach.at/hu/as-i-like-it-austria/#artist-zz,static-instant-forward,Exact historical destination; not a server-side 301/308.
+https://www.vipach.at/asilikeit-gallery,https://exhibition.vipach.at/hu/as-i-like-it-austria/,static-instant-forward,Exact historical destination; not a server-side 301/308.
+https://www.vipach.at/bemutatkozas,https://vipach.at/bemutatkozas.html,static-instant-forward,Exact historical destination; not a server-side 301/308.
+https://www.vipach.at/bemutatkoz%C3%A1s,https://vipach.at/bemutatkozas.html,static-instant-forward,Exact historical destination; not a server-side 301/308.
+https://www.vipach.at/eletemkepe-gallery,https://exhibition.vipach.at/hu/eletem-kepe/,static-instant-forward,Exact historical destination; not a server-side 301/308.
+https://www.vipach.at/esemenyek,https://vipach.at/events.html,static-instant-forward,Exact historical destination; not a server-side 301/308.
+https://www.vipach.at/event-details/asilikeit,https://exhibition.vipach.at/hu/as-i-like-it-austria/,static-instant-forward,Exact historical destination; not a server-side 301/308.
+https://www.vipach.at/event-details/spontan-vipach-fotokiallitas-2026,https://exhibition.vipach.at/hu/spontan-2026/,static-instant-forward,Exact historical destination; not a server-side 301/308.
+https://www.vipach.at/event-list,https://vipach.at/events.html,static-instant-forward,Exact historical destination; not a server-side 301/308.
+https://www.vipach.at/events,https://vipach.at/events.html,static-instant-forward,Exact historical destination; not a server-side 301/308.
+https://www.vipach.at/fotokiallitasok,https://vipach.at/fotokiallitasok.html,static-instant-forward,Exact historical destination; not a server-side 301/308.
+https://www.vipach.at/fotokiallitasok/enano,https://exhibition.vipach.at/hu/en-a-no/,static-instant-forward,Exact historical destination; not a server-side 301/308.
+https://www.vipach.at/fotokiallitasok/femmefatale,https://exhibition.vipach.at/hu/famme-fatale/,static-instant-forward,Exact historical destination; not a server-side 301/308.
+https://www.vipach.at/fotokiallitasok/touch,https://exhibition.vipach.at/hu/touch-2-0/,static-instant-forward,Exact historical destination; not a server-side 301/308.
+https://www.vipach.at/fotoklub,https://vipach.at/fotoklub.html,static-instant-forward,Exact historical destination; not a server-side 301/308.
+https://www.vipach.at/impresszum,https://vipach.at/impresszum.html,static-instant-forward,Exact historical destination; not a server-side 301/308.
+https://www.vipach.at/kapcsolat,https://vipach.at/kapcsolat.html,static-instant-forward,Exact historical destination; not a server-side 301/308.
+https://www.vipach.at/kapcsolat/impresszum,https://vipach.at/impresszum.html,static-instant-forward,Exact historical destination; not a server-side 301/308.
+https://www.vipach.at/media-megjelenesek,https://vipach.at/media-megjelenesek.html,static-instant-forward,Exact historical destination; not a server-side 301/308.
+https://www.vipach.at/photostudio,https://vipach.at/photostudio.html,static-instant-forward,Exact historical destination; not a server-side 301/308.
+https://www.vipach.at/artist/*,,gap,Unknown historical artist slugs intentionally not redirected; known paths listed above.
+https://www.vipach.at/blog*,,gap,Inventory remaining Wix-to-Blog article paths before redirecting.
+https://www.vipach.at/event-details/*,,gap,Additional URL mapping needs external source; unknown slug remains 404.

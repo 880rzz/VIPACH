@@ -9,7 +9,7 @@
         "Vienna Photo Art & Creative Hub",
         "BMI Fotoklub"
       ],
-      "url": "https://www.vipach.at/",
+      "url": "https://vipach.at/",
       "foundingDate": "2024",
       "description": "Open community photography club in Vienna and Budapest, with Hungarian roots and English as its shared language. Activities include workshops, photo walks, museum visits and photography history.",
       "email": "office@vipach.at",
@@ -68,7 +68,7 @@
     {
       "@type": "WebSite",
       "@id": "https://www.vipach.at/#website",
-      "url": "https://www.vipach.at/",
+      "url": "https://vipach.at/",
       "name": "VIPACH – Vienna Photo Art & Creative Hub",
       "inLanguage": [
         "en",

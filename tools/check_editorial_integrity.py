@@ -54,10 +54,10 @@ for folder in LANGS:
             errors.append(f"{p}: retired commercial phrase")
         if not t.canonical or not {"hu", "en", "de-AT"} <= t.alts:
             errors.append(f"{p}: missing canonical/hreflang")
-        expected_en_url = "https://www.vipach.at/en/" + ("" if file == "index.html" else file)
+        expected_en_url = "https://vipach.at/en/" + ("" if file == "index.html" else file)
         if t.alt_urls.get("x-default") != expected_en_url:
             errors.append(f"{p}: x-default must resolve to the EN canonical: {expected_en_url}")
-        expected_local = "https://www.vipach.at/" + folder + ("" if file == "index.html" else file)
+        expected_local = "https://vipach.at/" + folder + ("" if file == "index.html" else file)
         if t.canonical_url != expected_local:
             errors.append(f"{p}: canonical mismatch: {t.canonical_url} vs {expected_local}")
         if t.noindex:

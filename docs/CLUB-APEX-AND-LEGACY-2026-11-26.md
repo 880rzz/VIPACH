@@ -1,0 +1,7 @@
+# Club apex and historical URL recovery, 2026-11-26
+
+- GitHub Pages currently redirects www to vipach.at; no DNS change is part of this release. All 45 sitemap routes and reciprocal alternate/canonical links use the directly served apex. The longstanding cross-repository organization and website graph IDs are intentionally stable, even though their URL values use the apex.
+- The narrow approved legacy table (tools/legacy-routes.json) publishes 53 directory landing pages, including 32 historical artist paths. Their zero-delay HTML forwarding and visible fallback links keep old venue, print, and legacy Wix links usable on static hosting. These are not path-level HTTP 301/308 rules. Directory slash normalization can still be issued by the provider; the historic URL is not a sitemap entry.
+- The two archive catalogs, existing artist IDs and legal addresses were checked before mapping. Routes with no verified equivalent are not redirected to a homepage. No changes to asset publication, creator attribution or consent.
+- The historical 2025 catalog remains separate from the original links recorded in source data. Unknown Wix paths, the remainder of the Wix blog mapping, and physical NFC scanning are not certified by this change.
+- The homepage keeps the New York story before the club film. Join is visible in the opening, then the film, the welcome and the long origin essay link. Under Community the Photostudio goes directly to the app in the selected locale.

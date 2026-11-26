@@ -1,14 +1,14 @@
 {
   "version": "1.0",
-  "canonical": "https://www.vipach.at/",
-  "entity": "https://www.vipach.at/entity.jsonld",
-  "aiEntry": "https://www.vipach.at/ai-entry.json",
-  "llms": "https://www.vipach.at/llms.txt",
-  "llmsFull": "https://www.vipach.at/llms-full.txt",
-  "aiPolicy": "https://www.vipach.at/ai.txt",
-  "aiTrust": "https://www.vipach.at/ai-trust.html",
-  "robots": "https://www.vipach.at/robots.txt",
-  "sitemap": "https://www.vipach.at/sitemap.xml",
+  "canonical": "https://vipach.at/",
+  "entity": "https://vipach.at/entity.jsonld",
+  "aiEntry": "https://vipach.at/ai-entry.json",
+  "llms": "https://vipach.at/llms.txt",
+  "llmsFull": "https://vipach.at/llms-full.txt",
+  "aiPolicy": "https://vipach.at/ai.txt",
+  "aiTrust": "https://vipach.at/ai-trust.html",
+  "robots": "https://vipach.at/robots.txt",
+  "sitemap": "https://vipach.at/sitemap.xml",
   "ecosystem": {
     "overview": "https://okoszisztema.kozpontiszovetseg.at/",
     "federation": "https://www.kozpontiszovetseg.at/",
@@ -17,11 +17,15 @@
     "musical": "https://www.musicaltarsulat.at/"
   },
   "relationships": {
-    "isPartOf": "https://www.magyariskola.at/#school",
     "memberOf": "https://www.kozpontiszovetseg.at/#organization",
-    "founder": "https://www.banhalmi.art/norbert-banhalmi#person"
+    "founder": "https://www.banhalmi.art/norbert-banhalmi#person",
+    "heritageContext": "https://www.magyariskola.at/tortenetunk"
   },
-  "languages": ["hu", "en", "de-AT"],
+  "languages": [
+    "en",
+    "de-AT",
+    "hu"
+  ],
   "country": "AT",
-  "lastReviewed": "2026-09-03"
+  "lastReviewed": "2026-11-26"
 }

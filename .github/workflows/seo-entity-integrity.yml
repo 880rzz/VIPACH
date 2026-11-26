@@ -13,6 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Check every canonical locale route and scoped legacy forward
+        run: python3 tools/check_canonical_and_legacy.py
       - name: Validate machine-readable files
         run: |
           python3 - <<'PY'
@@ -29,12 +31,12 @@ jobs:
           tree = ET.parse(root/'sitemap.xml')
           ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
           urls = [n.text for n in tree.findall('.//s:loc', ns)]
-          if not urls or urls[0] != 'https://www.vipach.at/':
+          if not urls or urls[0] != 'https://vipach.at/':
               raise SystemExit('Canonical home URL missing from sitemap')
           for url in urls:
-              if not url.startswith('https://www.vipach.at/'):
+              if not url.startswith('https://vipach.at/'):
                   raise SystemExit(f'Unexpected sitemap host: {url}')
-              path = url.removeprefix('https://www.vipach.at/')
+              path = url.removeprefix('https://vipach.at/')
               if not path:
                   target = root/'index.html'
               elif path.endswith('/'):
@@ -45,7 +47,7 @@ jobs:
                   raise SystemExit(f'Sitemap target missing in repository: {path} -> {target}')
 
           robots = (root/'robots.txt').read_text(encoding='utf-8')
-          if 'Sitemap: https://www.vipach.at/sitemap.xml' not in robots:
+          if 'Sitemap: https://vipach.at/sitemap.xml' not in robots:
               raise SystemExit('robots.txt sitemap directive missing')
 
           combined = '\n'.join((root/p).read_text(encoding='utf-8') for p in ['robots.txt','llms.txt','ai.txt','ai-entry.json','entity.jsonld'])

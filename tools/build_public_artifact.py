@@ -10,6 +10,8 @@ import shutil
 import sys
 from pathlib import Path
 
+from legacy_redirects import route_map, verify as verify_legacy_redirects
+
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "public-dist"
 PRIVATE_MANIFEST = ROOT / "private-build/staging/public-artifact-manifest.private.json"
@@ -50,9 +52,12 @@ ALLOW_EXACT = {
     "llms.txt",
     "llms-full.txt",
     "data/exhibitions.json",
+    "machine-manifest.json",
     "data/partners.json",
     "data/logo-provenance.json",
 }
+
+LEGACY_PAGES = frozenset(route_map())
 
 # Narrow path/type allowlists (no blanket directory publish).
 ALLOW_PATTERNS = (
@@ -86,7 +91,7 @@ EDITORIAL_COVER_PATHS = {
 
 IMAGE_REF_RE = re.compile(
     r"""(?:src|href)=["']([^"']*images/[^"']+\.(?:jpg|jpeg|png|webp|svg|gif))["']"""
-    r"""|content=["'](https://www\.vipach\.at/images/[^"']+)["']"""
+    r"""|content=["'](https://(?:www\.)?vipach\.at/images/[^"']+)["']"""
     r"""|url\((['"]?)([^)]*images/[^)]+\.(?:jpg|jpeg|png|webp|svg|gif))\3\)""",
     re.I,
 )
@@ -185,7 +190,7 @@ def path_allowed_structure(rel: str) -> bool:
         return False
     if rel.startswith("images/wix-mirror/"):
         return False  # never blanket-allow; only positive site-rights / verified exhibition allow below
-    if rel in ALLOW_EXACT:
+    if rel in ALLOW_EXACT or rel in LEGACY_PAGES:
         return True
     return any(p.match(rel) for p in ALLOW_PATTERNS)
 
@@ -222,6 +227,7 @@ def collect_required_local_images(html_css_roots: list[Path]) -> dict[str, list[
 
 def main() -> int:
     errors: list[str] = []
+    verify_legacy_redirects()
     works = load_json(WORKS_CATALOG)
     site_rights = load_json(SITE_RIGHTS)
     approved_site = approved_site_assets(site_rights)
@@ -274,6 +280,7 @@ def main() -> int:
         mime, _ = mimetypes.guess_type(rel)
         copied.append({"path": rel, "sha256": digest, "bytes": path.stat().st_size, "mime": mime})
 
+    verify_legacy_redirects(OUT)
     copied.sort(key=lambda item: item["path"])
 
     # Required image closure from published HTML/CSS

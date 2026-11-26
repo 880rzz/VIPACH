@@ -17,7 +17,7 @@ WORKS = ROOT / "private-build/staging/exhibition-works-2025.json"
 
 IMG_RE = re.compile(
     r"""(?:src|href)=["']([^"']*images/[^"']+\.(?:jpg|jpeg|png|webp|svg|gif))["']"""
-    r"""|content=["'](https://www\.vipach\.at/images/[^"']+)["']""",
+    r"""|content=["'](https://(?:www\.)?vipach\.at/images/[^"']+)["']""",
     re.I,
 )
 HREF_RE = re.compile(r"""href=["']([^"'#]+)["']""")

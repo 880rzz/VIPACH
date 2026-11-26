@@ -60,16 +60,17 @@ for locale, groups in menu_groups.items():
   menu = re.findall(r'<nav\b[^>]*>.*?</nav>', html, re.S)[0]
   details = re.findall(r'<details class="vip-nav-group" name="vipach-navigation">(.*?)</details>', menu, re.S)
   assert len(details) == 4 and menu.count('vip-nav-direct') == 2, (locale,page)
-  assert [len(re.findall('vip-nav-bullet', row)) for row in details] == [3,2,2,3]
+  assert [len(re.findall('vip-nav-bullet', row)) for row in details] == [4,2,2,3]
   for heading, row in zip(groups, details):
    assert 'aria-hidden="true">+</span>'+heading+'</summary>' in row
    assert 'open>' not in row and 'aria-hidden="true">•</span>' in row
   assert all('>'+label+'</span>' in details[1] for label in subscriptions[locale])
   assert menu.count('hreflang=') == 3
+  assert sum(row.count(f'href="https://photostudio.vipach.at/?lang={locale}"') for row in details[:1]) == 1, (locale,page)
   assert replace_menu(html,locale,page) == html
   for link in re.findall(r'href="([^"]+)"',menu):
    if link.startswith('https://'):continue
-   for base in ('https://www.vipach.at/', 'https://880rzz.github.io/VIPACH/'):
+   for base in ('https://vipach.at/', 'https://880rzz.github.io/VIPACH/'):
     target = urljoin(base+prefix+page.replace('index.html',''), link)
     assert target.startswith(base), (locale,page,link)
     relative = urlsplit(target.removeprefix(base)).path
