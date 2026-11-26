@@ -30,7 +30,7 @@ for locale, strings in D['localized'].items():
     assert 'Vienna Photo Art & Creative Hub' in unescape(opening_section)
     assert '<i lang="sa-Latn">vipac</i> (<span lang="sa">विपच्</span>)' in opening_section
     assert story['homeLead'] in unescape(opening_section) and story['nameOriginHtml'] in opening_section
-    assert opening_section.index('Magnum Photos') < opening_section.index('bemutatkozas.html#origin-story') < opening_section.index('<video ')
+    assert opening_section.index('<video ') < opening_section.index('Magnum Photos') < opening_section.index('bemutatkozas.html#origin-story')
     assert 'bemutatkozas.html#origin-story' in opening_section
     about = file(locale, 'bemutatkozas.html').read_text()
     assert about.count('id="origin-story"') == 1 and 'https://www.magyariskola.at/tortenetunk' in about
@@ -45,13 +45,15 @@ for locale, strings in D['localized'].items():
     assert alternative and 'VIPACH' in alternative[1], locale
     assert opening_section.index('</video>') < alternative.start() < opening_section.index('</figure>'), locale
     assert '<figcaption' not in opening_section and '<details' not in opening_section
-    assert opening_section.endswith('</figure>'), locale
+    assert re.match(r'<section class="vip-opening" aria-labelledby="vip-opening-title"><figure class="vip-opening-film">',opening_section),locale
+    assert opening_section.index('</figure>') < opening_section.index('<h1'),locale
+    assert re.search(r'</header>\s*<main\b[^>]*><section class="vip-opening"',home),locale
 
     assert re.search(r'poster="(?:\./|\.\./)vipach-film-poster\.webp"', opening_section)
     assert re.search(r'<source src="(?:\./|\.\./)vipach-web\.mp4" type="video/mp4">', opening_section)
-    assert opening_section.index(COPY[locale]['how']) < opening_section.index('<video ')
-    assert opening_section.index(COPY[locale]['meet'].split('.')[0]) < opening_section.index('<video ')
-    assert opening_section.index(COPY[locale]['activities'].split('.')[0]) < opening_section.index('<video ')
+    assert opening_section.index('<video ') < opening_section.index(COPY[locale]['how'])
+    assert opening_section.index('<video ') < opening_section.index(COPY[locale]['meet'].split('.')[0])
+    assert opening_section.index('<video ') < opening_section.index(COPY[locale]['activities'].split('.')[0])
     first, directory = body.split('</section>', 1)
     assert directory.startswith('<section class="vip-home-directory"') and directory.endswith('</section>')
     assert re.search(r'</main>\s*<footer\b', home)
@@ -64,6 +66,7 @@ for locale, strings in D['localized'].items():
     ], locale
     for (key, url, content), title, desc in zip(tiles, COPY[locale]['labels'], COPY[locale]['descriptions'], strict=True):
         assert DRAWINGS[key] in content and content.count('<svg') == 2
+        assert 'viewBox="0 -24 160 160" width="160" height="160"' in content
         assert title in unescape(content) and desc in unescape(content), (locale,key)
         assert 'aria-hidden="true"' in content and '<img ' not in content
     archive = file(locale, 'fotokiallitasok.html').read_text()
@@ -77,7 +80,7 @@ for locale, strings in D['localized'].items():
     assert calendar.index('id="calendar"') < calendar.index('id="join"')
     assert set(D['channels'].values()) <= set(re.findall(r'href="([^"]+)"', calendar))
     assert 'kapcsolat.html?topic=event#inquiry' in calendar
-print('PASS: story-first homepage and shared editorial layout on 45 English, German and Hungarian pages.')
+print('PASS: film-first homepage and shared editorial layout on 45 English, German and Hungarian pages.')
 
 css = (R / 'css/spontan-editorial.css').read_text()
 assert 'Georgia' in css and '@font-face' not in css

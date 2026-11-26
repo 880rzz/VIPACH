@@ -192,15 +192,15 @@
 a.vip-home-tile::after { content:none!important; }
 .vip-tile-art {
   grid-column:1/-1;
-  display:block; width:100%; height:clamp(5.2rem,9vw,7rem);
-  margin:0 0 .9rem; border-radius:5px;
+  display:block; width:100%; height:auto; aspect-ratio:1 / 1;
+  margin:0 0 1rem; border-radius:5px;
   background:var(--accent-soft);
 }
 .vip-tile-accent,.vip-tile-arrow { color:var(--accent-hover); }
 .vip-home-tile h3 {
   grid-column:1/-1;
   margin:0 0 .35rem;
-  font:700 var(--vip-h3,1.25rem)/1.22 var(--mag-serif);
+  font:700 var(--vip-h3,1.25rem)/1.18 var(--mag-serif);
   letter-spacing:-.02em;
   overflow-wrap:normal;
   text-wrap:pretty;
@@ -224,9 +224,20 @@ a.vip-home-tile::after { content:none!important; }
 }
 
 
+/* The homepage film, story and directory follow one consistent editorial measure. */
+.vip-editorial :is(.vip-opening,.vip-home-directory) { --vip-home-rail:70rem; }
+.vip-editorial :is(.vip-opening,.vip-home-directory) > .wrap { max-width:var(--vip-home-rail); }
 .vip-opening-film {
-  width:min(calc(100% - 2 * var(--mag-gutter, 1rem)),56rem);
-  margin:0 auto clamp(1.4rem,4vw,3rem);
+  width:min(calc(100% - 2 * var(--gutter, 1.25rem)),var(--vip-home-rail,70rem));
+  margin:clamp(.75rem,1.7vw,1.5rem) auto 0;
+}
+.vip-editorial .vip-opening .vip-opening-grid { column-gap:clamp(1.75rem,4.6vw,4.5rem); }
+.vip-editorial .vip-opening .vip-opening-title { padding-block:clamp(1.5rem,4vw,3.5rem) clamp(1rem,3vw,2.5rem); }
+.vip-editorial .vip-opening .vip-opening-story { align-self:start; padding-block:clamp(1.5rem,4vw,3.5rem) clamp(1rem,3vw,2.5rem); }
+.vip-editorial .vip-opening .vip-opening-grid h1 { line-height:1.10; letter-spacing:-.035em; }
+.vip-editorial .vip-home-directory .section-head { margin-block-end:clamp(1.1rem,2.9vw,2.35rem); }
+@media(max-width:760px) {
+  .vip-editorial .vip-opening .vip-opening-story { padding-block:1.2rem 1.45rem; }
 }
 .vip-opening-film video {
   display:block;
@@ -250,4 +261,4 @@ a.vip-home-tile::after { content:none!important; }
 .vip-editorial .partner-mark-link img{width:100%;height:auto}
 .vip-editorial .partner-mark-link::after{justify-self:end}
 
-.vip-editorial .vip-opening-title .vip-opening-definition { max-width:38ch; margin:.95rem 0 0; color:var(--mag-muted,#515156); font-size:var(--vip-copy); line-height:1.58; }
+.vip-editorial .vip-opening-title .vip-opening-definition { max-width:42ch; margin:.9rem 0 0; color:var(--mag-muted,#515156); font-size:var(--vip-copy); line-height:1.58; }

@@ -340,7 +340,7 @@ def homepage(l,c):
  headline_cta={'hu':'Csatlakozás a klubhoz','en':'Join the club','de':'Im Club mitmachen'}[l]
  club_more={'hu':'Bővebben a fotóklubról','en':'More about the photo club','de':'Mehr über den Fotoclub'}[l]
  return (
-  '<section class="vip-opening" aria-labelledby="vip-opening-title"><div class="wrap vip-opening-grid">'
+  '<section class="vip-opening" aria-labelledby="vip-opening-title">'+opening_film(l)+'<div class="wrap vip-opening-grid">'
   '<div class="vip-opening-title"><p class="vip-opening-brand" lang="en">VIPACH <span aria-hidden="true">/</span> Vienna Photo Art &amp; Creative Hub</p>'
   '<h1 id="vip-opening-title">'+e(headline)+'</h1><p class="vip-opening-definition">'+e(story['homeLead'])+'</p>'
   '<p class="vip-opening-action"><a class="btn btn-solid" href="'+link('events.html#join')+'">'+e(headline_cta)+'</a></p>'
@@ -350,13 +350,13 @@ def homepage(l,c):
   +'</p></div></div>'
   '<div id="join" class="wrap vip-home-how"><h2>'+e(copy['how'])+'</h2><div>'+para(copy['meet'])+para(copy['activities'])
   +'<p class="vip-opening-links">'+ext(link('fotoklub.html'),club_more)+'</p></div></div>'
-  +opening_film(l)+'</section>'
+  +'</section>'
   +tile_grid(l,(link('magyar-fotografusok.html'),link('fotokiallitasok.html'),link('events.html'),D['blog'][l]['category'],blog_history[l][1],link('kapcsolat.html')))
  )
 
 def layout(s,l,p):
  # One shared typography layer, loaded after any legacy archive or press page styles.
- css=menu_url(l,p,'/css/club.css')+('?v=heritage-works-20261126' if p=='magyar-fotografusok.html' else '?v=home-directory-20261126' if p in ('index.html','fotokiallitasok.html') else '?v=accessible-main-20261126')
+ css=menu_url(l,p,'/css/club.css')+('?v=heritage-works-20261126' if p=='magyar-fotografusok.html' else '?v=film-first-20261126' if p=='index.html' else '?v=home-directory-20261126' if p=='fotokiallitasok.html' else '?v=accessible-main-20261126')
  source_css=menu_url(l,p,'/css/spontan-editorial.css')+'?v=vipach-mobile-20261126'+('-calendar' if p=='events.html' else '-hero' if p=='index.html' else '')
  for h in re.findall(r'<link\b[^>]*>',s):
   if re.search(r'\bhref="[^"]*css/(?:club|spontan-editorial)\.css(?:\?[^"]*)?"',h):
