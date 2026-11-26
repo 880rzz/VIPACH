@@ -49,6 +49,6 @@ def tile_grid(l, urls):
   path = 'M5 15 15 5M7 5h8v8' if external else 'M4 10h12m-5-5 5 5-5 5'
   attrs = ' rel="noopener noreferrer"' if external else ''
   items.append(f'<li><a class="vip-home-tile" data-topic="{key}" href="{escape(url,quote=True)}"{attrs} aria-labelledby="tile-{key}" aria-describedby="tile-{key}-copy">'
-               f'<svg class="vip-tile-art" viewBox="0 0 160 112" width="160" height="112" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">{DRAWINGS[key]}</svg>'
+               f'<svg class="vip-tile-art" viewBox="0 -24 160 160" width="160" height="160" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">{DRAWINGS[key]}</svg>'
                f'<h3 id="tile-{key}">{escape(title)}</h3><p id="tile-{key}-copy">{escape(description)}</p>{ARROW % path}</a></li>')
  return f'<section class="vip-home-directory" id="explore" aria-labelledby="vip-directory-heading"><div class="wrap"><div class="section-head left"><h2 id="vip-directory-heading">{escape(copy["heading"])}</h2></div><ul class="vip-home-grid" role="list">{"".join(items)}</ul></div></section>'
