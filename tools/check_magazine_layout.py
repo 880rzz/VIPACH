@@ -14,6 +14,8 @@ for locale, strings in D['localized'].items():
         source = re.search(r'<link rel="stylesheet" href="([^"]*spontan-editorial\.css)\?v=vipach-mobile-20261126', markup)[1]
         assert (path.parent / source).resolve() == R / 'css/spontan-editorial.css'
         assert '<strong>' in markup.split('<main',1)[1].split('</main>',1)[0], (locale,page)
+        main_tag = re.search(r'<main\b[^>]+>', markup)[0]
+        assert 'id="main"' in main_tag and 'tabindex="-1"' in main_tag and 'href="#main"' in markup, (locale,page)
         assert markup.count('vip-editorial') == 1, (locale, page)
         for block in re.findall(r'<section class="club-block.*?</section>', markup, re.S):
             assert block.count('vip-chapter-content') == 1, (locale, page)
@@ -34,6 +36,11 @@ for locale, strings in D['localized'].items():
     assert opening_section.count('<video ') == 1
     assert '<video controls playsinline preload="none" width="1280" height="720"' in opening_section
     assert 'autoplay' not in opening_section
+    assert 'aria-details="vipach-film-visual-description"' in opening_section
+    disclosure = re.search(r'<details class="vip-film-description" id="vipach-film-visual-description"><summary>([^<]+)</summary><p>([^<]+)</p></details>', opening_section)
+    assert disclosure and 'VIPACH' in disclosure[2], locale
+    assert opening_section.index('</video>') < disclosure.start() < opening_section.index('</figcaption>'), locale
+
     assert re.search(r'poster="(?:\./|\.\./)vipach-film-poster\.webp"', opening_section)
     assert re.search(r'<source src="(?:\./|\.\./)vipach-web\.mp4" type="video/mp4">', opening_section)
     feature = body.split('id="featured-exhibitions"',1)[1].split('</section>',1)[0]

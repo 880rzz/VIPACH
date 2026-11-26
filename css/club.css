@@ -181,6 +181,19 @@
   font-size:.9375rem;
 }
 
+#main[tabindex="-1"] {
+  scroll-margin-block-start:calc(var(--vip-masthead-row,60px) + var(--vip-masthead-border,1px) + .75rem);
+}
+.vip-film-description > summary {
+  width:fit-content;
+  min-height:44px;
+  align-content:center;
+  color:var(--mag-ink);
+  cursor:pointer;
+}
+.vip-film-description > summary:focus-visible { outline:2px solid var(--mag-ink); outline-offset:2px; }
+.vip-film-description > p { max-width:62ch; margin:0 0 .65rem; line-height:1.55; }
+
 /* Keep headings and blocks distinct without flattening the editorial hierarchy. */
 .vip-editorial :is(.vip-opening-title,.vip-opening-story,.vip-chapter-content,.partner-copy,.vip-exhibition-card){min-width:0}
 .vip-editorial .vip-exhibition-card{display:flex;flex-direction:column}

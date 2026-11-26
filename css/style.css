@@ -19,9 +19,10 @@ button,input,textarea,select{font:inherit}
 .skip-link:focus{transform:none}
 :where(a,button,input,textarea,select,[tabindex]):focus-visible{outline:3px solid #765812;outline-offset:3px}
 
-/* Header */
-.site-header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
-.nav-bar{min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+/* The sticky masthead and fragment clearance share the same sizing tokens. */
+:root{--vip-masthead-row:60px;--vip-masthead-border:1px}
+.site-header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.96);border-bottom:var(--vip-masthead-border) solid var(--line)}
+.nav-bar{min-height:var(--vip-masthead-row);display:flex;align-items:center;justify-content:space-between;gap:20px}
 .brand{display:inline-flex;align-items:center;gap:10px;color:var(--text);font-size:.78rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;text-decoration:none}
 .brand:hover{text-decoration:none}
 .brand img{width:28px;height:28px;border-radius:50%;object-fit:cover}

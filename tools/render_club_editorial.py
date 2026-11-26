@@ -337,11 +337,19 @@ def exhibition_cards(l):
 def opening_film(l):
  titles={'hu':'A VIPACH fotóklub bemutatkozó filmje','en':'Meet the VIPACH photography club','de':'Der VIPACH-Fotoclub stellt sich vor'}
  links={'hu':'A klubfilm megnyitása','en':'Open the club film','de':'Clubfilm öffnen'}
+ descriptions={
+  'hu':('Mi látható a filmben?', 'Fotósok portrékat készítenek egy stúdióban és a szabadban. A következő képeken egy bécsi körhinta látszik, majd egy kiállítótérben összegyűlt látogatók. A képeken megjelenik a VIPACH felirat.'),
+  'en':('What’s shown in the film?', 'Photographers take portraits in a studio and outdoors. The montage cuts to a Viennese carousel and then to visitors gathered at an exhibition. The name VIPACH appears over the footage.'),
+  'de':('Was ist im Film zu sehen?', 'Fotografinnen und Fotografen machen Porträts im Studio und im Freien. Nach Szenen bei einem Wiener Karussell zeigt der Film Besucherinnen und Besucher auf einer Ausstellung. Über den Bildern erscheint der Schriftzug VIPACH.'),
+ }
+ label,description=descriptions[l]
  video=menu_url(l,'index.html','/vipach-web.mp4')
  poster=menu_url(l,'index.html','/vipach-film-poster.webp')
- return (f'<figure class="vip-opening-film"><video controls playsinline preload="none" width="1280" height="720" poster="{poster}" aria-label="{e(titles[l],quote=True)}">'
+ return (f'<figure class="vip-opening-film"><video controls playsinline preload="none" width="1280" height="720" poster="{poster}" aria-label="{e(titles[l],quote=True)}" aria-details="vipach-film-visual-description">'
          f'<source src="{video}" type="video/mp4"><a href="{video}">{e(links[l])}</a></video>'
-         f'<figcaption>{e(titles[l])} <span aria-hidden="true">·</span> 0:33</figcaption></figure>')
+         f'<figcaption>{e(titles[l])} <span aria-hidden="true">·</span> 0:33'
+         f'<details class="vip-film-description" id="vipach-film-visual-description"><summary>{e(label)}</summary>'
+         f'<p>{e(description)}</p></details></figcaption></figure>')
 
 def homepage(l,c):
  label,headline,_,club_label=opening[l]
@@ -370,15 +378,22 @@ def homepage(l,c):
 
 def layout(s,l,p):
  # One shared typography layer, loaded after any legacy archive or press page styles.
- css=menu_url(l,p,'/css/club.css') + ('?v=20261126-club-copy' if p in {'index.html','kapcsolat.html'} else '?v=newsroom-20261126')
+ css=menu_url(l,p,'/css/club.css')+'?v=accessible-main-20261126'
  source_css=menu_url(l,p,'/css/spontan-editorial.css')+'?v=vipach-mobile-20261126'+('-calendar' if p=='events.html' else '')
  for h in re.findall(r'<link\b[^>]*>',s):
   if re.search(r'\bhref="[^"]*css/(?:club|spontan-editorial)\.css(?:\?[^"]*)?"',h):
    s=s.replace(h,'',1)
  link=f'<link rel="stylesheet" href="{e(css,quote=True)}"><link rel="stylesheet" href="{e(source_css,quote=True)}">'
  s=s.replace('</head>',link+'</head>',1)
+ if p=='media-megjelenesek.html' and 'href="#main"' not in s:
+  skip={'hu':'Ugrás a tartalomhoz','en':'Skip to content','de':'Zum Inhalt springen'}[l]
+  s=re.sub(r'<body\b[^>]*>',lambda m:m[0]+'<a class="skip-link" href="#main">'+e(skip)+'</a>',s,count=1)
  def main(m):
   tag=m[0]
+  if p=='media-megjelenesek.html' and not re.search(r'\bid=',tag):
+   tag=tag[:-1]+' id="main">'
+  if re.search(r'\bid="main"',tag) and not re.search(r'\btabindex=',tag):
+   tag=tag[:-1]+' tabindex="-1">'
   if 'vip-editorial' in tag:return tag
   if 'class="' in tag:return tag.replace('class="','class="vip-editorial ',1)
   return tag[:-1]+' class="vip-editorial">'
