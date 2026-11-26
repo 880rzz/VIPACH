@@ -369,8 +369,8 @@ def homepage(l,c):
   '<section class="vip-opening" aria-labelledby="vip-opening-title"><div class="wrap vip-opening-grid">'
   '<div class="vip-opening-title"><p class="vip-opening-brand" lang="en">VIPACH <span aria-hidden="true">/</span> Vienna Photo Art &amp; Creative Hub</p>'
   '<h1 id="vip-opening-title">'+e(headline)+'</h1><p class="vip-opening-definition">'+e(story['homeLead'])+'</p>'
-  '<p class="vip-opening-definition vip-opening-name-origin">'+story['nameOriginHtml']+'</p>'
-  '<p class="vip-opening-action"><a class="btn btn-solid" href="#join">'+e(headline_cta)+'</a></p></div>'
+  '<p class="vip-opening-action"><a class="btn btn-solid" href="#join">'+e(headline_cta)+'</a></p>'
+  '<p class="vip-opening-definition vip-opening-name-origin">'+story['nameOriginHtml']+'</p></div>'
   '<div class="vip-opening-story"><p class="vip-kicker"><span aria-hidden="true">01 / </span>'+e(story['kicker'])+'</p>'
   +story['opening']+'<p class="vip-opening-links">'+ext(menu_url(l,'index.html',href(l,'bemutatkozas.html')+'#origin-story'),story['storylink'])
   +'</p></div></div>'+opening_film(l)+'</section>'
