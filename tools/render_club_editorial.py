@@ -3,6 +3,7 @@ from html import escape as e
 from vipach_highlights import highlight
 from heritage_exhibitions import editorial_note, venues_for
 from heritage_featured import FEATURED, additional_work, featured_work, portrait_source
+from home_sections import COPY as HOME_COPY, tile_grid
 from posixpath import dirname, relpath
 from urllib.parse import quote, urlsplit, urlunsplit
 import json,re
@@ -289,25 +290,6 @@ opening = {
  'en': ('The VIPACH story', 'Photography brings us together.', 'Where we began', 'How the club works'),
  'de': ('Die Geschichte von VIPACH', 'Fotografie verbindet.', 'Wie alles begann', 'So funktioniert der Fotoclub'),
 }
-# Each card points to the corresponding canonical, published Exhibition edition.
-# Keep these published shows distinct from the planned entries in the club archive.
-exhibition_shows = (
- ('spontan-2026', '2026', {
-  'hu': ('SPONTÁN', 'Tizenhat fotográfus húsz műve a váratlan pillanatról.'),
-  'en': ('SPONTANEOUS', 'Twenty works by sixteen photographers, each looking at the unexpected moment.'),
-  'de': ('SPONTAN', 'Zwanzig Werke von sechzehn Fotografinnen und Fotografen über den unerwarteten Augenblick.'),
- }),
- ('eletem-kepe', '2025', {
-  'hu': ('Életem képe', 'Egyetlen kép, amelyben egy életút vagy egy fordulópont sűrűsödik össze.'),
-  'en': ('The Image of My Life', 'One photograph that holds a lifetime or a turning point.'),
-  'de': ('Das Bild meines Lebens', 'Ein einziges Foto, in dem sich ein Lebensweg oder ein Wendepunkt verdichtet.'),
- }),
- ('as-i-like-it-austria', '2025', {
-  'hu': ('As I Like It Austria', 'Személyes nézőpontok Ausztriáról, Bécsről és a találkozásokról.'),
-  'en': ('As I Like It Austria', 'Personal perspectives on Austria, Vienna and the encounters along the way.'),
-  'de': ('As I Like It Austria', 'Persönliche Blicke auf Österreich, Wien und die Begegnungen dort.'),
- }),
-)
 def contact_channels(l,c):
  links=ext(D['channels']['vienna'],'WhatsApp · '+c['vienna'])+' · '+ext(D['channels']['budapest'],'WhatsApp · '+c['budapest'])
  info={'hu':'A találkozók rendje és a klub részletei','en':'Club details and meeting times','de':'Clubinfos und Treffzeiten'}[l]
@@ -320,32 +302,21 @@ def about_links(l,c):
  links+=' · '+ext(menu_url(l,'bemutatkozas.html',href(l,'media-megjelenesek.html')),press_label)
  heading={'hu':'A közösség ma','en':'The community today','de':'Die Community heute'}[l]
  return block(heading,'<p class="club-source-links">'+links+'</p>','community-today',True)
-def exhibition_cards(l):
- title,archive={
-  'hu':('Három kiállítás, három nézőpont', 'A teljes kiállítási archívum'),
-  'en':('Three exhibitions, three perspectives', 'Explore the full exhibition archive'),
-  'de':('Drei Ausstellungen, drei Perspektiven', 'Zum vollständigen Ausstellungsarchiv'),
- }[l]
- cards=[]
- for slug,year,labels in exhibition_shows:
-  name,summary=labels[l]
-  url='https://exhibition.vipach.at/'+('' if l=='en' else l+'/')+slug+'/'
-  cover_width,cover_height,cover_file={
-   'spontan-2026':(800,800,'spontan-2026-cover.webp'),
-   'eletem-kepe':(1000,888,'eletem-kepe-2025-cover.webp'),
-   'as-i-like-it-austria':(1000,1000,'as-i-like-it-austria-2025-cover.webp'),
-  }[slug]
-  cover=f'<img class="vip-exhibition-cover" src="{menu_url(l,"index.html","/images/exhibition-covers/"+cover_file)}" width="{cover_width}" height="{cover_height}" alt="" loading="lazy" decoding="async">'
-  cards.append(
-   '<article class="vip-exhibition-card"><p class="vip-kicker"><time datetime="'+year+'">'+year+'</time> · CITYgalleryVIENNA</p>'
-   '<h3>'+ext(url,name,'vip-exhibition-link')+'</h3>'+para(summary)+cover+'</article>'
-  )
- return (
-  '<section class="vip-exhibition-spread" id="featured-exhibitions" aria-labelledby="featured-exhibitions-title"><div class="wrap">'
-  '<div class="section-head left"><h2 id="featured-exhibitions-title">'+e(title)+'</h2></div>'
-  '<div class="vip-exhibition-grid">'+''.join(cards)+'</div><p class="vip-exhibition-more">'+
-  ext(menu_url(l,'index.html',href(l,'fotokiallitasok.html')),archive)+'</p></div></section>'
- )
+def archive_covers(s,l,p):
+ assets={
+  'eletemkepe/':(1000,888,'eletem-kepe-2025-cover.webp'),
+  'asilikeit/':(1000,1000,'as-i-like-it-austria-2025-cover.webp'),
+ }
+ def with_cover(match):
+  item=match[0]
+  if 'class="vip-archive-cover"' in item:return item
+  for target,(w,h,asset) in assets.items():
+   if not re.search(r'href="[^"]*'+re.escape(target)+'"',item):continue
+   src=menu_url(l,p,'/images/exhibition-covers/'+asset)
+   cover=f'<img class="vip-archive-cover" src="{e(src,quote=True)}" width="{w}" height="{h}" alt="" loading="lazy" decoding="async">'
+   return item.replace('</h2>','</h2>'+cover,1)
+  return item
+ return re.sub(r'<article class="card">.*?</article>',with_cover,s,flags=re.S)
 
 def opening_film(l):
  titles={'hu':'A VIPACH fotóklub bemutatkozó filmje','en':'An introduction to the VIPACH photography club','de':'Vorstellungsfilm des VIPACH-Fotoclubs'}
@@ -362,31 +333,30 @@ def opening_film(l):
          f'<p id="vipach-film-visual-description" hidden>{e(descriptions[l])}</p></figure>')
 
 def homepage(l,c):
- _,headline,_,club_label=opening[l]
+ _,headline,_,_=opening[l]
  story=D['originStory'][l]
+ copy=HOME_COPY[l]
+ link=lambda page:menu_url(l,'index.html',href(l,page))
  headline_cta={'hu':'Csatlakozás a klubhoz','en':'Join the club','de':'Im Club mitmachen'}[l]
- intro=(
+ club_more={'hu':'Bővebben a fotóklubról','en':'More about the photo club','de':'Mehr über den Fotoclub'}[l]
+ return (
   '<section class="vip-opening" aria-labelledby="vip-opening-title"><div class="wrap vip-opening-grid">'
   '<div class="vip-opening-title"><p class="vip-opening-brand" lang="en">VIPACH <span aria-hidden="true">/</span> Vienna Photo Art &amp; Creative Hub</p>'
   '<h1 id="vip-opening-title">'+e(headline)+'</h1><p class="vip-opening-definition">'+e(story['homeLead'])+'</p>'
-  '<p class="vip-opening-action"><a class="btn btn-solid" href="#join">'+e(headline_cta)+'</a></p>'
+  '<p class="vip-opening-action"><a class="btn btn-solid" href="'+link('events.html#join')+'">'+e(headline_cta)+'</a></p>'
   '<p class="vip-opening-definition vip-opening-name-origin">'+story['nameOriginHtml']+'</p></div>'
   '<div class="vip-opening-story"><p class="vip-kicker"><span aria-hidden="true">01 / </span>'+e(story['kicker'])+'</p>'
-  +story['opening']+'<p class="vip-opening-links">'+ext(menu_url(l,'index.html',href(l,'bemutatkozas.html')+'#origin-story'),story['storylink'])
-  +'</p></div></div>'+opening_film(l)+'</section>'
+  +story['opening']+'<p class="vip-opening-links">'+ext(link('bemutatkozas.html#origin-story'),story['storylink'])
+  +'</p></div></div>'
+  '<div id="join" class="wrap vip-home-how"><h2>'+e(copy['how'])+'</h2><div>'+para(copy['meet'])+para(copy['activities'])
+  +'<p class="vip-opening-links">'+ext(link('fotoklub.html'),club_more)+'</p></div></div>'
+  +opening_film(l)+'</section>'
+  +tile_grid(l,(link('magyar-fotografusok.html'),link('fotokiallitasok.html'),link('events.html'),D['blog'][l]['category'],blog_history[l][1],link('kapcsolat.html')))
  )
- summary={
-  'hu':'A klub alkalmain együtt fotózunk, képeket elemzünk, és a fotótörténetből merítünk ötleteket a saját munkáinkhoz.',
-  'en':'At the club we make photographs together, look closely at images and borrow ideas from photography history for our own work.',
-  'de':'Im Club fotografieren wir gemeinsam, betrachten Bilder genauer und holen uns Anregungen aus der Fotogeschichte für unsere eigene Arbeit.',
- }[l]
- learn=block(c['learn'],para(summary)+'<p>'+ext(menu_url(l,'index.html',href(l,'fotoklub.html')),club_label)+'</p>','learn')
- heritage=block(c['canonLabel'],ext(menu_url(l,'index.html',href(l,'magyar-fotografusok.html')),{'hu':'Adatlapok böngészése','en':'Explore the profiles','de':'Zu den Porträts'}[l])+' · '+ext(ex[l],c['gallery']),'heritage')
- return intro+exhibition_cards(l)+learn+stories(l,c)+join(l,c)+heritage+business_intro(l)+c['partnerHtml']
 
 def layout(s,l,p):
  # One shared typography layer, loaded after any legacy archive or press page styles.
- css=menu_url(l,p,'/css/club.css')+('?v=heritage-works-20261126' if p=='magyar-fotografusok.html' else '?v=heritage-home-20261126' if p=='index.html' else '?v=accessible-main-20261126')
+ css=menu_url(l,p,'/css/club.css')+('?v=heritage-works-20261126' if p=='magyar-fotografusok.html' else '?v=home-directory-20261126' if p in ('index.html','fotokiallitasok.html') else '?v=accessible-main-20261126')
  source_css=menu_url(l,p,'/css/spontan-editorial.css')+'?v=vipach-mobile-20261126'+('-calendar' if p=='events.html' else '-hero' if p=='index.html' else '')
  for h in re.findall(r'<link\b[^>]*>',s):
   if re.search(r'\bhref="[^"]*css/(?:club|spontan-editorial)\.css(?:\?[^"]*)?"',h):
@@ -425,11 +395,11 @@ def body(p,l,c):
  if p==gallery_file:return digital_gallery(l)
  if p=='index.html':return homepage(l,c),c['title'],c['desc']
  if p=='fotoklub.html':return club(l,c),c['clubTitle'],c['clubDesc']
- if p=='bemutatkozas.html':return hero(c,c['root'],c['lead'])+about(l,c)+about_links(l,c)+c['partnerHtml'],c['root'],c['desc']
+ if p=='bemutatkozas.html':return hero(c,c['root'],c['lead'])+about(l,c)+about_links(l,c)+business_intro(l)+c['partnerHtml'],c['root'],c['desc']
  if p=='events.html':
   k=calendar['localized'][l]
   description={'hu':'Itt találod a fotóklub következő bécsi és budapesti programjait.','en':'Find the club’s upcoming activities in Vienna and Budapest.','de':'Hier findest du die kommenden Aktivitäten des Fotoclubs in Wien und Budapest.'}[l]
-  return hero(c,k['title'],k['lead'],'<a class="btn btn-solid" href="#calendar">'+e(k['show'])+'</a>')+events_calendar(l)+block(c['gallery'],para(c['archive'])+ext(ex[l],c['gallery'])),k['title'],description
+  return hero(c,k['title'],k['lead'],'<a class="btn btn-solid" href="#calendar">'+e(k['show'])+'</a>')+events_calendar(l)+join(l,c)+block(c['gallery'],para(c['archive'])+ext(ex[l],c['gallery'])),k['title'],description
  if p=='kapcsolat.html':
   label={'hu':'Üzenetet írok','en':'Write a message','de':'Nachricht schreiben'}[l]
   return hero(c,c['contact'],c['wherebody'],'<a class="btn btn-solid" href="#inquiry">'+e(label)+'</a>')+inquiry_form(l)+contact_channels(l,c)+contact_team(l),c['contact'],c['desc']
@@ -458,7 +428,7 @@ def story_chapters(s,l,p):
   return s
  if p=='fotokiallitasok.html':
   # Keep the archive policy and evidence intact; the new lead is editorial context.
-  return re.sub(r'(</h1>\s*)(?:<p class="lead">.*?</p>\s*)?(?=<p>)',lambda m:m[1]+'<p class="lead">'+intro+'</p>',s,count=1,flags=re.S)
+  return archive_covers(re.sub(r'(</h1>\s*)(?:<p class="lead">.*?</p>\s*)?(?=<p>)',lambda m:m[1]+'<p class="lead">'+intro+'</p>',s,count=1,flags=re.S),l,p)
  return re.sub(r'(</h1>\s*)(?:<p class="lead">.*?</p>)?',lambda m:m[1]+'<p class="lead">'+intro+'</p>',s,count=1,flags=re.S)
 
 def setup_link(s,p,l):

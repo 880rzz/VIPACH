@@ -78,11 +78,12 @@ BUSINESS={'':'https://business.vipach.at/','en/':'https://business.vipach.at/en/
 for folder,target in BUSINESS.items():
     homepage=(ROOT/folder/'index.html').read_text(encoding='utf-8')
     header=re.search(r'<header[^>]*>.*?</header>',homepage,re.S).group()
-    section=re.search(r'<section[^>]*id="vipach-business"[^>]*>.*?</section>',homepage,re.S).group()
+    about=(ROOT/folder/'bemutatkozas.html').read_text(encoding='utf-8')
+    section=re.search(r'<section[^>]*id="vipach-business"[^>]*>.*?</section>',about,re.S).group()
     if 'href="'+target+'"' not in header or 'href="'+target+'"' not in section or 'Banhalmi Norbert e.U.' not in section:
         errors.append(f'{folder or "hu/"}: Business link or separate legal provider missing')
-    if 'business.vipach.at' in re.sub(r'<(?:header|section(?=[^>]*id="vipach-business"))[^>]*>.*?</(?:header|section)>','',homepage,flags=re.S):
-        errors.append(f'{folder or "hu/"}: Business service spread outside its separate section or link')
+    if 'business.vipach.at' in homepage.replace(header,'',1):
+        errors.append(f'{folder or "hu/"}: Business is not a homepage club offer')
 
 # The sitemap must be language-complete and must exclude retired commercial routes.
 import xml.etree.ElementTree as ET
@@ -446,7 +447,7 @@ if not mark_file.exists() or 'aria-label="OM SYSTEM"' not in mark_file.read_text
     errors.append("Archived OM SYSTEM SVG missing from repo (retained privately; not for public embed)")
 
 for folder in LANGS:
-    for filename in ("index.html", "bemutatkozas.html"):
+    for filename in ("bemutatkozas.html",):
         path = ROOT / folder / filename
         body = path.read_text(encoding="utf-8")
         if body.count('id="vipach-partner-heading"') != 1:

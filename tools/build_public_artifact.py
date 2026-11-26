@@ -83,8 +83,10 @@ FORBIDDEN_BASENAMES = {
 
 PARTNER_MARK_PATH = "images/partners/om-system-supporter.svg"
 
+# The square SPONTÁN cover was supplied for a homepage card only. Public viewers
+# can still reach its cover on the separate Exhibition site via the archive link.
+RETIRED_HOME_ONLY_COVER = "images/exhibition-covers/spontan-2026-cover.webp"
 EDITORIAL_COVER_PATHS = {
-    "images/exhibition-covers/spontan-2026-cover.webp",
     "images/exhibition-covers/eletem-kepe-2025-cover.webp",
     "images/exhibition-covers/as-i-like-it-austria-2025-cover.webp",
 }
@@ -114,6 +116,8 @@ def load_json(path: Path) -> dict:
 def approved_site_assets(site_rights: dict) -> dict[str, dict]:
     out = {}
     for asset in site_rights.get("assets", []):
+        if asset.get("path") == RETIRED_HOME_ONLY_COVER:
+            continue
         if (
             asset.get("publicationStatus") == "approved-for-public-display"
             and (
@@ -122,7 +126,7 @@ def approved_site_assets(site_rights: dict) -> dict[str, dict]:
                     asset.get("path") in EDITORIAL_COVER_PATHS
                     and asset.get("licenseVerificationStatus") == "organizer-attested-exact-cover-use"
                     and asset.get("permissionSource") == "vipach-organizer-cover-submission"
-                    and asset.get("permittedUses") == ["club-homepage-exhibition-card"]
+                    and asset.get("permittedUses") == ["club-archive-exhibition-card"]
                 )
                 or (
                     asset.get("path") == PARTNER_MARK_PATH
@@ -303,24 +307,23 @@ def main() -> int:
     if unverified_required:
         errors.append(f"unverified image referenced by published HTML/CSS: {len(unverified_required)}")
 
-    # Exact local cover delivery and on-page use only, no gallery or metadata use.
-    cover_pages = {"index.html", "en/index.html", "de/index.html"}
-    partner_pages = cover_pages | {"bemutatkozas.html", "en/bemutatkozas.html", "de/bemutatkozas.html"}
+    # Require exact, in-context usage and disallow all article/metadata reuse elsewhere.
+    cover_pages = {"fotokiallitasok.html", "en/fotokiallitasok.html", "de/fotokiallitasok.html"}
+    partner_pages = {"bemutatkozas.html", "en/bemutatkozas.html", "de/bemutatkozas.html"}
     for rel in sorted(EDITORIAL_COVER_PATHS | {PARTNER_MARK_PATH}):
-        allowed_pages = partner_pages if rel == PARTNER_MARK_PATH else cover_pages
-        css_class = "partner-mark-link" if rel == PARTNER_MARK_PATH else "vip-exhibition-cover"
+        is_mark = rel == PARTNER_MARK_PATH
+        allowed_pages = partner_pages if is_mark else cover_pages
         if not (OUT / rel).is_file():
-            errors.append(f"missing organizer-supplied cover from artifact: {rel}")
+            errors.append(f"missing organizer-supplied media from artifact: {rel}")
             continue
         for path in list(OUT.rglob("*.html")) + list((OUT / "css").rglob("*.css")):
             content = path.read_text(encoding="utf-8")
-            home = path.relative_to(OUT).as_posix() in allowed_pages
-            expected = 1 if home else 0
-            img = r'<img class="vip-exhibition-cover" src="' if css_class == "vip-exhibition-cover" else r'<a class="partner-mark-link" [^>]+><img src="'
-            if content.count(rel) != expected or (home and not re.search(
+            allowed = path.relative_to(OUT).as_posix() in allowed_pages
+            img = r'<a class="partner-mark-link" [^>]+><img src="' if is_mark else r'<img class="vip-archive-cover" src="'
+            if content.count(rel) != int(allowed) or (allowed and not re.search(
                 img + r'(?:\./|\.\./)' + re.escape(rel) + '"', content
             )):
-                errors.append(f"owner-supplied media used outside its approved homepage element: {rel} / {path.name}")
+                errors.append(f"owner-supplied media used outside its approved placement: {rel} / {path.relative_to(OUT)}")
 
     for rel, expected_hash in OPENING_FILM_ASSETS.items():
         media = OUT / rel
