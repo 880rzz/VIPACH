@@ -4,6 +4,7 @@ from urllib.parse import urljoin
 root=Path(__file__).resolve().parents[1]
 data=json.loads((root/'data/contact-team.json').read_text())
 calendar=json.loads((root/'data/events-calendar.json').read_text())
+contact_config=json.loads((root/'data/community-contact.json').read_text())
 for k in ('en','de','hu'):
  d=root/(k if k!='hu' else '')
  home=(d/'index.html').read_text()
@@ -25,13 +26,17 @@ for k in ('en','de','hu'):
  assert data['people'][0]['primary'][k] in contact
  assert 'office@vipach.at' in events and events.count('<iframe')==1
  assert re.search(r'<template><iframe\b(?:(?!\bsrc=)[^>])*referrerpolicy="no-referrer"></iframe></template>', events)
- assert 'data-vip-calendar=' in events and '&amp;hl='+k in events
+ assert 'data-vip-calendar=' in events and '&amp;hl='+k in events and '&amp;mode=AGENDA' in events
  assert re.search(r'<script src="(?:\./|\.\./)js/calendar\.js\?v=club-20261126" defer>',events)
  assert re.search(r'<script src="(?:\./|\.\./)js/community-contact\.js\?v=club-20261126" defer>',contact)
  cta = re.search(r'<p class="vip-event-signup"><a class="btn btn-solid" href="([^"]+)"',events)[1]
  suffix='' if k=='hu' else k+'/'
  for base in ('https://www.vipach.at/','https://880rzz.github.io/VIPACH/'):
   assert urljoin(base+suffix+'events.html',cta) == base+suffix+'kapcsolat.html?topic=event#inquiry'
+ assert 'https://www.magyariskola.at/event-details/fotoklub-2026' in events
  assert 'id="inquiry"' in contact and 'data-event-context hidden' in contact and 'data-contact-fallback' in contact
+ assert data['people'][0]['primary'][k] in contact
+ assert ('data-release="yes"' in contact) == contact_config['enabled']
+ assert 'data-contact-context="vipach-community-contact-v1"' in contact
  assert calendar['localized'][k]['title'] in events
 print('PASS: seven live-sourced roles, exact profile links in three languages, independently licensed portrait, opt-in calendar and direct WhatsApp.')

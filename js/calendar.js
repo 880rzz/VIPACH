@@ -15,7 +15,7 @@
     }
     const url = new URL(shell.dataset.vipCalendar);
     if (url.protocol !== 'https:' || url.hostname !== 'calendar.google.com' || url.pathname !== '/calendar/embed') return;
-    if (window.matchMedia('(max-width: 620px)').matches) url.searchParams.set('mode', 'AGENDA');
+    url.searchParams.set('mode', 'AGENDA');
     const frame = template.content.firstElementChild.cloneNode(true);
     frame.src = url.href;
     panel.replaceChildren(frame);

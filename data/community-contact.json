@@ -14,7 +14,7 @@
       "send": "Érdeklődés küldése",
       "waiting": "Küldés folyamatban…",
       "success": "A VIPACH rendszere fogadta az üzenetedet.",
-      "pending": "Nem sikerült igazolni a beérkezést. Újraküldés előtt ellenőrizd, kaptál-e visszaigazolást.",
+      "pending": "A beérkezést nem sikerült igazolni. Újraküldés helyett írj a klub e-mail-címére.",
       "unavailable": "Az űrlap jelenleg nem érhető el. Írj közvetlenül az irodának:"
     },
     "en": {
@@ -29,7 +29,7 @@
       "send": "Send inquiry",
       "waiting": "Sending…",
       "success": "The VIPACH system received your message.",
-      "pending": "We could not confirm receipt. Check for an acknowledgment before resending.",
+      "pending": "We could not confirm receipt. Please email the club rather than sending the form again.",
       "unavailable": "The form is currently unavailable. Email the club directly:"
     },
     "de": {
@@ -44,9 +44,9 @@
       "send": "Anfrage senden",
       "waiting": "Wird gesendet…",
       "success": "Das VIPACH-System hat deine Nachricht erhalten.",
-      "pending": "Der Eingang ließ sich nicht bestätigen. Prüfe vor dem erneuten Senden, ob du eine Bestätigung erhalten hast.",
+      "pending": "Der Eingang ließ sich nicht bestätigen. Schreib dem Club bitte per E-Mail, statt das Formular erneut abzusenden.",
       "unavailable": "Das Formular ist derzeit nicht verfügbar. Schreib dem Club direkt:"
     }
   },
-  "enabled": false
+  "enabled": true
 }

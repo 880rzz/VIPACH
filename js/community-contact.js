@@ -51,9 +51,7 @@
     const suffix=l==='hu'?'':'/'+l;
     const formData=new FormData(form);
     formData.set('form_language',l);
-    formData.set('gdpr','accepted');
-    formData.set('gdpr_accepted_at',new Date().toISOString());
-    formData.set('gdpr_acceptance_text',section.dataset.acceptance);
+    if (params.get('topic') === 'event') formData.set('inquiry_topic','event');
     formData.set('privacy_version','vipach-community-2026-11-25-'+l);
     formData.set('page','https://www.vipach.at'+suffix+'/kapcsolat.html');
     formData.set('processing_context',section.dataset.contactContext);

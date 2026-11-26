@@ -220,6 +220,7 @@ def events_calendar(l):
  section+='<div class="vip-calendar-shell" data-vip-calendar="'+e(url,quote=True)+'" data-show="'+e(c['show'],quote=True)+'" data-hide="'+e(c['hide'],quote=True)+'">'
  section+=para(c['privacy'])+'<button type="button" class="btn btn-outline" data-calendar-toggle aria-expanded="false" aria-controls="vip-calendar-panel" hidden>'+e(c['show'])+'</button> '+ext(url,c['open'])
  section+='<template><iframe class="vip-calendar-frame" title="'+e(c['frame'],quote=True)+'" referrerpolicy="no-referrer"></iframe></template><div id="vip-calendar-panel"></div></div>'
+ section+=para(c['schoolNote'])+'<p>'+ext('https://www.magyariskola.at/event-details/fotoklub-2026',c['schoolLink'],fallback_lang='hu' if l!='hu' else None)+'</p>'
  section+='<p><a class="club-inline" href="mailto:'+e(calendar['email'])+'?subject='+quote(c['eventSubject'])+'">'+e(c['email'])+'</a></p>'
  return block(c['title'],section,'calendar',True)
 def digital_gallery(l):
@@ -243,7 +244,7 @@ def business_intro(l):
 def inquiry_form(l):
  d=contact_config['localized'][l]; event=calendar['localized'][l]
  privacy=menu_url(l,'kapcsolat.html',href(l,'adatvedelem.html'))
- data={'vipach-contact':contact_config['endpoint'],'contact-context':contact_config['context'],'locale':l,'release':'yes' if contact_config['enabled'] else 'no','waiting':d['waiting'],'success':d['success'],'pending':d['pending'],'unavailable':d['unavailable'],'acceptance':d['accept']}
+ data={'vipach-contact':contact_config['endpoint'],'contact-context':contact_config['context'],'locale':l,'release':'yes' if contact_config['enabled'] else 'no','waiting':d['waiting'],'success':d['success'],'pending':d['pending'],'unavailable':d['unavailable']}
  attrs=' '.join('data-'+key+'="'+e(val,quote=True)+'"' for key,val in data.items())
  fields='<label for="club-contact-name">'+e(d['name'])+'</label><input id="club-contact-name" name="name" autocomplete="name" maxlength="120" required>'
  fields+='<label for="club-contact-email">'+e(d['email'])+'</label><input id="club-contact-email" name="email" type="email" autocomplete="email" maxlength="254" required>'
