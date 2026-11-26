@@ -7,6 +7,10 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 LANGS = ("", "en/", "de/")
+
+def locale_file(folder, filename):
+    return ROOT / ('hu/' if folder == '' and filename == 'index.html' else folder) / filename
+
 EDITORIAL = ("index.html", "bemutatkozas.html", "media-megjelenesek.html", "fotokiallitasok.html", "magyar-fotografusok.html")
 LEGACY = ("ajanlatkeres.html", "galeria.html", "csapatepites.html")
 COMMERCIAL = re.compile(r"Szolgáltatásaink|Csapatépítés|Ajánlatot kérek|Team building|Teambuilding", re.I)
@@ -40,7 +44,7 @@ class CheckHTML(HTMLParser):
 
 for folder in LANGS:
     for file in EDITORIAL:
-        p = ROOT / folder / file
+        p = locale_file(folder, file)
         if not p.exists():
             errors.append(f"Missing editorial page {p}")
             continue
@@ -57,7 +61,7 @@ for folder in LANGS:
         expected_en_url = "https://vipach.at/en/" + ("" if file == "index.html" else file)
         if t.alt_urls.get("x-default") != expected_en_url:
             errors.append(f"{p}: x-default must resolve to the EN canonical: {expected_en_url}")
-        expected_local = "https://vipach.at/" + folder + ("" if file == "index.html" else file)
+        expected_local = "https://vipach.at/" + ("hu/" if folder == "" and file == "index.html" else folder) + ("" if file == "index.html" else file)
         if t.canonical_url != expected_local:
             errors.append(f"{p}: canonical mismatch: {t.canonical_url} vs {expected_local}")
         if t.noindex:
@@ -68,7 +72,7 @@ for folder in LANGS:
             if not ('eletemkepe/' in s and 'asilikeit/' in s):
                 errors.append(f"{p}: missing exhibition links")
     for file in LEGACY:
-        p = ROOT / folder / file
+        p = locale_file(folder, file)
         s = p.read_text(encoding="utf-8")
         if 'noindex,follow' not in s or 'http-equiv="refresh"' not in s:
             errors.append(f"{p}: unsafe legacy landing page")
@@ -76,7 +80,7 @@ for folder in LANGS:
 # Legitimate external Business links are explicit, locale-bound and never club offers.
 BUSINESS={'':'https://business.vipach.at/','en/':'https://business.vipach.at/en/','de/':'https://business.vipach.at/de-at/'}
 for folder,target in BUSINESS.items():
-    homepage=(ROOT/folder/'index.html').read_text(encoding='utf-8')
+    homepage=locale_file(folder,'index.html').read_text(encoding='utf-8')
     header=re.search(r'<header[^>]*>.*?</header>',homepage,re.S).group()
     about=(ROOT/folder/'bemutatkozas.html').read_text(encoding='utf-8')
     section=re.search(r'<section[^>]*id="vipach-business"[^>]*>.*?</section>',about,re.S).group()
@@ -111,7 +115,7 @@ except ET.ParseError as e:
 # below 1240px until the existing menu-toggle JavaScript opens it.
 for folder in LANGS:
     for filename in ("index.html", "bemutatkozas.html", "events.html", "photostudio.html", "fotoklub.html", "kapcsolat.html", "impresszum.html", "adatvedelem.html", "ai-trust.html"):
-        p = ROOT / folder / filename
+        p = locale_file(folder, filename)
         content = p.read_text(encoding="utf-8")
         t = CheckHTML()
         t.feed(content)
@@ -154,7 +158,7 @@ if not optimized.exists() or optimized.stat().st_size != provenance.get("web_ima
 for folder in LANGS:
     for filename in ("index.html", "bemutatkozas.html", "events.html", "fotoklub.html",
                      "photostudio.html", "kapcsolat.html", "media-megjelenesek.html", "fotokiallitasok.html", "impresszum.html", "adatvedelem.html", "ai-trust.html"):
-        p = ROOT / folder / filename
+        p = locale_file(folder, filename)
         data = p.read_text(encoding="utf-8")
         images = re.findall(r'<img[^>]+src="([^"]*logo-wikimedia[.](?:webp|jpg))"', data)
         if not images:
@@ -196,7 +200,7 @@ for folder in LANGS:
         if 'hreflang="de-AT"' not in data or 'hreflang="x-default"' not in data:
             errors.append(f"{p}: missing exhibition language metadata")
         from urllib.parse import urljoin
-        switch = re.search(r'<div class="language-links">(.*?)</div>', data, re.S)
+        switch = re.search(r'<nav class="language-links vip-language-nav"[^>]*>(.*?)</nav>', data, re.S)
         source = "/" + folder.strip("/") + "/" + slug + "/" if folder else "/" + slug + "/"
         actual = {
             urljoin(source, href): lang

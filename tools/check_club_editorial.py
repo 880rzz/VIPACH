@@ -5,6 +5,7 @@ import json,re,xml.etree.ElementTree as ET
 from datetime import date
 from zoneinfo import ZoneInfo
 from heritage_exhibitions import AS_OF, SHOWS, status_at
+from render_club_editorial import file
 R=Path(__file__).resolve().parents[1]
 D=json.loads((R/'data/club-editorial.json').read_text())
 H=json.loads((R/'data/hungarian-photographers.json').read_text())
@@ -13,7 +14,7 @@ class Page(HTMLParser):
   super().__init__(); self.nav=False; self.links=[]; self.nav_languages=[]; self.als={}; self.h1=0
  def handle_starttag(self,tag,attrs):
   a=dict(attrs)
-  if tag=='nav' and a.get('id')=='site-nav':self.nav=True
+  if tag=='nav' and 'vip-language-nav' in a.get('class','').split():self.nav=True
   if tag=='h1':self.h1+=1
   if tag=='a' and 'href' in a:
    self.links.append(a['href'])
@@ -50,7 +51,7 @@ for r in H['photographers']:
 for l in ['en','de','hu']:
  folder=R/('' if l=='hu' else l)
  for p in ['index.html','fotoklub.html','bemutatkozas.html','kapcsolat.html','events.html','magyar-fotografusok.html']:
-  s=(folder/p).read_text(); a=Page(); a.feed(s)
+  path=file(l,p); s=path.read_text(); a=Page(); a.feed(s)
   assert a.h1==1 and a.nav_languages==['en','de-AT','hu'],(l,p,a.h1,a.nav_languages)
   assert a.als['x-default']==a.als['en'],(l,p,a.als)
   assert '18:30–20:30' not in s,(l,p,'old hours')
@@ -58,7 +59,7 @@ for l in ['en','de','hu']:
   for target in a.links:
    u=urlsplit(target)
    if u.scheme or not u.path:continue
-   f=(R/u.path.lstrip('/')) if u.path.startswith('/') else (folder/u.path)
+   f=(R/u.path.lstrip('/')) if u.path.startswith('/') else (path.parent/u.path)
    assert ((f/'index.html') if f.is_dir() else f).exists(), (l,p,target)
   if p == 'fotoklub.html':
    assert set(D['channels'].values())<=set(a.links)
@@ -84,7 +85,7 @@ for l in ['en','de','hu']:
     assert ('class="heritage-venue-empty" hidden' in article)==bool(expected)
    assert set(D['quoteSources'])<=set(a.links)
    for h in H['photographers']:assert {src['url'] for src in h['sources']}<=set(a.links)
-  assert ('id="vipach-entry-language"' in s)==(p=='index.html' and l=='hu')
+  assert 'id="vipach-entry-language"' not in s
 s=ET.parse(R/'sitemap.xml').getroot()
 assert len(s)==45 and len({u[0].text for u in s})==45
 print('PASS: localized club layout and schedule, two exact community channels, nine blog examples, 18 photographer cards, 45 sitemap pages.')

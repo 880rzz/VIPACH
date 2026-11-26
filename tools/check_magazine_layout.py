@@ -1,9 +1,9 @@
 """Layout parity for the SPONTÁN-inspired VIPACH community publishing surface."""
 from html import unescape
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 from home_sections import COPY, IDS, DRAWINGS
 import re
-from render_club_editorial import D, R, blog_history, file, homepage, layout, menu_pages, opening, service_asset, story_chapters
+from render_club_editorial import D, R, blog_history, file, homepage, href, layout, menu_pages, opening, service_asset, story_chapters
 
 for locale, strings in D['localized'].items():
     for page in menu_pages:
@@ -61,9 +61,12 @@ for locale, strings in D['localized'].items():
     assert directory.count('<section ') == 1 and '<video' not in directory and '<iframe' not in body
     tiles = re.findall(r'<a class="vip-home-tile" data-topic="([^"]+)" href="([^"]+)"[^>]*>(.*?)</a>', directory, re.S)
     assert tuple(t[0] for t in tiles) == IDS, (locale, tiles)
-    assert [t[1] for t in tiles] == [
-        './magyar-fotografusok.html', './fotokiallitasok.html', './events.html',
-        D['blog'][locale]['category'], blog_history[locale][1], './kapcsolat.html'
+    assert [urljoin('https://vipach.at'+href(locale,''), t[1]) for t in tiles] == [
+        'https://vipach.at'+href(locale,'magyar-fotografusok.html'),
+        'https://vipach.at'+href(locale,'fotokiallitasok.html'),
+        'https://vipach.at'+href(locale,'events.html'),
+        D['blog'][locale]['category'], blog_history[locale][1],
+        'https://vipach.at'+href(locale,'kapcsolat.html'),
     ], locale
     for (key, url, content), title, desc in zip(tiles, COPY[locale]['labels'], COPY[locale]['descriptions'], strict=True):
         assert DRAWINGS[key] in content and content.count('<svg') == (2 if url.startswith('https://') else 1)
@@ -120,3 +123,6 @@ for loc in D['localized']:
     assert len(wa) == 1 and 'aria-label=' in wa[0] and 'href="https://wa.me/' in wa[0], loc
 
 assert 'img,body video' in links_css and 'border-radius:5px!important' in links_css
+
+assert "main.vip-editorial :is(a,button).btn" in css and "border:1px solid var(--accent,#765812)" in css
+assert ".vip-link-end" in css and "white-space:nowrap;overflow-wrap:normal;word-break:normal" in css

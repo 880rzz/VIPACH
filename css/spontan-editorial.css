@@ -242,3 +242,26 @@
 @media print {
  .vip-editorial .vip-opening .vip-opening-story { border:0; padding-inline:0; }
 }
+
+/* One touch-friendly editorial action treatment: gold outline on paper. */
+main.vip-editorial :is(a,button).btn {
+ background:transparent;color:var(--accent-hover,#5f4508);
+ border:1px solid var(--accent,#765812);border-radius:5px;
+ min-block-size:44px;max-inline-size:100%;white-space:normal;
+}
+main.vip-editorial :is(a,button).btn:hover {
+ background:var(--accent-soft,rgba(118,88,18,.09));color:var(--accent-hover,#5f4508);
+}
+main.vip-editorial :is(a,button).btn:focus-visible {
+ outline:2px solid var(--accent-hover,#5f4508);outline-offset:3px;
+}
+main.vip-editorial .btn[hidden]{display:none!important}
+main.vip-editorial :is(a,button).btn:disabled{opacity:.65;cursor:not-allowed}
+/* Keep the language tag attached to the preceding name, never on a split line. */
+main.vip-editorial a:not(.btn):has(.vip-link-end){display:inline;min-block-size:0;vertical-align:baseline}
+main.vip-editorial :is(.vip-link-end,.vip-link-end>span){
+ white-space:nowrap;overflow-wrap:normal;word-break:normal;hyphens:none;
+}
+/* Main-level stories share a single hairline at boundaries, not a stacked rule. */
+.vip-editorial > :where(section):not(:last-child){border-block-end:1px solid var(--vip-ed-rule)}
+.vip-editorial > :where(section+section){border-block-start:0}

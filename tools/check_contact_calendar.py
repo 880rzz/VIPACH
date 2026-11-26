@@ -8,13 +8,13 @@ calendar=json.loads((root/'data/events-calendar.json').read_text())
 contact_config=json.loads((root/'data/community-contact.json').read_text())
 for k in ('en','de','hu'):
  d=root/(k if k!='hu' else '')
- home=(d/'index.html').read_text()
+ home=(root/k/'index.html').read_text()
  contact=(d/'kapcsolat.html').read_text()
  events=(d/'events.html').read_text()
  for s in home,contact,events:
   assert s.count('class="vipach-wa"')==1
   assert 'href="https://wa.me/4367761655592"' in s
-  css = css_path(int(k != 'hu'))
+  css = css_path(int(k != 'hu' or s == home))
   assert s.count(f'href="{css}"') == 1
   assert '/events.html"' in s
  assert contact.count('class="club-card contact-team-person"')==6
