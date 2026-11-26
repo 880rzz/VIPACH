@@ -161,7 +161,8 @@ def stories(l,c):
  return block(c['reading'],para(c['examples'])+grid(*(card(title,desc,ext(url,{'en':'Read the report','hu':'Elolvasom a beszámolót','de':'Bericht lesen'}[l]),tag) for tag,title,desc,url in data['stories']))+'<p class="club-note">'+ext(data['category'],c['more'])+'</p>','stories',True)
 def about(l,c):
  roots=ext(origin_school,school_label[l]+' · BMI')+' '+ext(forigin,federation_label[l])
- return block(c['root'],para(c['roottext'])+'<p class="club-source-links">'+roots+'</p>'+ext(href(l,'magyar-fotografusok.html'),c['canonLabel']))+block(c['path'],para(c['pathtext'])+ext(portfolio[l],'BANHALMI Photography'),alt=True)
+ origin_heading={"hu":"A bécsi fotóklubtól a VIPACH-ig","en":"From a local photo club to VIPACH","de":"Vom Wiener Fotoclub zu VIPACH"}[l]
+ return block(origin_heading,para(c['roottext'])+'<p class="club-source-links">'+roots+'</p>'+ext(href(l,'magyar-fotografusok.html'),c['canonLabel']))+block(c['path'],para(c['pathtext'])+ext(portfolio[l],'BANHALMI Photography'),alt=True)
 def heritage_figure(r,l,c):
  asset=image_data.get(r['id'])
  if not asset:return ''
@@ -222,7 +223,8 @@ def events_calendar(l):
  section+='<template><iframe class="vip-calendar-frame" title="'+e(c['frame'],quote=True)+'" referrerpolicy="no-referrer"></iframe></template><div id="vip-calendar-panel" class="google-calendar-responsive"></div></div>'
  section+=para(c['schoolNote'])+'<p>'+ext('https://www.magyariskola.at/event-details/fotoklub-2026',c['schoolLink'],fallback_lang='hu' if l!='hu' else None)+'</p>'
  section+='<p><a class="club-inline" href="mailto:'+e(calendar['email'])+'?subject='+quote(c['eventSubject'])+'">'+e(c['email'])+'</a></p>'
- return block(c['title'],section,'calendar',True)
+ heading={"hu":"Következő programok","en":"Upcoming events","de":"Kommende Veranstaltungen"}[l]
+ return block(heading,section,'calendar',True)
 def digital_gallery(l):
  d=gallery['localized'][l]
  main=hero({},d['title'],d['lead'],ext('mailto:'+d['contactEmail'],d['contactLabel'],'btn btn-solid'))
