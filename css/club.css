@@ -180,3 +180,18 @@
   color:var(--mag-muted);
   font-size:.9375rem;
 }
+
+/* Keep headings and blocks distinct without flattening the editorial hierarchy. */
+.vip-editorial :is(.vip-opening-title,.vip-opening-story,.vip-chapter-content,.partner-copy,.vip-exhibition-card){min-width:0}
+.vip-editorial .vip-exhibition-card{display:flex;flex-direction:column}
+.vip-editorial .vip-exhibition-cover{margin-block-start:auto; padding-block-start:0}
+.vip-editorial .vip-exhibition-card > p:not(.vip-kicker){margin-block-end:1rem}
+.vip-editorial .vip-exhibition-card h3{overflow-wrap:anywhere}
+.vip-editorial .partner-links{display:flex;flex-wrap:wrap;gap:.55rem 1rem}
+.vip-editorial .partner-mark-link{
+ display:grid;place-items:center;justify-self:center;width:min(100%,9.5rem);
+ background:var(--mag-paper,#f2f2ef);color:var(--accent-hover,#5f4508);
+ padding:.65rem;border:1px solid var(--mag-line);border-radius:5px
+}
+.vip-editorial .partner-mark-link img{width:100%;height:auto}
+.vip-editorial .partner-mark-link::after{justify-self:end}

@@ -76,7 +76,10 @@ FORBIDDEN_BASENAMES = {
     "build.py",
 }
 
+PARTNER_MARK_PATH = "images/partners/om-system-supporter.svg"
+
 EDITORIAL_COVER_PATHS = {
+    "images/exhibition-covers/spontan-2026-cover.webp",
     "images/exhibition-covers/eletem-kepe-2025-cover.webp",
     "images/exhibition-covers/as-i-like-it-austria-2025-cover.webp",
 }
@@ -115,6 +118,12 @@ def approved_site_assets(site_rights: dict) -> dict[str, dict]:
                     and asset.get("licenseVerificationStatus") == "organizer-attested-exact-cover-use"
                     and asset.get("permissionSource") == "vipach-organizer-cover-submission"
                     and asset.get("permittedUses") == ["club-homepage-exhibition-card"]
+                )
+                or (
+                    asset.get("path") == PARTNER_MARK_PATH
+                    and asset.get("licenseVerificationStatus") == "organizer-attested-exact-partner-mark-use"
+                    and asset.get("permissionSource") == "vipach-organizer-exhibition-mark"
+                    and asset.get("permittedUses") == ["club-homepage-professional-partner"]
                 )
             )
             and asset.get("permissionEvidence")
@@ -242,8 +251,8 @@ def main() -> int:
                 if rel.startswith("images/heritage/") and approved_site[rel].get("sha256") != digest:
                     errors.append(f"heritage image bytes do not match the approved Commons record: {rel}")
                     continue
-                if rel in EDITORIAL_COVER_PATHS and approved_site[rel].get("sha256") != digest:
-                    errors.append(f"exhibition cover bytes differ from the organizer-supplied record: {rel}")
+                if rel in EDITORIAL_COVER_PATHS | {PARTNER_MARK_PATH} and approved_site[rel].get("sha256") != digest:
+                    errors.append(f"asset bytes differ from the organizer-supplied record: {rel}")
                     continue
                 if digest in denied_digests or rel in denied_paths:
                     errors.append(f"approved site asset collides with denied exhibition digest: {rel}")
@@ -289,7 +298,8 @@ def main() -> int:
 
     # Exact local cover delivery and on-page use only, no gallery or metadata use.
     cover_pages = {"index.html", "en/index.html", "de/index.html"}
-    for rel in sorted(EDITORIAL_COVER_PATHS):
+    for rel in sorted(EDITORIAL_COVER_PATHS | {PARTNER_MARK_PATH}):
+        css_class = "partner-mark-link" if rel == PARTNER_MARK_PATH else "vip-exhibition-cover"
         if not (OUT / rel).is_file():
             errors.append(f"missing organizer-supplied cover from artifact: {rel}")
             continue
@@ -297,10 +307,11 @@ def main() -> int:
             content = path.read_text(encoding="utf-8")
             home = path.relative_to(OUT).as_posix() in cover_pages
             expected = 1 if home else 0
+            img = r'<img class="vip-exhibition-cover" src="' if css_class == "vip-exhibition-cover" else r'<a class="partner-mark-link" [^>]+><img src="'
             if content.count(rel) != expected or (home and not re.search(
-                r'<img class="vip-exhibition-cover" src="(?:\./|\.\./)' + re.escape(rel) + '"', content
+                img + r'(?:\./|\.\./)' + re.escape(rel) + '"', content
             )):
-                errors.append(f"exhibition cover used outside its approved homepage card: {rel} / {path.name}")
+                errors.append(f"owner-supplied media used outside its approved homepage element: {rel} / {path.name}")
 
     for rel, expected_hash in OPENING_FILM_ASSETS.items():
         media = OUT / rel
