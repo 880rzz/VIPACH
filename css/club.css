@@ -161,3 +161,22 @@
 }
 
 .vip-exhibition-cover { display:block; width:100%; height:auto; aspect-ratio:1; object-fit:cover; margin-top:1.1rem; }
+
+.vip-opening-film {
+  width:min(calc(100% - 2 * var(--mag-gutter, 1rem)),56rem);
+  margin:0 auto clamp(1.4rem,4vw,3rem);
+}
+.vip-opening-film video {
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:16/9;
+  object-fit:contain;
+  background:#111;
+}
+.vip-opening-film figcaption {
+  padding-block:.65rem;
+  border-bottom:1px solid var(--mag-line);
+  color:var(--mag-muted);
+  font-size:.9375rem;
+}
