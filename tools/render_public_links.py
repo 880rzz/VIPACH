@@ -4,8 +4,13 @@ language={
  'en':('Message Norbert on WhatsApp','Chat with Norbert on WhatsApp'),
  'de':('Norbert per WhatsApp schreiben','Norbert per WhatsApp kontaktieren'),
  'hu':('Írj Norbertnek WhatsAppon','Kapcsolat Norberttel WhatsAppon')}
+PUBLIC_LINKS_VERSION='vipach-editorial-20261126'
+
+def css_path(depth):
+ return ('../'*depth or './')+'css/public-links.css?v='+PUBLIC_LINKS_VERSION
+
 def enhance(s,locale,internal,css):
- current=re.compile(r'href="(?:/|(?:\.\.?/)*)css/public-links\.css"')
+ current=re.compile(r'href="(?:/|(?:\.\.?/)*)css/public-links\.css(?:\?[^"]*)?"')
  if current.search(s):s=current.sub(lambda _: f'href="{css}"',s,count=1)
  else:s=s.replace('</head>',f'<link rel="stylesheet" href="{css}"></head>',1)
  def mark(m):
@@ -28,6 +33,6 @@ if __name__=='__main__':
    s=p.read_text()
    if '<main' not in s or 'http-equiv="refresh"' in s:continue
    depth=len(p.relative_to(root).parts)-1
-   css=('../'*depth or './')+'css/public-links.css'
+   css=css_path(depth)
    n=enhance(s,loc,['https://www.vipach.at','https://vipach.at'],css)
    if n!=s:p.write_text(n)

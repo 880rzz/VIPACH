@@ -1,3 +1,4 @@
+from render_public_links import css_path
 from pathlib import Path
 import json,re
 from urllib.parse import urljoin
@@ -13,7 +14,7 @@ for k in ('en','de','hu'):
  for s in home,contact,events:
   assert s.count('class="vipach-wa"')==1
   assert 'href="https://wa.me/4367761655592"' in s
-  css = './css/public-links.css' if k == 'hu' else '../css/public-links.css'
+  css = css_path(int(k != 'hu'))
   assert s.count(f'href="{css}"') == 1
   assert '/events.html"' in s
  assert contact.count('class="club-card contact-team-person"')==6

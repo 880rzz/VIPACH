@@ -4,6 +4,7 @@ from vipach_highlights import highlight
 from heritage_exhibitions import editorial_note, venues_for
 from heritage_featured import FEATURED, additional_work, featured_work, portrait_source
 from home_sections import COPY as HOME_COPY, tile_grid
+from render_public_links import css_path as public_links_css_path
 from posixpath import dirname, relpath
 from urllib.parse import quote, urlsplit, urlunsplit
 import json,re
@@ -43,10 +44,13 @@ federation_label={'hu':'Központi Szövetség','en':'Central Federation','de':'Z
 def pref(l):return '' if l=='hu' else '/'+l
 def file(l,p):return R/(pref(l).strip('/'))/p
 def href(l,p):return pref(l)+'/'+p
-def ext(url,label,kind='club-inline',fallback_lang=None):
+def ext(url,label,kind='club-inline',fallback_lang=None,*,strong_external=False):
  language=f' hreflang="{fallback_lang}"' if fallback_lang else ''
  note=f' <span lang="{fallback_lang}">({fallback_lang.upper()})</span>' if fallback_lang else ''
- return f'<a class="{kind}" href="{e(url,quote=True)}" rel="noopener noreferrer"{language}>{e(label)}{note}</a>'
+ if strong_external and (urlsplit(url).scheme != 'https' or urlsplit(url).hostname in {'vipach.at','www.vipach.at'}):
+  raise ValueError('Editorial arrows require an external HTTPS destination')
+ intent=' data-vip-external' if strong_external else ''
+ return f'<a class="{kind}" href="{e(url,quote=True)}" rel="noopener noreferrer"{language}{intent}>{e(label)}{note}</a>'
 def head(title,text,p,l):
  c=B+href(l,'' if p=='index.html' else p); default=B+href('en','' if p=='index.html' else p)
  return f'<link rel="canonical" href="{c}">'+''.join(f'<link rel="alternate" hreflang="{lang[k]}" href="{B+href(k,"" if p=="index.html" else p)}">' for k in ('en','de','hu'))+f'<link rel="alternate" hreflang="x-default" href="{default}">'
@@ -160,9 +164,9 @@ def para(s):return '<p>'+e(s)+'</p>'
 def grid(*children):return '<div class="club-grid">'+''.join(children)+'</div>'
 def join(l,c):
  note='<p class="club-note">'+e(c['wat'])+' <a href="mailto:office@vipach.at">office@vipach.at</a>.</p>'
- return block(c['where'],grid(card(c['vienna'],c['wherebody'],ext(D['channels']['vienna'],'WhatsApp · '+c['vienna'],'btn btn-solid')),card(c['budapest'],c['budabody'],ext(D['channels']['budapest'],'WhatsApp · '+c['budapest'],'btn btn-outline')))+note+'<p class="club-note">'+e(c['separateCourse'])+' '+ext('https://www.magyariskola.at/event-details/fotoklub-2026',c['separateCourseLink'],fallback_lang='hu' if l!='hu' else None)+'</p>','join',True)
+ return block(c['where'],grid(card(c['vienna'],c['wherebody'],ext(D['channels']['vienna'],'WhatsApp · '+c['vienna'],'btn btn-solid',strong_external=True)),card(c['budapest'],c['budabody'],ext(D['channels']['budapest'],'WhatsApp · '+c['budapest'],'btn btn-outline',strong_external=True)))+note+'<p class="club-note">'+e(c['separateCourse'])+' '+ext('https://www.magyariskola.at/event-details/fotoklub-2026',c['separateCourseLink'],fallback_lang='hu' if l!='hu' else None)+'</p>','join',True)
 def club(l,c):
- return hero(c,c['clubTitle'],c['lead'],f'<a class="btn btn-solid" href="#join">{e(c["join"])}</a> '+ext(ex[l],c['gallery'],'btn btn-outline'),True)+join(l,c)+block(c['what'],grid(*(card(t,b) for t,b in c['areas'])))+block(c['learn'],grid(card(c['practice'],c['practicetxt']),card(c['history'],c['historytxt'])),alt=True)+stories(l,c)+club_background(l,c)
+ return hero(c,c['clubTitle'],c['lead'],f'<a class="btn btn-solid" href="#join">{e(c["join"])}</a> '+ext(ex[l],c['gallery'],'btn btn-outline',strong_external=True),True)+join(l,c)+block(c['what'],grid(*(card(t,b) for t,b in c['areas'])))+block(c['learn'],grid(card(c['practice'],c['practicetxt']),card(c['history'],c['historytxt'])),alt=True)+stories(l,c)+club_background(l,c)
 def club_background(l,c):
  label={'hu':'Olvasd el a VIPACH történetét','en':'Read the VIPACH story','de':'Die Geschichte von VIPACH lesen'}[l]
  links=ext(menu_url(l,'fotoklub.html',href(l,'bemutatkozas.html')+'#origin-story'),label)
@@ -171,7 +175,7 @@ def club_background(l,c):
  return block(heading,'<p class="club-source-links">'+links+'</p>','club-background')
 def stories(l,c):
  data=D['blog'][l]
- return block(c['reading'],para(c['examples'])+grid(*(card(title,desc,ext(url,{'en':'Read the report','hu':'Elolvasom a beszámolót','de':'Bericht lesen'}[l]),tag) for tag,title,desc,url in data['stories']))+'<p class="club-note">'+ext(data['category'],c['more'])+'</p>','stories',True)
+ return block(c['reading'],para(c['examples'])+grid(*(card(title,desc,ext(url,{'en':'Read the report','hu':'Elolvasom a beszámolót','de':'Bericht lesen'}[l]),tag) for tag,title,desc,url in data['stories']))+'<p class="club-note">'+ext(data['category'],c['more'],'btn btn-outline',strong_external=True)+'</p>','stories',True)
 def about(l,c):
  roots=ext(origin_school,school_label[l]+' · BMI')+' '+ext(forigin,federation_label[l])
  origin_heading={"hu":"A bécsi fotóklubtól a VIPACH-ig","en":"From a local photo club to VIPACH","de":"Vom Wiener Fotoclub zu VIPACH"}[l]
@@ -246,7 +250,7 @@ def events_calendar(l):
  url=calendar['url']+'&hl='+l
  signup=menu_url(l,'events.html',href(l,'kapcsolat.html')+'?topic=event#inquiry')
  section='<div class="vip-calendar-shell" data-vip-calendar="'+e(url,quote=True)+'" data-show="'+e(c['show'],quote=True)+'" data-hide="'+e(c['hide'],quote=True)+'">'
- section+=para(c['privacy'])+'<button type="button" class="btn btn-solid" data-calendar-toggle aria-expanded="false" aria-controls="vip-calendar-panel" hidden>'+e(c['show'])+'</button> '+ext(url,c['open'])
+ section+=para(c['privacy'])+'<button type="button" class="btn btn-solid" data-calendar-toggle aria-expanded="false" aria-controls="vip-calendar-panel" hidden>'+e(c['show'])+'</button> '+ext(url,c['open'],'btn btn-outline',strong_external=True)
  section+='<template><iframe class="vip-calendar-frame" title="'+e(c['frame'],quote=True)+'" referrerpolicy="no-referrer"></iframe></template><div id="vip-calendar-panel" class="google-calendar-responsive"></div></div>'
  section+='<p class="vip-event-signup"><a class="btn btn-outline" href="'+e(signup,quote=True)+'">'+e(c['signup'])+'</a></p>'
  section+='<p class="club-note">'+e((c['note'] if contact_config['enabled'] else c['noteFallback']))+'</p>'
@@ -271,7 +275,7 @@ def digital_gallery(l):
 def business_intro(l):
  d=biz['localized'][l]
  source='<a class="club-inline" href="'+e(biz['originStory'],quote=True)+'" hreflang="hu" rel="noopener noreferrer">'+e(d['story'])+'</a>'
- return block(d['title'],para(d['lead'])+para(d['community'])+para(d['body'])+'<p class="club-source-links">'+ext(d['url'],d['cta'],'btn btn-outline')+' '+source+'</p>','vipach-business',True)
+ return block(d['title'],para(d['lead'])+para(d['community'])+para(d['body'])+'<p class="club-source-links">'+ext(d['url'],d['cta'],'btn btn-outline',strong_external=True)+' '+source+'</p>','vipach-business',True)
 def inquiry_form(l):
  d=contact_config['localized'][l]; event=calendar['localized'][l]
  privacy=menu_url(l,'kapcsolat.html',href(l,'adatvedelem.html'))
@@ -291,15 +295,15 @@ opening = {
  'de': ('Die Geschichte von VIPACH', 'Fotografie verbindet.', 'Wie alles begann', 'So funktioniert der Fotoclub'),
 }
 def contact_channels(l,c):
- links=ext(D['channels']['vienna'],'WhatsApp · '+c['vienna'])+' · '+ext(D['channels']['budapest'],'WhatsApp · '+c['budapest'])
+ links=ext(D['channels']['vienna'],'WhatsApp · '+c['vienna'],'btn btn-outline',strong_external=True)+' '+ext(D['channels']['budapest'],'WhatsApp · '+c['budapest'],'btn btn-outline',strong_external=True)
  info={'hu':'A találkozók rendje és a klub részletei','en':'Club details and meeting times','de':'Clubinfos und Treffzeiten'}[l]
- links+=' · '+ext(menu_url(l,'kapcsolat.html',href(l,'fotoklub.html')+'#join'),info)
+ links+=' '+ext(menu_url(l,'kapcsolat.html',href(l,'fotoklub.html')+'#join'),info)
  return block(c['where'],'<p class="club-source-links">'+links+'</p>','contact-channels')
 def about_links(l,c):
  join_label={'hu':'Így csatlakozhatsz a klubhoz','en':'How to join the club','de':'So kannst du im Club mitmachen'}[l]
  press_label={'hu':'Sajtómegjelenések a VIPACH-ról','en':'Press coverage of VIPACH','de':'Presseberichte über VIPACH'}[l]
- links=ext(menu_url(l,'bemutatkozas.html',href(l,'fotoklub.html')+'#join'),join_label)
- links+=' · '+ext(menu_url(l,'bemutatkozas.html',href(l,'media-megjelenesek.html')),press_label)
+ links=ext(menu_url(l,'bemutatkozas.html',href(l,'fotoklub.html')+'#join'),join_label,'btn btn-outline')
+ links+=' '+ext(menu_url(l,'bemutatkozas.html',href(l,'media-megjelenesek.html')),press_label)
  heading={'hu':'A közösség ma','en':'The community today','de':'Die Community heute'}[l]
  return block(heading,'<p class="club-source-links">'+links+'</p>','community-today',True)
 def archive_covers(s,l,p):
@@ -346,10 +350,10 @@ def homepage(l,c):
   '<p class="vip-opening-action"><a class="btn btn-solid" href="'+link('events.html#join')+'">'+e(headline_cta)+'</a></p>'
   '<p class="vip-opening-definition vip-opening-name-origin">'+story['nameOriginHtml']+'</p></div>'
   '<div class="vip-opening-story"><p class="vip-kicker"><span aria-hidden="true">01 / </span>'+e(story['kicker'])+'</p>'
-  +story['opening']+'<p class="vip-opening-links">'+ext(link('bemutatkozas.html#origin-story'),story['storylink'])
+  +story['opening']+'<p class="vip-opening-links">'+ext(link('bemutatkozas.html#origin-story'),story['storylink'],'btn btn-outline')
   +'</p></div></div>'
   '<div id="join" class="wrap vip-home-how"><h2>'+e(copy['how'])+'</h2><div>'+para(copy['meet'])+para(copy['activities'])
-  +'<p class="vip-opening-links">'+ext(link('fotoklub.html'),club_more)+'</p></div></div>'
+  +'<p class="vip-opening-links">'+ext(link('fotoklub.html'),club_more,'btn btn-outline')+'</p></div></div>'
   +'</section>'
   +tile_grid(l,(link('magyar-fotografusok.html'),link('fotokiallitasok.html'),link('events.html'),D['blog'][l]['category'],blog_history[l][1],link('kapcsolat.html')))
  )
@@ -357,7 +361,10 @@ def homepage(l,c):
 def layout(s,l,p):
  # One shared typography layer, loaded after any legacy archive or press page styles.
  css=menu_url(l,p,'/css/club.css')+('?v=heritage-works-20261126' if p=='magyar-fotografusok.html' else '?v=film-first-20261126' if p=='index.html' else '?v=home-directory-20261126' if p=='fotokiallitasok.html' else '?v=accessible-main-20261126')
- source_css=menu_url(l,p,'/css/spontan-editorial.css')+'?v=vipach-mobile-20261126'+('-calendar' if p=='events.html' else '-hero' if p=='index.html' else '')
+ css+='-paper'
+ source_css=menu_url(l,p,'/css/spontan-editorial.css')+'?v=vipach-mobile-20261126-paper'
+ s=re.sub(r'href="([^"?]*css/public-links[.]css)(?:\?[^" ]*)?"',
+          lambda _: f'href="{public_links_css_path(len(Path(p).parts)-1+int(l!='hu'))}"', s, count=1)
  for h in re.findall(r'<link\b[^>]*>',s):
   if re.search(r'\bhref="[^"]*css/(?:club|spontan-editorial)\.css(?:\?[^"]*)?"',h):
    s=s.replace(h,'',1)
@@ -404,7 +411,7 @@ def body(p,l,c):
   label={'hu':'Üzenetet írok','en':'Write a message','de':'Nachricht schreiben'}[l]
   return hero(c,c['contact'],c['wherebody'],'<a class="btn btn-solid" href="#inquiry">'+e(label)+'</a>')+inquiry_form(l)+contact_channels(l,c)+contact_team(l),c['contact'],c['desc']
  if p=='photostudio.html':
-  return hero(c,c['photoTool'],c['photoText'],ext(studio_base+'?lang='+l, 'VIPACH PHOTOSTUDIO','btn btn-solid'))+block(c['what'],para(c['lead'])+ext(href(l,'fotoklub.html'),c['return'])),c['photoTool'],c['photoText']
+  return hero(c,c['photoTool'],c['photoText'],ext(studio_base+'?lang='+l, 'VIPACH PHOTOSTUDIO','btn btn-solid',strong_external=True))+block(c['what'],para(c['lead'])+ext(href(l,'fotoklub.html'),c['return'])),c['photoTool'],c['photoText']
  if p=='magyar-fotografusok.html':
   return photographers(l,c),c['heritageTitle'],c['canonIntro']
  return None

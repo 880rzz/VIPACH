@@ -1,5 +1,6 @@
 """Layout parity for the SPONTÁN-inspired VIPACH community publishing surface."""
 from html import unescape
+from urllib.parse import urlsplit
 from home_sections import COPY, IDS, DRAWINGS
 import re
 from render_club_editorial import D, R, blog_history, file, homepage, layout, menu_pages, opening, service_asset, story_chapters
@@ -65,7 +66,8 @@ for locale, strings in D['localized'].items():
         D['blog'][locale]['category'], blog_history[locale][1], './kapcsolat.html'
     ], locale
     for (key, url, content), title, desc in zip(tiles, COPY[locale]['labels'], COPY[locale]['descriptions'], strict=True):
-        assert DRAWINGS[key] in content and content.count('<svg') == 2
+        assert DRAWINGS[key] in content and content.count('<svg') == (2 if url.startswith('https://') else 1)
+        assert ('vip-tile-arrow' in content) == url.startswith('https://'), (locale,key)
         assert 'viewBox="0 -24 160 160" width="160" height="160"' in content
         assert title in unescape(content) and desc in unescape(content), (locale,key)
         assert 'aria-hidden="true"' in content and '<img ' not in content
@@ -94,6 +96,24 @@ assert '--vip-whatsapp-mark' in links_css and 'mask:var(--vip-whatsapp-mark)' in
 assert 'color:#fff!important;background:var(--vip-link-gold)' in links_css
 assert 'a.btn,button.btn{border-radius:5px!important}' in links_css
 assert 'text-decoration:none!important' in links_css
+assert 'main a[data-vip-external]:not(:has(img))::after' in links_css
+assert '[href^=' not in links_css, 'Arrows must never be inferred from the URL shape'
+for loc in D['localized']:
+    for page in menu_pages:
+        source = file(loc, page).read_text()
+        main_start, markup, main_end = re.split(r'<main\b[^>]*>|</main>', source, maxsplit=2)
+        assert 'data-vip-external' not in main_start + main_end, (loc,page)
+        for tag, body in re.findall(r'(<a\b[^>]*\bdata-vip-external\b[^>]*>)(.*?)</a>', markup, re.S):
+            url = urlsplit(re.search(r'\bhref="([^"]+)"',tag)[1])
+            assert url.scheme == 'https' and url.hostname in ('exhibition.vipach.at','business.vipach.at','photostudio.vipach.at','chat.whatsapp.com','calendar.google.com','blog.banhalmi.art'), (loc,page,tag)
+            assert not re.search(r'<img\b|partner-mark-link',tag+body), (loc,page,tag)
+    # One primary internal action, two plain navigation surfaces and carefully selected exits.
+    assert file(loc, 'photostudio.html').read_text().count('data-vip-external') == 1
+    assert file(loc, 'kapcsolat.html').read_text().count('data-vip-external') == 2
+    assert file(loc, 'events.html').read_text().count('data-vip-external') == 3
+    assert file(loc, 'index.html').read_text().count('vip-tile-arrow') == 2
+assert '.vip-editorial .vip-opening .vip-opening-grid { border-block-start:' in css
+assert '--vip-ed-measure:64ch' in css
 for loc in D['localized']:
     home = file(loc, 'index.html').read_text()
     wa = re.findall(r'<a class="vipach-wa" [^>]*>', home)
