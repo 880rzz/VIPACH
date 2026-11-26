@@ -25,6 +25,7 @@ for k in ('en','de','hu'):
    assert url in contact
  assert data['people'][0]['primary'][k] in contact
  assert 'office@vipach.at' in events and events.count('<iframe')==1
+ assert '<div id="vip-calendar-panel" class="google-calendar-responsive"></div>' in events
  assert re.search(r'<template><iframe\b(?:(?!\bsrc=)[^>])*referrerpolicy="no-referrer"></iframe></template>', events)
  assert 'data-vip-calendar=' in events and '&amp;hl='+k in events and '&amp;mode=AGENDA' in events
  assert re.search(r'<script src="(?:\./|\.\./)js/calendar\.js\?v=club-20261126" defer>',events)
@@ -40,3 +41,6 @@ for k in ('en','de','hu'):
  assert 'data-contact-context="vipach-community-contact-v1"' in contact
  assert calendar['localized'][k]['title'] in events
 print('PASS: seven live-sourced roles, exact profile links in three languages, independently licensed portrait, opt-in calendar and direct WhatsApp.')
+
+calendar_css=(root/'css/spontan-editorial.css').read_text()
+assert 'aspect-ratio:4 / 3' in calendar_css and 'aspect-ratio:10 / 13' in calendar_css

@@ -85,7 +85,27 @@
 .vip-editorial .club-block#calendar > .wrap { display:block; }
 .vip-editorial #calendar :is(.section-head,.vip-event-signup) { margin-bottom:clamp(20px,3vw,40px); }
 .vip-editorial .vip-calendar-shell { padding-top:clamp(20px,3vw,36px); border-top:1px solid var(--ink); }
-.vip-editorial .vip-calendar-frame { border-radius:0; }
+/* VIPACH-supplied embed proportions. The frame is added only after the visitor opts in. */
+.vip-editorial .google-calendar-responsive:not(:empty) {
+  position:relative;
+  width:100%;
+  aspect-ratio:4 / 3;
+  margin-block:1rem 0;
+  border:1px solid var(--mag-line);
+  background:#fff;
+}
+.vip-editorial .google-calendar-responsive > .vip-calendar-frame {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  margin:0;
+  border:0;
+  border-radius:0;
+}
+@media(max-width:768px) {
+  .vip-editorial .google-calendar-responsive:not(:empty) { aspect-ratio:10 / 13; }
+}
 .vip-editorial #inquiry { scroll-margin-top:76px; }
 
 @media(max-width:980px) {
