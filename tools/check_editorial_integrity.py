@@ -194,9 +194,16 @@ for folder in LANGS:
                 errors.append(f"{p}: wrong relative logo path: {img}")
         if 'hreflang="de-AT"' not in data or 'hreflang="x-default"' not in data:
             errors.append(f"{p}: missing exhibition language metadata")
-        for code in ("", "en/", "de/"):
+        from urllib.parse import urljoin
+        switch = re.search(r'<div class="language-links">(.*?)</div>', data, re.S)
+        source = "/" + folder.strip("/") + "/" + slug + "/" if folder else "/" + slug + "/"
+        actual = {
+            urljoin(source, href): lang
+            for href,lang in re.findall(r'<a href="([^"]+)" hreflang="([^"]+)"', switch[1] if switch else "")
+        }
+        for code,lang in (("", "hu"), ("en/", "en"), ("de/", "de-AT")):
             target = "/" + code + slug + "/"
-            if f'href="{target}"' not in data:
+            if actual.get(target) != lang:
                 errors.append(f"{p}: language switch should preserve exhibition {target}")
 
 # Staging / rights inventories must not live under public data/ or review URLs.

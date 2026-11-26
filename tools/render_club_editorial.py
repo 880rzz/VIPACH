@@ -108,7 +108,7 @@ def menu_markup(l,p,lead=''):
  groups=''.join(
   '<details class="vip-nav-group" name="vipach-navigation"><summary class="top-link vip-nav-summary">'
   '<span class="vip-nav-plus" aria-hidden="true">+</span>'+e(label)+'</summary>'
-  '<ul class="vip-nav-sub" role="list">'+''.join(items)+'</ul></details>'
+  '<ul class="vip-nav-sub">'+''.join(items)+'</ul></details>'
   for label,items in zip(menu_groups[l],rows)
  )
  standalone=item('kapcsolat.html',bullet=False)+item(biz['localized'][l]['url'],'VIPACH for Business',bullet=False)
