@@ -123,7 +123,7 @@ def approved_site_assets(site_rights: dict) -> dict[str, dict]:
                     asset.get("path") == PARTNER_MARK_PATH
                     and asset.get("licenseVerificationStatus") == "organizer-attested-exact-partner-mark-use"
                     and asset.get("permissionSource") == "vipach-organizer-exhibition-mark"
-                    and asset.get("permittedUses") == ["club-homepage-professional-partner"]
+                    and asset.get("permittedUses") == ["club-home-and-about-professional-partner"]
                 )
             )
             and asset.get("permissionEvidence")
@@ -298,14 +298,16 @@ def main() -> int:
 
     # Exact local cover delivery and on-page use only, no gallery or metadata use.
     cover_pages = {"index.html", "en/index.html", "de/index.html"}
+    partner_pages = cover_pages | {"bemutatkozas.html", "en/bemutatkozas.html", "de/bemutatkozas.html"}
     for rel in sorted(EDITORIAL_COVER_PATHS | {PARTNER_MARK_PATH}):
+        allowed_pages = partner_pages if rel == PARTNER_MARK_PATH else cover_pages
         css_class = "partner-mark-link" if rel == PARTNER_MARK_PATH else "vip-exhibition-cover"
         if not (OUT / rel).is_file():
             errors.append(f"missing organizer-supplied cover from artifact: {rel}")
             continue
         for path in list(OUT.rglob("*.html")) + list((OUT / "css").rglob("*.css")):
             content = path.read_text(encoding="utf-8")
-            home = path.relative_to(OUT).as_posix() in cover_pages
+            home = path.relative_to(OUT).as_posix() in allowed_pages
             expected = 1 if home else 0
             img = r'<img class="vip-exhibition-cover" src="' if css_class == "vip-exhibition-cover" else r'<a class="partner-mark-link" [^>]+><img src="'
             if content.count(rel) != expected or (home and not re.search(

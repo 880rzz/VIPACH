@@ -2,7 +2,7 @@
   "schemaVersion": "1.1",
   "updatedAt": "2026-11-26",
   "timezone": "Europe/Vienna",
-  "policy": "Only assets with publicationStatus=approved-for-public-display and licenseVerificationStatus=verified may enter the public Pages artifact. Partnership existence ≠ logo licence. Missing catalogue entries for referenced assets fail the build. The three exact organizer-supplied 2025 editorial covers are separately hash- and homepage-scoped; the exact organizer-specified OM SYSTEM mark is allowed separately for its homepage partner placement only. No general reuse right is inferred.",
+  "policy": "Only assets with publicationStatus=approved-for-public-display and licenseVerificationStatus=verified may enter the public Pages artifact. Partnership existence ≠ logo licence. Missing catalogue entries for referenced assets fail the build. The three exact organizer-supplied 2025 editorial covers are separately hash- and homepage-scoped; the exact organizer-specified OM SYSTEM mark is allowed separately for its homepage and About partner placement only. No general reuse right is inferred.",
   "assets": [
     {
       "path": "images/logo-wikimedia.webp",
@@ -339,10 +339,10 @@
       "licenseType": null,
       "copyrightHolder": "OM SYSTEM",
       "publicationLicensee": "VIPACH",
-      "permissionEvidence": "2026-11-26: owner explicitly instructed use of the existing uploaded Exhibition mark in VIPACH professional-partner display. No independent trademark licence or redistribution permission asserted.",
+      "permissionEvidence": "2026-11-26: owner explicitly instructed use of the existing uploaded Exhibition mark in the VIPACH homepage and About professional-partner sections. No independent trademark licence or redistribution permission asserted.",
       "permissionSource": "vipach-organizer-exhibition-mark",
       "permittedUses": [
-        "club-homepage-professional-partner"
+        "club-home-and-about-professional-partner"
       ],
       "sha256": "90147edef43237333d1014fa0ed6a03bd1649266b8be81feee3e89cdf3d83c19",
       "sourceUrl": "https://exhibition.vipach.at/assets/om-system-supporter.svg"
