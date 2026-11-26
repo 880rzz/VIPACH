@@ -1,6 +1,7 @@
 from pathlib import Path
 from html import escape as e
 from vipach_highlights import highlight
+from heritage_exhibitions import editorial_note, venues_for
 from posixpath import dirname, relpath
 from urllib.parse import quote, urlsplit, urlunsplit
 import json,re
@@ -188,7 +189,7 @@ def heritage_profile(r,l,c,links):
  h='<article class="club-card heritage-profile" id="'+e(r['id'],quote=True)+'"><h3>'+e(r['name'][l])+'</h3>'
  if r['dates']:h+='<p class="heritage-dates">'+e(r['dates'])+'</p>'
  h+=heritage_figure(r,l,c)
- return h+'<p class="heritage-known"><strong>'+e(c['knownFor'])+'</strong><br>'+e(r['description'][l])+'</p>'+links+'</article>'
+ return h+'<p class="heritage-known"><strong>'+e(c['knownFor'])+'</strong><br>'+e(r['description'][l])+'</p>'+venues_for(r['id'],l,ext)+links+'</article>'
 
 def photographers(l,c):
  q='<div class="club-quote"><blockquote><p>'+e(c['quote'])+'</p></blockquote><p>'+e(c['attribution'])+'</p><p>'+e(c['quoteguard'])+'</p><details><summary>'+e(c['sources'])+'</summary><p>'+' · '.join(ext(url,label) for url,label in zip(D['quoteSources'],('Capa Center','Magyar Nemzeti Bank','Virginia Museum of Fine Arts')))+'</p></details></div>'
@@ -201,7 +202,7 @@ def photographers(l,c):
   ls='<div class="club-source-links">'+wiki+''.join(ext(x['url'],x['label']) for x in r['sources'])+'</div>'
   g.setdefault(tag,[]).append(heritage_profile(r,l,c,ls))
  cards=''.join('<div class="club-cohort"><h2>'+e(k)+'</h2>'+grid(*v)+'</div>' for k,v in g.items())
- return hero(c,c['heritageTitle'],c['canonIntro'])+block(c['chronologyHeading'],q+'<p class="club-note heritage-note">'+e(c['heritageNote'])+'</p>'+cards+'<p>'+ext(href(l,'fotoklub.html'),c['return'])+'</p>')
+ return hero(c,c['heritageTitle'],c['canonIntro'])+block(c['chronologyHeading'],q+'<p class="club-note heritage-note">'+e(c['heritageNote'])+'</p>'+editorial_note(l)+cards+'<p>'+ext(href(l,'fotoklub.html'),c['return'])+'</p>')
 def contact_team(l):
  data=json.loads((R/'data/contact-team.json').read_text()); c=data['localized'][l]
  photo={'en':'Photo','hu':'Fotó','de':'Foto'}[l]
@@ -378,7 +379,7 @@ def homepage(l,c):
 
 def layout(s,l,p):
  # One shared typography layer, loaded after any legacy archive or press page styles.
- css=menu_url(l,p,'/css/club.css')+('?v=heritage-20261126' if p=='magyar-fotografusok.html' else '?v=accessible-main-20261126')
+ css=menu_url(l,p,'/css/club.css')+('?v=heritage-venues-20261126' if p=='magyar-fotografusok.html' else '?v=accessible-main-20261126')
  source_css=menu_url(l,p,'/css/spontan-editorial.css')+'?v=vipach-mobile-20261126'+('-calendar' if p=='events.html' else '')
  for h in re.findall(r'<link\b[^>]*>',s):
   if re.search(r'\bhref="[^"]*css/(?:club|spontan-editorial)\.css(?:\?[^"]*)?"',h):
@@ -405,10 +406,10 @@ def layout(s,l,p):
  return re.sub(r'(<main\b[^>]*>)(.*?)(</main>)',lambda m:m[1]+highlight(m[2],l)+m[3],s,count=1,flags=re.S)
 
 def service_asset(s,l,p):
- names={'kapcsolat.html':'community-contact.js','events.html':'calendar.js','index.html':'home-video-whatsapp.js'}
+ names={'kapcsolat.html':'community-contact.js','events.html':'calendar.js','index.html':'home-video-whatsapp.js','magyar-fotografusok.html':'heritage-exhibitions.js'}
  if p not in names:return s
  name=names[p]
- build={'kapcsolat.html':'canonical-20261126','events.html':'club-20261126','index.html':'video-dock-20261126'}[p]
+ build={'kapcsolat.html':'canonical-20261126','events.html':'club-20261126','index.html':'video-dock-20261126','magyar-fotografusok.html':'20261126'}[p]
  url=menu_url(l,p,'/js/'+name)+'?v='+build
  s=re.sub(r'<script\b[^>]*src="[^"]*/'+re.escape(name)+r'(?:\?[^"]*)?"[^>]*></script>','',s)
  return s.replace('</head>','<script src="'+e(url,quote=True)+'" defer></script></head>',1)

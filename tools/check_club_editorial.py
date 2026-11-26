@@ -2,6 +2,9 @@ from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
 import json,re,xml.etree.ElementTree as ET
+from datetime import date
+from zoneinfo import ZoneInfo
+from heritage_exhibitions import AS_OF, SHOWS, status_at
 R=Path(__file__).resolve().parents[1]
 D=json.loads((R/'data/club-editorial.json').read_text())
 H=json.loads((R/'data/hungarian-photographers.json').read_text())
@@ -26,6 +29,21 @@ assert H['photographers']==sorted(H['photographers'],key=birth_order)
 profiles=[r['id'] for r in H['photographers']]
 assert len(set(profiles))==18
 assert profiles.index('eva-besnyo') < profiles.index('lucien-herve')
+assert date.fromisoformat(AS_OF)
+assert len(SHOWS)==len({s['id'] for s in SHOWS})
+for show in SHOWS:
+ assert show['photographers'] and set(show['photographers'])<=set(profiles)
+ assert show['venue'] and all(show['city'].get(l) for l in ['hu','en','de'])
+ assert urlsplit(show['url']).scheme=='https' and urlsplit(show['url']).path not in ('','/')
+ assert ZoneInfo(show['timezone'])
+ if 'closes' in show:
+  assert date.fromisoformat(show['opens'])<=date.fromisoformat(show['closes'])
+  assert status_at(show,show['opens'])==status_at(show,show['closes'])=='current'
+  assert status_at(show,'9998-01-01')=='expired'
+ else:
+  assert date.fromisoformat(show['reviewThrough'])>=date.fromisoformat(AS_OF)
+  assert status_at(show,AS_OF) in ('announced','permanent')
+  assert status_at(show,'9998-01-01')=='expired'
 for r in H['photographers']:
  assert len(r['sources'])>=2 and all(r['description'].get(k) for k in ['en','de','hu'])
  assert all('wikipedia.org/wiki/' in u for u in r['wikipedia'].values())
@@ -55,6 +73,15 @@ for l in ['en','de','hu']:
    assert re.findall(r'<article class="club-card heritage-profile" id="([^"]+)">',s)==profiles
    assert 'class="heritage-frame"' not in s
    assert s.count('<figure class="heritage-image"><img ')==11
+   assert s.count('class="heritage-venues"')==18
+   assert s.count('heritage-exhibitions.js')==1
+   for profile,article in re.findall(r'<article class="club-card heritage-profile" id="([^"]+)">(.*?)</article>',s,re.S):
+    actual=set(re.findall(r'data-exhibition="([^"]+)"',article))
+    expected={show['id'] for show in SHOWS if profile in show['photographers'] and status_at(show,AS_OF)!='expired'}
+    assert actual==expected,(l,profile,actual,expected)
+    anchored=Page(); anchored.feed(article)
+    assert all(show['url'] in anchored.links for show in SHOWS if show['id'] in actual)
+    assert ('class="heritage-venue-empty" hidden' in article)==bool(expected)
    assert set(D['quoteSources'])<=set(a.links)
    for h in H['photographers']:assert {src['url'] for src in h['sources']}<=set(a.links)
   assert ('id="vipach-entry-language"' in s)==(p=='index.html' and l=='hu')
