@@ -25,7 +25,18 @@
 .heritage-image figcaption{font-size:.78rem;line-height:1.4;color:var(--muted);padding-top:.52rem;overflow-wrap:anywhere}
 .heritage-credit-link{font-size:inherit;text-decoration:none}
 .heritage-known strong{display:inline-block;margin-bottom:.2rem;color:var(--text);font-size:.86rem}
-.heritage-note{margin:0 0 2rem}
+.heritage-note{margin:0 0 1rem}
+.heritage-visit-note{margin:0 0 2rem;color:var(--mag-muted);font-size:.9rem}
+.heritage-venues{margin:1rem 0;padding:.75rem .8rem;border-inline-start:2px solid var(--accent,#765812);background:var(--mag-paper-2,#e7e7e2);min-width:0}
+.heritage-venues-heading{margin:0 0 .45rem;font:700 .9rem/1.4 var(--mag-sans);color:var(--mag-ink)}
+.heritage-venue-list{list-style:none;padding:0;margin:0}
+.heritage-venue{min-width:0;padding:.45rem 0}
+.heritage-venue+.heritage-venue{border-top:1px solid var(--mag-line)}
+.heritage-venue-status,.heritage-venue-place,.heritage-venue-dates,.heritage-venue-detail{display:block;color:var(--mag-muted);font-size:.78rem;line-height:1.45}
+.heritage-venue-status{font-weight:700}
+.heritage-venues .heritage-venue-link{font-size:.87rem;line-height:1.35;font-weight:650;overflow-wrap:anywhere}
+.heritage-venues .heritage-venue-empty{margin:0;font-size:.84rem;line-height:1.45}
+.heritage-venues [hidden]{display:none!important}
 
 .team-portrait{margin:1rem 0}
 .team-portrait img{display:block;width:min(100%,11rem);height:auto;aspect-ratio:4/5;object-fit:contain;background:var(--mag-paper-2,#e7e7e2);border-radius:5px}

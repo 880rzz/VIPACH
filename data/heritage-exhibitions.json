@@ -1,0 +1,546 @@
+{
+  "verifiedOn": "2026-11-26",
+  "exhibitions": [
+    {
+      "id": "new-perspectives-ljubljana",
+      "photographers": [
+        "andre-kertesz",
+        "laszlo-moholy-nagy",
+        "robert-capa"
+      ],
+      "title": "New Perspectives, Distinct Paths",
+      "venue": "Jakopič Gallery",
+      "city": {
+        "hu": "Ljubljana",
+        "en": "Ljubljana",
+        "de": "Ljubljana"
+      },
+      "timezone": "Europe/Ljubljana",
+      "url": "https://mgml.si/en/jakopic-gallery/exhibitions/746/andre-kertesz-laszlo-moholy-nagy-robert-capa/",
+      "opens": "2026-11-19",
+      "closes": "2027-03-14",
+      "evidenceUrl": "https://capacenter.hu/en/exhibitions/new-perspectives-distinct-paths/"
+    },
+    {
+      "id": "remember-me-paris",
+      "photographers": [
+        "andre-kertesz",
+        "robert-capa"
+      ],
+      "title": "Remember Me",
+      "venue": "Bourse de Commerce – Pinault Collection",
+      "city": {
+        "hu": "Párizs",
+        "en": "Paris",
+        "de": "Paris"
+      },
+      "timezone": "Europe/Paris",
+      "url": "https://www.pinaultcollection.com/en/boursedecommerce/remember-me",
+      "opens": "2026-10-07",
+      "closes": "2027-01-18"
+    },
+    {
+      "id": "ivam-valencia",
+      "photographers": [
+        "andre-kertesz",
+        "laszlo-moholy-nagy",
+        "robert-capa"
+      ],
+      "title": "IVAM’s collection to date",
+      "venue": "IVAM Centre Julio González",
+      "city": {
+        "hu": "Valencia",
+        "en": "Valencia",
+        "de": "Valencia"
+      },
+      "timezone": "Europe/Madrid",
+      "url": "https://ivam.es/en/exposiciones/ivams-collection-to-date/",
+      "opens": "2026-06-17",
+      "closes": "2028-04-23"
+    },
+    {
+      "id": "double-exposure-budapest",
+      "photographers": [
+        "andre-kertesz",
+        "brassai"
+      ],
+      "title": {
+        "hu": "Kettős expozíció: Brassaï és Kertész Franciaországa",
+        "en": "Double Exposure: The France of Brassaï and Kertész",
+        "de": "Double Exposure: Brassaïs und Kertész’ Frankreich"
+      },
+      "venue": "Mai Manó Ház",
+      "city": {
+        "hu": "Budapest",
+        "en": "Budapest",
+        "de": "Budapest"
+      },
+      "timezone": "Europe/Budapest",
+      "url": "https://www.maimano.hu/programs/two-centuries-of-french-light",
+      "opens": "2027-01-29",
+      "closes": "2027-03-21",
+      "announcement": true
+    },
+    {
+      "id": "pieces-for-works-mannheim",
+      "photographers": [
+        "laszlo-moholy-nagy"
+      ],
+      "title": "Alexander Tillegreen: Pieces for Works",
+      "venue": "Kunsthalle Mannheim",
+      "city": {
+        "hu": "Mannheim",
+        "en": "Mannheim",
+        "de": "Mannheim"
+      },
+      "timezone": "Europe/Berlin",
+      "url": "https://www.kuma.art/en/exhibitions/alexander-tillegreen",
+      "opens": "2026-04-02",
+      "closes": "2027-01-10"
+    },
+    {
+      "id": "open-eyes-malaga",
+      "photographers": [
+        "laszlo-moholy-nagy"
+      ],
+      "title": "To Open Eyes. Miradas de artista",
+      "venue": "Centre Pompidou Málaga",
+      "city": {
+        "hu": "Málaga",
+        "en": "Málaga",
+        "de": "Málaga"
+      },
+      "timezone": "Europe/Madrid",
+      "url": "https://centrepompidou-malaga.eu/exposicion/to-open-eyes/",
+      "opens": "2025-07-03",
+      "closes": "2027-01-18"
+    },
+    {
+      "id": "munkacsi-rome",
+      "photographers": [
+        "martin-munkacsi"
+      ],
+      "title": "Grandi maestri della fotografia: Martin Munkacsi",
+      "venue": "Accademia d’Ungheria in Roma",
+      "city": {
+        "hu": "Róma",
+        "en": "Rome",
+        "de": "Rom"
+      },
+      "timezone": "Europe/Rome",
+      "url": "https://turismoroma.it/en/events/grandi-maestri-della-fotografia-martin-munkacsi-1896-1963",
+      "opens": "2026-11-26",
+      "closes": "2027-02-12"
+    },
+    {
+      "id": "brassai-meudon",
+      "photographers": [
+        "brassai"
+      ],
+      "title": "Brassaï, l’œil de Paris",
+      "venue": "Hangar Y",
+      "city": {
+        "hu": "Meudon",
+        "en": "Meudon",
+        "de": "Meudon"
+      },
+      "timezone": "Europe/Paris",
+      "url": "https://hangar-y.com/evenement/brassai-loeil-de-paris/",
+      "opens": "2026-10-17",
+      "closes": "2027-02-21"
+    },
+    {
+      "id": "liberated-camera-hague",
+      "photographers": [
+        "eva-besnyo"
+      ],
+      "title": "The Liberated Camera",
+      "venue": "Fotomuseum Den Haag",
+      "city": {
+        "hu": "Hága",
+        "en": "The Hague",
+        "de": "Den Haag"
+      },
+      "timezone": "Europe/Amsterdam",
+      "url": "https://www.fotomuseumdenhaag.nl/en/exhibitions/liberated-camera",
+      "opens": "2026-09-05",
+      "closes": "2027-01-31"
+    },
+    {
+      "id": "family-migrants-rotterdam",
+      "photographers": [
+        "eva-besnyo"
+      ],
+      "title": "The Family of Migrants",
+      "venue": "Fenix",
+      "city": {
+        "hu": "Rotterdam",
+        "en": "Rotterdam",
+        "de": "Rotterdam"
+      },
+      "timezone": "Europe/Amsterdam",
+      "url": "https://www.fenix.nl/en/exhibtions/the-family-of-migrants/",
+      "permanent": true,
+      "reviewThrough": "2027-05-26"
+    },
+    {
+      "id": "herve-montpellier",
+      "photographers": [
+        "lucien-herve"
+      ],
+      "title": "Lucien Hervé: Dialogue avec le soleil",
+      "venue": "Pavillon Populaire",
+      "city": {
+        "hu": "Montpellier",
+        "en": "Montpellier",
+        "de": "Montpellier"
+      },
+      "timezone": "Europe/Paris",
+      "url": "https://pavillon-populaire.montpellier.fr/programmation/lucien-herve-dialogue-avec-le-soleil",
+      "opens": "2026-12-09",
+      "closes": "2027-04-11"
+    },
+    {
+      "id": "horna-mexico",
+      "photographers": [
+        "kati-horna"
+      ],
+      "title": "Kati Horna. Lo insólito es lo cotidiano",
+      "venue": "Museo del Palacio de Bellas Artes",
+      "city": {
+        "hu": "Mexikóváros",
+        "en": "Mexico City",
+        "de": "Mexiko-Stadt"
+      },
+      "timezone": "America/Mexico_City",
+      "url": "https://inba.gob.mx/actividad/18586/kati-horna-lo-insolito-es-lo-cotidiano",
+      "opens": "2026-10-22",
+      "closes": "2027-02-07"
+    },
+    {
+      "id": "rose-from-cut-london",
+      "photographers": [
+        "kati-horna"
+      ],
+      "title": "What Rose from the Cut",
+      "venue": "Graces Mews",
+      "city": {
+        "hu": "London",
+        "en": "London",
+        "de": "London"
+      },
+      "timezone": "Europe/London",
+      "url": "https://gracesmews.com/exhibitions/what-rose-from-the-cut",
+      "opens": "2026-10-14",
+      "closes": "2027-01-30"
+    },
+    {
+      "id": "animal-model-lausanne",
+      "photographers": [
+        "kati-horna",
+        "andre-kertesz"
+      ],
+      "title": "Modèle animal. 200 ans de photographie",
+      "venue": "Photo Elysée",
+      "city": {
+        "hu": "Lausanne",
+        "en": "Lausanne",
+        "de": "Lausanne"
+      },
+      "timezone": "Europe/Zurich",
+      "url": "https://elysee.ch/en/exhibitions/animal-model/",
+      "opens": "2026-12-04",
+      "closes": "2027-04-04"
+    },
+    {
+      "id": "war-photographer-paris",
+      "photographers": [
+        "robert-capa"
+      ],
+      "title": "Robert Capa, photographe de guerre",
+      "venue": "Musée de la Libération de Paris",
+      "city": {
+        "hu": "Párizs",
+        "en": "Paris",
+        "de": "Paris"
+      },
+      "timezone": "Europe/Paris",
+      "url": "https://www.museeliberation-leclerc-moulin.paris.fr/expositions/robert-capa-photographe-de-guerre",
+      "opens": "2026-02-18",
+      "closes": "2026-12-20"
+    },
+    {
+      "id": "capa-saluzzo",
+      "photographers": [
+        "robert-capa"
+      ],
+      "title": "Robert Capa. Dentro la storia",
+      "venue": "La Castiglia",
+      "city": {
+        "hu": "Saluzzo",
+        "en": "Saluzzo",
+        "de": "Saluzzo"
+      },
+      "timezone": "Europe/Rome",
+      "url": "https://fondazioneartea.org/event/robert-capa-dentro-la-storia/",
+      "opens": "2026-10-23",
+      "closes": "2027-03-29"
+    },
+    {
+      "id": "capa-photojournalist-budapest",
+      "photographers": [
+        "robert-capa"
+      ],
+      "title": {
+        "hu": "Robert Capa, a tudósító",
+        "en": "Robert Capa – The Photojournalist",
+        "de": "Robert Capa – The Photojournalist"
+      },
+      "venue": "Capa Központ",
+      "city": {
+        "hu": "Budapest",
+        "en": "Budapest",
+        "de": "Budapest"
+      },
+      "timezone": "Europe/Budapest",
+      "url": "https://robertcapaexhibition.capacenter.hu/en/exhibition/",
+      "permanent": true,
+      "reviewThrough": "2027-05-26"
+    },
+    {
+      "id": "along-the-way-brussels",
+      "photographers": [
+        "sylvia-plachy"
+      ],
+      "title": "Along the Way – Budapest, New York & the world",
+      "venue": "Liszt Institute",
+      "city": {
+        "hu": "Brüsszel",
+        "en": "Brussels",
+        "de": "Brüssel"
+      },
+      "timezone": "Europe/Brussels",
+      "url": "https://www.photobrusselsfestival.com/liszt-institute-brussels-2027",
+      "opens": "2027-01-22",
+      "closes": "2027-03-12"
+    },
+    {
+      "id": "american-bohemia-riverside",
+      "photographers": [
+        "sylvia-plachy"
+      ],
+      "title": "American Bohemia: The Photographic Legacy of the Village Voice",
+      "venue": "UCR ARTS, California Museum of Photography",
+      "city": {
+        "hu": "Riverside, California",
+        "en": "Riverside, California",
+        "de": "Riverside, California"
+      },
+      "timezone": "America/Los_Angeles",
+      "url": "https://ucrarts.ucr.edu/exhibitions/american-bohemia/",
+      "opens": "2027-02-20",
+      "closes": "2027-08-01"
+    },
+    {
+      "id": "storm-stellenbosch",
+      "photographers": [
+        "balazs-gardi"
+      ],
+      "title": "Prix Pictet Storm",
+      "venue": "Rupert Museum",
+      "city": {
+        "hu": "Stellenbosch",
+        "en": "Stellenbosch",
+        "de": "Stellenbosch"
+      },
+      "timezone": "Africa/Johannesburg",
+      "url": "https://rupertmuseum.org/exhibition/upcoming-prix-pictet-storm/",
+      "opens": "2026-11-21",
+      "closes": "2027-01-24"
+    },
+    {
+      "id": "storm-west-palm-beach",
+      "photographers": [
+        "balazs-gardi"
+      ],
+      "title": "Prix Pictet Storm",
+      "venue": "Norton Museum of Art",
+      "city": {
+        "hu": "West Palm Beach, Florida",
+        "en": "West Palm Beach, Florida",
+        "de": "West Palm Beach, Florida"
+      },
+      "timezone": "America/New_York",
+      "url": "https://www.norton.org/exhibitions/prix-pictet-storm",
+      "opens": "2026-12-05",
+      "closes": "2027-04-18"
+    },
+    {
+      "id": "storm-shenzhen",
+      "photographers": [
+        "balazs-gardi"
+      ],
+      "title": "Prix Pictet Storm",
+      "venue": "Fotografiska",
+      "city": {
+        "hu": "Sencsen",
+        "en": "Shenzhen",
+        "de": "Shenzhen"
+      },
+      "timezone": "Asia/Shanghai",
+      "url": "https://shenzhen.fotografiska.com/zh/exhibitions/prix-pictet",
+      "opens": "2026-10-01",
+      "closes": "2026-11-29"
+    },
+    {
+      "id": "storm-melbourne",
+      "photographers": [
+        "balazs-gardi"
+      ],
+      "title": "Prix Pictet Storm",
+      "venue": "RMIT Gallery",
+      "city": {
+        "hu": "Melbourne",
+        "en": "Melbourne",
+        "de": "Melbourne"
+      },
+      "timezone": "Australia/Melbourne",
+      "url": "https://www.rmit.edu.au/events/2027/january/prix-pictet-storm",
+      "opens": "2027-01-30",
+      "closes": "2027-04-17"
+    },
+    {
+      "id": "gute-bilder-hamburg",
+      "photographers": [
+        "esther-horvath"
+      ],
+      "title": "Gute Bilder. Guter Zweck. 2.0",
+      "venue": "FREELENS Galerie",
+      "city": {
+        "hu": "Hamburg",
+        "en": "Hamburg",
+        "de": "Hamburg"
+      },
+      "timezone": "Europe/Berlin",
+      "url": "https://freelens.com/neues/termine/gute-bilder-guter-zweck-2-0",
+      "opens": "2026-11-27",
+      "closes": "2027-02-05",
+      "note": {
+        "hu": "Az eladott képeket levehetik a falról.",
+        "en": "Sold prints may be taken down before the exhibition closes.",
+        "de": "Verkaufte Abzüge können vor Ausstellungsende abgehängt werden."
+      }
+    },
+    {
+      "id": "wpy-london",
+      "photographers": [
+        "bence-mate"
+      ],
+      "title": "Wildlife Photographer of the Year",
+      "venue": "Natural History Museum",
+      "city": {
+        "hu": "London",
+        "en": "London",
+        "de": "London"
+      },
+      "timezone": "Europe/London",
+      "url": "https://www.nhm.ac.uk/visit/exhibitions/wildlife-photographer-of-the-year.html",
+      "opens": "2026-10-16",
+      "closes": "2027-07-11",
+      "evidenceUrl": "https://www.nhm.ac.uk/discover/first-look-wildlife-photographer-of-the-year-62.html"
+    },
+    {
+      "id": "folyonk-szeged",
+      "photographers": [
+        "bence-mate"
+      ],
+      "title": "Folyónk és földje",
+      "venue": "Móra Ferenc Múzeum",
+      "city": {
+        "hu": "Szeged",
+        "en": "Szeged",
+        "de": "Szeged"
+      },
+      "timezone": "Europe/Budapest",
+      "url": "https://moramuzeum.hu/folyonk-es-foldje-mora-ferenc-muzeum/",
+      "permanent": true,
+      "reviewThrough": "2027-05-26"
+    },
+    {
+      "id": "platte-berlin",
+      "photographers": [
+        "eva-szombat"
+      ],
+      "title": "Platte Ästhetik",
+      "venue": "Collegium Hungaricum Berlin",
+      "city": {
+        "hu": "Berlin",
+        "en": "Berlin",
+        "de": "Berlin"
+      },
+      "timezone": "Europe/Berlin",
+      "url": "https://culture.hu/de/berlin/veranstaltungen/ausstellungseroffnung-platte-asthetik-DE-2",
+      "opens": "2026-11-19",
+      "closes": "2027-02-26",
+      "evidenceUrl": "https://www.visitberlin.live/en/event/platte-asthetik"
+    },
+    {
+      "id": "no-credit-vienna",
+      "photographers": [
+        "zsofia-sivak"
+      ],
+      "title": {
+        "hu": "Hitel nincs",
+        "en": "No Credit",
+        "de": "No Credit"
+      },
+      "venue": "Krinzinger Schottenfeld",
+      "city": {
+        "hu": "Bécs",
+        "en": "Vienna",
+        "de": "Wien"
+      },
+      "timezone": "Europe/Vienna",
+      "url": "https://capacenter.hu/en/the-winner-of-capa-grand-prize-hungary-2026-zsofia-sivak/",
+      "year": 2027,
+      "reviewThrough": "2027-12-31",
+      "announcement": true
+    },
+    {
+      "id": "wunderkammer-budapest",
+      "photographers": [
+        "peter-korniss"
+      ],
+      "title": "Wunderkammer",
+      "venue": "Várfok Galéria",
+      "city": {
+        "hu": "Budapest",
+        "en": "Budapest",
+        "de": "Budapest"
+      },
+      "timezone": "Europe/Budapest",
+      "url": "https://varfok-galeria.hu/wunderkammer/",
+      "permanent": true,
+      "reviewThrough": "2027-05-26",
+      "note": {
+        "hu": "A kiállított művek válogatása változhat.",
+        "en": "The selection of works on display may change.",
+        "de": "Die Auswahl der gezeigten Werke kann wechseln."
+      }
+    }
+  ],
+  "online": {
+    "cornell-capa": {
+      "label": "International Center of Photography",
+      "url": "https://www.icp.org/browse/archive/constituents/cornell-capa"
+    },
+    "gabor-kerekes": {
+      "label": "Fotografus.hu",
+      "url": "https://www.fotografus.hu/hu/fotografusok/kerekes-gabor"
+    },
+    "andi-galdi-vinko": {
+      "label": "Fotomuseum Winterthur",
+      "url": "https://www.fotomuseum.ch/en/photographer-post/andi-galdi-vinko/"
+    }
+  }
+}
