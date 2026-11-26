@@ -1,3 +1,4 @@
+from render_public_links import css_path
 from pathlib import Path
 import re, json
 R=Path(__file__).resolve().parents[1]
@@ -39,7 +40,7 @@ for locale, label in album_labels.items():
   album = re.search(rf'<a\b[^>]*href="{re.escape(albums)}"[^>]*>(.*?)</a>', nav, re.S)
   assert album and '<span>'+label+'</span>' in album[1], (locale, page)
   depth = len((folder / page).relative_to(R).parts) - 1
-  stylesheet = ('../' * depth or './') + 'css/public-links.css'
+  stylesheet = css_path(depth)
   assert html.count(f'href="{stylesheet}"') == 1 and html.count(albums) == 1, (locale, page)
 css = (R/'css/public-links.css').read_text(encoding='utf-8')
 assert '--vip-external-arrow:url("data:image/svg+xml,' in css and 'mask:var(--vip-external-arrow)' in css

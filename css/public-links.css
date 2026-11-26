@@ -4,19 +4,18 @@
  --vip-link-gold-hover:var(--accent-hover,#5f4508);
 }
 
-/* Use a vector affordance for text links, not underlines or emoji glyphs. */
+/* Editorial exits opt in. Navigation, logos, credits and ordinary links never acquire an arrow. */
 a[href],a[href]:hover,a[href]:focus-visible{text-decoration:none!important}
-a:is([href^="https://"],[href^="http://"]):not([href^="https://www.vipach.at/"],[href^="https://vipach.at/"],[href="https://www.vipach.at"],[href="https://vipach.at"],.vipach-wa)::after,
-:is(main,.site-footer) a[href]:not([href^="https://"],[href^="http://"],.btn,.vipach-wa,.skip-link):not(:has(>img))::after{
- content:"";display:inline-block;flex:0 0 .84em;width:.84em;height:.84em;margin-inline-start:.25em;vertical-align:-.045em;background:currentColor;
+main a[data-vip-external]:not(:has(img))::after{
+ content:"";display:inline-block;flex:0 0 .84em;width:.84em;height:.84em;
+ margin-inline-start:.4em;vertical-align:-.045em;background:currentColor;
  -webkit-mask:var(--vip-external-arrow) center/contain no-repeat;mask:var(--vip-external-arrow) center/contain no-repeat
 }
-/* Preserve a distinguishable indicator in forced-colour mode. */
+/* SVGs use currentColor; mask icons get the system colour in forced-colors. */
 @media(forced-colors:active){
- a[href]:not(.vipach-wa)::after{background:LinkText;forced-color-adjust:none}
+ main a[data-vip-external]::after{background:LinkText;forced-color-adjust:none}
  .vipach-wa::before{background:ButtonText;forced-color-adjust:none}
 }
-
 a.btn,button.btn{border-radius:5px!important}
 .vipach-wa{
  position:fixed;z-index:10;right:max(.75rem,env(safe-area-inset-right));bottom:max(.75rem,env(safe-area-inset-bottom));
