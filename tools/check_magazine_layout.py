@@ -34,6 +34,11 @@ for locale, strings in D['localized'].items():
     assert opening_section.count('<video ') == 1
     assert '<video controls playsinline preload="none" width="1280" height="720"' in opening_section
     assert 'autoplay' not in opening_section
+    assert 'aria-details="vipach-film-visual-description"' in opening_section
+    disclosure = re.search(r'<details class="vip-film-description" id="vipach-film-visual-description"><summary>([^<]+)</summary><p>([^<]+)</p></details>', opening_section)
+    assert disclosure and 'VIPACH' in disclosure[2], locale
+    assert opening_section.index('</video>') < disclosure.start() < opening_section.index('</figcaption>'), locale
+
     assert re.search(r'poster="(?:\./|\.\./)vipach-film-poster\.webp"', opening_section)
     assert re.search(r'<source src="(?:\./|\.\./)vipach-web\.mp4" type="video/mp4">', opening_section)
     feature = body.split('id="featured-exhibitions"',1)[1].split('</section>',1)[0]
