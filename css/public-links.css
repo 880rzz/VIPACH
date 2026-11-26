@@ -1,11 +1,36 @@
-:root{--vip-external-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' d='M3.5 12.5l9-9m-6 .05h5.95v5.95'/%3E%3C/svg%3E")}
-a:is([href^="https://"],[href^="http://"]):not([href^="https://www.vipach.at/"],[href^="https://vipach.at/"],[href="https://www.vipach.at"],[href="https://vipach.at"])::after{content:"";display:inline-block;flex:0 0 .84em;width:.84em;height:.84em;margin-inline-start:.25em;vertical-align:-.045em;background:currentColor;-webkit-mask:var(--vip-external-arrow) center/contain no-repeat;mask:var(--vip-external-arrow) center/contain no-repeat}
-.vipach-wa{position:fixed;z-index:10;right:max(.75rem,env(safe-area-inset-right));bottom:max(.75rem,env(safe-area-inset-bottom));display:grid;grid-template-columns:auto auto;align-items:center;column-gap:.35rem;min-height:44px;max-width:calc(100vw - 1.5rem);padding:.55rem .8rem;color:#fff!important;background:#154d36;border-radius:.75rem;font:600 .81rem/1.24 system-ui,sans-serif;text-decoration:none!important;box-shadow:0 4px 18px #0003}
-.vipach-wa>span{grid-column:1;grid-row:1;font-size:.75rem}
-.vipach-wa>strong{grid-column:1;grid-row:2;font-weight:700}
-.vipach-wa::after{grid-column:2;grid-row:1 / span 2}
-.vipach-wa:hover{background:#103f2b}
-.vipach-wa:focus-visible{outline:2px solid #fff;outline-offset:-5px}
+:root{--vip-external-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' d='M3.5 12.5l9-9m-6 .05h5.95v5.95'/%3E%3C/svg%3E");
+ --vip-whatsapp-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.149-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.009-.371-.011-.57-.011-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.214 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.693.626.712.226 1.36.194 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 21.785h-.004a9.87 9.87 0 0 1-5.031-1.377l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.513-5.267c.003-5.45 4.438-9.885 9.891-9.885a9.82 9.82 0 0 1 6.992 2.9 9.83 9.83 0 0 1 2.893 6.998c-.003 5.45-4.438 9.885-9.889 9.885m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.334.157 11.89c0 2.096.547 4.142 1.588 5.946L.057 24l6.305-1.654a11.9 11.9 0 0 0 5.684 1.447h.005c6.554 0 11.89-5.334 11.893-11.89a11.82 11.82 0 0 0-3.481-8.415Z'/%3E%3C/svg%3E");
+ --vip-link-gold:var(--accent,#765812);
+ --vip-link-gold-hover:var(--accent-hover,#5f4508);
+}
+
+/* Use a vector affordance for text links, not underlines or emoji glyphs. */
+a[href],a[href]:hover,a[href]:focus-visible{text-decoration:none!important}
+a:is([href^="https://"],[href^="http://"]):not([href^="https://www.vipach.at/"],[href^="https://vipach.at/"],[href="https://www.vipach.at"],[href="https://vipach.at"],.vipach-wa)::after,
+:is(main,.site-footer) a[href]:not([href^="https://"],[href^="http://"],.btn,.vipach-wa,.skip-link):not(:has(>img))::after{
+ content:"";display:inline-block;flex:0 0 .84em;width:.84em;height:.84em;margin-inline-start:.25em;vertical-align:-.045em;background:currentColor;
+ -webkit-mask:var(--vip-external-arrow) center/contain no-repeat;mask:var(--vip-external-arrow) center/contain no-repeat
+}
+/* Preserve a distinguishable indicator in forced-colour mode. */
+@media(forced-colors:active){
+ a[href]:not(.vipach-wa)::after{background:LinkText;forced-color-adjust:none}
+ .vipach-wa::before{background:ButtonText;forced-color-adjust:none}
+}
+
+a.btn,button.btn{border-radius:5px!important}
+.vipach-wa{
+ position:fixed;z-index:10;right:max(.75rem,env(safe-area-inset-right));bottom:max(.75rem,env(safe-area-inset-bottom));
+ display:grid;place-items:center;width:52px;height:52px;min-width:44px;min-height:44px;padding:0;
+ border:1px solid var(--vip-link-gold);border-radius:5px;color:#fff!important;background:var(--vip-link-gold);box-shadow:0 4px 18px #0003
+}
+/* The localized aria-label on the link still exposes the action and destination. */
+.vipach-wa>span,.vipach-wa>strong,.vipach-wa::after{display:none!important}
+.vipach-wa::before{
+ content:"";display:block;width:25px;height:25px;background:currentColor;
+ -webkit-mask:var(--vip-whatsapp-mark) center/contain no-repeat;mask:var(--vip-whatsapp-mark) center/contain no-repeat
+}
+.vipach-wa:hover{background:var(--vip-link-gold-hover)}
+.vipach-wa:focus-visible{outline:2px solid var(--vip-link-gold-hover);outline-offset:3px}
 .site-footer{padding-bottom:max(5.25rem,env(safe-area-inset-bottom))}
 .vip-calendar-frame{display:block;width:100%;height:clamp(430px,72vh,720px);border:1px solid #c4c4be;border-radius:.65rem;margin:1rem 0;background:white}
 .vip-calendar-shell{min-width:0}
@@ -20,7 +45,7 @@ a:is([href^="https://"],[href^="http://"]):not([href^="https://www.vipach.at/"],
 .vip-nav-summary::-webkit-details-marker{display:none}
 .vip-nav-summary::marker{content:""}
 .vip-nav-plus,.vip-nav-bullet{flex:none;color:inherit;font-weight:700}
-.vip-nav-summary:hover,.vip-nav-group[open]>.vip-nav-summary{text-decoration:underline;text-underline-offset:.2em}
+.vip-nav-summary:hover,.vip-nav-group[open]>.vip-nav-summary{color:var(--vip-link-gold-hover)}
 .vip-nav-sub{position:absolute;z-index:101;top:100%;inset-inline-start:0;min-width:min(14rem,90vw);width:max-content;max-width:min(20rem,90vw);list-style:none;margin:0;padding:.3rem .45rem;background:#fff;color:#242424;border:1px solid #ddd9d0;border-radius:.6rem;box-shadow:0 8px 24px #0002}
 .vip-nav-sub li{margin:0;padding:0}
 .vip-nav-group .vip-nav-sub-link{display:flex;align-items:center;gap:.55rem;min-height:44px;padding:.35rem .65rem;color:#35312b;text-decoration:none;font-size:.86rem;line-height:1.3;overflow-wrap:anywhere}

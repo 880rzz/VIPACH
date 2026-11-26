@@ -46,3 +46,14 @@ assert 'Georgia' in css and '@font-face' not in css
 assert '--vip-h1: clamp(1.875rem,1.48rem + 1.75vw,2.75rem)' in css
 assert '--vip-h2: clamp(1.375rem,1.19rem + .8vw,1.875rem)' in css
 assert 'font-size:var(--vip-h1)' in css and 'font-size:var(--vip-h2)' in css
+
+links_css = (R / 'css/public-links.css').read_text()
+assert 'data:image/svg+xml' in links_css and '--vip-external-arrow' in links_css
+assert '--vip-whatsapp-mark' in links_css and 'mask:var(--vip-whatsapp-mark)' in links_css
+assert 'color:#fff!important;background:var(--vip-link-gold)' in links_css
+assert 'a.btn,button.btn{border-radius:5px!important}' in links_css
+assert 'text-decoration:none!important' in links_css
+for loc in D['localized']:
+    home = file(loc, 'index.html').read_text()
+    wa = re.findall(r'<a class="vipach-wa" [^>]*>', home)
+    assert len(wa) == 1 and 'aria-label=' in wa[0] and 'href="https://wa.me/' in wa[0], loc
