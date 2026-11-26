@@ -288,9 +288,11 @@ def exhibition_cards(l):
  for slug,year,labels in exhibition_shows:
   name,summary=labels[l]
   url='https://exhibition.vipach.at/'+('' if l=='en' else l+'/')+slug+'/'
+  height={'eletem-kepe':'888','as-i-like-it-austria':'1000'}.get(slug)
+  cover=(f'<img class="vip-exhibition-cover" src="{menu_url(l,"index.html","/images/exhibition-covers/"+slug+"-2025-cover.webp")}" width="1000" height="{height}" alt="" loading="lazy" decoding="async">' if height else '')
   cards.append(
    '<article class="vip-exhibition-card"><p class="vip-kicker"><time datetime="'+year+'">'+year+'</time> · CITYgalleryVIENNA</p>'
-   '<h3>'+ext(url,name,'vip-exhibition-link')+'</h3>'+para(summary)+'</article>'
+   '<h3>'+ext(url,name,'vip-exhibition-link')+'</h3>'+para(summary)+cover+'</article>'
   )
  return (
   '<section class="vip-exhibition-spread" id="featured-exhibitions" aria-labelledby="featured-exhibitions-title"><div class="wrap">'
@@ -317,7 +319,7 @@ def homepage(l,c):
 
 def layout(s,l,p):
  # One shared typography layer, loaded after any legacy archive or press page styles.
- css=menu_url(l,p,'/css/club.css')+'?v=newsroom-20261126'
+ css=menu_url(l,p,'/css/club.css') + ('?v=20261126-covers' if p=='index.html' else '?v=newsroom-20261126')
  source_css=menu_url(l,p,'/css/spontan-editorial.css')+'?v=87122e4-newsroom'
  for h in re.findall(r'<link\b[^>]*>',s):
   if re.search(r'\bhref="[^"]*css/(?:club|spontan-editorial)\.css(?:\?[^"]*)?"',h):

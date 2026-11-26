@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.1",
-  "updatedAt": "2026-11-25",
+  "updatedAt": "2026-11-26",
   "timezone": "Europe/Vienna",
-  "policy": "Only assets with publicationStatus=approved-for-public-display and licenseVerificationStatus=verified may enter the public Pages artifact. Partnership existence ≠ logo licence. Missing catalogue entries for referenced assets fail the build.",
+  "policy": "Only assets with publicationStatus=approved-for-public-display and licenseVerificationStatus=verified may enter the public Pages artifact. Partnership existence ≠ logo licence. Missing catalogue entries for referenced assets fail the build. The two exact organizer-supplied 2025 editorial covers are separately hash- and homepage-scoped; no other assets qualify by organizer attestation here.",
   "assets": [
     {
       "path": "images/logo-wikimedia.webp",
@@ -286,6 +286,36 @@
       ],
       "sha256": "2570517538df1e5ef287f26be5cb08318606c1ba8402b43e3ca6e6137551aeec",
       "note": "Exact original equals SPONTÁN Wix media; resized to 480 px, converted to WebP and metadata removed without cropping."
+    },
+    {
+      "path": "images/exhibition-covers/eletem-kepe-2025-cover.webp",
+      "publicationStatus": "approved-for-public-display",
+      "licenseVerificationStatus": "organizer-attested-exact-cover-use",
+      "licenseType": null,
+      "copyrightHolder": null,
+      "publicationLicensee": "VIPACH",
+      "permissionEvidence": "2026-11-26: VIPACH organizer supplied this exhibition cover and explicitly requested display on the club homepage and permanent archive. This is a specific publication instruction, not independent title or reuse verification.",
+      "permissionSource": "vipach-organizer-cover-submission",
+      "permittedUses": [
+        "club-homepage-exhibition-card"
+      ],
+      "sha256": "b5c40563545e10556e3db985d2f73fb49356bc714243bef481d9dd670c2be42e",
+      "sourceSha256": "f8cf3b69e775918f9a7ff74710343b70deb3e215c6b56c82ef0a5e1e94081ad8"
+    },
+    {
+      "path": "images/exhibition-covers/as-i-like-it-austria-2025-cover.webp",
+      "publicationStatus": "approved-for-public-display",
+      "licenseVerificationStatus": "organizer-attested-exact-cover-use",
+      "licenseType": null,
+      "copyrightHolder": null,
+      "publicationLicensee": "VIPACH",
+      "permissionEvidence": "2026-11-26: VIPACH organizer supplied this exhibition cover and explicitly requested display on the club homepage and permanent archive. This is a specific publication instruction, not independent title or reuse verification.",
+      "permissionSource": "vipach-organizer-cover-submission",
+      "permittedUses": [
+        "club-homepage-exhibition-card"
+      ],
+      "sha256": "04da2d75c6d70d1149be1693eeec4bb1709fa34f1d6b607946025dbe9b77e590",
+      "sourceSha256": "6412c46d49f0f2ff6a131fb06257726dba1ab404396f5d2f370f0da1219e6ee0"
     }
   ]
 }
