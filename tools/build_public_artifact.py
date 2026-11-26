@@ -17,7 +17,13 @@ PUBLIC_RECEIPT = OUT / "publish-receipt.json"
 WORKS_CATALOG = ROOT / "private-build/staging/exhibition-works-2025.json"
 SITE_RIGHTS = ROOT / "private-build/staging/site-asset-rights.json"
 
+OPENING_FILM_ASSETS = {
+    "vipach-web.mp4": "fdd67c092c1b0a0a6e63eff2e795ea2852c0a882eadce33a4ada06cb12172f7e",
+    "vipach-film-poster.webp": "1a215726c5e54e51f4c41ce2ca0476a73e88c441f97b2daa183c049149ab3977",
+}
+
 ALLOW_EXACT = {
+    *OPENING_FILM_ASSETS,
     "index.html",
     "bemutatkozas.html",
     "fotokiallitasok.html",
@@ -295,6 +301,11 @@ def main() -> int:
                 r'<img class="vip-exhibition-cover" src="(?:\./|\.\./)' + re.escape(rel) + '"', content
             )):
                 errors.append(f"exhibition cover used outside its approved homepage card: {rel} / {path.name}")
+
+    for rel, expected_hash in OPENING_FILM_ASSETS.items():
+        media = OUT / rel
+        if not media.is_file() or sha256(media) != expected_hash:
+            errors.append(f"club opening film asset missing or does not match the verified upload: {rel}")
 
     # Hard exclusions
     if (OUT / "private-build").exists():

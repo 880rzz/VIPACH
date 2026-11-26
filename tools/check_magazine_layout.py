@@ -23,6 +23,11 @@ for locale, strings in D['localized'].items():
     assert body.startswith('<section class="vip-opening"')
     assert unescape(opening_section).index(strings['roottext']) < unescape(opening_section).index(strings['lead'])
     assert opening[locale][1] in unescape(opening_section)
+    assert opening_section.count('<video ') == 1
+    assert '<video controls playsinline preload="none" width="1280" height="720"' in opening_section
+    assert 'autoplay' not in opening_section
+    assert re.search(r'poster="(?:\./|\.\./)vipach-film-poster\.webp"', opening_section)
+    assert re.search(r'<source src="(?:\./|\.\./)vipach-web\.mp4" type="video/mp4">', opening_section)
     feature = body.split('id="featured-exhibitions"',1)[1].split('</section>',1)[0]
     assert feature.count('<article class="vip-exhibition-card">') == 3, locale
     assert re.findall(r'<img class="vip-exhibition-cover" src="[^"]*/exhibition-covers/([a-z-]+)-2025-cover.webp" width="1000" height="(\d+)" alt="" loading="lazy" decoding="async">', feature) == [

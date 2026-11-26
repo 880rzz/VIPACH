@@ -301,6 +301,15 @@ def exhibition_cards(l):
   ext(menu_url(l,'index.html',href(l,'fotokiallitasok.html')),archive)+'</p></div></section>'
  )
 
+def opening_film(l):
+ titles={'hu':'A VIPACH fotóklub bemutatkozó filmje','en':'Meet the VIPACH photography club','de':'Der VIPACH-Fotoclub stellt sich vor'}
+ links={'hu':'A klubfilm megnyitása','en':'Open the club film','de':'Clubfilm öffnen'}
+ video=menu_url(l,'index.html','/vipach-web.mp4')
+ poster=menu_url(l,'index.html','/vipach-film-poster.webp')
+ return (f'<figure class="vip-opening-film"><video controls playsinline preload="none" width="1280" height="720" poster="{poster}" aria-label="{e(titles[l],quote=True)}">'
+         f'<source src="{video}" type="video/mp4"><a href="{video}">{e(links[l])}</a></video>'
+         f'<figcaption>{e(titles[l])} <span aria-hidden="true">·</span> 0:33</figcaption></figure>')
+
 def homepage(l,c):
  label,headline,origins,club_label=opening[l]
  intro=(
@@ -310,7 +319,7 @@ def homepage(l,c):
   '<div class="vip-opening-story"><p class="vip-kicker"><span aria-hidden="true">01 / </span>'+e(origins)+'</p>'
   +para(c['roottext'])+'<p class="vip-opening-lead">'+e(c['lead'])+'</p>'
   +'<p class="vip-opening-links">'+ext(menu_url(l,'index.html',href(l,'bemutatkozas.html')),c['root'])
-  +' <a class="club-inline" href="#join">'+e(c['join'])+'</a></p></div></div></section>'
+  +' <a class="club-inline" href="#join">'+e(c['join'])+'</a></p></div></div>'+opening_film(l)+'</section>'
  )
  overview=grid(card(c['practice'],c['practicetxt']),card(c['history'],c['historytxt']))
  learn=block(c['learn'],overview+'<p>'+ext(menu_url(l,'index.html',href(l,'fotoklub.html')),club_label)+'</p>','learn')
@@ -319,7 +328,7 @@ def homepage(l,c):
 
 def layout(s,l,p):
  # One shared typography layer, loaded after any legacy archive or press page styles.
- css=menu_url(l,p,'/css/club.css') + ('?v=20261126-covers' if p=='index.html' else '?v=newsroom-20261126')
+ css=menu_url(l,p,'/css/club.css') + ('?v=20261126-film' if p=='index.html' else '?v=newsroom-20261126')
  source_css=menu_url(l,p,'/css/spontan-editorial.css')+'?v=87122e4-newsroom'
  for h in re.findall(r'<link\b[^>]*>',s):
   if re.search(r'\bhref="[^"]*css/(?:club|spontan-editorial)\.css(?:\?[^"]*)?"',h):
