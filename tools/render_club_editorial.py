@@ -304,7 +304,6 @@ def about_links(l,c):
  return block(heading,'<p class="club-source-links">'+links+'</p>','community-today',True)
 def archive_covers(s,l,p):
  assets={
-  'spontan-2026/':(800,800,'spontan-2026-cover.webp'),
   'eletemkepe/':(1000,888,'eletem-kepe-2025-cover.webp'),
   'asilikeit/':(1000,1000,'as-i-like-it-austria-2025-cover.webp'),
  }

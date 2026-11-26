@@ -71,8 +71,8 @@ for locale, strings in D['localized'].items():
     assert covers == [
         ('as-i-like-it-austria-2025-cover.webp', '1000', '1000'),
         ('eletem-kepe-2025-cover.webp', '1000', '888'),
-        ('spontan-2026-cover.webp', '800', '800')
     ], (locale, covers)
+    assert 'spontan-2026/' in archive and 'spontan-2026-cover.webp' not in archive
     calendar = file(locale, 'events.html').read_text().split('<main',1)[1].split('</main>',1)[0]
     assert calendar.index('id="calendar"') < calendar.index('id="join"')
     assert set(D['channels'].values()) <= set(re.findall(r'href="([^"]+)"', calendar))

@@ -297,7 +297,7 @@
       "permissionEvidence": "2026-11-26: VIPACH organizer supplied this exhibition cover and explicitly requested display on the club homepage and permanent archive. This is a specific publication instruction, not independent title or reuse verification.",
       "permissionSource": "vipach-organizer-cover-submission",
       "permittedUses": [
-        "club-homepage-exhibition-card"
+        "club-archive-exhibition-card"
       ],
       "sha256": "b5c40563545e10556e3db985d2f73fb49356bc714243bef481d9dd670c2be42e",
       "sourceSha256": "f8cf3b69e775918f9a7ff74710343b70deb3e215c6b56c82ef0a5e1e94081ad8"
@@ -312,7 +312,7 @@
       "permissionEvidence": "2026-11-26: VIPACH organizer supplied this exhibition cover and explicitly requested display on the club homepage and permanent archive. This is a specific publication instruction, not independent title or reuse verification.",
       "permissionSource": "vipach-organizer-cover-submission",
       "permittedUses": [
-        "club-homepage-exhibition-card"
+        "club-archive-exhibition-card"
       ],
       "sha256": "04da2d75c6d70d1149be1693eeec4bb1709fa34f1d6b607946025dbe9b77e590",
       "sourceSha256": "6412c46d49f0f2ff6a131fb06257726dba1ab404396f5d2f370f0da1219e6ee0"
