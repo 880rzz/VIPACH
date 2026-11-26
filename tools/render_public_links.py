@@ -4,7 +4,7 @@ language={
  'en':('Message Norbert on WhatsApp','Chat with Norbert on WhatsApp'),
  'de':('Norbert per WhatsApp schreiben','Norbert per WhatsApp kontaktieren'),
  'hu':('Írj Norbertnek WhatsAppon','Kapcsolat Norberttel WhatsAppon')}
-PUBLIC_LINKS_VERSION='vipach-editorial-20261126'
+PUBLIC_LINKS_VERSION='vipach-masthead-20261126'
 
 def css_path(depth):
  return ('../'*depth or './')+'css/public-links.css?v='+PUBLIC_LINKS_VERSION
@@ -29,10 +29,10 @@ if __name__=='__main__':
  for loc in ['en','de','hu']:
   folder=root if loc=='hu' else root/loc
   for p in [*folder.glob('*.html'),*folder.glob('*/index.html')]:
-   if p.parent!=folder and p.parent.name not in ('eletemkepe','asilikeit'):continue
+   if p.parent!=folder and p.parent.name not in ('eletemkepe','asilikeit','hu'):continue
    s=p.read_text()
    if '<main' not in s or 'http-equiv="refresh"' in s:continue
    depth=len(p.relative_to(root).parts)-1
    css=css_path(depth)
-   n=enhance(s,loc,['https://www.vipach.at','https://vipach.at'],css)
+   n=enhance(s,'en' if p==root/'index.html' else loc,['https://www.vipach.at','https://vipach.at'],css)
    if n!=s:p.write_text(n)

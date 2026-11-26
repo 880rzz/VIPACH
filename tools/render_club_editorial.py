@@ -6,7 +6,7 @@ from heritage_featured import FEATURED, additional_work, featured_work, portrait
 from home_sections import COPY as HOME_COPY, tile_grid
 from render_public_links import css_path as public_links_css_path
 from posixpath import dirname, relpath
-from urllib.parse import quote, urlsplit, urlunsplit
+from urllib.parse import quote, urljoin, urlsplit, urlunsplit
 import json,re
 
 R=Path(__file__).resolve().parents[1]; D=json.loads((R/'data/club-editorial.json').read_text())
@@ -42,15 +42,22 @@ city_name={'hu': 'Bécs', 'en': 'Vienna', 'de': 'Wien'}
 school_label={'hu':'Bécsi Magyar Iskola','en':'Vienna Hungarian School','de':'Ungarische Schule Wien'}
 federation_label={'hu':'Központi Szövetség','en':'Central Federation','de':'Zentralverband'}
 def pref(l):return '' if l=='hu' else '/'+l
-def file(l,p):return R/(pref(l).strip('/'))/p
-def href(l,p):return pref(l)+'/'+p
+def file(l,p):return R/href(l,p).lstrip('/')
+def href(l,p):
+ if l=='hu' and p in ('','index.html'):return '/hu/'+p
+ return pref(l)+'/'+p
 def ext(url,label,kind='club-inline',fallback_lang=None,*,strong_external=False):
  language=f' hreflang="{fallback_lang}"' if fallback_lang else ''
- note=f' <span lang="{fallback_lang}">({fallback_lang.upper()})</span>' if fallback_lang else ''
+ label_html=e(label)
+ if fallback_lang:
+  words=label.rsplit(maxsplit=1)
+  caption=(e(words[0])+' ') if len(words)==2 else ''
+  label_html=(caption+'<span class="vip-link-end">'+e(words[-1])+'&#160;'
+              +f'<span lang="{fallback_lang}">({fallback_lang.upper()})</span></span>')
  if strong_external and (urlsplit(url).scheme != 'https' or urlsplit(url).hostname in {'vipach.at','www.vipach.at'}):
   raise ValueError('Editorial arrows require an external HTTPS destination')
  intent=' data-vip-external' if strong_external else ''
- return f'<a class="{kind}" href="{e(url,quote=True)}" rel="noopener noreferrer"{language}{intent}>{e(label)}{note}</a>'
+ return f'<a class="{kind}" href="{e(url,quote=True)}" rel="noopener noreferrer"{language}{intent}>{label_html}</a>'
 def head(title,text,p,l):
  c=B+href(l,'' if p=='index.html' else p); default=B+href('en','' if p=='index.html' else p)
  return f'<link rel="canonical" href="{c}">'+''.join(f'<link rel="alternate" hreflang="{lang[k]}" href="{B+href(k,"" if p=="index.html" else p)}">' for k in ('en','de','hu'))+f'<link rel="alternate" hreflang="x-default" href="{default}">'
@@ -60,7 +67,9 @@ def setmeta(s,p,t,desc,l,new=False):
  def change(tag):
   if re.search(r'\b(?:name="description"|property="og:description")',tag):return re.sub(r'content="[^"]*"',f'content="{text}"',tag)
   if 'property="og:title"' in tag:return re.sub(r'content="[^"]*"',f'content="{title}"',tag)
-  if new and 'property="og:url"' in tag:return re.sub(r'content="[^"]*"',f'content="{B+href(l,p)}"',tag)
+  if (new or p=='index.html') and 'property="og:url"' in tag:
+   web_url=B+href(l,'' if p=='index.html' else p)
+   return re.sub(r'content="[^"]*"',f'content="{web_url}"',tag)
   return tag
  s=re.sub(r'<meta[^>]+>',lambda m:change(m[0]),s)
  if p=='fotoklub.html':
@@ -82,6 +91,8 @@ menu_groups = {
 menu_events = {'hu':'Programnaptár','en':'Events calendar','de':'Veranstaltungskalender'}
 menu_archive = {'hu':'Kiállítási archívum','en':'Exhibition archive','de':'Ausstellungsarchiv'}
 menu_aria = {'hu':'Fő navigáció','en':'Main navigation','de':'Hauptnavigation'}
+language_aria = {'hu':'Oldal nyelve','en':'Site language','de':'Seitensprache'}
+language_names = {'en':'English','de':'Deutsch','hu':'Magyar'}
 compact_pages = ('fotokiallitasok.html','media-megjelenesek.html')
 menu_pages = (
  'index.html','fotoklub.html','bemutatkozas.html','fotokiallitasok.html','magyar-fotografusok.html',
@@ -97,7 +108,7 @@ def menu_url(l,p,url):
  if u.path.endswith('/') and not path.endswith('/'):path+='/'
  return urlunsplit(('', '', path, u.query, u.fragment))
 
-def menu_markup(l,p,lead=''):
+def menu_markup(l,p):
  c=D['localized'][l]
  titles=dict(zip(major,[*c['labels'][:-1],calendar['localized'][l]['nav'],c['labels'][-1]]))
  def item(target,label=None,bullet=True):
@@ -123,37 +134,83 @@ def menu_markup(l,p,lead=''):
   '<ul class="vip-nav-sub">'+''.join(items)+'</ul></details>'
   for label,items in zip(menu_groups[l],rows)
  )
- standalone=item('kapcsolat.html',bullet=False)+item(biz['localized'][l]['url'],'VIPACH for Business',bullet=False)
+ return groups+item('kapcsolat.html',bullet=False)+item(biz['localized'][l]['url'],'VIPACH for Business',bullet=False)
+
+def language_markup(l,p):
  locales=[]
  for k in ['en','de','hu']:
-  if p=='index.html': dest=href(k,'')+('?lang=hu' if k=='hu' else '')
+  if p=='index.html': dest=href(k,'')
   elif p in ('eletemkepe/index.html','asilikeit/index.html'):dest=href(k,p.split('/')[0]+'/')
   else:dest=href(k,p)
   dest=menu_url(l,p,dest)
   active=' aria-current="page"' if k==l else ''
-  locales.append(f'<a href="{e(dest,quote=True)}" hreflang="{lang[k]}" lang="{lang[k]}"{active}>{k.upper()}</a>')
- return lead+groups+standalone+'<div class="language-links">'+' · '.join(locales)+'</div>'
+  locales.append(f'<a href="{e(dest,quote=True)}" hreflang="{lang[k]}" lang="{lang[k]}" aria-label="{language_names[k]}"{active}>{k.upper()}</a>')
+ return f'<nav class="language-links vip-language-nav" aria-label="{language_aria[l]}">'+''.join(locales)+'</nav>'
 
 def replace_menu(s,l,p):
+ home=e(menu_url(l,p,href(l,'')),quote=True)
+ language=language_markup(l,p)
  if p in compact_pages:
-  # Retain the compact header’s original home link/brand without duplicating any menu destination.
-  match=re.search(r'(<nav\b[^>]*>)(<a\b.*?</a>).*?</nav>',s,re.S)
-  if not match:raise ValueError(f'No compact navigation: {l}/{p}')
-  home=match[2]
-  return s[:match.start()]+f'<nav class="vip-nav-compact" aria-label="{menu_aria[l]}">'+menu_markup(l,p,home)+'</nav>'+s[match.end():]
- s=re.sub(r'<nav\b[^>]*id="site-nav"[^>]*>.*?</nav>',
-  lambda _:f'<nav class="nav-links vip-nav-main" id="site-nav" aria-label="{menu_aria[l]}">'+menu_markup(l,p)+'</nav>',s,count=1,flags=re.S)
- home=e(menu_url(l,p,href(l,'')+('?lang=hu' if l=='hu' else '')),quote=True)
- return re.sub(r'(<a class="brand" href=")[^"]*',lambda m:m[1]+home,s,count=1)
+  # This minimal header does not use the main menu button. Keep the languages
+  # beside its home link, independent of the native navigation disclosures.
+  def compact(m):
+   brand=re.search(r'<a\b.*?</a>',m[2],re.S)
+   if not brand:raise ValueError(f'No compact home link: {l}/{p}')
+   link=re.sub(r'(<a href=")[^"]*',lambda a:a[1]+home,brand[0],count=1)
+   return (m[1]+'<div class="vip-compact-masthead">'+link+language+'</div>'
+           +f'<nav class="vip-nav-compact" aria-label="{menu_aria[l]}">'+menu_markup(l,p)+'</nav></header>')
+  return re.sub(r'(<header\b[^>]*>)(.*?)</header>',compact,s,count=1,flags=re.S)
+ def regular(m):
+  h=m[0]
+  toggle=re.search(r'<button class="menu-toggle"[^>]*>.*?</button>',h,re.S)
+  if not toggle:raise ValueError(f'No mobile menu button: {l}/{p}')
+  button=toggle[0]
+  h=re.sub(r'<div class="vip-masthead-tools">.*?</div>','',h,count=1,flags=re.S)
+  h=h.replace(button,'',1)
+  tools='<div class="vip-masthead-tools">'+language+button+'</div>'
+  h=re.sub(r'<nav\b[^>]*id="site-nav"[^>]*>.*?</nav>',
+   lambda _:f'<nav class="nav-links vip-nav-main" id="site-nav" aria-label="{menu_aria[l]}">'+menu_markup(l,p)+'</nav>'+tools,h,count=1,flags=re.S)
+  return re.sub(r'(<a class="brand" href=")[^"]*',lambda a:a[1]+home,h,count=1)
+ return re.sub(r'<header\b[^>]*>.*?</header>',regular,s,count=1,flags=re.S)
 
 def nav(s,l,p):
  s=replace_menu(s,l,p)
+ s=re.sub(r'(src="[^"]*?/main[.]js)(?:\?[^"]*)?"',r'\1?v=vipach-masthead-20261126"',s,count=1)
  s=re.sub(r'<link(?=[^>]*hreflang="x-default")[^>]*>',lambda m:re.sub(r'href="[^"]+"','href="'+B+href('en','' if p=='index.html' else p.replace('/index.html','/'))+'"',m[0]),s)
- if p=='index.html' and l=='hu':
-  s=re.sub(r'<script (?:src="/js/entry-language.js"|id="vipach-entry-language")>.*?</script>','',s,flags=re.S)
-  entry=(R/'js/entry-language.js').read_text()
-  s=s.replace('</head>','<script id="vipach-entry-language">'+entry+'</script></head>',1)
  return s
+
+def rebase_markup(source, from_path, to_path):
+ # Rewrite only local relative resource/anchor attributes for the two home
+ # shells. Deep pages, outbound references, structured data and hashes stay put.
+ def rebase(m):
+  value=m[2]
+  href_im=urlsplit(value)
+  if href_im.scheme or href_im.netloc or value.startswith('/') or not href_im.path:return m[0]
+  target=urljoin(from_path,value)
+  rel=relpath(urlsplit(target).path,dirname(to_path))
+  if not rel.startswith('.'):rel='./'+rel
+  if urlsplit(target).path.endswith('/') and not rel.endswith('/'):rel+='/'
+  u=urlsplit(target)
+  return m[1]+urlunsplit(('', '', rel, u.query, u.fragment))+'"'
+ return re.sub(r'(\b(?:href|src|poster)=")([^"]*)"',rebase,source)
+
+def english_entry(s):
+ s=rebase_markup(s,'/en/index.html','/index.html')
+ entry=(R/'js/entry-language.js').read_text().strip()
+ return s.replace('<title>','<script id="vipach-entry-language">'+entry+'</script><title>',1)
+
+def migrate_hungarian_home():
+ hu=file('hu','index.html')
+ if hu.is_file():return
+ old=(R/'index.html').read_text()
+ if not re.search(r'<html\b[^>]*\blang="hu"',old):raise ValueError('Hungarian home source missing')
+ old=re.sub(r'<script (?:src="/js/entry-language.js"|id="vipach-entry-language")>.*?</script>','',old,flags=re.S)
+ old=rebase_markup(old,'/index.html','/hu/index.html')
+ # The only old manual Hungarian-home query in the inherited footer.
+ old=old.replace('href="../?lang=hu"','href="./"')
+ hu.parent.mkdir(exist_ok=True)
+ hu.write_text(old)
+
 def hero(c,title,lead,links='',time=False):
  return '<section class="hero club-hero"><div class="wrap hero-content"><span class="eyebrow">Vienna Photo Art &amp; Creative Hub</span><h1>'+e(title)+'</h1><p class="lead">'+e(lead)+'</p>'+('<p class="club-time">'+e(c['thu'])+'</p>' if time else '')+('<div class="hero-actions">'+links+'</div>' if links else '')+'</div></section>'
 def block(title,body,id=None,alt=False):
@@ -361,10 +418,10 @@ def homepage(l,c):
 def layout(s,l,p):
  # One shared typography layer, loaded after any legacy archive or press page styles.
  css=menu_url(l,p,'/css/club.css')+('?v=heritage-works-20261126' if p=='magyar-fotografusok.html' else '?v=film-first-20261126' if p=='index.html' else '?v=home-directory-20261126' if p=='fotokiallitasok.html' else '?v=accessible-main-20261126')
- css+='-paper'
- source_css=menu_url(l,p,'/css/spontan-editorial.css')+'?v=vipach-mobile-20261126-paper'
+ css+='-paper-masthead'
+ source_css=menu_url(l,p,'/css/spontan-editorial.css')+'?v=vipach-mobile-20261126-paper-masthead'
  s=re.sub(r'href="([^"?]*css/public-links[.]css)(?:\?[^" ]*)?"',
-          lambda _: f'href="{public_links_css_path(len(Path(p).parts)-1+int(l!='hu'))}"', s, count=1)
+          lambda _: f'href="{public_links_css_path(len(file(l,p).relative_to(R).parts)-1)}"', s, count=1)
  for h in re.findall(r'<link\b[^>]*>',s):
   if re.search(r'\bhref="[^"]*css/(?:club|spontan-editorial)\.css(?:\?[^"]*)?"',h):
    s=s.replace(h,'',1)
@@ -451,9 +508,10 @@ def setup_link(s,p,l):
  s=re.sub(r'(<script type="application/ld\+json">)(.*?)</script>',sync_graph,s,flags=re.S)
  s=layout(s,l,p)
  s=service_asset(s,l,p)
- if p!='index.html':s=re.sub(r'<script (?:src="/js/entry-language.js"|id="vipach-entry-language")>.*?</script>','',s,flags=re.S)
+ s=re.sub(r'<script (?:src="/js/entry-language.js"|id="vipach-entry-language")>.*?</script>','',s,flags=re.S)
  return s
 if __name__=='__main__':
+ migrate_hungarian_home()
  for l,c in D['localized'].items():
   src=file(l,'index.html').read_text()
   for p in ['index.html','fotoklub.html','bemutatkozas.html','events.html','kapcsolat.html','photostudio.html','magyar-fotografusok.html',gallery_file]:
@@ -467,3 +525,5 @@ if __name__=='__main__':
   for p in major+[gallery_file,'index.html','events.html','photostudio.html','impresszum.html','adatvedelem.html','ai-trust.html','eletemkepe/index.html','asilikeit/index.html']:
    t=file(l,p); s=nav(t.read_text(),l,p)
    t.write_text(setup_link(s,p,l))
+
+ (R/'index.html').write_text(english_entry(file('en','index.html').read_text()))

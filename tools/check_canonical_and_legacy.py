@@ -1,6 +1,7 @@
 """Validate every hreflang/canonical landing and scoped legacy path."""
 from html.parser import HTMLParser
 from legacy_redirects import HOST, ROOT, route_map, verify
+from render_club_editorial import english_entry
 from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 import json
@@ -42,6 +43,15 @@ for record in tree.findall('s:url', ns):
     assert head.canon == [loc] and head.alts == alt and loc in alt.values(), (loc, head.canon, head.alts)
     sitemap[loc] = alt
 assert len(sitemap) == 45
+home_alias=(ROOT/'index.html').read_text(encoding='utf-8')
+english_home=(ROOT/'en/index.html').read_text(encoding='utf-8')
+assert home_alias == english_entry(english_home), 'The static English root and canonical English homepage drifted'
+assert '<html lang="en"' in home_alias and 'id="vipach-entry-language"' in home_alias
+assert HOST + '/' not in sitemap and list(sitemap)[0] == HOST + '/en/'
+assert sitemap[HOST + '/en/'] == {'en':HOST+'/en/','hu':HOST+'/hu/','de-AT':HOST+'/de/','x-default':HOST+'/en/'}
+assert HeadLinks(home_alias).canon == [HOST + '/en/']
+assert all('id="vipach-entry-language"' not in (ROOT/p).read_text(encoding='utf-8') for p in ('en/index.html','hu/index.html','de/index.html'))
+
 for loc, alt in sitemap.items():
     assert all(sitemap[peer] == alt for peer in alt.values()), loc
 

@@ -10,7 +10,11 @@
   "ai_trust": "https://vipach.at/ai-trust.html",
   "sitemap": "https://vipach.at/sitemap.xml",
   "robots": "https://vipach.at/robots.txt",
-  "languages": ["hu", "en", "de-AT"],
+  "languages": [
+    "en",
+    "de-AT",
+    "hu"
+  ],
   "country": "AT",
   "organization_id": "https://www.vipach.at/#organization",
   "website_id": "https://www.vipach.at/#website",
@@ -23,5 +27,11 @@
     "press": "https://www.becsinaplo.at/",
     "musical": "https://www.musicaltarsulat.at/",
     "founder": "https://www.banhalmi.art/norbert-banhalmi#person"
+  },
+  "defaultLanguage": "en",
+  "homepages": {
+    "en": "https://vipach.at/en/",
+    "de-AT": "https://vipach.at/de/",
+    "hu": "https://vipach.at/hu/"
   }
 }

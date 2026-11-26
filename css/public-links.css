@@ -50,7 +50,29 @@ a.btn,button.btn{border-radius:5px!important}
 .vip-nav-group .vip-nav-sub-link{display:flex;align-items:center;gap:.55rem;min-height:44px;padding:.35rem .65rem;color:#35312b;text-decoration:none;font-size:.86rem;line-height:1.3;overflow-wrap:anywhere}
 .vip-nav-group .vip-nav-sub-link:hover,.vip-nav-group .vip-nav-sub-link[aria-current="page"]{background:#f6f2e8}
 .vip-nav-group .vip-nav-sub-link[aria-current="page"],.vip-nav-direct[aria-current="page"]{font-weight:700}
-.vip-nav-main .language-links,.vip-nav-compact .language-links{white-space:nowrap}
+/* The language rail is a separate navigation landmark in both mastheads. */
+.vip-masthead-tools,.vip-compact-masthead{display:flex;align-items:center;gap:.6rem}
+.vip-masthead-tools{flex:none}
+.vip-nav-main{margin-inline-start:auto}
+header:has(>.vip-compact-masthead){display:block}
+.vip-compact-masthead{justify-content:space-between;border-block-end:1px solid #ddd9d0;margin-block-end:.3rem}
+.vip-language-nav{display:flex;align-items:center;flex:none;flex-wrap:nowrap;gap:0;white-space:nowrap}
+.vip-language-nav>a{
+ display:grid;place-items:center;min-inline-size:44px;min-block-size:44px;
+ border-radius:5px;color:var(--vip-link-gold-hover);font:600 .75rem/1 var(--sans,system-ui,sans-serif);
+}
+.vip-language-nav>a[aria-current="page"]{background:#f3eee2;color:#392c0e;font-weight:750}
+.vip-language-nav>a:hover{background:#f8f4ea;color:#392c0e}
+.vip-language-nav>a:focus-visible,.vip-masthead-tools>.menu-toggle:focus-visible{outline:2px solid var(--vip-link-gold-hover);outline-offset:1px}
+.vip-masthead-tools>.menu-toggle{border-radius:5px}
+@media(max-width:380px){
+ .nav-bar,.vip-masthead-tools,.vip-compact-masthead{gap:.28rem}
+ .vip-language-nav>a{min-inline-size:36px}
+ .nav-bar>.brand{gap:.28rem;font-size:.72rem;letter-spacing:.08em}
+}
+@media(max-width:320px){
+ .vip-compact-masthead>a{line-height:1.25}
+}
 @media(max-width:1240px){
  .nav-links.vip-nav-main:not(.open){visibility:hidden}
  .nav-links.vip-nav-main.open{visibility:visible}
@@ -61,6 +83,18 @@ a.btn,button.btn{border-radius:5px!important}
  .vip-nav-compact .vip-nav-sub{position:static;min-width:0;width:auto;max-width:none;padding:.2rem 0;border:0;border-radius:0;box-shadow:none}
  .vip-nav-compact .vip-nav-group{flex:1 1 8.5rem}
  .vip-nav-compact .vip-nav-group[open]{flex-basis:100%}
+}
+
+/* With scripting disabled, keep the collapsible groups in normal flow. */
+@media(max-width:1240px) and (scripting:none){
+ .site-header{position:static}
+ .nav-bar{flex-wrap:wrap}
+ .vip-masthead-tools>.menu-toggle{display:none}
+ .nav-bar>.vip-nav-main:not(.open){
+  order:1;position:static;inset:auto;display:flex;visibility:visible;flex:1 0 100%;flex-wrap:wrap;
+  transform:none;margin:0;padding:.3rem 0 .65rem
+ }
+ .vip-nav-main .vip-nav-group[open]{flex-basis:100%}
 }
 
 /* Shared media and readability defaults across the club and gallery pages. */

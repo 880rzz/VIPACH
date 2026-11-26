@@ -27,6 +27,7 @@ OPENING_FILM_ASSETS = {
 ALLOW_EXACT = {
     *OPENING_FILM_ASSETS,
     "index.html",
+    "hu/index.html",
     "bemutatkozas.html",
     "fotokiallitasok.html",
     "fotoklub.html",

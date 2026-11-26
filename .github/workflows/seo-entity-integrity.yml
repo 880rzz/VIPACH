@@ -31,7 +31,7 @@ jobs:
           tree = ET.parse(root/'sitemap.xml')
           ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
           urls = [n.text for n in tree.findall('.//s:loc', ns)]
-          if not urls or urls[0] != 'https://vipach.at/':
+          if not urls or urls[0] != 'https://vipach.at/en/':
               raise SystemExit('Canonical home URL missing from sitemap')
           for url in urls:
               if not url.startswith('https://vipach.at/'):

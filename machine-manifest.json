@@ -27,5 +27,11 @@
     "hu"
   ],
   "country": "AT",
-  "lastReviewed": "2026-11-26"
+  "lastReviewed": "2026-11-26",
+  "defaultLanguage": "en",
+  "homepages": {
+    "en": "https://vipach.at/en/",
+    "de-AT": "https://vipach.at/de/",
+    "hu": "https://vipach.at/hu/"
+  }
 }
