@@ -42,6 +42,8 @@ for locale, strings in D['localized'].items():
     assert '<video controls playsinline preload="none" width="1280" height="720"' in opening_section
     assert '<button class="vip-film-play" type="button" hidden aria-label="' in opening_section
     assert '<p class="vip-film-error" hidden><span role="status" data-message="' in opening_section
+    assert 'class="vip-film-status" role="status"' in opening_section
+    assert 'vipach-web.mp4' in opening_section
     assert 'autoplay' not in opening_section
     assert 'aria-describedby="vipach-film-visual-description"' in opening_section
     alternative = re.search(r'<p id="vipach-film-visual-description" hidden>([^<]+)</p>', opening_section)
@@ -53,7 +55,7 @@ for locale, strings in D['localized'].items():
     assert re.search(r'</header>\s*<main\b[^>]*><section class="vip-opening"',home),locale
 
     assert re.search(r'poster="(?:\./|\.\./)vipach-film-poster\.webp"', opening_section)
-    assert re.search(r'<source src="(?:\./|\.\./)vipach-web\.mp4" type="video/mp4">', opening_section)
+    assert re.search(r'<source src="(?:\./|\.\./)vipach-film-mobile\.mp4" type="video/mp4">', opening_section)
     assert opening_section.index('<video ') < opening_section.index(COPY[locale]['how'])
     assert opening_section.index('<video ') < opening_section.index(COPY[locale]['meet'].split('.')[0])
     assert opening_section.index('<video ') < opening_section.index(COPY[locale]['activities'].split('.')[0])

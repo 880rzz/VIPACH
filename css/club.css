@@ -285,3 +285,10 @@ a.vip-home-tile::after { content:none!important; }
 .vip-film-play[hidden], .vip-film-error[hidden] { display:none; }
 .vip-film-error { margin:.75rem 0 0; }
 .vip-film-error a { text-decoration:underline; }
+
+/* A slow connection must not make a successful tap look ignored. */
+.vip-film-wait { display:none; }
+.vip-film-play[aria-busy="true"] { width:auto; min-width:3.25rem; padding-inline:1rem; cursor:progress; }
+.vip-film-play[aria-busy="true"] svg { display:none; }
+.vip-film-play[aria-busy="true"] .vip-film-wait { display:inline; }
+.vip-film-status { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
