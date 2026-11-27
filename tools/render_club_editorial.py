@@ -411,7 +411,7 @@ def opening_film(l):
  }
  video=menu_url(l,'index.html','/vipach-web.mp4')
  poster=menu_url(l,'index.html','/vipach-film-poster.webp')
- return (f'<figure class="vip-opening-film"><div class="vip-film-player"><video controls playsinline preload="metadata" width="1280" height="720" poster="{poster}" aria-label="{e(titles[l],quote=True)}" aria-describedby="vipach-film-visual-description">'
+ return (f'<figure class="vip-opening-film"><div class="vip-film-player"><video controls playsinline preload="none" width="1280" height="720" poster="{poster}" aria-label="{e(titles[l],quote=True)}" aria-describedby="vipach-film-visual-description">'
          f'<source src="{video}" type="video/mp4"><a href="{video}">{e(links[l])}</a></video>'
          f'<button class="vip-film-play" type="button" hidden aria-label="{e(plays[l],quote=True)}"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button></div>'
          f'<p class="vip-film-error" hidden><span role="status" data-message="{e(errors[l],quote=True)}"></span> <a href="{video}">{e(links[l])}</a></p>'
