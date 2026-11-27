@@ -437,7 +437,7 @@ def homepage(l,c):
 
 def layout(s,l,p):
  # One shared typography layer, loaded after any legacy archive or press page styles.
- css=menu_url(l,p,'/css/club.css')+('?v=heritage-works-20261126' if p=='magyar-fotografusok.html' else '?v=film-first-20261126' if p=='index.html' else '?v=accessible-main-20261126')
+ css=menu_url(l,p,'/css/club.css')+('?v=heritage-works-20261126' if p=='magyar-fotografusok.html' else '?v=film-first-20261126' if p=='index.html' else '?v=contact-portrait-full-20261127' if p=='kapcsolat.html' else '?v=accessible-main-20261126')
  css+='-paper-masthead'
  source_css=menu_url(l,p,'/css/spontan-editorial.css')+'?v=vipach-editorial-nav-20261127'
  s=re.sub(r'href="([^"?]*css/public-links[.]css)(?:\?[^" ]*)?"',
