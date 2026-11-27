@@ -22,6 +22,8 @@ exclude:
   - tools
   - images/wix-mirror
   - data/business-bridge.json
+  - data/exhibitions.json
+  - images/exhibition-covers
   - data/club-editorial.json
   - data/community-contact.json
   - data/contact-team.json

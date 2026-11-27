@@ -22,6 +22,7 @@ jobs:
       - name: Generate HU EN DE site and weekly photo club
         run: |
           python3 tools/generate_i18n.py
+          python3 tools/generate_exhibitions.py
           python3 tools/render_club_editorial.py
           python3 tools/check_club_editorial.py
       - name: Validate generated HTML and language surfaces
@@ -30,7 +31,9 @@ jobs:
           from pathlib import Path
           pages=list(Path('.').glob('*.html'))+list(Path('en').glob('*.html'))+list(Path('de').glob('*.html'))
           assert pages, 'No HTML pages generated'
+          redirects={'fotokiallitasok.html','eletemkepe.html','asilikeit.html'}
           for p in pages:
+              if p.name in redirects: continue
               s=p.read_text(encoding='utf-8')
               assert s.count('<h1') == 1, f'{p}: expected one H1'
               assert 'id="main"' in s, f'{p}: missing main landmark'

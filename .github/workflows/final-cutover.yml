@@ -35,11 +35,6 @@ jobs:
               assert '40 published articles' not in s and '40 publikált bejegyzés' not in s, p
           for p in (Path('index.html'),Path('en/index.html'),Path('de/index.html')):
               assert BLOG in p.read_text(encoding='utf-8'), p
-          for p in (Path('fotokiallitasok.html'),Path('en/fotokiallitasok.html'),Path('de/fotokiallitasok.html')):
-              s=p.read_text(encoding='utf-8')
-              # Expanded archive must keep historical names visible.
-              assert 'Touch 2.0' in s, p
-              assert 'As I Like It Austria' in s, p
-              assert 'SPONTÁN' in s, p
           print(f'Cutover readiness validation OK across {len(pages)} pages (no auto-commit)')
           PY
+          python3 tools/check_exhibition_handoff.py

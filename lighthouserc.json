@@ -8,8 +8,8 @@
         "http://localhost/hu/",
         "http://localhost/de/",
         "http://localhost/fotoklub.html",
-        "http://localhost/eletemkepe/",
-        "http://localhost/asilikeit/"
+        "http://localhost/bemutatkozas.html",
+        "http://localhost/media-megjelenesek.html"
       ],
       "numberOfRuns": 3,
       "settings": {

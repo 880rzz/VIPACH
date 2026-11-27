@@ -33,9 +33,8 @@ album_labels = {"hu":"Eseményfotók","en":"Event photo albums","de":"Veranstalt
 album_pages = (
  'index.html', 'fotoklub.html', 'bemutatkozas.html', 'events.html',
  'kapcsolat.html', 'digital-gallery-vienna.html', 'photostudio.html',
- 'magyar-fotografusok.html', 'fotokiallitasok.html', 'media-megjelenesek.html',
+ 'magyar-fotografusok.html', 'media-megjelenesek.html',
  'impresszum.html', 'adatvedelem.html', 'ai-trust.html',
- 'eletemkepe/index.html', 'asilikeit/index.html',
 )
 for locale, label in album_labels.items():
  folder = R if locale == 'hu' else R / locale
@@ -52,7 +51,7 @@ for locale, label in album_labels.items():
   assert html.count(f'href="{stylesheet}"') == 1 and html.count(albums) == 1, (locale, page)
 css = (R/'css/public-links.css').read_text(encoding='utf-8')
 assert '--vip-external-arrow:url("data:image/svg+xml,' in css and 'mask:var(--vip-external-arrow)' in css
-print('PASS Flickr event album navigation (45 localized menus; existing SVG arrow).')
+print('PASS Flickr event album navigation (36 localized menus; existing SVG arrow).')
 
 from urllib.parse import urljoin, urlsplit
 from render_club_editorial import menu_groups, replace_menu
@@ -71,9 +70,10 @@ for locale, groups in menu_groups.items():
               if 'id="site-nav"' in n or 'class="vip-nav-compact"' in n)
   languages = re.search(r'<nav class="language-links vip-language-nav" aria-label="[^"]+">(.*?)</nav>', header, re.S)
   assert languages and header.count('vip-language-nav') == 1 and 'vip-language-nav' not in menu, (locale,page)
+  assert 'id="site-nav"' in menu, (locale,page)
   if 'id="site-nav"' in menu:
    assert re.search(r'<div class="vip-masthead-tools"><nav.*?</nav><button class="menu-toggle"[^>]*aria-controls="site-nav"', header, re.S), (locale,page)
-   assert 'main.js?v=vipach-masthead-20261126' in html, (locale,page)
+   assert 'main.js?v=vipach-masthead-archive-20261127' in html, (locale,page)
   else:
    assert re.search(r'<div class="vip-compact-masthead"><a\b.*?</a><nav class="language-links vip-language-nav"', header, re.S), (locale,page)
   switches = re.findall(r'<a href="([^"]+)" hreflang="([^"]+)" lang="([^"]+)" aria-label="([^"]+)"( aria-current="page")?>', languages[1])
@@ -103,4 +103,4 @@ for locale, groups in menu_groups.items():
     assert target.startswith(base), (locale,page,link)
     relative = urlsplit(target.removeprefix(base)).path
     assert (R/(relative+'index.html' if not relative or relative.endswith('/') else relative)).is_file(), (locale,page,link)
-print('PASS 45 independent localized masthead switchers, preserving exact destination and host; grouped menus unchanged.')
+print('PASS 36 independent localized masthead switchers, preserving exact destination and host; grouped menus unchanged.')

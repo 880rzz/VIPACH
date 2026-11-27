@@ -3,7 +3,7 @@ from html import unescape
 from urllib.parse import urljoin, urlsplit
 from home_sections import COPY, IDS, DRAWINGS
 import re
-from render_club_editorial import D, R, blog_history, file, homepage, href, layout, menu_pages, opening, service_asset, story_chapters
+from render_club_editorial import D, R, blog_history, ex, file, homepage, href, layout, menu_pages, opening, service_asset, story_chapters
 
 for locale, strings in D['localized'].items():
     for page in menu_pages:
@@ -63,7 +63,7 @@ for locale, strings in D['localized'].items():
     assert tuple(t[0] for t in tiles) == IDS, (locale, tiles)
     assert [urljoin('https://vipach.at'+href(locale,''), t[1]) for t in tiles] == [
         'https://vipach.at'+href(locale,'magyar-fotografusok.html'),
-        'https://vipach.at'+href(locale,'fotokiallitasok.html'),
+        ex[locale],
         'https://vipach.at'+href(locale,'events.html'),
         D['blog'][locale]['category'], blog_history[locale][1],
         'https://vipach.at'+href(locale,'kapcsolat.html'),
@@ -74,21 +74,11 @@ for locale, strings in D['localized'].items():
         assert 'viewBox="0 -24 160 160" width="160" height="160"' in content
         assert title in unescape(content) and desc in unescape(content), (locale,key)
         assert 'aria-hidden="true"' in content and '<img ' not in content
-    archive = file(locale, 'fotokiallitasok.html').read_text()
-    covers = re.findall(r'<img class="vip-archive-cover" src="[^"]*/exhibition-covers/([^"]+)" width="(800|1000)" height="([0-9]+)" alt=""', archive)
-    assert covers == [
-        ('as-i-like-it-austria-2025-cover.webp', '1000', '1000'),
-        ('eletem-kepe-2025-cover.webp', '1000', '888'),
-    ], (locale, covers)
-    assert 'spontan-2026/' in archive and 'spontan-2026-cover.webp' not in archive
-    status = {'hu':'2027-re tervezve', 'en':'Planned for 2027', 'de':'Für 2027 geplant'}[locale]
-    assert re.sub(r"<[^>]*>", "", archive).count(status) == 2 and archive.count('id="planned"') == 1
-    assert not any(internal in archive for internal in ('Must not be presented', 'Werkebene und Rechteklärung', 'műtárgyszintű feldolgozása'))
     calendar = file(locale, 'events.html').read_text().split('<main',1)[1].split('</main>',1)[0]
     assert calendar.index('id="calendar"') < calendar.index('id="join"')
     assert set(D['channels'].values()) <= set(re.findall(r'href="([^"]+)"', calendar))
     assert 'kapcsolat.html?topic=event#inquiry' in calendar
-print('PASS: film-first homepage and shared editorial layout on 45 English, German and Hungarian pages.')
+print('PASS: film-first homepage and shared editorial layout on 36 English, German and Hungarian pages.')
 
 css = (R / 'css/spontan-editorial.css').read_text()
 assert 'Georgia' in css and '@font-face' not in css
@@ -117,7 +107,7 @@ for loc in D['localized']:
     assert file(loc, 'photostudio.html').read_text().count('data-vip-external') == 1
     assert file(loc, 'kapcsolat.html').read_text().count('data-vip-external') == 2
     assert file(loc, 'events.html').read_text().count('data-vip-external') == 3
-    assert file(loc, 'index.html').read_text().count('vip-tile-arrow') == 2
+    assert file(loc, 'index.html').read_text().count('vip-tile-arrow') == 3
 assert '.vip-editorial .vip-opening .vip-opening-grid { border-block-start:' in css
 assert '--vip-ed-measure:64ch' in css
 for loc in D['localized']:
