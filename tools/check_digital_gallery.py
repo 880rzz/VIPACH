@@ -86,13 +86,13 @@ for locale, groups in menu_groups.items():
    for site_base in ('https://vipach.at/', 'https://880rzz.github.io/VIPACH/'):
     assert urljoin(site_base+href(locale,site_path)[1:],link) == site_base+expected[1:], (locale,page,link,expected)
   details = re.findall(r'<details class="vip-nav-group" name="vipach-navigation">(.*?)</details>', menu, re.S)
-  assert len(details) == 5 and menu.count('vip-nav-direct') == 2, (locale,page)
-  assert [len(re.findall('vip-nav-bullet', row)) for row in details] == [4,2,2,4,3]
+  assert len(details) == 4 and menu.count('vip-nav-direct') == 3, (locale,page)
+  assert [len(re.findall('vip-nav-bullet', row)) for row in details] == [4,2,5,3]
   for heading, row in zip(groups, details):
    assert 'aria-hidden="true">+</span>' in row and '<span class="vip-nav-name">'+heading+'</span>' in row
    assert 'open>' not in row and 'aria-hidden="true">•</span>' in row
   assert all('>'+label+'</span>' in details[1] for label in subscriptions[locale])
-  assert menu.count('vip-nav-description') == 22 and menu.count('vip-nav-business-label') == 1
+  assert menu.count('vip-nav-description') == 21 and menu.count('vip-nav-business-label') == 1
   assert all(('magyariskola.at/' in tag or 'mailchi.mp/viennafamilynetwork.com/' in tag) for tag in re.findall(r'<a [^>]*hreflang=[^>]*>',menu))
   assert sum(row.count(f'href="https://photostudio.vipach.at/?lang={locale}"') for row in details[:1]) == 1, (locale,page)
   assert replace_menu(html,locale,page) == html
@@ -103,4 +103,4 @@ for locale, groups in menu_groups.items():
     assert target.startswith(base), (locale,page,link)
     relative = urlsplit(target.removeprefix(base)).path
     assert (R/(relative+'index.html' if not relative or relative.endswith('/') else relative)).is_file(), (locale,page,link)
-print('PASS 39 independent localized masthead switchers, preserving exact destination and host; grouped menus unchanged.')
+print('PASS 39 independent localized masthead switchers, preserving exact destination and host; four dropdowns and direct exhibition links.')
