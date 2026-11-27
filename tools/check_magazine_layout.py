@@ -81,6 +81,9 @@ for locale, strings in D['localized'].items():
         ('eletem-kepe-2025-cover.webp', '1000', '888'),
     ], (locale, covers)
     assert 'spontan-2026/' in archive and 'spontan-2026-cover.webp' not in archive
+    status = {'hu':'2027-re tervezve', 'en':'Planned for 2027', 'de':'Für 2027 geplant'}[locale]
+    assert re.sub(r"<[^>]*>", "", archive).count(status) == 2 and archive.count('id="planned"') == 1
+    assert not any(internal in archive for internal in ('Must not be presented', 'Werkebene und Rechteklärung', 'műtárgyszintű feldolgozása'))
     calendar = file(locale, 'events.html').read_text().split('<main',1)[1].split('</main>',1)[0]
     assert calendar.index('id="calendar"') < calendar.index('id="join"')
     assert set(D['channels'].values()) <= set(re.findall(r'href="([^"]+)"', calendar))

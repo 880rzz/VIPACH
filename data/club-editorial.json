@@ -304,7 +304,7 @@
   ],
   "originStory": {
     "hu": {
-      "homeLead": "A VIPACH magyar gyökerű, mindenki előtt nyitott fotóklub Bécsben és Budapesten. Fotósétákon, műhelyeken és kiállításokon tanulunk egymástól. Akár telefonnal, akár fényképezőgéppel fotózol, kezdőként és tapasztalt fotósként is várunk. A közös nyelvünk az angol.",
+      "homeLead": "Magyar gyökerű, nyitott fotóklub Bécsben és Budapesten. Akár telefonnal, akár fényképezőgéppel fotózol, kezdőként és tapasztaltként is várunk. A közös nyelvünk az angol.",
       "nameOriginHtml": "A név a szanszkrit <i lang=\"sa-Latn\">vipac</i> (<span lang=\"sa\">विपच्</span>) igére is utal: megérik, kibontakozik, gyümölcsöt hoz. Nálunk ez azt jelenti, hogy időt adunk egymásnak a tanulásra és a saját látásmódunk megtalálására.",
       "opening": "<p>A fotóklub ötlete <strong>New Yorkban</strong> született. Bánhalmi Norbert visszaemlékezése szerint ott tanult fotográfiát, amikor egy nemzetközi csoporttal ellátogatott a Magnum Photoshoz. A tanár egy Robert Capának tulajdonított tréfával kezdett: <em>„Nem elég tehetségesnek lenni, magyarnak is kell lenni.”</em></p><p>Aztán Norbertre mutatott. A magyar fotográfia örökségéről beszélt: jó dolog kapni belőle, és felelősség továbbadni. Norbert ott határozta el, hogy <strong>annyit tanul, amennyit csak tud, és megosztja másokkal, amit megtanult</strong>.</p>",
       "kicker": "Egy mondat New Yorkban",
@@ -322,7 +322,7 @@
         "media-megjelenesek.html": "Az első közös fotózásoktól a kiállításokig sokféle ember és történet alakította a VIPACH-ot. Itt azok a <strong>cikkek és beszámolók</strong> olvashatók, amelyek kívülről mutatják meg a klub életét.",
         "magyar-fotografusok.html": "Egy jó képnél érdemes megállni, és megnézni, mit vett észre az alkotó, amit mi talán észre sem vennénk. Ez a <strong>válogatás magyar és Magyarországról indult fotográfusokból</strong> az avantgárdtól a ma is alkotókig ad ehhez kiindulópontot. Nem rangsor.",
         "digital-gallery-vienna.html": "Egy fotó akkor is megállíthat egy pillanatra, ha csak átsétálsz egy aulán. <strong>Olyan digitális galériáról álmodunk Bécsben</strong>, ahol bármelyik országból érkező alkotók bemutatkozhatnak, és ahol a művészettel a hétköznapokban is találkozhatunk.",
-        "fotokiallitasok.html": "Egy klubkiállításon többféle válasz születik ugyanarra a kérdésre. Az archívumban a VIPACH és elődje, a BMI Fotóklub tárlatain keresztül követheted, <strong>ki hogyan látta ugyanazt a témát</strong>.",
+        "fotokiallitasok.html": "A VIPACH és elődje, a BMI Fotóklub kiállításai egy helyen.",
         "eletemkepe/index.html": "Közösségi fotókiállítás arról az egyetlen képről, amelyben egy fotográfus magára ismer.",
         "asilikeit/index.html": "Közösségi fotókiállítás arról, milyen sokféleképpen lehet otthonra találni Ausztriában."
       },
@@ -336,7 +336,7 @@
       "archiveAccess": "Az archívum adatai"
     },
     "en": {
-      "homeLead": "VIPACH is a photography club with Hungarian roots, open to everyone in Vienna and Budapest. We learn from one another on photo walks, in workshops and through exhibitions. Beginners and experienced photographers are equally welcome, with a phone or a camera. Our shared language is English.",
+      "homeLead": "An open photography club with Hungarian roots in Vienna and Budapest. Whether you’re new to photography or have been taking pictures for years, bring a phone or a camera. Our shared language is English.",
       "nameOriginHtml": "Our name also draws on the Sanskrit verb <i lang=\"sa-Latn\">vipac</i> (<span lang=\"sa\">विपच्</span>): to ripen, develop or bear fruit. For us, that means giving one another time to learn and find our own way of seeing.",
       "opening": "<p>The idea for the club began in <strong>New York</strong>. Norbert Bánhalmi was studying photography when he visited Magnum Photos with an international group. He remembers their teacher opening with a joke attributed to Robert Capa: <em>“It’s not enough to have talent; you also have to be Hungarian.”</em></p><p>Then he pointed to Norbert. He spoke about the Hungarian photographic tradition and what it means to inherit something worth passing on. That was when Norbert decided to <strong>learn as much as he could and share what he learnt</strong>.</p>",
       "kicker": "A line that stayed with him",
@@ -354,7 +354,7 @@
         "media-megjelenesek.html": "From our first gatherings to our exhibitions, many hands have shaped VIPACH. These <strong>articles and reports</strong> tell the story of the club from outside it.",
         "magyar-fotografusok.html": "Pause at a photograph and ask what its maker noticed that you might have walked past. This <strong>selection of Hungarian photographers and photographers who started out in Hungary</strong> gives you a place to begin, from the early avant-garde to artists working today. It isn’t a ranking.",
         "digital-gallery-vienna.html": "A photograph can make you stop for a moment even when you’re just crossing a lobby. We’re <strong>imagining a digital gallery in Vienna</strong> where artists from any country could share their work and people could encounter it in the middle of an ordinary day.",
-        "fotokiallitasok.html": "In a club exhibition, the same question can lead to very different pictures. The archive of VIPACH and its predecessor, the BMI Photography Club, lets you follow <strong>how each photographer saw the theme</strong>.",
+        "fotokiallitasok.html": "Exhibitions by VIPACH and its predecessor, the BMI Photography Club.",
         "eletemkepe/index.html": "A community photography exhibition about the one image in which a photographer recognises something of themselves.",
         "asilikeit/index.html": "A community photography exhibition about the many ways a place can come to feel like home in Austria."
       },
@@ -368,7 +368,7 @@
       "archiveAccess": "About the archive"
     },
     "de": {
-      "homeLead": "VIPACH ist ein Fotoclub mit ungarischen Wurzeln, offen für alle in Wien und Budapest. Bei Fotowalks, Workshops und Ausstellungen lernen wir voneinander. Ob du gerade anfängst oder schon länger fotografierst, mit dem Handy oder mit der Kamera: Du bist willkommen. Unsere gemeinsame Sprache ist Englisch.",
+      "homeLead": "Ein offener Fotoclub mit ungarischen Wurzeln in Wien und Budapest. Ob du gerade anfängst oder schon lange fotografierst, ob mit dem Handy oder mit der Kamera: Du bist willkommen. Unsere gemeinsame Sprache ist Englisch.",
       "nameOriginHtml": "Unser Name geht auch auf das Sanskrit-Verb <i lang=\"sa-Latn\">vipac</i> (<span lang=\"sa\">विपच्</span>) zurück: reifen, sich entwickeln oder Früchte tragen. Für uns heißt das: Wir geben einander Zeit, zu lernen und unseren eigenen Blick zu entwickeln.",
       "opening": "<p>Die Idee für den Club entstand in <strong>New York</strong>. Norbert Bánhalmi studierte dort Fotografie und besuchte mit einer internationalen Gruppe Magnum Photos. Seiner Erinnerung nach begann der Kursleiter mit einem Scherz, der Robert Capa zugeschrieben wird: <em>„Es reicht nicht, talentiert zu sein. Man muss auch Ungar sein.“</em></p><p>Dann zeigte er auf Norbert. Er sprach über das Erbe der ungarischen Fotografie und darüber, was es heißt, etwas Wertvolles weiterzugeben. Norbert nahm sich vor, <strong>so viel wie möglich zu lernen und sein Wissen zu teilen</strong>.</p>",
       "kicker": "Ein Satz in New York",
@@ -386,7 +386,7 @@
         "media-megjelenesek.html": "Von den ersten gemeinsamen Fototerminen bis zu den Ausstellungen haben viele Menschen VIPACH geprägt. Diese <strong>Artikel und Berichte</strong> zeigen das Clubleben aus der Sicht anderer.",
         "magyar-fotografusok.html": "Bleib bei einem Foto kurz stehen und frag dich, was jemand gesehen hat, woran du vielleicht vorbeigegangen wärst. Diese <strong>Auswahl ungarischer Fotografinnen und Fotografen sowie solcher, die in Ungarn begonnen haben</strong>, reicht von der frühen Avantgarde bis heute. Sie ist keine Rangliste.",
         "digital-gallery-vienna.html": "Ein Foto kann dich mitten im Alltag kurz zum Stehen bringen, selbst auf dem Weg durch ein Foyer. Wir träumen von einer <strong>digitalen Galerie in Wien</strong>, in der Kunstschaffende aus jedem Land ihre Arbeiten zeigen können.",
-        "fotokiallitasok.html": "Bei einer Clubausstellung kann dieselbe Frage zu sehr unterschiedlichen Bildern führen. Im Archiv von VIPACH und seinem Vorgänger, dem BMI-Fotoclub, kannst du nachvollziehen, <strong>wie die einzelnen Beteiligten das Thema gesehen haben</strong>.",
+        "fotokiallitasok.html": "Ausstellungen von VIPACH und seinem Vorgänger, dem BMI-Fotoclub.",
         "eletemkepe/index.html": "Eine gemeinsame Fotoausstellung über das eine Bild, in dem man etwas von sich selbst wiedererkennt.",
         "asilikeit/index.html": "Eine gemeinsame Fotoausstellung darüber, auf wie viele Arten Österreich ein Stück Heimat werden kann."
       },
