@@ -2,6 +2,7 @@ from pathlib import Path
 from club_nav_copy import NAV_COPY
 from html import escape as e
 from vipach_highlights import highlight
+from vipach_roots import content as roots_gallery
 from heritage_exhibitions import editorial_note, venues_for
 from heritage_featured import FEATURED, additional_work, featured_work, portrait_source
 from home_sections import COPY as HOME_COPY, tile_grid
@@ -245,7 +246,9 @@ def stories(l,c):
 def about(l,c):
  roots=ext(origin_school,school_label[l]+' · BMI')+' '+ext(forigin,federation_label[l])
  origin_heading={"hu":"A bécsi fotóklubtól a VIPACH-ig","en":"From a local photo club to VIPACH","de":"Vom Wiener Fotoclub zu VIPACH"}[l]
- return block(origin_heading,para(c['roottext'])+'<p class="club-source-links">'+roots+'</p>'+ext(href(l,'magyar-fotografusok.html'),c['canonLabel']))+block(c['path'],para(c['pathtext'])+ext(portfolio[l],'BANHALMI Photography'),alt=True)
+ return (block(origin_heading,para(c['roottext'])+'<p class="club-source-links">'+roots+'</p>'+ext(href(l,'magyar-fotografusok.html'),c['canonLabel']))
+         +block('VIPACH Roots',roots_gallery(l,ext),'vipach-roots')
+         +block(c['path'],para(c['pathtext'])+ext(portfolio[l],'BANHALMI Photography'),alt=True))
 def heritage_figure(r,l,c,asset=None,self_portrait=False):
  if not asset:return ''
  role=({'hu':'Önarckép','en':'Self-portrait','de':'Selbstporträt'}[l] if self_portrait else c['imagePortrait']) if asset['role']=='portrait' or self_portrait else c['imageWork']
@@ -432,9 +435,11 @@ def layout(s,l,p):
  s=re.sub(r'href="([^"?]*css/public-links[.]css)(?:\?[^" ]*)?"',
           lambda _: f'href="{public_links_css_path(len(file(l,p).relative_to(R).parts)-1)}"', s, count=1)
  for h in re.findall(r'<link\b[^>]*>',s):
-  if re.search(r'\bhref="[^"]*css/(?:club|spontan-editorial)\.css(?:\?[^"]*)?"',h):
+  if re.search(r'\bhref="[^"]*css/(?:club|spontan-editorial|vipach-roots)\.css(?:\?[^"]*)?"',h):
    s=s.replace(h,'',1)
  link=f'<link rel="stylesheet" href="{e(css,quote=True)}"><link rel="stylesheet" href="{e(source_css,quote=True)}">'
+ if p=='bemutatkozas.html':
+  link+='<link rel="stylesheet" href="'+e(menu_url(l,p,'/css/vipach-roots.css'),quote=True)+'">'
  s=s.replace('</head>',link+'</head>',1)
  if p=='media-megjelenesek.html' and 'href="#main"' not in s:
   skip={'hu':'Ugrás a tartalomhoz','en':'Skip to content','de':'Zum Inhalt springen'}[l]

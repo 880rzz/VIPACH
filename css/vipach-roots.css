@@ -1,0 +1,57 @@
+/* VIPACH Roots: the About page portrait collage. */
+#vipach-roots { scroll-margin-top: 8rem; }
+#vipach-roots > .wrap { display: block; }
+#vipach-roots > .wrap > .section-head { margin-block-end: 1rem; }
+#vipach-roots .vip-roots-intro { max-width: 62ch; }
+#vipach-roots .vip-roots-grid {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(1.25rem, 4vw, 2.25rem) clamp(.75rem, 2.7vw, 1.75rem);
+  margin: clamp(1.5rem, 4vw, 2.75rem) 0 0;
+}
+#vipach-roots .vip-roots-card {
+  min-width: 0;
+  padding-block-start: .8rem;
+  border-block-start: 1px solid var(--mag-line, #d8d2c5);
+}
+#vipach-roots .vip-roots-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 5px;
+  margin-block: .25rem .9rem;
+}
+#vipach-roots .vip-roots-card h3 {
+  margin: 0;
+  font-size: clamp(1rem, 2vw, 1.28rem);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+#vipach-roots .vip-roots-name {
+  display: inline-block;
+  padding-block: .28rem;
+}
+#vipach-roots .vip-roots-profiles {
+  list-style: none;
+  padding: 0;
+  margin: .3rem 0 0;
+  display: grid;
+  gap: .3rem;
+}
+#vipach-roots .vip-roots-profile {
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+  padding-block: .25rem;
+  font-size: .86rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+#vipach-roots .vip-roots-profile::after { margin-inline-start: 0; }
+#vipach-roots a:focus-visible { outline-offset: .2rem; }
+@media (min-width: 760px) {
+  #vipach-roots .vip-roots-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

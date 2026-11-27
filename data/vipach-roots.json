@@ -1,0 +1,199 @@
+{
+  "people": [
+    {
+      "id": "ayadi-livia",
+      "names": {
+        "hu": "Ayadi Lívia",
+        "en": "Lívia Ayadi",
+        "de": "Lívia Ayadi"
+      },
+      "portrait": {
+        "url": "https://static.wixstatic.com/media/771ca8_5170f5420be84a6982ae42566f010516~mv2.jpg/v1/fit/w_480,h_640,q_85/ayadi-livia.webp",
+        "width": 480,
+        "height": 320
+      },
+      "profiles": [
+        {
+          "show": "spontan-2026",
+          "anchor": "naylivart-exhibitor"
+        },
+        {
+          "show": "as-i-like-it-austria",
+          "anchor": "artist-naylivart"
+        }
+      ]
+    },
+    {
+      "id": "gartner-edit",
+      "names": {
+        "hu": "Gärtner Edit",
+        "en": "Edit Gärtner",
+        "de": "Edit Gärtner"
+      },
+      "portrait": {
+        "url": "https://static.wixstatic.com/media/b0aee1_4c81e95737a3461bb9f985919ea1d3b5~mv2.jpg/v1/fit/w_480,h_640,q_85/gartner-edit.webp",
+        "width": 426,
+        "height": 640
+      },
+      "profiles": [
+        {
+          "show": "spontan-2026",
+          "anchor": "gartner-edit"
+        },
+        {
+          "show": "eletem-kepe",
+          "anchor": "artist-edit-gartner"
+        }
+      ]
+    },
+    {
+      "id": "balogh-david",
+      "names": {
+        "hu": "Balogh Dávid",
+        "en": "Dávid Balogh",
+        "de": "Dávid Balogh"
+      },
+      "portrait": {
+        "url": "https://static.wixstatic.com/media/801e9e_840e2d9264694d9ba08f09250faeace6~mv2.jpg/v1/fit/w_480,h_640,q_85/balogh-david.webp",
+        "width": 480,
+        "height": 640
+      },
+      "profiles": [
+        {
+          "show": "spontan-2026",
+          "anchor": "balogh-david-exhibitor"
+        }
+      ]
+    },
+    {
+      "id": "holcz-eszter",
+      "names": {
+        "hu": "Hölcz Eszter",
+        "en": "Eszter Hölcz",
+        "de": "Eszter Hölcz"
+      },
+      "portrait": {
+        "url": "https://static.wixstatic.com/media/cc56a5_e80d4dbe53fa4e8a9affead277f735e5~mv2.png/v1/fit/w_480,h_640,q_85/holcz-eszter.webp",
+        "width": 480,
+        "height": 534
+      },
+      "profiles": [
+        {
+          "show": "spontan-2026",
+          "anchor": "eszter-holcz"
+        },
+        {
+          "show": "as-i-like-it-austria",
+          "anchor": "artist-eszter"
+        }
+      ]
+    },
+    {
+      "id": "toth-mano",
+      "names": {
+        "hu": "Tóth Manó",
+        "en": "Manó Tóth",
+        "de": "Manó Tóth"
+      },
+      "portrait": {
+        "url": "https://static.wixstatic.com/media/ca97d5_c9f5149e2f274218996a736c166d3dad~mv2.jpg/v1/fit/w_480,h_640,q_85/toth-mano.webp",
+        "width": 480,
+        "height": 480
+      },
+      "profiles": [
+        {
+          "show": "spontan-2026",
+          "anchor": "toth-mano-exhibitor"
+        },
+        {
+          "show": "as-i-like-it-austria",
+          "anchor": "artist-toth-mano"
+        }
+      ]
+    },
+    {
+      "id": "denisa-trajkovska",
+      "names": {
+        "hu": "Denisa Trajkovska",
+        "en": "Denisa Trajkovska",
+        "de": "Denisa Trajkovska"
+      },
+      "portrait": {
+        "url": "https://static.wixstatic.com/media/cc69dd_fa8a2bfb1d28446b89afccc2901a353a~mv2.jpg/v1/fit/w_480,h_640,q_85/denisa-trajkovska.webp",
+        "width": 426,
+        "height": 640
+      },
+      "profiles": [
+        {
+          "show": "spontan-2026",
+          "anchor": "denise-trajkovska"
+        },
+        {
+          "show": "eletem-kepe",
+          "anchor": "artist-denise-trajkovska"
+        },
+        {
+          "show": "as-i-like-it-austria",
+          "anchor": "artist-denise-trajkovska"
+        }
+      ]
+    },
+    {
+      "id": "kolpaszky-zsuzsanna",
+      "names": {
+        "hu": "Kolpaszky Zsuzsanna",
+        "en": "Zsuzsanna Kolpaszky",
+        "de": "Zsuzsanna Kolpaszky"
+      },
+      "portrait": {
+        "url": "https://static.wixstatic.com/media/b0aee1_9e4d7f731383486c83bd4f844cf6147b~mv2.jpg/v1/fit/w_480,h_640,q_85/kolpaszky-zsuzsanna.webp",
+        "width": 480,
+        "height": 480
+      },
+      "profiles": [
+        {
+          "show": "as-i-like-it-austria",
+          "anchor": "artist-native-pictures"
+        }
+      ]
+    },
+    {
+      "id": "zeberer-zita",
+      "names": {
+        "hu": "Zeberer Zita",
+        "en": "Zita Zeberer",
+        "de": "Zita Zeberer"
+      },
+      "portrait": {
+        "url": "https://static.wixstatic.com/media/b0aee1_9e5e0dda785e4ea690c54da00c83bb1e~mv2.jpg/v1/fit/w_480,h_640,q_85/zeberer-zita.webp",
+        "width": 480,
+        "height": 480
+      },
+      "profiles": [
+        {
+          "show": "as-i-like-it-austria",
+          "anchor": "artist-zz"
+        }
+      ]
+    },
+    {
+      "id": "gyori-gabor",
+      "names": {
+        "hu": "Győri Gábor",
+        "en": "Gábor Győri",
+        "de": "Gábor Győri"
+      },
+      "portrait": {
+        "url": "https://static.wixstatic.com/media/9b428e_76527761eda94ec48a8c0db5d57f6eaa~mv2.jpg/v1/fit/w_480,h_640,q_85/gyori-gabor.webp",
+        "width": 427,
+        "height": 640
+      },
+      "profiles": [
+        {
+          "show": "spontan-2026",
+          "anchor": "gabor-exhibitor"
+        }
+      ]
+    }
+  ]
+}
