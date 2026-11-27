@@ -27,6 +27,7 @@ WORKS_CATALOG = ROOT / "private-build/staging/exhibition-works-2025.json"
 SITE_RIGHTS = ROOT / "private-build/staging/site-asset-rights.json"
 
 OPENING_FILM_ASSETS = {
+    "vipach-film-mobile.mp4": "afd2d8af0ecd9ec612dd2940a182c09631f29306bf4d35285eb0a534417e61ef",
     "vipach-web.mp4": "fdd67c092c1b0a0a6e63eff2e795ea2852c0a882eadce33a4ada06cb12172f7e",
     "vipach-film-poster.webp": "1a215726c5e54e51f4c41ce2ca0476a73e88c441f97b2daa183c049149ab3977",
 }

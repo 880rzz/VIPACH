@@ -6,19 +6,32 @@
   const play = film.querySelector('.vip-film-play');
   const fallback = film.querySelector('.vip-film-error');
   const status = fallback?.querySelector('[role="status"]');
-  if (play && fallback && status) {
+  const progress = film.querySelector('.vip-film-status');
+  if (play && fallback && status && progress) {
+    function finishLoading() {
+      play.removeAttribute('aria-busy');
+      progress.textContent = '';
+    }
     function playbackError() {
+      finishLoading();
       fallback.hidden = false;
       status.textContent = status.dataset.message;
     }
     play.hidden = false;
     play.addEventListener('click', () => {
+      if (play.hasAttribute('aria-busy')) return;
+      play.setAttribute('aria-busy', 'true');
+      progress.textContent = progress.dataset.message;
+      fallback.hidden = true;
       // Calling play directly in the tap handler preserves iOS user activation.
       video.play()?.catch(error => {
         if (error.name !== 'AbortError') playbackError();
+        else finishLoading();
       });
     });
+    video.addEventListener('pause', finishLoading);
     video.addEventListener('playing', () => {
+      finishLoading();
       if (document.activeElement === play) video.focus({ preventScroll: true });
       play.hidden = true;
       fallback.hidden = true;
