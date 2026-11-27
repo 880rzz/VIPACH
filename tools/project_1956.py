@@ -11,6 +11,8 @@ WIX_BLOG = {
  'de': 'https://blog.banhalmi.art/de/post/wenn-1956-auf-k%C3%BCnstliche-intelligenz-trifft-eine-globale-br%C3%BCcke-zwischen-vergangenheit-und-zukunft',
 }
 COVER = 'images/projects/1956/wix-1956-cover.webp'
+SOCIAL_IMAGE = 'images/projects/1956/1956-share.jpg'
+SOCIAL_DIMS = (1200, 630)
 COVER_COPY = {
  'hu': ('Emberek szekerekkel egy havas úton', 'A projekt eredeti borítóképe'),
  'en': ('People with carts on a snow-covered road', 'The original project cover'),

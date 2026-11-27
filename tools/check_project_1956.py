@@ -2,7 +2,7 @@ from html import unescape
 from pathlib import Path
 import re, json
 from urllib.parse import urljoin
-from project_1956 import PAGE, ARCHIVE, LEGACY, ASSETS, WIX_BLOG, COVER, COPY, ORIGINAL, PRESS, PROGRAMME, COMMUNITY, PIANO, VFN
+from project_1956 import PAGE, ARCHIVE, LEGACY, ASSETS, WIX_BLOG, COVER, COVER_COPY, SOCIAL_IMAGE, SOCIAL_DIMS, COPY, ORIGINAL, PRESS, PROGRAMME, COMMUNITY, PIANO, VFN
 from legacy_redirects import route_map
 from render_club_editorial import file, href, menu_pages
 
@@ -21,6 +21,17 @@ for lang,c in COPY.items():
     assert all(x in main for x in (ORIGINAL[lang],PRESS,PROGRAMME,ARCHIVE,WIX_BLOG[lang]))
     assert all(x not in html for x in ('@gmail.com','?e=','<iframe','<video'))
     schema=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',html,re.S)[1])
+    social = 'https://vipach.at/'+SOCIAL_IMAGE
+    w,h=SOCIAL_DIMS
+    for attr, tags in (
+        ('property', {'og:type':'article', 'og:image':social, 'og:image:type':'image/jpeg',
+                      'og:image:width':str(w), 'og:image:height':str(h), 'og:image:alt':COVER_COPY[lang][0]}),
+        ('name', {'twitter:card':'summary_large_image', 'twitter:image':social, 'twitter:image:alt':COVER_COPY[lang][0]}),
+    ):
+        for name, expected in tags.items():
+            metas=re.findall(r'<meta\b(?=[^>]*'+attr+'="'+re.escape(name)+r'")[^>]*>',html)
+            assert len(metas)==1 and unescape(re.search(r'content="([^"]*)"',metas[0])[1])==expected, (lang,name)
+    assert schema['image']==social
     assert schema['@type']=='Article' and schema['url']==base and schema['datePublished']=='2026-11-27'
     for page in menu_pages:
         h=file(lang,page).read_text()

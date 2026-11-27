@@ -6,8 +6,13 @@ import hashlib
 import json
 import mimetypes
 import re
-from project_1956 import ASSETS as PROJECT_EVENT_PHOTOS, COVER as PROJECT_COVER, PAGE as PROJECT_PAGE
-PROJECT_PHOTOS = (*PROJECT_EVENT_PHOTOS, PROJECT_COVER)
+from project_1956 import ASSETS as PROJECT_EVENT_PHOTOS, COVER as PROJECT_COVER, SOCIAL_IMAGE as PROJECT_SOCIAL, PAGE as PROJECT_PAGE
+PROJECT_PHOTOS = (*PROJECT_EVENT_PHOTOS, PROJECT_COVER, PROJECT_SOCIAL)
+PROJECT_PHOTO_USES = {
+    PROJECT_COVER: ["club-1956-project-wix-cover"],
+    PROJECT_SOCIAL: ["club-1956-project-social-metadata"],
+    **{asset: ["club-1956-project-event-photos"] for asset in PROJECT_EVENT_PHOTOS},
+}
 import shutil
 import sys
 from pathlib import Path
@@ -135,7 +140,7 @@ def approved_site_assets(site_rights: dict) -> dict[str, dict]:
                     asset.get("path") in PROJECT_PHOTOS
                     and asset.get("licenseVerificationStatus") == "organizer-attested-exact-project-use"
                     and asset.get("permissionSource") == "vipach-organizer-project-photo-submission"
-                    and asset.get("permittedUses") == (["club-1956-project-wix-cover"] if asset.get("path") == PROJECT_COVER else ["club-1956-project-event-photos"])
+                    and asset.get("permittedUses") == PROJECT_PHOTO_USES[asset["path"]]
                 )
                 or (
                     asset.get("path") == PARTNER_MARK_PATH
@@ -334,7 +339,11 @@ def main() -> int:
             errors.append(f"missing supplied project photo: {rel}")
         for path in list(OUT.rglob("*.html")) + list((OUT / "css").rglob("*.css")):
             allowed = path.relative_to(OUT).as_posix() in project_pages
-            if path.read_text(encoding="utf-8").count(rel) != int(allowed):
+            content = path.read_text(encoding="utf-8")
+            expected = (3 if rel == PROJECT_SOCIAL else 1) if allowed else 0
+            if content.count(rel) != expected or (
+                rel == PROJECT_SOCIAL and allowed and content.split("</head>", 1)[0].count(rel) != expected
+            ):
                 errors.append(f"project photo used outside approved placement: {rel} / {path.relative_to(OUT)}")
 
     for rel, expected_hash in OPENING_FILM_ASSETS.items():

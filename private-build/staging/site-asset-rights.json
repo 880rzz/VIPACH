@@ -5,6 +5,19 @@
   "policy": "Only assets with publicationStatus=approved-for-public-display and licenseVerificationStatus=verified may enter the public Pages artifact. Partnership existence ≠ logo licence. Missing catalogue entries for referenced assets fail the build. The three exact organizer-supplied 2025 editorial covers are separately hash- and homepage-scoped; the exact organizer-specified OM SYSTEM mark is allowed separately for its homepage and About partner placement only. No general reuse right is inferred.",
   "assets": [
     {
+      "path": "images/projects/1956/1956-share.jpg",
+      "publicationStatus": "approved-for-public-display",
+      "licenseVerificationStatus": "organizer-attested-exact-project-use",
+      "permissionSource": "vipach-organizer-project-photo-submission",
+      "permittedUses": [
+        "club-1956-project-social-metadata"
+      ],
+      "sourceUrl": "https://static.wixstatic.com/media/b0aee1_4a03fcc79d874a309b0e29ce42af3fb5~mv2.jpg",
+      "sourcePage": "https://blog.banhalmi.art/post/56-a-jovo-szemevel",
+      "sha256": "0966be5912f74189cd7eae9aee80b457e8e4f610c3e30de6a0b09974739c4d22",
+      "permissionEvidence": "2026-11-27: the VIPACH organizer requested an Open Graph image for the same ’56 project article. This is a web-format crop of its organizer-specified Wix cover, scoped only to this project's share metadata. No broader authorization or external photo attribution is claimed."
+    },
+    {
       "path": "images/projects/1956/wix-1956-cover.webp",
       "publicationStatus": "approved-for-public-display",
       "licenseVerificationStatus": "organizer-attested-exact-project-use",
