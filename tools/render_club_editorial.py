@@ -161,6 +161,13 @@ def replace_menu(s,l,p):
   orig=re.search(r'<header\b[^>]*>.*?</header>',s,re.S)
   src=re.search(r'<header\b[^>]*>.*?</header>',file(l,'bemutatkozas.html').read_text(),re.S)[0]
   s=s[:orig.start()]+src+s[orig.end():]
+ if p=='media-megjelenesek.html' and '/css/style.css' not in s:
+  # Press inherited an inline stylesheet that also styled the old compact header.
+  s=s.replace('header,main,footer{','main,footer{').replace('}nav{','}main nav{').replace('}nav a{','}main nav a{')
+  s=re.sub(r'(?<![-\w])header(?: img)?\{[^{}]*\}','',s)
+  s=s.replace('.hero{padding:85px','.hero{display:block;min-height:0;padding:85px')
+  stylesheet=menu_url(l,p,'/css/style.css')
+  s=s.replace('<style>',f'<link rel="stylesheet" href="{stylesheet}"><style>',1)
  if 'js/main.js' not in s and p=='media-megjelenesek.html':
   script=menu_url(l,p,'/js/main.js')
   s=s.replace('</body>',f'<script src="{script}" defer></script></body>',1)
