@@ -100,5 +100,5 @@ def render(locale, hero, block, ext, asset):
     body += block(title_m, voice, 'marcell', True)
     body += block(label, '<div class="vip-project-photos">'+''.join(figures[1:])+'</div>', 'photos')
     sources = ''.join('<li>'+ext(url, txt, fallback_lang='hu' if locale!='hu' and url!=ORIGINAL[locale] else None, strong_external=True)+'</li>' for url,txt in zip((ORIGINAL[locale],PRESS,PROGRAMME,ARCHIVE),c['sources'][1:],strict=True))
-    body += block(c['sources'][0], '<ul>'+sources+'</ul>','sources')
+    body += block(c['sources'][0], '<ul role="list">'+sources+'</ul>','sources')
     return body, title, description
