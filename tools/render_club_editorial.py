@@ -403,25 +403,39 @@ def about_links(l,c):
  links+=' '+ext(menu_url(l,'bemutatkozas.html',href(l,'media-megjelenesek.html')),press_label)
  heading={'hu':'A közösség ma','en':'The community today','de':'Die Community heute'}[l]
  return block(heading,'<p class="club-source-links">'+links+'</p>','community-today',True)
+YOUTUBE_FILM = 'Yl-cWe3HSBM'
+YOUTUBE_WATCH = 'https://www.youtube.com/watch?v='+YOUTUBE_FILM
+
 def opening_film(l):
- titles={'hu':'A VIPACH fotóklub bemutatkozó filmje','en':'An introduction to the VIPACH photography club','de':'Vorstellungsfilm des VIPACH-Fotoclubs'}
- links={'hu':'A klubfilm megnyitása','en':'Open the club film','de':'Clubfilm öffnen'}
- plays={'hu':'Klubfilm lejátszása','en':'Play club film','de':'Clubfilm abspielen'}
- errors={'hu':'Nem indult el a film.','en':'The film could not start.','de':'Der Film konnte nicht gestartet werden.'}
- descriptions={
-  'hu':'A film képei: fotósok portrékat készítenek egy stúdióban és a szabadban. Egy bécsi körhinta, majd egy kiállítás látogatói látszanak. A képeken megjelenik a VIPACH felirat.',
-  'en':'The film shows photographers taking portraits in a studio and outdoors, a Viennese carousel and visitors at an exhibition. The name VIPACH appears over the footage.',
-  'de':'Der Film zeigt Porträtaufnahmen im Studio und im Freien, ein Wiener Karussell und Besucherinnen und Besucher einer Ausstellung. Über den Bildern erscheint der Schriftzug VIPACH.',
+ titles={'hu':'Mi a VIPACH? A klub bemutatkozó filmje','en':'What is The VIPACH? The club film','de':'Was ist VIPACH? Der Clubfilm'}
+ labels={
+  'hu':('Lejátszás a YouTube-bal','A lejátszó betöltésekor a YouTube adatokat kap az eszközödről.','A YouTube-lejátszó betöltése…','Lejátszó bezárása','Megnyitás a YouTube-on'),
+  'en':('Play with YouTube','Loading the player shares device data with YouTube.','Loading the YouTube player…','Close player','Watch on YouTube'),
+  'de':('Mit YouTube abspielen','Beim Laden des Players erhält YouTube Gerätedaten.','YouTube-Player wird geladen…','Player schließen','Auf YouTube ansehen'),
  }
- loading={'hu':'A film betöltése…','en':'Loading film…','de':'Film wird geladen…'}
- video=menu_url(l,'index.html','/vipach-film-mobile.mp4')
- original=menu_url(l,'index.html','/vipach-web.mp4')
+ play,notice,loading,close,watch=labels[l]
  poster=menu_url(l,'index.html','/vipach-film-poster.webp')
- return (f'<figure class="vip-opening-film"><div class="vip-film-player"><video controls playsinline preload="none" width="1280" height="720" poster="{poster}" aria-label="{e(titles[l],quote=True)}" aria-describedby="vipach-film-visual-description">'
-         f'<source src="{video}" type="video/mp4"><a href="{video}">{e(links[l])}</a></video>'
-         f'<button class="vip-film-play" type="button" hidden aria-label="{e(plays[l],quote=True)}"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span class="vip-film-wait" aria-hidden="true">{e(loading[l])}</span></button><span class="vip-film-status" role="status" data-message="{e(loading[l],quote=True)}"></span></div>'
-         f'<p class="vip-film-error" hidden><span role="status" data-message="{e(errors[l],quote=True)}"></span> <a href="{original}">{e(links[l])}</a></p>'
-         f'<p id="vipach-film-visual-description" hidden>{e(descriptions[l])}</p></figure>')
+ embed='https://www.youtube-nocookie.com/embed/'+YOUTUBE_FILM+'?autoplay=1&playsinline=1&rel=0&hl='+l
+ direct=f'<a href="{YOUTUBE_WATCH}" rel="noopener noreferrer">{e(watch)}</a>'
+ return (f'<figure class="vip-opening-film"><div class="vip-film-player" data-embed="{e(embed,quote=True)}">'
+         f'<img class="vip-film-poster" src="{poster}" width="720" height="405" alt="" fetchpriority="high" decoding="async">'
+         f'<button class="vip-film-play" type="button" hidden aria-label="{e(play,quote=True)}" aria-describedby="vip-film-notice"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>'
+         f'<p id="vip-film-notice" class="vip-film-notice" hidden>{e(notice)}</p>'
+         f'<template><iframe title="{e(titles[l],quote=True)}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></template>'
+         f'<span class="vip-film-status" role="status" data-message="{e(loading,quote=True)}"></span></div>'
+         f'<div class="vip-film-controls" hidden><button type="button" class="btn btn-outline vip-film-close">{e(close)}</button>{direct}</div>'
+         f'<noscript>{direct}</noscript></figure>')
+
+def youtube_privacy(s,l):
+ heading={'hu':'YouTube-videó','en':'YouTube video','de':'YouTube-Video'}[l]
+ body={
+  'hu':'A kezdőlapon a YouTube-lejátszó csak akkor töltődik be, ha a lejátszásra koppintasz. A YouTube (Google) ekkor megkapja az IP-címedet és a böngésződ technikai adatait, és tárolhat adatokat az eszközödön. A lejátszó adatvédelmi módban működik. A „Lejátszó bezárása” eltávolítja a beágyazást, de nem törli a YouTube által már tárolt adatokat.',
+  'en':'The homepage loads the YouTube player only when you choose to play. YouTube (Google) then receives your IP address and technical browser data and may store data on your device. The player uses YouTube’s privacy-enhanced mode. “Close player” removes the embed but does not clear data YouTube has already stored.',
+  'de':'Auf der Startseite wird der YouTube-Player erst geladen, wenn du die Wiedergabe auswählst. YouTube (Google) erhält dann deine IP-Adresse und technische Browserdaten und kann Daten auf deinem Gerät speichern. Der Player nutzt den erweiterten Datenschutzmodus von YouTube. „Player schließen“ entfernt die Einbettung, löscht aber keine bereits von YouTube gespeicherten Daten.',
+ }[l]
+ section=f'<section id="youtube-video"><h2>{e(heading)}</h2><p>{e(body)}</p><p>{ext("https://policies.google.com/privacy?hl="+l,{"hu":"A Google adatvédelmi tájékoztatója","en":"Google’s Privacy Policy","de":"Datenschutzerklärung von Google"}[l])}</p></section>'
+ s=re.sub(r'<section id="youtube-video">.*?</section>','',s,flags=re.S)
+ return s.replace('</main>',section+'</main>',1)
 
 def homepage(l,c):
  _,headline,_,_=opening[l]
@@ -447,7 +461,7 @@ def homepage(l,c):
 
 def layout(s,l,p):
  # One shared typography layer, loaded after any legacy archive or press page styles.
- css=menu_url(l,p,'/css/club.css')+('?v=heritage-works-20261126' if p=='magyar-fotografusok.html' else '?v=film-fast-20261127' if p=='index.html' else '?v=contact-portrait-full-20261127' if p=='kapcsolat.html' else '?v=accessible-main-20261126')
+ css=menu_url(l,p,'/css/club.css')+('?v=heritage-works-20261126' if p=='magyar-fotografusok.html' else '?v=film-youtube-20261127' if p=='index.html' else '?v=contact-portrait-full-20261127' if p=='kapcsolat.html' else '?v=accessible-main-20261126')
  css+='-paper-masthead'
  source_css=menu_url(l,p,'/css/spontan-editorial.css')+'?v=vipach-editorial-nav-20261127'
  s=re.sub(r'href="([^"?]*css/public-links[.]css)(?:\?[^" ]*)?"',
@@ -484,7 +498,7 @@ def service_asset(s,l,p):
  names={'kapcsolat.html':'community-contact.js','events.html':'calendar.js','index.html':'home-video-whatsapp.js','magyar-fotografusok.html':'heritage-exhibitions.js'}
  if p not in names:return s
  name=names[p]
- build={'kapcsolat.html':'canonical-20261126','events.html':'club-20261126','index.html':'video-fast-20261127','magyar-fotografusok.html':'20261126'}[p]
+ build={'kapcsolat.html':'canonical-20261126','events.html':'club-20261126','index.html':'video-youtube-20261127','magyar-fotografusok.html':'20261126'}[p]
  url=menu_url(l,p,'/js/'+name)+'?v='+build
  s=re.sub(r'<script\b[^>]*src="[^"]*/'+re.escape(name)+r'(?:\?[^"]*)?"[^>]*></script>','',s)
  return s.replace('</head>','<script src="'+e(url,quote=True)+'" defer></script></head>',1)
@@ -530,6 +544,7 @@ def story_chapters(s,l,p):
 
 def setup_link(s,p,l):
  s=story_chapters(s,l,p)
+ if p=="adatvedelem.html":s=youtube_privacy(s,l)
  def sync_graph(m):
   try: data=json.loads(m[2])
   except ValueError: return m[0]

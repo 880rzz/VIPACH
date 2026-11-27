@@ -31,38 +31,34 @@ for locale, strings in D['localized'].items():
     assert 'Vienna Photo Art & Creative Hub' in unescape(opening_section)
     assert '<i lang="sa-Latn">vipac</i> (<span lang="sa">विपच्</span>)' in opening_section
     assert story['homeLead'] in unescape(opening_section) and story['nameOriginHtml'] in opening_section
-    assert opening_section.index('<video ') < opening_section.index('Magnum Photos') < opening_section.index('bemutatkozas.html#origin-story')
+    assert opening_section.index('<figure class="vip-opening-film">') < opening_section.index('Magnum Photos') < opening_section.index('bemutatkozas.html#origin-story')
     assert 'bemutatkozas.html#origin-story' in opening_section
     about = file(locale, 'bemutatkozas.html').read_text()
     assert about.count('id="origin-story"') == 1 and 'https://www.magyariskola.at/tortenetunk' in about
     assert 'vmfa.museum/exhibitions/' in about
     assert opening[locale][1] in unescape(opening_section)
     assert opening_section.index('events.html#join') < opening_section.index('Magnum Photos')
-    assert opening_section.count('<video ') == 1
-    assert '<video controls playsinline preload="none" width="1280" height="720"' in opening_section
+    assert '<video' not in opening_section
     assert '<button class="vip-film-play" type="button" hidden aria-label="' in opening_section
-    assert '<p class="vip-film-error" hidden><span role="status" data-message="' in opening_section
-    assert 'class="vip-film-status" role="status"' in opening_section
-    assert 'vipach-web.mp4' in opening_section
-    assert 'autoplay' not in opening_section
-    assert 'aria-describedby="vipach-film-visual-description"' in opening_section
-    alternative = re.search(r'<p id="vipach-film-visual-description" hidden>([^<]+)</p>', opening_section)
-    assert alternative and 'VIPACH' in alternative[1], locale
-    assert opening_section.index('</video>') < alternative.start() < opening_section.index('</figure>'), locale
+    assert opening_section.count('<iframe') == 1
+    assert re.search(r'<template><iframe\b(?:(?!\bsrc=)[^>])*referrerpolicy="strict-origin-when-cross-origin"[^>]*></iframe></template>', opening_section)
+    assert 'data-embed="https://www.youtube-nocookie.com/embed/Yl-cWe3HSBM?' in opening_section
+    assert 'www.youtube.com/watch?v=Yl-cWe3HSBM' in opening_section
+    assert 'i.ytimg.com' not in opening_section
+    assert 'class="vip-film-controls" hidden' in opening_section
     assert '<figcaption' not in opening_section and '<details' not in opening_section
     assert re.match(r'<section class="vip-opening" aria-labelledby="vip-opening-title"><figure class="vip-opening-film">',opening_section),locale
     assert opening_section.index('</figure>') < opening_section.index('<h1'),locale
     assert re.search(r'</header>\s*<main\b[^>]*><section class="vip-opening"',home),locale
 
-    assert re.search(r'poster="(?:\./|\.\./)vipach-film-poster\.webp"', opening_section)
-    assert re.search(r'<source src="(?:\./|\.\./)vipach-film-mobile\.mp4" type="video/mp4">', opening_section)
-    assert opening_section.index('<video ') < opening_section.index(COPY[locale]['how'])
-    assert opening_section.index('<video ') < opening_section.index(COPY[locale]['meet'].split('.')[0])
-    assert opening_section.index('<video ') < opening_section.index(COPY[locale]['activities'].split('.')[0])
+    assert re.search(r'<img class="vip-film-poster" src="(?:\./|\.\./)vipach-film-poster\.webp"', opening_section)
+    assert opening_section.index('<figure class="vip-opening-film">') < opening_section.index(COPY[locale]['how'])
+    assert opening_section.index('<figure class="vip-opening-film">') < opening_section.index(COPY[locale]['meet'].split('.')[0])
+    assert opening_section.index('<figure class="vip-opening-film">') < opening_section.index(COPY[locale]['activities'].split('.')[0])
     first, directory = body.split('</section>', 1)
     assert directory.startswith('<section class="vip-home-directory"') and directory.endswith('</section>')
     assert re.search(r'</main>\s*<footer\b', home)
-    assert directory.count('<section ') == 1 and '<video' not in directory and '<iframe' not in body
+    assert directory.count('<section ') == 1 and '<video' not in directory and '<iframe' not in directory
     tiles = re.findall(r'<a class="vip-home-tile" data-topic="([^"]+)" href="([^"]+)"[^>]*>(.*?)</a>', directory, re.S)
     assert tuple(t[0] for t in tiles) == IDS, (locale, tiles)
     assert [urljoin('https://vipach.at'+href(locale,''), t[1]) for t in tiles] == [
