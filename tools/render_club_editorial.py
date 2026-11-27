@@ -87,7 +87,7 @@ def setmeta(s,p,t,desc,l,new=False):
   s=s.replace('</head>',f'<script type="application/ld+json">'+json.dumps({'@context':'https://schema.org','@type':('WebPage' if p==gallery_file else 'CollectionPage'),'@id':B+href(l,p)+'#webpage','url':B+href(l,p),'name':t,'description':desc,'inLanguage':lang[l],'publisher':{'@id':CLUB_ORG_ID}},ensure_ascii=False).replace('<','\\u003c')+'</script></head>')
  if p==project_1956.PAGE:
   url=B+href(l,p)
-  schema={'@context':'https://schema.org','@type':'Article','@id':url+'#article','url':url,'headline':t,'description':desc,'datePublished':'2026-11-27','inLanguage':lang[l],'author':{'@type':'Person','name':'Norbert Bánhalmi' if l!='hu' else 'Bánhalmi Norbert'},'publisher':{'@id':CLUB_ORG_ID},'citation':[project_1956.ORIGINAL,project_1956.PRESS,project_1956.PROGRAMME]}
+  schema={'@context':'https://schema.org','@type':'Article','@id':url+'#article','url':url,'headline':t,'description':desc,'datePublished':'2026-11-27','inLanguage':lang[l],'author':{'@type':'Person','name':'Norbert Bánhalmi' if l!='hu' else 'Bánhalmi Norbert'},'publisher':{'@id':CLUB_ORG_ID},'citation':[project_1956.ORIGINAL[l],project_1956.PRESS,project_1956.PROGRAMME,project_1956.ARCHIVE,project_1956.WIX_BLOG[l]]}
   s=re.sub(r'<script type="application/ld\+json">.*?</script>','',s,flags=re.S)
   s=s.replace('</head>','<script type="application/ld+json">'+json.dumps(schema,ensure_ascii=False).replace('<','\\u003c')+'</script></head>',1)
  return s

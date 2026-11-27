@@ -6,7 +6,8 @@ import hashlib
 import json
 import mimetypes
 import re
-from project_1956 import ASSETS as PROJECT_PHOTOS, PAGE as PROJECT_PAGE
+from project_1956 import ASSETS as PROJECT_EVENT_PHOTOS, COVER as PROJECT_COVER, PAGE as PROJECT_PAGE
+PROJECT_PHOTOS = (*PROJECT_EVENT_PHOTOS, PROJECT_COVER)
 import shutil
 import sys
 from pathlib import Path
@@ -134,7 +135,7 @@ def approved_site_assets(site_rights: dict) -> dict[str, dict]:
                     asset.get("path") in PROJECT_PHOTOS
                     and asset.get("licenseVerificationStatus") == "organizer-attested-exact-project-use"
                     and asset.get("permissionSource") == "vipach-organizer-project-photo-submission"
-                    and asset.get("permittedUses") == ["club-1956-project-event-photos"]
+                    and asset.get("permittedUses") == (["club-1956-project-wix-cover"] if asset.get("path") == PROJECT_COVER else ["club-1956-project-event-photos"])
                 )
                 or (
                     asset.get("path") == PARTNER_MARK_PATH
