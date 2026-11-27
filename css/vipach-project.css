@@ -12,7 +12,15 @@
 .vip-project-photos img,.vip-project-speaker img{display:block;width:100%;height:auto;border-radius:5px}
 .vip-project-photos figcaption,.vip-project-speaker figcaption{font-size:.9rem;line-height:1.5;color:#514e47}
 @media(max-width:620px){.vip-project-photos,.vip-project-speaker{grid-template-columns:minmax(0,1fr)}}
-.vip-editorial .vip-project-hero{display:grid;gap:0;padding-block-end:1.5rem}
+.vip-editorial .hero.vip-project-hero{display:block;padding-block-end:1.5rem}
+.vip-editorial .hero.vip-project-hero .hero-content{box-sizing:border-box;width:min(calc(100% - 2.5rem),70rem);max-width:none;margin-inline:auto;padding-block:clamp(2rem,5vw,4rem) 1.5rem}
+.vip-editorial .hero.vip-project-hero h1{overflow-wrap:normal}
+.vip-editorial .hero.vip-project-hero .lead{max-width:65ch}
 .vip-project-cover{width:min(100% - 2.5rem,70rem);margin:0 auto}
 .vip-project-cover img{display:block;width:100%;height:auto;border-radius:5px}
 .vip-project-cover figcaption{margin-top:.65rem;color:#514e47;font-size:.88rem}
+/* Keep the source links aligned with the heading and body copy. */
+.vip-editorial #sources>.wrap{grid-template-columns:minmax(0,1fr);row-gap:1.1rem}
+.vip-editorial #sources ul{padding-inline-start:0;margin:0}
+.vip-editorial #sources li::marker{content:""}
+.vip-editorial #sources li+li{margin-block-start:.45rem}

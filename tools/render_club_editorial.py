@@ -437,7 +437,7 @@ def layout(s,l,p):
  if p=='bemutatkozas.html':
   link+='<link rel="stylesheet" href="'+e(menu_url(l,p,'/css/vipach-roots.css'),quote=True)+'">'
  if p==project_1956.PAGE:
-  link+='<link rel="stylesheet" href="'+e(menu_url(l,p,'/css/vipach-project.css'),quote=True)+'">'
+  link+='<link rel="stylesheet" href="'+e(menu_url(l,p,'/css/vipach-project.css')+'?v=project-hero-sources-20261127',quote=True)+'">'
  s=s.replace('</head>',link+'</head>',1)
  if p=='media-megjelenesek.html' and 'href="#main"' not in s:
   skip={'hu':'Ugrás a tartalomhoz','en':'Skip to content','de':'Zum Inhalt springen'}[l]
