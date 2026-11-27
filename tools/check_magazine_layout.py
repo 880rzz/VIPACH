@@ -13,7 +13,7 @@ for locale, strings in D['localized'].items():
         assert markup == service_asset(layout(markup, locale, page), locale, page), (locale, page)
         css = re.search(r'<link rel="stylesheet" href="([^"]*club\.css)\?', markup)[1]
         assert (path.parent / css).resolve() == R / 'css/club.css', (locale, page, css)
-        source = re.search(r'<link rel="stylesheet" href="([^"]*spontan-editorial\.css)\?v=vipach-mobile-20261126', markup)[1]
+        source = re.search(r'<link rel="stylesheet" href="([^"]*spontan-editorial\.css)\?v=vipach-editorial-nav-20261127', markup)[1]
         assert (path.parent / source).resolve() == R / 'css/spontan-editorial.css'
         assert '<strong>' in markup.split('<main',1)[1].split('</main>',1)[0], (locale,page)
         main_tag = re.search(r'<main\b[^>]+>', markup)[0]
