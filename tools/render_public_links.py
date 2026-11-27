@@ -4,7 +4,7 @@ language={
  'en':('Message Norbert on WhatsApp','Chat with Norbert on WhatsApp'),
  'de':('Norbert per WhatsApp schreiben','Norbert per WhatsApp kontaktieren'),
  'hu':('Írj Norbertnek WhatsAppon','Kapcsolat Norberttel WhatsAppon')}
-PUBLIC_LINKS_VERSION='vipach-menu-archive-20261127'
+PUBLIC_LINKS_VERSION='vipach-menu-rows-20261127'
 
 def css_path(depth):
  return ('../'*depth or './')+'css/public-links.css?v='+PUBLIC_LINKS_VERSION

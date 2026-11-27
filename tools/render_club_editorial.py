@@ -133,34 +133,34 @@ def menu_markup(l,p):
  descriptions=iter((*copy['items'][:8], *labels[3::2], *copy['items'][8:]))
  def text(label, description):
   return f'<span class="vip-nav-copy"><span class="vip-nav-name">{e(label)}</span><small class="vip-nav-description">{e(description)}</small></span>'
- def item(target,label=None,bullet=True,source_lang=None):
+ def item(target,label=None,bullet=True,source_lang=None,primary=False):
   external=target.startswith('https://')
   url=target if external else menu_url(l,p,href(l,target))
   current=' aria-current="page"' if not external and target==p else ''
   rel=' rel="noopener noreferrer"' if external else ''
   if source_lang and source_lang!=l:rel+=f' hreflang="{source_lang}"'
-  css='vip-nav-sub-link' if bullet else 'top-link vip-nav-direct'
-  mark='<span class="vip-nav-bullet" aria-hidden="true">•</span>' if bullet else ''
+  css='vip-nav-sub-link' if bullet else 'top-link vip-nav-direct'+(' vip-nav-row' if primary else '')
+  mark='<span class="vip-nav-bullet" aria-hidden="true">•</span>' if bullet or primary else ''
   link=f'<a class="{css}" href="{e(url,quote=True)}"{rel}{current}>{mark}{text(label or titles[target],next(descriptions))}</a>'
   return f'<li>{link}</li>' if bullet else link
  journal={'en':'VIPACH Blog','de':'VIPACH-Blog','hu':'VIPACH blog'}[l]
  hist,history_url=blog_history[l]
  community=(item('fotoklub.html'),item('bemutatkozas.html'),item('magyar-fotografusok.html'),item(studio_base+'?lang='+l,studio_label[l]))
  events=(item('events.html',menu_events[l]),item(event_albums_url,event_albums_label[l]))
- exhibitions=item(ex[l],menu_exhibitions[l],bullet=False)
+ exhibitions=item(ex[l],menu_exhibitions[l],bullet=False,primary=True)
  gallery_item=item(gallery_file,gallery['localized'][l]['nav'])
  rows=(community,events,
   (item(project_1956.PAGE,labels[2]),item(project_1956.COMMUNITY,labels[4],source_lang='hu'),item(project_1956.PIANO,labels[6],source_lang='hu'),item(project_1956.VFN,labels[8],source_lang='en'),gallery_item),
   (item(D['blog'][l]['category'],journal),item(history_url,hist),item('media-megjelenesek.html')),
  )
  groups=[
-  '<details class="vip-nav-group" name="vipach-navigation"><summary class="top-link vip-nav-summary">'
+  '<details class="vip-nav-group" name="vipach-navigation"><summary class="top-link vip-nav-summary vip-nav-row">'
   '<span class="vip-nav-plus" aria-hidden="true">+</span>'+text(label,description)+'</summary>'
   '<ul class="vip-nav-sub">'+''.join(items)+'</ul></details>'
   for label,description,items in zip(menu_groups[l],(*copy['groups'][:2],labels[1],*copy['groups'][3:]),rows,strict=True)
  ]
  groups.insert(2,exhibitions)
- contact=item('kapcsolat.html',bullet=False)
+ contact=item('kapcsolat.html',bullet=False,primary=True)
  business=item(biz['localized'][l]['url'],'VIPACH for Business',bullet=False)
  return ''.join(groups)+contact+'<div class="vip-nav-business" role="group" aria-label="'+e(copy['heading'],quote=True)+'"><span class="vip-nav-business-label">'+e(copy['heading'])+'</span>'+business+'</div>'
 
@@ -409,29 +409,28 @@ YOUTUBE_WATCH = 'https://www.youtube.com/watch?v='+YOUTUBE_FILM
 def opening_film(l):
  titles={'hu':'Mi a VIPACH? A klub bemutatkozó filmje','en':'What is The VIPACH? The club film','de':'Was ist VIPACH? Der Clubfilm'}
  labels={
-  'hu':('Lejátszás a YouTube-bal','A lejátszó betöltésekor a YouTube adatokat kap az eszközödről.','A YouTube-lejátszó betöltése…','Lejátszó bezárása','Megnyitás a YouTube-on'),
-  'en':('Play with YouTube','Loading the player shares device data with YouTube.','Loading the YouTube player…','Close player','Watch on YouTube'),
-  'de':('Mit YouTube abspielen','Beim Laden des Players erhält YouTube Gerätedaten.','YouTube-Player wird geladen…','Player schließen','Auf YouTube ansehen'),
+  'hu':('YouTube-lejátszó engedélyezése','A lejátszó betöltése adatokat küld a YouTube-nak (Google). Az engedély erre a böngészőfülre szól.','YouTube-lejátszó kikapcsolása','Megnyitás a YouTube-on','Adatvédelem'),
+  'en':('Enable YouTube player','Loading the player shares data with YouTube (Google). Permission applies to this browser tab.','Disable YouTube player','Watch on YouTube','Privacy'),
+  'de':('YouTube-Player aktivieren','Beim Laden werden Daten an YouTube (Google) übertragen. Die Freigabe gilt für diesen Browser-Tab.','YouTube-Player deaktivieren','Auf YouTube ansehen','Datenschutz'),
  }
- play,notice,loading,close,watch=labels[l]
- poster=menu_url(l,'index.html','/vipach-film-poster.webp')
- embed='https://www.youtube-nocookie.com/embed/'+YOUTUBE_FILM+'?autoplay=1&playsinline=1&rel=0&hl='+l
+ enable,notice,disable,watch,privacy=labels[l]
+ embed='https://www.youtube-nocookie.com/embed/'+YOUTUBE_FILM+'?playsinline=1&rel=0&hl='+l
  direct=f'<a href="{YOUTUBE_WATCH}" rel="noopener noreferrer">{e(watch)}</a>'
+ policy=menu_url(l,'index.html',href(l,'adatvedelem.html')+'#youtube-video')
  return (f'<figure class="vip-opening-film"><div class="vip-film-player" data-embed="{e(embed,quote=True)}">'
-         f'<img class="vip-film-poster" src="{poster}" width="720" height="405" alt="" fetchpriority="high" decoding="async">'
-         f'<button class="vip-film-play" type="button" hidden aria-label="{e(play,quote=True)}" aria-describedby="vip-film-notice"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>'
-         f'<p id="vip-film-notice" class="vip-film-notice" hidden>{e(notice)}</p>'
-         f'<template><iframe title="{e(titles[l],quote=True)}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></template>'
-         f'<span class="vip-film-status" role="status" data-message="{e(loading,quote=True)}"></span></div>'
-         f'<div class="vip-film-controls" hidden><button type="button" class="btn btn-outline vip-film-close">{e(close)}</button>{direct}</div>'
-         f'<noscript>{direct}</noscript></figure>')
+         f'<div class="vip-film-consent"><button class="vip-film-enable" type="button" hidden aria-describedby="vip-film-notice">{e(enable)}</button>'
+         f'<p id="vip-film-notice">{e(notice)} <a href="{e(policy,quote=True)}">{e(privacy)}</a></p>'
+         f'</div>'
+         f'<template><iframe title="{e(titles[l],quote=True)}" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></template></div>'
+         f'<div class="vip-film-controls"><button type="button" class="vip-film-disable" hidden>{e(disable)}</button>{direct}</div>'
+         f'</figure>')
 
 def youtube_privacy(s,l):
  heading={'hu':'YouTube-videó','en':'YouTube video','de':'YouTube-Video'}[l]
  body={
-  'hu':'A kezdőlapon a YouTube-lejátszó csak akkor töltődik be, ha a lejátszásra koppintasz. A YouTube (Google) ekkor megkapja az IP-címedet és a böngésződ technikai adatait, és tárolhat adatokat az eszközödön. A lejátszó adatvédelmi módban működik. A „Lejátszó bezárása” eltávolítja a beágyazást, de nem törli a YouTube által már tárolt adatokat.',
-  'en':'The homepage loads the YouTube player only when you choose to play. YouTube (Google) then receives your IP address and technical browser data and may store data on your device. The player uses YouTube’s privacy-enhanced mode. “Close player” removes the embed but does not clear data YouTube has already stored.',
-  'de':'Auf der Startseite wird der YouTube-Player erst geladen, wenn du die Wiedergabe auswählst. YouTube (Google) erhält dann deine IP-Adresse und technische Browserdaten und kann Daten auf deinem Gerät speichern. Der Player nutzt den erweiterten Datenschutzmodus von YouTube. „Player schließen“ entfernt die Einbettung, löscht aber keine bereits von YouTube gespeicherten Daten.',
+  'hu':'A kezdőlapon a YouTube-lejátszó csak a hozzájárulásod után töltődik be. A választásodat az adott böngészőfül munkamenetében tároljuk. A YouTube (Google) ekkor megkapja az IP-címedet és a böngésződ technikai adatait, és tárolhat adatokat az eszközödön. A lejátszó adatvédelmi módban működik. A „YouTube-lejátszó kikapcsolása” visszavonja a hozzájárulást és eltávolítja a beágyazást, de nem törli a YouTube által már tárolt adatokat.',
+  'en':'The homepage loads the YouTube player only with your permission. Your choice is stored for this browser tab’s session. YouTube (Google) then receives your IP address and technical browser data and may store data on your device. The player uses YouTube’s privacy-enhanced mode. “Disable YouTube player” withdraws permission and removes the embed but does not clear data YouTube has already stored.',
+  'de':'Auf der Startseite wird der YouTube-Player erst nach deiner Einwilligung geladen. Deine Entscheidung wird für die Dauer der Sitzung in diesem Browser-Tab gespeichert. YouTube (Google) erhält dann deine IP-Adresse und technische Browserdaten und kann Daten auf deinem Gerät speichern. Der Player nutzt den erweiterten Datenschutzmodus von YouTube. „YouTube-Player deaktivieren“ widerruft die Einwilligung und entfernt die Einbettung, löscht aber keine bereits von YouTube gespeicherten Daten.',
  }[l]
  section=f'<section id="youtube-video"><h2>{e(heading)}</h2><p>{e(body)}</p><p>{ext("https://policies.google.com/privacy?hl="+l,{"hu":"A Google adatvédelmi tájékoztatója","en":"Google’s Privacy Policy","de":"Datenschutzerklärung von Google"}[l])}</p></section>'
  s=re.sub(r'<section id="youtube-video">.*?</section>','',s,flags=re.S)
@@ -461,7 +460,7 @@ def homepage(l,c):
 
 def layout(s,l,p):
  # One shared typography layer, loaded after any legacy archive or press page styles.
- css=menu_url(l,p,'/css/club.css')+('?v=heritage-works-20261126' if p=='magyar-fotografusok.html' else '?v=film-youtube-20261127' if p=='index.html' else '?v=contact-portrait-full-20261127' if p=='kapcsolat.html' else '?v=accessible-main-20261126')
+ css=menu_url(l,p,'/css/club.css')+('?v=heritage-works-20261126' if p=='magyar-fotografusok.html' else '?v=film-youtube-player-20261127' if p=='index.html' else '?v=contact-portrait-full-20261127' if p=='kapcsolat.html' else '?v=accessible-main-20261126')
  css+='-paper-masthead'
  source_css=menu_url(l,p,'/css/spontan-editorial.css')+'?v=vipach-editorial-nav-20261127'
  s=re.sub(r'href="([^"?]*css/public-links[.]css)(?:\?[^" ]*)?"',
@@ -498,7 +497,7 @@ def service_asset(s,l,p):
  names={'kapcsolat.html':'community-contact.js','events.html':'calendar.js','index.html':'home-video-whatsapp.js','magyar-fotografusok.html':'heritage-exhibitions.js'}
  if p not in names:return s
  name=names[p]
- build={'kapcsolat.html':'canonical-20261126','events.html':'club-20261126','index.html':'video-youtube-20261127','magyar-fotografusok.html':'20261126'}[p]
+ build={'kapcsolat.html':'canonical-20261126','events.html':'club-20261126','index.html':'video-youtube-player-20261127','magyar-fotografusok.html':'20261126'}[p]
  url=menu_url(l,p,'/js/'+name)+'?v='+build
  s=re.sub(r'<script\b[^>]*src="[^"]*/'+re.escape(name)+r'(?:\?[^"]*)?"[^>]*></script>','',s)
  return s.replace('</head>','<script src="'+e(url,quote=True)+'" defer></script></head>',1)

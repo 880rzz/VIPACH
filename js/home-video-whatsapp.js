@@ -3,44 +3,54 @@
   const player = document.querySelector('.vip-film-player[data-embed]');
   if (!player) return;
   const film = player.closest('.vip-opening-film');
-  const play = player.querySelector('.vip-film-play');
-  const notice = player.querySelector('.vip-film-notice');
-  const poster = player.querySelector('.vip-film-poster');
+  const enable = player.querySelector('.vip-film-enable');
+  const consent = player.querySelector('.vip-film-consent');
   const template = player.querySelector('template');
-  const progress = player.querySelector('.vip-film-status');
-  const controls = film.querySelector('.vip-film-controls');
-  const close = controls.querySelector('.vip-film-close');
+  const disable = film.querySelector('.vip-film-disable');
+  const choice = 'vipach-youtube-player-v1';
   let frameEl = null;
 
-  play.hidden = false;
-  notice.hidden = false;
-  play.addEventListener('click', () => {
-    if (frameEl) return;
-    const frame = template.content.querySelector('iframe').cloneNode();
-    frameEl = frame;
-    frame.addEventListener('load', () => {
-      if (frame === frameEl) progress.textContent = '';
-    }, { once: true });
-    progress.textContent = progress.dataset.message;
-    frame.src = player.dataset.embed;
-    player.append(frame);
-    controls.hidden = false;
-    frame.focus({ preventScroll: true });
-    play.hidden = true;
-    notice.hidden = true;
-    poster.hidden = true;
+  function remember(allowed) {
+    try {
+      if (allowed) sessionStorage.setItem(choice, 'allow');
+      else sessionStorage.removeItem(choice);
+    } catch { /* The player still works when browser storage is unavailable. */ }
+  }
+  function allowed() {
+    try { return sessionStorage.getItem(choice) === 'allow'; }
+    catch { return false; }
+  }
+  function setPlayer(show, moveFocus = false) {
+    if (show === Boolean(frameEl)) return;
+    if (show) {
+      frameEl = template.content.querySelector('iframe').cloneNode();
+      frameEl.src = player.dataset.embed;
+      player.append(frameEl);
+      disable.hidden = false;
+      if (moveFocus) frameEl.focus({ preventScroll: true });
+    } else {
+      frameEl.remove();
+      frameEl = null;
+      disable.hidden = true;
+    }
+    consent.hidden = show;
+    if (!show && moveFocus) enable.focus({ preventScroll: true });
+  }
+  enable.hidden = false;
+  enable.addEventListener('click', () => {
+    remember(true);
+    setPlayer(true, true);
   });
-  close.addEventListener('click', () => {
-    if (!frameEl) return;
-    frameEl.remove();
-    frameEl = null;
-    controls.hidden = true;
-    progress.textContent = '';
-    poster.hidden = false;
-    notice.hidden = false;
-    play.hidden = false;
-    play.focus({ preventScroll: true });
+  disable.addEventListener('click', () => {
+    remember(false);
+    setPlayer(false, true);
   });
+  setPlayer(allowed());
+  // Honor withdrawal on a restored page as well as an ordinary navigation.
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) setPlayer(allowed());
+  });
+
   const shortcut = document.querySelector('.vipach-wa');
   if (!shortcut) return;
 

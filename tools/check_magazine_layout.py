@@ -39,19 +39,20 @@ for locale, strings in D['localized'].items():
     assert opening[locale][1] in unescape(opening_section)
     assert opening_section.index('events.html#join') < opening_section.index('Magnum Photos')
     assert '<video' not in opening_section
-    assert '<button class="vip-film-play" type="button" hidden aria-label="' in opening_section
+    assert '<button class="vip-film-enable" type="button" hidden aria-describedby="vip-film-notice"' in opening_section
     assert opening_section.count('<iframe') == 1
     assert re.search(r'<template><iframe\b(?:(?!\bsrc=)[^>])*referrerpolicy="strict-origin-when-cross-origin"[^>]*></iframe></template>', opening_section)
     assert 'data-embed="https://www.youtube-nocookie.com/embed/Yl-cWe3HSBM?' in opening_section
     assert 'www.youtube.com/watch?v=Yl-cWe3HSBM' in opening_section
     assert 'i.ytimg.com' not in opening_section
-    assert 'class="vip-film-controls" hidden' in opening_section
+    assert 'class="vip-film-disable" hidden' in opening_section and 'autoplay=' not in opening_section
     assert '<figcaption' not in opening_section and '<details' not in opening_section
     assert re.match(r'<section class="vip-opening" aria-labelledby="vip-opening-title"><figure class="vip-opening-film">',opening_section),locale
     assert opening_section.index('</figure>') < opening_section.index('<h1'),locale
     assert re.search(r'</header>\s*<main\b[^>]*><section class="vip-opening"',home),locale
 
-    assert re.search(r'<img class="vip-film-poster" src="(?:\./|\.\./)vipach-film-poster\.webp"', opening_section)
+    assert '<img' not in opening_section and 'vip-film-poster' not in opening_section
+    assert 'adatvedelem.html#youtube-video' in opening_section
     assert opening_section.index('<figure class="vip-opening-film">') < opening_section.index(COPY[locale]['how'])
     assert opening_section.index('<figure class="vip-opening-film">') < opening_section.index(COPY[locale]['meet'].split('.')[0])
     assert opening_section.index('<figure class="vip-opening-film">') < opening_section.index(COPY[locale]['activities'].split('.')[0])
