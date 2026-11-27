@@ -38,8 +38,10 @@ for k in ('en','de','hu'):
  assert 'data-vip-calendar=' in events and '&amp;hl='+k in events and '&amp;mode=AGENDA' in events
  assert re.search(r'<script src="(?:\./|\.\./)js/calendar\.js\?v=club-20261126" defer>',events)
  assert re.search(r'<script src="(?:\./|\.\./)js/community-contact\.js\?v=canonical-20261126" defer>',contact)
- assert events.index('class="btn btn-solid" data-calendar-toggle') < events.index('class="vip-event-signup"')
+ assert events.index('class="btn btn-solid" data-calendar-toggle') < events.index('class="btn btn-outline vip-event-signup"')
  assert events.count('href="#calendar"')==1 and 'id="calendar"' in events
+ assert 'class="vip-calendar-actions"' in events
+ assert calendar['localized'][k]['privacyLink'] in events
  hero=contact.split('<section class="hero club-hero">',1)[1].split('</section>',1)[0]
  assert hero.count('href="#inquiry"')==1 and 'mailto:' not in hero
  assert 'id="contact-channels"' in contact
@@ -47,11 +49,11 @@ for k in ('en','de','hu'):
  assert 'static.wixstatic.com' in privacy
  assert 'js/home-video-whatsapp.js?v=video-dock-20261126' in home
  assert 'home-video-whatsapp.js' not in contact and 'home-video-whatsapp.js' not in events
- cta = re.search(r'<p class="vip-event-signup"><a class="btn btn-outline" href="([^"]+)"',events)[1]
+ cta = re.search(r'<a class="btn btn-outline vip-event-signup" href="([^"]+)"',events)[1]
  suffix='' if k=='hu' else k+'/'
  for base in ('https://vipach.at/','https://880rzz.github.io/VIPACH/'):
   assert urljoin(base+suffix+'events.html',cta) == base+suffix+'kapcsolat.html?topic=event#inquiry'
- assert 'https://www.magyariskola.at/event-details/fotoklub-2026' in events
+ assert 'magyariskola.at/event-details/' not in events
  assert 'id="inquiry"' in contact and 'data-event-context hidden' in contact and 'data-contact-fallback' in contact
  assert data['people'][0]['primary'][k] in contact
  assert ('data-release="yes"' in contact) == contact_config['enabled']

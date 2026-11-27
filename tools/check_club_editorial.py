@@ -64,7 +64,7 @@ for l in ['en','de','hu']:
   if p == 'fotoklub.html':
    assert set(D['channels'].values())<=set(a.links)
    assert '18:30' in s and '21:00' in s
-   assert 'https://www.magyariskola.at/event-details/fotoklub-2026' in a.links
+   assert not any('magyariskola.at/event-details/' in link for link in a.links)
   if p == 'fotoklub.html':
    assert {b[-1] for b in D['blog'][l]['stories']}<=set(a.links)
   if p=='magyar-fotografusok.html':

@@ -46,7 +46,7 @@ for locale, label in album_labels.items():
   nav = next((menu for menu in menus if 'id="site-nav"' in menu), next((menu for menu in menus if 'class="vip-nav-compact"' in menu), None))
   assert nav.count(f'href="{albums}"') == 1, (locale, page)
   album = re.search(rf'<a\b[^>]*href="{re.escape(albums)}"[^>]*>(.*?)</a>', nav, re.S)
-  assert album and '<span>'+label+'</span>' in album[1], (locale, page)
+  assert album and '<span class="vip-nav-name">'+label+'</span>' in album[1], (locale, page)
   depth = len(selected.relative_to(R).parts) - 1
   stylesheet = css_path(depth)
   assert html.count(f'href="{stylesheet}"') == 1 and html.count(albums) == 1, (locale, page)
@@ -89,9 +89,10 @@ for locale, groups in menu_groups.items():
   assert len(details) == 4 and menu.count('vip-nav-direct') == 2, (locale,page)
   assert [len(re.findall('vip-nav-bullet', row)) for row in details] == [4,2,2,3]
   for heading, row in zip(groups, details):
-   assert 'aria-hidden="true">+</span>'+heading+'</summary>' in row
+   assert 'aria-hidden="true">+</span>' in row and '<span class="vip-nav-name">'+heading+'</span>' in row
    assert 'open>' not in row and 'aria-hidden="true">•</span>' in row
   assert all('>'+label+'</span>' in details[1] for label in subscriptions[locale])
+  assert menu.count('vip-nav-description') == 17 and menu.count('vip-nav-business-label') == 1
   assert 'hreflang=' not in menu
   assert sum(row.count(f'href="https://photostudio.vipach.at/?lang={locale}"') for row in details[:1]) == 1, (locale,page)
   assert replace_menu(html,locale,page) == html

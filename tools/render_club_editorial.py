@@ -1,4 +1,5 @@
 from pathlib import Path
+from club_nav_copy import NAV_COPY
 from html import escape as e
 from vipach_highlights import highlight
 from heritage_exhibitions import editorial_note, venues_for
@@ -111,6 +112,10 @@ def menu_url(l,p,url):
 def menu_markup(l,p):
  c=D['localized'][l]
  titles=dict(zip(major,[*c['labels'][:-1],calendar['localized'][l]['nav'],c['labels'][-1]]))
+ copy=NAV_COPY[l]
+ descriptions=iter(copy['items'])
+ def text(label, description):
+  return f'<span class="vip-nav-copy"><span class="vip-nav-name">{e(label)}</span><small class="vip-nav-description">{e(description)}</small></span>'
  def item(target,label=None,bullet=True):
   external=target.startswith('https://')
   url=target if external else menu_url(l,p,href(l,target))
@@ -118,7 +123,7 @@ def menu_markup(l,p):
   rel=' rel="noopener noreferrer"' if external else ''
   css='vip-nav-sub-link' if bullet else 'top-link vip-nav-direct'
   mark='<span class="vip-nav-bullet" aria-hidden="true">•</span>' if bullet else ''
-  link=f'<a class="{css}" href="{e(url,quote=True)}"{rel}{current}>{mark}<span>{e(label or titles[target])}</span></a>'
+  link=f'<a class="{css}" href="{e(url,quote=True)}"{rel}{current}>{mark}{text(label or titles[target],next(descriptions))}</a>'
   return f'<li>{link}</li>' if bullet else link
  journal={'en':'VIPACH Blog','de':'VIPACH-Blog','hu':'VIPACH blog'}[l]
  hist,history_url=blog_history[l]
@@ -130,11 +135,13 @@ def menu_markup(l,p):
  )
  groups=''.join(
   '<details class="vip-nav-group" name="vipach-navigation"><summary class="top-link vip-nav-summary">'
-  '<span class="vip-nav-plus" aria-hidden="true">+</span>'+e(label)+'</summary>'
+  '<span class="vip-nav-plus" aria-hidden="true">+</span>'+text(label,description)+'</summary>'
   '<ul class="vip-nav-sub">'+''.join(items)+'</ul></details>'
-  for label,items in zip(menu_groups[l],rows)
+  for label,description,items in zip(menu_groups[l],copy['groups'],rows)
  )
- return groups+item('kapcsolat.html',bullet=False)+item(biz['localized'][l]['url'],'VIPACH for Business',bullet=False)
+ contact=item('kapcsolat.html',bullet=False)
+ business=item(biz['localized'][l]['url'],'VIPACH for Business',bullet=False)
+ return groups+contact+'<div class="vip-nav-business" role="group" aria-label="'+e(copy['heading'],quote=True)+'"><span class="vip-nav-business-label">'+e(copy['heading'])+'</span>'+business+'</div>'
 
 def language_markup(l,p):
  locales=[]
@@ -175,6 +182,8 @@ def replace_menu(s,l,p):
 
 def nav(s,l,p):
  s=replace_menu(s,l,p)
+ program=menu_url(l,p,href(l,'events.html'))
+ s=re.sub(r'<a href="https://www[.]magyariskola[.]at/event-details/fotoklub-2026"[^>]*>.*?</a>',lambda _: '<a href="'+e(program,quote=True)+'">'+e(menu_events[l])+'</a>',s,flags=re.S)
  s=re.sub(r'(src="[^"]*?/main[.]js)(?:\?[^"]*)?"',r'\1?v=vipach-masthead-20261126"',s,count=1)
  s=re.sub(r'<link(?=[^>]*hreflang="x-default")[^>]*>',lambda m:re.sub(r'href="[^"]+"','href="'+B+href('en','' if p=='index.html' else p.replace('/index.html','/'))+'"',m[0]),s)
  return s
@@ -221,7 +230,7 @@ def para(s):return '<p>'+e(s)+'</p>'
 def grid(*children):return '<div class="club-grid">'+''.join(children)+'</div>'
 def join(l,c):
  note='<p class="club-note">'+e(c['wat'])+' <a href="mailto:office@vipach.at">office@vipach.at</a>.</p>'
- return block(c['where'],grid(card(c['vienna'],c['wherebody'],ext(D['channels']['vienna'],'WhatsApp · '+c['vienna'],'btn btn-solid',strong_external=True)),card(c['budapest'],c['budabody'],ext(D['channels']['budapest'],'WhatsApp · '+c['budapest'],'btn btn-outline',strong_external=True)))+note+'<p class="club-note">'+e(c['separateCourse'])+' '+ext('https://www.magyariskola.at/event-details/fotoklub-2026',c['separateCourseLink'],fallback_lang='hu' if l!='hu' else None)+'</p>','join',True)
+ return block(c['where'],grid(card(c['vienna'],c['wherebody'],ext(D['channels']['vienna'],'WhatsApp · '+c['vienna'],'btn btn-solid',strong_external=True)),card(c['budapest'],c['budabody'],ext(D['channels']['budapest'],'WhatsApp · '+c['budapest'],'btn btn-outline',strong_external=True)))+note,'join',True)
 def club(l,c):
  return hero(c,c['clubTitle'],c['lead'],f'<a class="btn btn-solid" href="#join">{e(c["join"])}</a> '+ext(ex[l],c['gallery'],'btn btn-outline',strong_external=True),True)+join(l,c)+block(c['what'],grid(*(card(t,b) for t,b in c['areas'])))+block(c['learn'],grid(card(c['practice'],c['practicetxt']),card(c['history'],c['historytxt'])),alt=True)+stories(l,c)+club_background(l,c)
 def club_background(l,c):
@@ -307,12 +316,12 @@ def events_calendar(l):
  url=calendar['url']+'&hl='+l
  signup=menu_url(l,'events.html',href(l,'kapcsolat.html')+'?topic=event#inquiry')
  section='<div class="vip-calendar-shell" data-vip-calendar="'+e(url,quote=True)+'" data-show="'+e(c['show'],quote=True)+'" data-hide="'+e(c['hide'],quote=True)+'">'
- section+=para(c['privacy'])+'<button type="button" class="btn btn-solid" data-calendar-toggle aria-expanded="false" aria-controls="vip-calendar-panel" hidden>'+e(c['show'])+'</button> '+ext(url,c['open'],'btn btn-outline',strong_external=True)
+ privacy=menu_url(l,'events.html',href(l,'adatvedelem.html'))
+ section+='<p class="vip-calendar-privacy">'+e(c['privacy'])+' <a class="club-inline" href="'+e(privacy,quote=True)+'">'+e(c['privacyLink'])+'</a></p>'
+ section+='<div class="vip-calendar-actions"><button type="button" class="btn btn-solid" data-calendar-toggle aria-expanded="false" aria-controls="vip-calendar-panel" hidden>'+e(c['show'])+'</button>'+ext(url,c['open'],'btn btn-outline',strong_external=True)
+ section+='<a class="btn btn-outline vip-event-signup" href="'+e(signup,quote=True)+'">'+e(c['signup'])+'</a></div>'
  section+='<template><iframe class="vip-calendar-frame" title="'+e(c['frame'],quote=True)+'" referrerpolicy="no-referrer"></iframe></template><div id="vip-calendar-panel" class="google-calendar-responsive"></div></div>'
- section+='<p class="vip-event-signup"><a class="btn btn-outline" href="'+e(signup,quote=True)+'">'+e(c['signup'])+'</a></p>'
- section+='<p class="club-note">'+e((c['note'] if contact_config['enabled'] else c['noteFallback']))+'</p>'
- section+=para(c['schoolNote'])+'<p>'+ext('https://www.magyariskola.at/event-details/fotoklub-2026',c['schoolLink'],fallback_lang='hu' if l!='hu' else None)+'</p>'
- section+='<p><a class="club-inline" href="mailto:'+e(calendar['email'])+'?subject='+quote(c['eventSubject'])+'">'+e(c['email'])+'</a></p>'
+ section+='<p class="club-note">'+e((c['note'] if contact_config['enabled'] else c['noteFallback']))+' <a class="club-inline" href="mailto:'+e(calendar['email'])+'?subject='+quote(c['eventSubject'])+'">'+e(c['email'])+'</a></p>'
  heading={"hu":"Következő programok","en":"Upcoming events","de":"Kommende Veranstaltungen"}[l]
  return block(heading,section,'calendar',True)
 def digital_gallery(l):
@@ -419,7 +428,7 @@ def layout(s,l,p):
  # One shared typography layer, loaded after any legacy archive or press page styles.
  css=menu_url(l,p,'/css/club.css')+('?v=heritage-works-20261126' if p=='magyar-fotografusok.html' else '?v=film-first-20261126' if p=='index.html' else '?v=home-directory-20261126' if p=='fotokiallitasok.html' else '?v=accessible-main-20261126')
  css+='-paper-masthead'
- source_css=menu_url(l,p,'/css/spontan-editorial.css')+'?v=vipach-mobile-20261126-paper-masthead'
+ source_css=menu_url(l,p,'/css/spontan-editorial.css')+'?v=vipach-editorial-nav-20261127'
  s=re.sub(r'href="([^"?]*css/public-links[.]css)(?:\?[^" ]*)?"',
           lambda _: f'href="{public_links_css_path(len(file(l,p).relative_to(R).parts)-1)}"', s, count=1)
  for h in re.findall(r'<link\b[^>]*>',s):
@@ -463,7 +472,7 @@ def body(p,l,c):
  if p=='events.html':
   k=calendar['localized'][l]
   description={'hu':'Itt találod a fotóklub következő bécsi és budapesti programjait.','en':'Find the club’s upcoming activities in Vienna and Budapest.','de':'Hier findest du die kommenden Aktivitäten des Fotoclubs in Wien und Budapest.'}[l]
-  return hero(c,k['title'],k['lead'],'<a class="btn btn-solid" href="#calendar">'+e(k['show'])+'</a>')+events_calendar(l)+join(l,c)+block(c['gallery'],para(c['archive'])+ext(ex[l],c['gallery'])),k['title'],description
+  return hero(c,k['title'],k['lead'],'<a class="btn btn-solid" href="#calendar">'+e(k['nav'])+'</a>')+events_calendar(l)+join(l,c)+block(c['gallery'],para(c['archive'])+ext(ex[l],c['gallery'])),k['title'],description
  if p=='kapcsolat.html':
   label={'hu':'Üzenetet írok','en':'Write a message','de':'Nachricht schreiben'}[l]
   return hero(c,c['contact'],c['wherebody'],'<a class="btn btn-solid" href="#inquiry">'+e(label)+'</a>')+inquiry_form(l)+contact_channels(l,c)+contact_team(l),c['contact'],c['desc']

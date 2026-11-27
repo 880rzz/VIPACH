@@ -265,3 +265,15 @@ main.vip-editorial :is(.vip-link-end,.vip-link-end>span){
 /* Main-level stories share a single hairline at boundaries, not a stacked rule. */
 .vip-editorial > :where(section):not(:last-child){border-block-end:1px solid var(--vip-ed-rule)}
 .vip-editorial > :where(section+section){border-block-start:0}
+
+/* Layout owns action spacing; line wrapping must never collapse the gap. */
+.vip-editorial :is(.hero-actions,.club-source-links,.vip-opening-links,.vip-calendar-actions){
+ display:flex;flex-wrap:wrap;align-items:center;gap:.65rem .85rem
+}
+.vip-editorial .vip-calendar-actions{margin-block:.75rem 0}
+.vip-editorial .vip-calendar-actions>.btn{margin:0;flex:0 1 auto}
+.vip-editorial .vip-calendar-privacy{max-inline-size:70ch}
+.vip-editorial .vip-calendar-shell + .club-note{margin-block-start:1rem}
+.vip-editorial :is(p,div):not(.hero-actions,.club-source-links,.vip-opening-links,.vip-calendar-actions):has(> .btn ~ .btn){
+ display:flex;flex-wrap:wrap;align-items:center;gap:.65rem .85rem
+}
