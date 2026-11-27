@@ -2,9 +2,11 @@ from html import unescape
 from pathlib import Path
 import re, json
 from urllib.parse import urljoin
-from project_1956 import PAGE, ASSETS, COPY, ORIGINAL, PRESS, PROGRAMME, COMMUNITY, PIANO, VFN
+from project_1956 import PAGE, ARCHIVE, LEGACY, ASSETS, COPY, ORIGINAL, PRESS, PROGRAMME, COMMUNITY, PIANO, VFN
+from legacy_redirects import route_map
 from render_club_editorial import file, href, menu_pages
 
+assert route_map()[LEGACY.lstrip("/")+"/index.html"] == "https://vipach.at/"+PAGE
 for lang,c in COPY.items():
     base='https://vipach.at'+href(lang,PAGE)
     html=file(lang,PAGE).read_text()
@@ -13,7 +15,7 @@ for lang,c in COPY.items():
     assert main.count('<figure>')==3 and main.count('<figcaption>')==3 and 'class="vip-project-photos"' in main
     assert c['title'] in unescape(main) and c['byline'] in unescape(main)
     assert re.search(r'id="new-york".*?id="workshop".*?id="premiere".*?id="photos".*?id="sources"',main,re.S)
-    assert all(x in main for x in (ORIGINAL,PRESS,PROGRAMME))
+    assert all(x in main for x in (ORIGINAL,PRESS,PROGRAMME,ARCHIVE))
     assert all(x not in html for x in ('@gmail.com','?e=','<iframe','<video'))
     schema=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',html,re.S)[1])
     assert schema['@type']=='Article' and schema['url']==base and schema['datePublished']=='2026-11-27'
