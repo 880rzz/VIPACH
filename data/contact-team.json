@@ -116,11 +116,11 @@
       "exhibition": "spontan-2026",
       "anchor": "eszter-holcz",
       "exhibitionPortrait": {
-        "url": "https://static.wixstatic.com/media/cc56a5_e80d4dbe53fa4e8a9affead277f735e5~mv2.png",
-        "displayUrl": "https://static.wixstatic.com/media/cc56a5_e80d4dbe53fa4e8a9affead277f735e5~mv2.png/v1/fit/w_480,h_600,q_85/eszter-holcz.webp",
+        "url": "https://exhibition.vipach.at/assets/portraits/eszter-holcz-square.webp",
+        "displayUrl": "https://exhibition.vipach.at/assets/portraits/eszter-holcz-square.webp",
         "source": "https://exhibition.vipach.at/hu/spontan-2026/#eszter-holcz",
-        "width": 480,
-        "height": 534
+        "width": 768,
+        "height": 768
       }
     }
   ],

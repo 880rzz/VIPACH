@@ -334,7 +334,11 @@ def contact_team(l):
   elif person.get('exhibitionPortrait'):
    portrait=person['exhibitionPortrait']
    # The verified display URL is a sized derivative of the same public portrait.
-   assert re.fullmatch(r'https://static[.]wixstatic[.]com/media/[a-zA-Z0-9_~.-]+/v1/fit/w_480,h_600,q_85/[a-z-]+[.]webp',portrait['displayUrl'])
+   if person['id']=='eszter-holcz':
+    assert portrait['displayUrl']==portrait['url']=='https://exhibition.vipach.at/assets/portraits/eszter-holcz-square.webp'
+    assert (portrait['width'],portrait['height'])==(768,768)
+   else:
+    assert re.fullmatch(r'https://static[.]wixstatic[.]com/media/[a-zA-Z0-9_~.-]+/v1/fit/w_480,h_600,q_85/[a-z-]+[.]webp',portrait['displayUrl'])
    figure='<figure class="team-portrait"><img src="'+e(portrait['displayUrl'],quote=True)+'" width="'+str(portrait['width'])+'" height="'+str(portrait['height'])+'" loading="lazy" decoding="async" alt="" referrerpolicy="no-referrer"></figure>'
   entries.append('<article class="club-card contact-team-person" id="team-'+e(person['id'],quote=True)+'"><h3>'+heading+'</h3>'+figure+'<p>'+e(c[person['role']])+'</p>'+profile+'</article>')
  return block(c['title'],grid(*entries),'club-team')
