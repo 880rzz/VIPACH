@@ -16,6 +16,8 @@ for lang,c in COPY.items():
     assert main.count('<figure>')==3 and main.count('<figcaption>')==6 and main.count('<blockquote')==2 and 'class="vip-project-photos"' in main
     assert c['title'] in unescape(main) and c['byline'] in unescape(main)
     assert re.search(r'id="new-york".*?id="workshop".*?id="premiere".*?id="marcell".*?bemutato.webp.*?<blockquote.*?id="photos".*?id="sources"',main,re.S)
+    assert re.search(r'id="sources".*?<ul role="list">',main,re.S)
+    assert "project-source-inset-20261127" in html
     assert all(x in main for x in (ORIGINAL[lang],PRESS,PROGRAMME,ARCHIVE,WIX_BLOG[lang]))
     assert all(x not in html for x in ('@gmail.com','?e=','<iframe','<video'))
     schema=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',html,re.S)[1])
