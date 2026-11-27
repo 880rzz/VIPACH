@@ -73,3 +73,7 @@ VIPACH identifies OM SYSTEM as a professional partner of the Hungarian-founded, 
 - Featured SPONTÁN exhibition supporter (OM SYSTEM Shop): https://omsystemshop.hu/
 - Original three-language evidence: https://github.com/880rzz/Exhibition/blob/main/hu/index.html and https://github.com/880rzz/Exhibition/blob/main/assets/om-system-supporter.svg
 - Source-of-truth partner registry in this repository: data/partners.json (published after verified deployment)
+
+## Community projects
+- [’56 through the eyes of the future](https://vipach.at/en/1956-a-jovo-szemevel.html): the Vienna Hungarian School’s Be Smart Kids Club film based on three older interviews recorded with Hungarian emigrants in New York. The film premiered at the Austrian Institute for Hungarian Studies’ Vienna conference on 27 November 2026. [Magyar](https://vipach.at/1956-a-jovo-szemevel.html) · [Deutsch](https://vipach.at/de/1956-a-jovo-szemevel.html).
+- [Vienna Family Network’s summer charity portrait recap](https://mailchi.mp/viennafamilynetwork.com/vfn-november-newsletter-5147620) (English): two June 2026 sessions in collaboration with Norbert Bánhalmi and VIPACH in aid of MOMO.

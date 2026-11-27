@@ -3,6 +3,7 @@ from club_nav_copy import NAV_COPY
 from html import escape as e
 from vipach_highlights import highlight
 from vipach_roots import content as roots_gallery
+import project_1956
 from heritage_exhibitions import editorial_note, venues_for
 from heritage_featured import FEATURED, additional_work, featured_work, portrait_source
 from home_sections import COPY as HOME_COPY, tile_grid
@@ -84,11 +85,16 @@ def setmeta(s,p,t,desc,l,new=False):
  if new or p==gallery_file:
   s=re.sub(r'<script type="application/ld\+json">.*?</script>','',s,flags=re.S)
   s=s.replace('</head>',f'<script type="application/ld+json">'+json.dumps({'@context':'https://schema.org','@type':('WebPage' if p==gallery_file else 'CollectionPage'),'@id':B+href(l,p)+'#webpage','url':B+href(l,p),'name':t,'description':desc,'inLanguage':lang[l],'publisher':{'@id':CLUB_ORG_ID}},ensure_ascii=False).replace('<','\\u003c')+'</script></head>')
+ if p==project_1956.PAGE:
+  url=B+href(l,p)
+  schema={'@context':'https://schema.org','@type':'Article','@id':url+'#article','url':url,'headline':t,'description':desc,'datePublished':'2026-11-27','inLanguage':lang[l],'author':{'@type':'Person','name':'Norbert Bánhalmi' if l!='hu' else 'Bánhalmi Norbert'},'publisher':{'@id':CLUB_ORG_ID},'citation':[project_1956.ORIGINAL,project_1956.PRESS,project_1956.PROGRAMME]}
+  s=re.sub(r'<script type="application/ld\+json">.*?</script>','',s,flags=re.S)
+  s=s.replace('</head>','<script type="application/ld+json">'+json.dumps(schema,ensure_ascii=False).replace('<','\\u003c')+'</script></head>',1)
  return s
 menu_groups = {
- 'hu': ('Közösség', 'Programok', 'Kiállítások', 'Olvasnivaló'),
- 'en': ('Community', 'Events', 'Exhibitions', 'Explore'),
- 'de': ('Community', 'Veranstaltungen', 'Ausstellungen', 'Lesestoff'),
+ 'hu': ('Közösség', 'Programok', 'Kiállítások', project_1956.COPY['hu']['nav'][0], 'Olvasnivaló'),
+ 'en': ('Community', 'Events', 'Exhibitions', project_1956.COPY['en']['nav'][0], 'Explore'),
+ 'de': ('Community', 'Veranstaltungen', 'Ausstellungen', project_1956.COPY['de']['nav'][0], 'Lesestoff'),
 }
 menu_events = {'hu':'Programnaptár','en':'Events calendar','de':'Veranstaltungskalender'}
 menu_archive = {'hu':'Kiállítási archívum','en':'Exhibition archive','de':'Ausstellungsarchiv'}
@@ -98,7 +104,7 @@ language_names = {'en':'English','de':'Deutsch','hu':'Magyar'}
 menu_pages = (
  'index.html','fotoklub.html','bemutatkozas.html','magyar-fotografusok.html',
  'media-megjelenesek.html','events.html','kapcsolat.html',gallery_file,'photostudio.html',
- 'impresszum.html','adatvedelem.html','ai-trust.html',
+ 'impresszum.html','adatvedelem.html','ai-trust.html',project_1956.PAGE,
 )
 def menu_url(l,p,url):
  # Keep navigation portable between the canonical domain and the Pages project preview.
@@ -113,14 +119,16 @@ def menu_markup(l,p):
  c=D['localized'][l]
  titles=dict(zip(major,[*c['labels'][:2],*c['labels'][3:-1],calendar['localized'][l]['nav'],c['labels'][-1]],strict=True))
  copy=NAV_COPY[l]
- descriptions=iter(copy['items'])
+ labels=project_1956.COPY[l]['nav']
+ descriptions=iter((*copy['items'][:8], *labels[3::2], *copy['items'][8:]))
  def text(label, description):
   return f'<span class="vip-nav-copy"><span class="vip-nav-name">{e(label)}</span><small class="vip-nav-description">{e(description)}</small></span>'
- def item(target,label=None,bullet=True):
+ def item(target,label=None,bullet=True,source_lang=None):
   external=target.startswith('https://')
   url=target if external else menu_url(l,p,href(l,target))
   current=' aria-current="page"' if not external and target==p else ''
   rel=' rel="noopener noreferrer"' if external else ''
+  if source_lang and source_lang!=l:rel+=f' hreflang="{source_lang}"'
   css='vip-nav-sub-link' if bullet else 'top-link vip-nav-direct'
   mark='<span class="vip-nav-bullet" aria-hidden="true">•</span>' if bullet else ''
   link=f'<a class="{css}" href="{e(url,quote=True)}"{rel}{current}>{mark}{text(label or titles[target],next(descriptions))}</a>'
@@ -131,13 +139,14 @@ def menu_markup(l,p):
   (item('fotoklub.html'),item('bemutatkozas.html'),item('magyar-fotografusok.html'),item(studio_base+'?lang='+l,studio_label[l])),
   (item('events.html',menu_events[l]),item(event_albums_url,event_albums_label[l])),
   (item(ex[l],menu_archive[l]),item(gallery_file,gallery['localized'][l]['nav'])),
+  (item(project_1956.PAGE,labels[2]),item(project_1956.COMMUNITY,labels[4],source_lang='hu'),item(project_1956.PIANO,labels[6],source_lang='hu'),item(project_1956.VFN,labels[8],source_lang='en')),
   (item(D['blog'][l]['category'],journal),item(history_url,hist),item('media-megjelenesek.html')),
  )
  groups=''.join(
   '<details class="vip-nav-group" name="vipach-navigation"><summary class="top-link vip-nav-summary">'
   '<span class="vip-nav-plus" aria-hidden="true">+</span>'+text(label,description)+'</summary>'
   '<ul class="vip-nav-sub">'+''.join(items)+'</ul></details>'
-  for label,description,items in zip(menu_groups[l],copy['groups'],rows)
+  for label,description,items in zip(menu_groups[l],(*copy['groups'][:3],labels[1],*copy['groups'][3:]),rows)
  )
  contact=item('kapcsolat.html',bullet=False)
  business=item(biz['localized'][l]['url'],'VIPACH for Business',bullet=False)
@@ -422,11 +431,13 @@ def layout(s,l,p):
  s=re.sub(r'href="([^"?]*css/public-links[.]css)(?:\?[^" ]*)?"',
           lambda _: f'href="{public_links_css_path(len(file(l,p).relative_to(R).parts)-1)}"', s, count=1)
  for h in re.findall(r'<link\b[^>]*>',s):
-  if re.search(r'\bhref="[^"]*css/(?:club|spontan-editorial|vipach-roots)\.css(?:\?[^"]*)?"',h):
+  if re.search(r'\bhref="[^"]*css/(?:club|spontan-editorial|vipach-roots|vipach-project)\.css(?:\?[^"]*)?"',h):
    s=s.replace(h,'',1)
  link=f'<link rel="stylesheet" href="{e(css,quote=True)}"><link rel="stylesheet" href="{e(source_css,quote=True)}">'
  if p=='bemutatkozas.html':
   link+='<link rel="stylesheet" href="'+e(menu_url(l,p,'/css/vipach-roots.css'),quote=True)+'">'
+ if p==project_1956.PAGE:
+  link+='<link rel="stylesheet" href="'+e(menu_url(l,p,'/css/vipach-project.css'),quote=True)+'">'
  s=s.replace('</head>',link+'</head>',1)
  if p=='media-megjelenesek.html' and 'href="#main"' not in s:
   skip={'hu':'Ugrás a tartalomhoz','en':'Skip to content','de':'Zum Inhalt springen'}[l]
@@ -457,6 +468,8 @@ def service_asset(s,l,p):
  return s.replace('</head>','<script src="'+e(url,quote=True)+'" defer></script></head>',1)
 
 def body(p,l,c):
+ if p==project_1956.PAGE:
+  return project_1956.render(l,lambda title,desc:hero(c,title,desc),block,ext,lambda src:menu_url(l,p,'/'+src))
  if p==gallery_file:return digital_gallery(l)
  if p=='index.html':return homepage(l,c),c['title'],c['desc']
  if p=='fotoklub.html':return club(l,c),c['clubTitle'],c['clubDesc']
@@ -512,15 +525,15 @@ if __name__=='__main__':
  migrate_hungarian_home()
  for l,c in D['localized'].items():
   src=file(l,'index.html').read_text()
-  for p in ['index.html','fotoklub.html','bemutatkozas.html','events.html','kapcsolat.html','photostudio.html','magyar-fotografusok.html',gallery_file]:
+  for p in ['index.html','fotoklub.html','bemutatkozas.html','events.html','kapcsolat.html','photostudio.html','magyar-fotografusok.html',gallery_file,project_1956.PAGE]:
    t=file(l,p)
-   s=t.read_text() if t.exists() else src
+   s=t.read_text() if t.exists() else (file(l,'bemutatkozas.html').read_text() if p==project_1956.PAGE else src)
    b,title,description=body(p,l,c)
    s=re.sub(r'(<main\b[^>]*>).*?</main>',lambda m:m[1]+b+'</main>',s,count=1,flags=re.S)
    if 'id="main"' not in s:s=re.sub(r'(<main)(?=>)',r'\1 id="main"',s,count=1)
-   s=setmeta(s,p,title,description,l,p in ('magyar-fotografusok.html',gallery_file))
+   s=setmeta(s,p,title,description,l,p in ('magyar-fotografusok.html',gallery_file,project_1956.PAGE))
    t.write_text(setup_link(s,p,l))
-  for p in major+[gallery_file,'index.html','events.html','photostudio.html','impresszum.html','adatvedelem.html','ai-trust.html']:
+  for p in major+[gallery_file,'index.html','events.html','photostudio.html','impresszum.html','adatvedelem.html','ai-trust.html',project_1956.PAGE]:
    t=file(l,p); s=nav(t.read_text(),l,p)
    t.write_text(setup_link(s,p,l))
 
