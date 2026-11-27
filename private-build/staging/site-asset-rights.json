@@ -5,6 +5,39 @@
   "policy": "Only assets with publicationStatus=approved-for-public-display and licenseVerificationStatus=verified may enter the public Pages artifact. Partnership existence ≠ logo licence. Missing catalogue entries for referenced assets fail the build. The three exact organizer-supplied 2025 editorial covers are separately hash- and homepage-scoped; the exact organizer-specified OM SYSTEM mark is allowed separately for its homepage and About partner placement only. No general reuse right is inferred.",
   "assets": [
     {
+      "path": "images/projects/1956/bemutato.webp",
+      "publicationStatus": "approved-for-public-display",
+      "licenseVerificationStatus": "organizer-attested-exact-project-use",
+      "permissionSource": "vipach-organizer-project-photo-submission",
+      "permittedUses": [
+        "club-1956-project-event-photos"
+      ],
+      "sha256": "3c7c6ce5e34d5852619b1be209d1bebede0890806572610d5a3df8b1ef8ce62d",
+      "permissionEvidence": "2026-11-27: the VIPACH organizer supplied this event photo and expressly requested public placement on the ’56 project article. No independent licence, photographer credit or permission for redistribution is asserted."
+    },
+    {
+      "path": "images/projects/1956/marcell-es-judit.webp",
+      "publicationStatus": "approved-for-public-display",
+      "licenseVerificationStatus": "organizer-attested-exact-project-use",
+      "permissionSource": "vipach-organizer-project-photo-submission",
+      "permittedUses": [
+        "club-1956-project-event-photos"
+      ],
+      "sha256": "ea82ed307f7cf71a97d83599078fa0d6d9febfb45eb1ed532b9c556ae930f11b",
+      "permissionEvidence": "2026-11-27: the VIPACH organizer supplied this event photo and expressly requested public placement on the ’56 project article. No independent licence, photographer credit or permission for redistribution is asserted."
+    },
+    {
+      "path": "images/projects/1956/premier.webp",
+      "publicationStatus": "approved-for-public-display",
+      "licenseVerificationStatus": "organizer-attested-exact-project-use",
+      "permissionSource": "vipach-organizer-project-photo-submission",
+      "permittedUses": [
+        "club-1956-project-event-photos"
+      ],
+      "sha256": "d2d1465ef0a584545cde39b301366e6c2fee5901b6261366303321ad0575f671",
+      "permissionEvidence": "2026-11-27: the VIPACH organizer supplied this event photo and expressly requested public placement on the ’56 project article. No independent licence, photographer credit or permission for redistribution is asserted."
+    },
+    {
       "path": "images/logo-wikimedia.webp",
       "publicationStatus": "approved-for-public-display",
       "licenseVerificationStatus": "verified",

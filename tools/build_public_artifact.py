@@ -6,6 +6,7 @@ import hashlib
 import json
 import mimetypes
 import re
+from project_1956 import ASSETS as PROJECT_PHOTOS, PAGE as PROJECT_PAGE
 import shutil
 import sys
 from pathlib import Path
@@ -30,6 +31,7 @@ ALLOW_EXACT = {
     "hu/index.html",
     "bemutatkozas.html",
     "fotokiallitasok.html",
+    PROJECT_PAGE,
     "fotoklub.html",
     "magyar-fotografusok.html",
     "kapcsolat.html",
@@ -127,6 +129,12 @@ def approved_site_assets(site_rights: dict) -> dict[str, dict]:
                     and asset.get("licenseVerificationStatus") == "organizer-attested-exact-cover-use"
                     and asset.get("permissionSource") == "vipach-organizer-cover-submission"
                     and asset.get("permittedUses") == ["club-archive-exhibition-card"]
+                )
+                or (
+                    asset.get("path") in PROJECT_PHOTOS
+                    and asset.get("licenseVerificationStatus") == "organizer-attested-exact-project-use"
+                    and asset.get("permissionSource") == "vipach-organizer-project-photo-submission"
+                    and asset.get("permittedUses") == ["club-1956-project-event-photos"]
                 )
                 or (
                     asset.get("path") == PARTNER_MARK_PATH
@@ -261,7 +269,7 @@ def main() -> int:
                 if rel.startswith("images/heritage/") and approved_site[rel].get("sha256") != digest:
                     errors.append(f"heritage image bytes do not match the approved Commons record: {rel}")
                     continue
-                if rel in EDITORIAL_COVER_PATHS | {PARTNER_MARK_PATH} and approved_site[rel].get("sha256") != digest:
+                if rel in EDITORIAL_COVER_PATHS | {PARTNER_MARK_PATH, *PROJECT_PHOTOS} and approved_site[rel].get("sha256") != digest:
                     errors.append(f"asset bytes differ from the organizer-supplied record: {rel}")
                     continue
                 if digest in denied_digests or rel in denied_paths:
@@ -318,6 +326,15 @@ def main() -> int:
             r'<a class="partner-mark-link" [^>]+><img src="(?:\./|\.\./)' + re.escape(PARTNER_MARK_PATH) + '"', content
         )):
             errors.append(f"partner mark used outside approved placement: {path.relative_to(OUT)}")
+
+    project_pages = {PROJECT_PAGE, f"en/{PROJECT_PAGE}", f"de/{PROJECT_PAGE}"}
+    for rel in PROJECT_PHOTOS:
+        if not (OUT / rel).is_file():
+            errors.append(f"missing supplied project photo: {rel}")
+        for path in list(OUT.rglob("*.html")) + list((OUT / "css").rglob("*.css")):
+            allowed = path.relative_to(OUT).as_posix() in project_pages
+            if path.read_text(encoding="utf-8").count(rel) != int(allowed):
+                errors.append(f"project photo used outside approved placement: {rel} / {path.relative_to(OUT)}")
 
     for rel, expected_hash in OPENING_FILM_ASSETS.items():
         media = OUT / rel

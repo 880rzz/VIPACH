@@ -94,8 +94,8 @@ try:
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9",
           "x": "http://www.w3.org/1999/xhtml"}
     records = tree.findall("s:url", ns)
-    if len(records) != 36:
-        errors.append(f"Sitemap expected 36 live language URLs, got {len(records)}")
+    if len(records) != 39:
+        errors.append(f"Sitemap expected 39 live language URLs, got {len(records)}")
     for rec in records:
         codes = {x.attrib.get("hreflang") for x in rec.findall("x:link", ns)}
         if not {"hu", "en", "de-AT", "x-default"} <= codes:
@@ -421,4 +421,4 @@ for folder in LANGS:
 if errors:
     print("\n".join(errors))
     raise SystemExit(1)
-print("PASS: three-language editorial/site navigation, 40 curated image candidates, 36 sitemap URLs and authentic Commons logo")
+print("PASS: three-language editorial/site navigation, 40 curated image candidates, 39 sitemap URLs and authentic Commons logo")

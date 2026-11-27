@@ -40,6 +40,8 @@ jobs:
         run: python3 tools/check_heritage_images.py
       - name: Verify the contact roster, direct WhatsApp and opt-in calendar
         run: python3 tools/check_contact_calendar.py
+      - name: Verify the three-language 1956 project and all project links
+        run: python3 tools/check_project_1956.py
       - name: Verify the public three-language gallery and blog navigation
         run: python3 tools/check_digital_gallery.py
       - name: Validate community positioning, languages, archived exhibitions and retired service routes

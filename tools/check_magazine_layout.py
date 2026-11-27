@@ -78,7 +78,7 @@ for locale, strings in D['localized'].items():
     assert calendar.index('id="calendar"') < calendar.index('id="join"')
     assert set(D['channels'].values()) <= set(re.findall(r'href="([^"]+)"', calendar))
     assert 'kapcsolat.html?topic=event#inquiry' in calendar
-print('PASS: film-first homepage and shared editorial layout on 36 English, German and Hungarian pages.')
+print('PASS: film-first homepage and shared editorial layout on 39 English, German and Hungarian pages.')
 
 css = (R / 'css/spontan-editorial.css').read_text()
 assert 'Georgia' in css and '@font-face' not in css
@@ -101,7 +101,7 @@ for loc in D['localized']:
         assert 'data-vip-external' not in main_start + main_end, (loc,page)
         for tag, body in re.findall(r'(<a\b[^>]*\bdata-vip-external\b[^>]*>)(.*?)</a>', markup, re.S):
             url = urlsplit(re.search(r'\bhref="([^"]+)"',tag)[1])
-            assert url.scheme == 'https' and url.hostname in ('exhibition.vipach.at','business.vipach.at','photostudio.vipach.at','chat.whatsapp.com','calendar.google.com','blog.banhalmi.art'), (loc,page,tag)
+            assert url.scheme == 'https' and url.hostname in ('exhibition.vipach.at','business.vipach.at','photostudio.vipach.at','chat.whatsapp.com','calendar.google.com','blog.banhalmi.art','1956.vipach.at','rolunk.at','www.kozpontiszovetseg.at'), (loc,page,tag)
             assert not re.search(r'<img\b|partner-mark-link',tag+body), (loc,page,tag)
     # One primary internal action, two plain navigation surfaces and carefully selected exits.
     assert file(loc, 'photostudio.html').read_text().count('data-vip-external') == 1
