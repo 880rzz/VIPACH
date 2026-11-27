@@ -262,3 +262,26 @@ a.vip-home-tile::after { content:none!important; }
 .vip-editorial .partner-mark-link::after{justify-self:end}
 
 .vip-editorial .vip-opening-title .vip-opening-definition { max-width:42ch; margin:.9rem 0 0; color:var(--mag-muted,#515156); font-size:var(--vip-copy); line-height:1.58; }
+
+/* Keep a visible play action over the poster without covering the native controls. */
+.vip-film-player { position:relative; }
+.vip-film-play {
+  position:absolute;
+  inset:50% auto auto 50%;
+  transform:translate(-50%,-50%);
+  display:grid;
+  place-items:center;
+  width:3.25rem;
+  height:3.25rem;
+  padding:0;
+  border:1px solid currentColor;
+  border-radius:5px;
+  background:#141414;
+  color:#fff;
+  cursor:pointer;
+}
+.vip-film-play:hover { background:#383838; }
+.vip-film-play:focus-visible { outline:2px solid #fff; outline-offset:3px; }
+.vip-film-play[hidden], .vip-film-error[hidden] { display:none; }
+.vip-film-error { margin:.75rem 0 0; }
+.vip-film-error a { text-decoration:underline; }

@@ -1,8 +1,35 @@
 // The fixed contact shortcut moves only while its normal dock would cover the film.
 (() => {
   const video = document.querySelector('.vip-opening-film video[controls]');
+  if (!video) return;
+  const film = video.closest('.vip-opening-film');
+  const play = film.querySelector('.vip-film-play');
+  const fallback = film.querySelector('.vip-film-error');
+  const status = fallback?.querySelector('[role="status"]');
+  if (play && fallback && status) {
+    function playbackError() {
+      fallback.hidden = false;
+      status.textContent = status.dataset.message;
+    }
+    play.hidden = false;
+    play.addEventListener('click', () => {
+      // Calling play directly in the tap handler preserves iOS user activation.
+      video.play()?.catch(error => {
+        if (error.name !== 'AbortError') playbackError();
+      });
+    });
+    video.addEventListener('playing', () => {
+      if (document.activeElement === play) video.focus({ preventScroll: true });
+      play.hidden = true;
+      fallback.hidden = true;
+      status.textContent = '';
+    });
+    video.addEventListener('error', playbackError);
+    video.querySelector('source')?.addEventListener('error', playbackError);
+    if (video.error || video.networkState === video.NETWORK_NO_SOURCE) playbackError();
+  }
   const shortcut = document.querySelector('.vipach-wa');
-  if (!video || !shortcut) return;
+  if (!shortcut) return;
 
   const gap = 8;
   const header = document.querySelector('.site-header');

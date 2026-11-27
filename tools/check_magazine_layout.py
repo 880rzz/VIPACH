@@ -40,6 +40,8 @@ for locale, strings in D['localized'].items():
     assert opening_section.index('events.html#join') < opening_section.index('Magnum Photos')
     assert opening_section.count('<video ') == 1
     assert '<video controls playsinline preload="none" width="1280" height="720"' in opening_section
+    assert '<button class="vip-film-play" type="button" hidden aria-label="' in opening_section
+    assert '<p class="vip-film-error" hidden><span role="status" data-message="' in opening_section
     assert 'autoplay' not in opening_section
     assert 'aria-describedby="vipach-film-visual-description"' in opening_section
     alternative = re.search(r'<p id="vipach-film-visual-description" hidden>([^<]+)</p>', opening_section)
