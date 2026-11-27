@@ -87,7 +87,17 @@ def setmeta(s,p,t,desc,l,new=False):
   s=s.replace('</head>',f'<script type="application/ld+json">'+json.dumps({'@context':'https://schema.org','@type':('WebPage' if p==gallery_file else 'CollectionPage'),'@id':B+href(l,p)+'#webpage','url':B+href(l,p),'name':t,'description':desc,'inLanguage':lang[l],'publisher':{'@id':CLUB_ORG_ID}},ensure_ascii=False).replace('<','\\u003c')+'</script></head>')
  if p==project_1956.PAGE:
   url=B+href(l,p)
-  schema={'@context':'https://schema.org','@type':'Article','@id':url+'#article','url':url,'headline':t,'description':desc,'datePublished':'2026-11-27','inLanguage':lang[l],'author':{'@type':'Person','name':'Norbert Bánhalmi' if l!='hu' else 'Bánhalmi Norbert'},'publisher':{'@id':CLUB_ORG_ID},'citation':[project_1956.ORIGINAL[l],project_1956.PRESS,project_1956.PROGRAMME,project_1956.ARCHIVE,project_1956.WIX_BLOG[l]]}
+  social_image=B+'/'+project_1956.SOCIAL_IMAGE
+  social_alt=e(project_1956.COVER_COPY[l][0],quote=True)
+  width,height=project_1956.SOCIAL_DIMS
+  social_og={'og:type':'article','og:image':social_image,'og:image:type':'image/jpeg','og:image:width':width,'og:image:height':height,'og:image:alt':social_alt}
+  social_twitter={'twitter:card':'summary_large_image','twitter:image':social_image,'twitter:image:alt':social_alt}
+  social_keys='|'.join(re.escape(k) for k in (social_og|social_twitter))
+  s=re.sub(r'<meta(?=[^>]*(?:name|property)="(?:'+social_keys+r')")[^>]*>','',s)
+  social=''.join(f'<meta property="{k}" content="{v}">' for k,v in social_og.items())
+  social+=''.join(f'<meta name="{k}" content="{v}">' for k,v in social_twitter.items())
+  s=s.replace('</head>',social+'</head>',1)
+  schema={'@context':'https://schema.org','@type':'Article','@id':url+'#article','url':url,'headline':t,'description':desc,'datePublished':'2026-11-27','inLanguage':lang[l],'image':social_image,'author':{'@type':'Person','name':'Norbert Bánhalmi' if l!='hu' else 'Bánhalmi Norbert'},'publisher':{'@id':CLUB_ORG_ID},'citation':[project_1956.ORIGINAL[l],project_1956.PRESS,project_1956.PROGRAMME,project_1956.ARCHIVE,project_1956.WIX_BLOG[l]]}
   s=re.sub(r'<script type="application/ld\+json">.*?</script>','',s,flags=re.S)
   s=s.replace('</head>','<script type="application/ld+json">'+json.dumps(schema,ensure_ascii=False).replace('<','\\u003c')+'</script></head>',1)
  return s
