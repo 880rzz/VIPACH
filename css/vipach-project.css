@@ -17,6 +17,7 @@
 .vip-project-cover img{display:block;width:100%;height:auto;border-radius:5px}
 .vip-project-cover figcaption{margin-top:.65rem;color:#514e47;font-size:.88rem}
 /* Keep the source links aligned with the heading and body copy. */
+.vip-editorial #sources>.wrap{grid-template-columns:minmax(0,1fr);row-gap:1.1rem}
 .vip-editorial #sources ul{padding-inline-start:0;margin:0}
 .vip-editorial #sources li::marker{content:""}
 .vip-editorial #sources li+li{margin-block-start:.45rem}
