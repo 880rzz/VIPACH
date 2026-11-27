@@ -24,8 +24,8 @@ contact_config=json.loads((R/'data/community-contact.json').read_text())
 B='https://vipach.at'; lang={'hu':'hu','en':'en','de':'de-AT'}
 CLUB_ORG_ID='https://www.vipach.at/#organization'
 CLUB_WEB_ID='https://www.vipach.at/#website'
-major=['fotoklub.html','bemutatkozas.html','fotokiallitasok.html','magyar-fotografusok.html','media-megjelenesek.html','events.html','kapcsolat.html']
-ex={'hu':'https://exhibition.vipach.at/hu/','en':'https://exhibition.vipach.at/?lang=en','de':'https://exhibition.vipach.at/de/'}
+major=['fotoklub.html','bemutatkozas.html','magyar-fotografusok.html','media-megjelenesek.html','events.html','kapcsolat.html']
+from legacy_redirects import EXHIBITION_ARCHIVE as ex
 portfolio={'hu':'https://www.banhalmiphotography.com/hu/','en':'https://www.banhalmiphotography.com/','de':'https://www.banhalmiphotography.com/de-at/'}
 forigin='https://www.kozpontiszovetseg.at/'
 origin_school='https://www.magyariskola.at/'
@@ -95,11 +95,10 @@ menu_archive = {'hu':'Kiállítási archívum','en':'Exhibition archive','de':'A
 menu_aria = {'hu':'Fő navigáció','en':'Main navigation','de':'Hauptnavigation'}
 language_aria = {'hu':'Oldal nyelve','en':'Site language','de':'Seitensprache'}
 language_names = {'en':'English','de':'Deutsch','hu':'Magyar'}
-compact_pages = ('fotokiallitasok.html','media-megjelenesek.html')
 menu_pages = (
- 'index.html','fotoklub.html','bemutatkozas.html','fotokiallitasok.html','magyar-fotografusok.html',
+ 'index.html','fotoklub.html','bemutatkozas.html','magyar-fotografusok.html',
  'media-megjelenesek.html','events.html','kapcsolat.html',gallery_file,'photostudio.html',
- 'impresszum.html','adatvedelem.html','ai-trust.html','eletemkepe/index.html','asilikeit/index.html',
+ 'impresszum.html','adatvedelem.html','ai-trust.html',
 )
 def menu_url(l,p,url):
  # Keep navigation portable between the canonical domain and the Pages project preview.
@@ -112,7 +111,7 @@ def menu_url(l,p,url):
 
 def menu_markup(l,p):
  c=D['localized'][l]
- titles=dict(zip(major,[*c['labels'][:-1],calendar['localized'][l]['nav'],c['labels'][-1]]))
+ titles=dict(zip(major,[*c['labels'][:2],*c['labels'][3:-1],calendar['localized'][l]['nav'],c['labels'][-1]],strict=True))
  copy=NAV_COPY[l]
  descriptions=iter(copy['items'])
  def text(label, description):
@@ -131,7 +130,7 @@ def menu_markup(l,p):
  rows=(
   (item('fotoklub.html'),item('bemutatkozas.html'),item('magyar-fotografusok.html'),item(studio_base+'?lang='+l,studio_label[l])),
   (item('events.html',menu_events[l]),item(event_albums_url,event_albums_label[l])),
-  (item('fotokiallitasok.html',menu_archive[l]),item(gallery_file,gallery['localized'][l]['nav'])),
+  (item(ex[l],menu_archive[l]),item(gallery_file,gallery['localized'][l]['nav'])),
   (item(D['blog'][l]['category'],journal),item(history_url,hist),item('media-megjelenesek.html')),
  )
  groups=''.join(
@@ -148,7 +147,6 @@ def language_markup(l,p):
  locales=[]
  for k in ['en','de','hu']:
   if p=='index.html': dest=href(k,'')
-  elif p in ('eletemkepe/index.html','asilikeit/index.html'):dest=href(k,p.split('/')[0]+'/')
   else:dest=href(k,p)
   dest=menu_url(l,p,dest)
   active=' aria-current="page"' if k==l else ''
@@ -158,16 +156,14 @@ def language_markup(l,p):
 def replace_menu(s,l,p):
  home=e(menu_url(l,p,href(l,'')),quote=True)
  language=language_markup(l,p)
- if p in compact_pages:
-  # This minimal header does not use the main menu button. Keep the languages
-  # beside its home link, independent of the native navigation disclosures.
-  def compact(m):
-   brand=re.search(r'<a\b.*?</a>',m[2],re.S)
-   if not brand:raise ValueError(f'No compact home link: {l}/{p}')
-   link=re.sub(r'(<a href=")[^"]*',lambda a:a[1]+home,brand[0],count=1)
-   return (m[1]+'<div class="vip-compact-masthead">'+link+language+'</div>'
-           +f'<nav class="vip-nav-compact" aria-label="{menu_aria[l]}">'+menu_markup(l,p)+'</nav></header>')
-  return re.sub(r'(<header\b[^>]*>)(.*?)</header>',compact,s,count=1,flags=re.S)
+ # The inherited press page used an inline masthead without a menu button.
+ if 'vip-compact-masthead' in s:
+  orig=re.search(r'<header\b[^>]*>.*?</header>',s,re.S)
+  src=re.search(r'<header\b[^>]*>.*?</header>',file(l,'bemutatkozas.html').read_text(),re.S)[0]
+  s=s[:orig.start()]+src+s[orig.end():]
+ if 'js/main.js' not in s and p=='media-megjelenesek.html':
+  script=menu_url(l,p,'/js/main.js')
+  s=s.replace('</body>',f'<script src="{script}" defer></script></body>',1)
  def regular(m):
   h=m[0]
   toggle=re.search(r'<button class="menu-toggle"[^>]*>.*?</button>',h,re.S)
@@ -185,7 +181,7 @@ def nav(s,l,p):
  s=replace_menu(s,l,p)
  program=menu_url(l,p,href(l,'events.html'))
  s=re.sub(r'<a href="https://www[.]magyariskola[.]at/event-details/fotoklub-2026"[^>]*>.*?</a>',lambda _: '<a href="'+e(program,quote=True)+'">'+e(menu_events[l])+'</a>',s,flags=re.S)
- s=re.sub(r'(src="[^"]*?/main[.]js)(?:\?[^"]*)?"',r'\1?v=vipach-masthead-20261126"',s,count=1)
+ s=re.sub(r'(src="[^"]*?/main[.]js)(?:\?[^"]*)?"',r'\1?v=vipach-masthead-archive-20261127"',s,count=1)
  s=re.sub(r'<link(?=[^>]*hreflang="x-default")[^>]*>',lambda m:re.sub(r'href="[^"]+"','href="'+B+href('en','' if p=='index.html' else p.replace('/index.html','/'))+'"',m[0]),s)
  return s
 
@@ -375,22 +371,6 @@ def about_links(l,c):
  links+=' '+ext(menu_url(l,'bemutatkozas.html',href(l,'media-megjelenesek.html')),press_label)
  heading={'hu':'A közösség ma','en':'The community today','de':'Die Community heute'}[l]
  return block(heading,'<p class="club-source-links">'+links+'</p>','community-today',True)
-def archive_covers(s,l,p):
- assets={
-  'eletemkepe/':(1000,888,'eletem-kepe-2025-cover.webp'),
-  'asilikeit/':(1000,1000,'as-i-like-it-austria-2025-cover.webp'),
- }
- def with_cover(match):
-  item=match[0]
-  if 'class="vip-archive-cover"' in item:return item
-  for target,(w,h,asset) in assets.items():
-   if not re.search(r'href="[^"]*'+re.escape(target)+'"',item):continue
-   src=menu_url(l,p,'/images/exhibition-covers/'+asset)
-   cover=f'<img class="vip-archive-cover" src="{e(src,quote=True)}" width="{w}" height="{h}" alt="" loading="lazy" decoding="async">'
-   return item.replace('</h2>','</h2>'+cover,1)
-  return item
- return re.sub(r'<article class="card">.*?</article>',with_cover,s,flags=re.S)
-
 def opening_film(l):
  titles={'hu':'A VIPACH fotóklub bemutatkozó filmje','en':'An introduction to the VIPACH photography club','de':'Vorstellungsfilm des VIPACH-Fotoclubs'}
  links={'hu':'A klubfilm megnyitása','en':'Open the club film','de':'Clubfilm öffnen'}
@@ -424,12 +404,12 @@ def homepage(l,c):
   '<div id="join" class="wrap vip-home-how"><h2>'+e(copy['how'])+'</h2><div>'+para(copy['meet'])+para(copy['activities'])
   +'<p class="vip-opening-links">'+ext(link('fotoklub.html'),club_more,'btn btn-outline')+'</p></div></div>'
   +'</section>'
-  +tile_grid(l,(link('magyar-fotografusok.html'),link('fotokiallitasok.html'),link('events.html'),D['blog'][l]['category'],blog_history[l][1],link('kapcsolat.html')))
+  +tile_grid(l,(link('magyar-fotografusok.html'),ex[l],link('events.html'),D['blog'][l]['category'],blog_history[l][1],link('kapcsolat.html')))
  )
 
 def layout(s,l,p):
  # One shared typography layer, loaded after any legacy archive or press page styles.
- css=menu_url(l,p,'/css/club.css')+('?v=heritage-works-20261126' if p=='magyar-fotografusok.html' else '?v=film-first-20261126' if p=='index.html' else '?v=home-directory-20261126' if p=='fotokiallitasok.html' else '?v=accessible-main-20261126')
+ css=menu_url(l,p,'/css/club.css')+('?v=heritage-works-20261126' if p=='magyar-fotografusok.html' else '?v=film-first-20261126' if p=='index.html' else '?v=accessible-main-20261126')
  css+='-paper-masthead'
  source_css=menu_url(l,p,'/css/spontan-editorial.css')+'?v=vipach-editorial-nav-20261127'
  s=re.sub(r'href="([^"?]*css/public-links[.]css)(?:\?[^" ]*)?"',
@@ -504,9 +484,6 @@ def story_chapters(s,l,p):
   intro=d['leads'].get(p) or d['policy'].get(p.removesuffix('.html'))
  if not intro:
   return s
- if p=='fotokiallitasok.html':
-  # Keep the archive policy and evidence intact; the new lead is editorial context.
-  return archive_covers(re.sub(r'(</h1>\s*)(?:<p class="lead">.*?</p>\s*)?(?=<p>)',lambda m:m[1]+'<p class="lead">'+intro+'</p>',s,count=1,flags=re.S),l,p)
  return re.sub(r'(</h1>\s*)(?:<p class="lead">.*?</p>)?',lambda m:m[1]+'<p class="lead">'+intro+'</p>',s,count=1,flags=re.S)
 
 def setup_link(s,p,l):
@@ -536,7 +513,7 @@ if __name__=='__main__':
    if 'id="main"' not in s:s=re.sub(r'(<main)(?=>)',r'\1 id="main"',s,count=1)
    s=setmeta(s,p,title,description,l,p in ('magyar-fotografusok.html',gallery_file))
    t.write_text(setup_link(s,p,l))
-  for p in major+[gallery_file,'index.html','events.html','photostudio.html','impresszum.html','adatvedelem.html','ai-trust.html','eletemkepe/index.html','asilikeit/index.html']:
+  for p in major+[gallery_file,'index.html','events.html','photostudio.html','impresszum.html','adatvedelem.html','ai-trust.html']:
    t=file(l,p); s=nav(t.read_text(),l,p)
    t.write_text(setup_link(s,p,l))
 

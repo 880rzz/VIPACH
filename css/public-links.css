@@ -130,3 +130,22 @@ main :where(p,li,dd,figcaption) :where(a,strong,em){overflow-wrap:anywhere}
  .vip-nav-main .vip-nav-group + .vip-nav-group,.vip-nav-main>.vip-nav-direct{margin-block-start:.35rem}
  .vip-nav-main>.vip-nav-direct,.vip-nav-main .vip-nav-business .vip-nav-direct{padding-block:.45rem}
 }
+
+/* Desktop uses the same hamburger control as mobile, with a narrower panel. */
+@media (min-width:1241px){
+ .vip-masthead-tools>.menu-toggle{display:inline-grid;place-items:center}
+ .nav-bar>.vip-masthead-tools{margin-inline-start:auto}
+ .nav-bar>.vip-nav-main{position:fixed;inset:60px 0 0 auto;width:min(27rem,100vw);height:auto;overflow:auto;overscroll-behavior:contain;z-index:90;display:block;margin:0;padding:1.1rem 1.5rem;background:#fff;border-inline-start:1px solid #ddd9d0}
+ .nav-bar>.vip-nav-main:not(.open){visibility:hidden}
+ .vip-nav-main .vip-nav-sub{position:static;min-width:0;max-width:100%;width:auto;box-shadow:none;border:0}
+ .vip-nav-main .vip-nav-summary,.vip-nav-main>.vip-nav-direct{min-height:48px;border-bottom:1px solid #ddd9d0}
+ .vip-nav-main .vip-nav-copy,.vip-nav-main .vip-nav-business .vip-nav-copy{max-inline-size:none}
+ .vip-nav-main .vip-nav-business{margin-top:1rem;padding:1rem 0 0;border:0;border-top:1px solid #d9cfba}
+}
+@media (min-width:1241px) and (scripting:none){
+ .site-header{position:static}
+ .nav-bar{flex-wrap:wrap}
+ .vip-masthead-tools>.menu-toggle{display:none}
+ .nav-bar>.vip-nav-main:not(.open){position:static;display:flex;visibility:visible;order:1;flex:1 0 100%;flex-wrap:wrap;width:auto;border:0;padding:.3rem 0 .65rem}
+ .vip-nav-main .vip-nav-group[open]{flex-basis:100%}
+}

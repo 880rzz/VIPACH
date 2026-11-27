@@ -53,17 +53,13 @@
 
     if (toggle && nav) {
       toggle.setAttribute('aria-expanded', 'false');
-      const mobileMenu = window.matchMedia('(max-width: 1240px)');
       toggle.addEventListener('click', () => {
         const opening = !nav.classList.contains('open');
         setMenu(opening);
         if (opening) q('summary, a[href]', nav)?.focus({ preventScroll: true });
       });
       nav.addEventListener('click', (event) => {
-        if (event.target.closest('a') && mobileMenu.matches) setMenu(false);
-      });
-      mobileMenu.addEventListener('change', (event) => {
-        if (!event.matches && nav.classList.contains('open')) setMenu(false);
+        if (event.target.closest('a')) setMenu(false);
       });
     }
 

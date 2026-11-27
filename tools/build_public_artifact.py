@@ -52,7 +52,6 @@ ALLOW_EXACT = {
     "ai.txt",
     "llms.txt",
     "llms-full.txt",
-    "data/exhibitions.json",
     "machine-manifest.json",
     "data/partners.json",
     "data/logo-provenance.json",
@@ -117,7 +116,7 @@ def load_json(path: Path) -> dict:
 def approved_site_assets(site_rights: dict) -> dict[str, dict]:
     out = {}
     for asset in site_rights.get("assets", []):
-        if asset.get("path") == RETIRED_HOME_ONLY_COVER:
+        if asset.get("path") in EDITORIAL_COVER_PATHS | {RETIRED_HOME_ONLY_COVER}:
             continue
         if (
             asset.get("publicationStatus") == "approved-for-public-display"
@@ -309,22 +308,16 @@ def main() -> int:
         errors.append(f"unverified image referenced by published HTML/CSS: {len(unverified_required)}")
 
     # Require exact, in-context usage and disallow all article/metadata reuse elsewhere.
-    cover_pages = {"fotokiallitasok.html", "en/fotokiallitasok.html", "de/fotokiallitasok.html"}
     partner_pages = {"bemutatkozas.html", "en/bemutatkozas.html", "de/bemutatkozas.html"}
-    for rel in sorted(EDITORIAL_COVER_PATHS | {PARTNER_MARK_PATH}):
-        is_mark = rel == PARTNER_MARK_PATH
-        allowed_pages = partner_pages if is_mark else cover_pages
-        if not (OUT / rel).is_file():
-            errors.append(f"missing organizer-supplied media from artifact: {rel}")
-            continue
-        for path in list(OUT.rglob("*.html")) + list((OUT / "css").rglob("*.css")):
-            content = path.read_text(encoding="utf-8")
-            allowed = path.relative_to(OUT).as_posix() in allowed_pages
-            img = r'<a class="partner-mark-link" [^>]+><img src="' if is_mark else r'<img class="vip-archive-cover" src="'
-            if content.count(rel) != int(allowed) or (allowed and not re.search(
-                img + r'(?:\./|\.\./)' + re.escape(rel) + '"', content
-            )):
-                errors.append(f"owner-supplied media used outside its approved placement: {rel} / {path.relative_to(OUT)}")
+    if not (OUT / PARTNER_MARK_PATH).is_file():
+        errors.append("missing organizer-supplied partner mark from artifact")
+    for path in list(OUT.rglob("*.html")) + list((OUT / "css").rglob("*.css")):
+        content = path.read_text(encoding="utf-8")
+        allowed = path.relative_to(OUT).as_posix() in partner_pages
+        if content.count(PARTNER_MARK_PATH) != int(allowed) or (allowed and not re.search(
+            r'<a class="partner-mark-link" [^>]+><img src="(?:\./|\.\./)' + re.escape(PARTNER_MARK_PATH) + '"', content
+        )):
+            errors.append(f"partner mark used outside approved placement: {path.relative_to(OUT)}")
 
     for rel, expected_hash in OPENING_FILM_ASSETS.items():
         media = OUT / rel

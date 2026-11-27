@@ -87,5 +87,5 @@ for l in ['en','de','hu']:
    for h in H['photographers']:assert {src['url'] for src in h['sources']}<=set(a.links)
   assert 'id="vipach-entry-language"' not in s
 s=ET.parse(R/'sitemap.xml').getroot()
-assert len(s)==45 and len({u[0].text for u in s})==45
-print('PASS: localized club layout and schedule, two exact community channels, nine blog examples, 18 photographer cards, 45 sitemap pages.')
+assert len(s)==36 and len({u[0].text for u in s})==36
+print('PASS: localized club layout and schedule, two exact community channels, nine blog examples, 18 photographer cards, 36 sitemap pages.')

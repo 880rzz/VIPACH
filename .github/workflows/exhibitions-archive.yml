@@ -31,31 +31,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Validate expanded exhibition inventory and local detail pages
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          import json
-          data=json.loads(Path('data/exhibitions.json').read_text(encoding='utf-8'))
-          assert data.get('canonicalPublicSource') == 'https://github.com/880rzz/Exhibition'
-          exhibitions=data['exhibitions']
-          slugs={x['slug'] for x in exhibitions}
-          required={'eletemkepe','asilikeit','touch-2-0','en-a-no','famme-fatale','spontan-2026','eletem-kepe-2-0','famme-fatale-2-0'}
-          assert required <= slugs, sorted(required-slugs)
-          # Historical inventory names MUST remain listable on the public index.
-          for lang in ('','en/','de/'):
-              listing=Path(lang+'fotokiallitasok.html').read_text(encoding='utf-8')
-              for name in ('Touch 2.0','Én a NŐ','Famme Fatale','As I Like It','SPONTÁN'):
-                  assert name in listing, (lang, name)
-              # Local detail pages for the two Wix-documented 2025 shows.
-              for slug in ('eletemkepe','asilikeit'):
-                  p=Path(lang+slug+'/index.html')
-                  assert p.exists(), p
-                  s=p.read_text(encoding='utf-8')
-                  assert s.count('<h1') == 1
-                  assert 'vipach-works-gallery:start' in s
-                  assert 'role="list"' not in s
-          spontan=next(x for x in exhibitions if x['slug']=='spontan-2026')
-          assert spontan.get('closingDateStatus')=='open-editorial-question'
-          print('Expanded exhibition archive validation OK (no auto-commit)')
-          PY
+      - name: Ensure the club never republishes its retired archive
+        run: python3 tools/check_exhibition_handoff.py

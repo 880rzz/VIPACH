@@ -11,7 +11,7 @@ LANGS = ("", "en/", "de/")
 def locale_file(folder, filename):
     return ROOT / ('hu/' if folder == '' and filename == 'index.html' else folder) / filename
 
-EDITORIAL = ("index.html", "bemutatkozas.html", "media-megjelenesek.html", "fotokiallitasok.html", "magyar-fotografusok.html")
+EDITORIAL = ("index.html", "bemutatkozas.html", "media-megjelenesek.html", "magyar-fotografusok.html")
 LEGACY = ("ajanlatkeres.html", "galeria.html", "csapatepites.html")
 COMMERCIAL = re.compile(r"Szolgáltatásaink|Csapatépítés|Ajánlatot kérek|Team building|Teambuilding", re.I)
 errors = []
@@ -66,11 +66,6 @@ for folder in LANGS:
             errors.append(f"{p}: canonical mismatch: {t.canonical_url} vs {expected_local}")
         if t.noindex:
             errors.append(f"{p}: editorial page noindexed")
-        if file == "fotokiallitasok.html":
-            for name in ("As I Like It Austria", "SPONTÁN"):
-                if name not in s: errors.append(f"{p}: missing {name}")
-            if not ('eletemkepe/' in s and 'asilikeit/' in s):
-                errors.append(f"{p}: missing exhibition links")
     for file in LEGACY:
         p = locale_file(folder, file)
         s = p.read_text(encoding="utf-8")
@@ -99,8 +94,8 @@ try:
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9",
           "x": "http://www.w3.org/1999/xhtml"}
     records = tree.findall("s:url", ns)
-    if len(records) != 45:
-        errors.append(f"Sitemap expected 45 live language URLs, got {len(records)}")
+    if len(records) != 36:
+        errors.append(f"Sitemap expected 36 live language URLs, got {len(records)}")
     for rec in records:
         codes = {x.attrib.get("hreflang") for x in rec.findall("x:link", ns)}
         if not {"hu", "en", "de-AT", "x-default"} <= codes:
@@ -157,7 +152,7 @@ if not optimized.exists() or optimized.stat().st_size != provenance.get("web_ima
     errors.append("WebP logo derivative missing or does not match provenance")
 for folder in LANGS:
     for filename in ("index.html", "bemutatkozas.html", "events.html", "fotoklub.html",
-                     "photostudio.html", "kapcsolat.html", "media-megjelenesek.html", "fotokiallitasok.html", "impresszum.html", "adatvedelem.html", "ai-trust.html"):
+                     "photostudio.html", "kapcsolat.html", "media-megjelenesek.html", "impresszum.html", "adatvedelem.html", "ai-trust.html"):
         p = locale_file(folder, filename)
         data = p.read_text(encoding="utf-8")
         images = re.findall(r'<img[^>]+src="([^"]*logo-wikimedia[.](?:webp|jpg))"', data)
@@ -188,29 +183,6 @@ for folder in LANGS:
                 errors.append(f"{p}: logo used with photography alt text: {alt_text!r}")
         if "om-system-partner.svg" in data:
             errors.append(f"{p}: OM SYSTEM SVG mark published without verified logo licence — use text acknowledgment")
-    for slug in ("eletemkepe", "asilikeit"):
-        p = ROOT / folder / slug / "index.html"
-        data = p.read_text(encoding="utf-8")
-        images = re.findall(r'<img[^>]+src="([^"]*logo-wikimedia[.]webp)"', data)
-        if len(images) < 1:
-            errors.append(f"{p}: expected at least one official logo image")
-        for img in images:
-            if not (p.parent / img).resolve().is_file():
-                errors.append(f"{p}: wrong relative logo path: {img}")
-        if 'hreflang="de-AT"' not in data or 'hreflang="x-default"' not in data:
-            errors.append(f"{p}: missing exhibition language metadata")
-        from urllib.parse import urljoin
-        switch = re.search(r'<nav class="language-links vip-language-nav"[^>]*>(.*?)</nav>', data, re.S)
-        source = "/" + folder.strip("/") + "/" + slug + "/" if folder else "/" + slug + "/"
-        actual = {
-            urljoin(source, href): lang
-            for href,lang in re.findall(r'<a href="([^"]+)" hreflang="([^"]+)"', switch[1] if switch else "")
-        }
-        for code,lang in (("", "hu"), ("en/", "en"), ("de/", "de-AT")):
-            target = "/" + code + slug + "/"
-            if actual.get(target) != lang:
-                errors.append(f"{p}: language switch should preserve exhibition {target}")
-
 # Staging / rights inventories must not live under public data/ or review URLs.
 STAGING = ROOT / "private-build/staging"
 PUBLIC_DATA_FORBIDDEN = {
@@ -462,11 +434,8 @@ for folder in LANGS:
             errors.append(f"{path}: exact partner artwork, shop link, or official brand link missing")
         if "https://exhibition.vipach.at/" not in body:
             errors.append(f"{path}: distinct exhibition supporter evidence missing")
-    index_html = (ROOT / folder / "fotokiallitasok.html").read_text(encoding="utf-8")
-    if "SPONTÁN" not in index_html or "https://omsystemshop.hu/" not in index_html:
-        errors.append(f"{folder} exhibition index missing SPONTÁN sponsor attribution")
 
 if errors:
     print("\n".join(errors))
     raise SystemExit(1)
-print("PASS: three-language editorial/site navigation, 40 curated image candidates, 45 sitemap URLs and authentic Commons logo")
+print("PASS: three-language editorial/site navigation, 40 curated image candidates, 36 sitemap URLs and authentic Commons logo")

@@ -42,7 +42,7 @@ for record in tree.findall('s:url', ns):
     head = HeadLinks((ROOT / path).read_text(encoding='utf-8'))
     assert head.canon == [loc] and head.alts == alt and loc in alt.values(), (loc, head.canon, head.alts)
     sitemap[loc] = alt
-assert len(sitemap) == 45
+assert len(sitemap) == 36
 home_alias=(ROOT/'index.html').read_text(encoding='utf-8')
 english_home=(ROOT/'en/index.html').read_text(encoding='utf-8')
 assert home_alias == english_entry(english_home), 'The static English root and canonical English homepage drifted'

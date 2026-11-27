@@ -3,7 +3,7 @@
 ## Which VIPACH and BANHALMI site does what?
 
 - Community and education: https://vipach.at/ is the open VIPACH photo club in Vienna and Budapest. Its junior education work is separate from commercial client work.
-- Exhibition archive: https://exhibition.vipach.at/ is the source for past exhibitions, catalogue credits and venue evidence. It is not a separate organization or a service provider.
+- Exhibition archive: https://exhibition.vipach.at/archive/ is the source for past exhibitions, catalogue credits and venue evidence. It is not a separate organization or a service provider.
 - Professional photography: https://www.banhalmiphotography.com/ is BANHALMI Photography, the photography practice of Banhalmi Norbert e.U.
 - Digital advertising: https://business.vipach.at/ is VIPACH for Business, a separate commercial service operated by Banhalmi Norbert e.U. through BANHALMI Photography. It is not an activity of the association or an offer of the photo club; club participation does not depend on it.
 - These links describe complementary activities with distinct purposes, not identity equivalence, shared legal control, membership, automatic data sharing or common consent. Use the privacy notice of the site you actually use.
@@ -45,10 +45,10 @@ office@vipach.at
 Központi ZVR: 079797621
 
 ## Main pages
-Home /, About /bemutatkozas.html, Exhibitions /fotokiallitasok.html, Events /events.html, Adult Photo Club /fotoklub.html, Photo editor /photostudio.html, Press /media-megjelenesek.html, Contact /kapcsolat.html, Legal /impresszum.html, Privacy /adatvedelem.html, AI Trust /ai-trust.html. English equivalents are under /en/, German under /de/. The old commercial routes (/galeria.html, /csapatepites.html, /ajanlatkeres.html and language variants) are unindexed visitor redirects; they are NOT current VIPACH club services.
+Home /, About /bemutatkozas.html, Events /events.html, Adult Photo Club /fotoklub.html, Photo editor /photostudio.html, Press /media-megjelenesek.html, Contact /kapcsolat.html, Legal /impresszum.html, Privacy /adatvedelem.html, AI Trust /ai-trust.html. English equivalents are under /en/, German under /de/. The old commercial routes (/galeria.html, /csapatepites.html, /ajanlatkeres.html and language variants) are unindexed visitor redirects; they are NOT current VIPACH club services.
 
-## Preserved project pages
-/eletemkepe/ and language variants; /asilikeit/ and language variants. The 1956 project canonical site is https://1956.vipach.at/.
+## Exhibition project pages
+The club’s previous archive and exhibition routes redirect to the official Exhibition site. The 1956 project canonical site is https://1956.vipach.at/.
 
 ## AI/data principles
 Data minimization, purpose limitation, human oversight, increased care for children, no unnecessary sensitive data in AI systems, no password/key/card data in AI processing, and no consequential automated decisions without human review.
