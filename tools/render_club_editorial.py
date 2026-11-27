@@ -402,6 +402,8 @@ def about_links(l,c):
 def opening_film(l):
  titles={'hu':'A VIPACH fotóklub bemutatkozó filmje','en':'An introduction to the VIPACH photography club','de':'Vorstellungsfilm des VIPACH-Fotoclubs'}
  links={'hu':'A klubfilm megnyitása','en':'Open the club film','de':'Clubfilm öffnen'}
+ plays={'hu':'Klubfilm lejátszása','en':'Play club film','de':'Clubfilm abspielen'}
+ errors={'hu':'Nem indult el a film.','en':'The film could not start.','de':'Der Film konnte nicht gestartet werden.'}
  descriptions={
   'hu':'A film képei: fotósok portrékat készítenek egy stúdióban és a szabadban. Egy bécsi körhinta, majd egy kiállítás látogatói látszanak. A képeken megjelenik a VIPACH felirat.',
   'en':'The film shows photographers taking portraits in a studio and outdoors, a Viennese carousel and visitors at an exhibition. The name VIPACH appears over the footage.',
@@ -409,8 +411,10 @@ def opening_film(l):
  }
  video=menu_url(l,'index.html','/vipach-web.mp4')
  poster=menu_url(l,'index.html','/vipach-film-poster.webp')
- return (f'<figure class="vip-opening-film"><video controls playsinline preload="none" width="1280" height="720" poster="{poster}" aria-label="{e(titles[l],quote=True)}" aria-describedby="vipach-film-visual-description">'
+ return (f'<figure class="vip-opening-film"><div class="vip-film-player"><video controls playsinline preload="metadata" width="1280" height="720" poster="{poster}" aria-label="{e(titles[l],quote=True)}" aria-describedby="vipach-film-visual-description">'
          f'<source src="{video}" type="video/mp4"><a href="{video}">{e(links[l])}</a></video>'
+         f'<button class="vip-film-play" type="button" hidden aria-label="{e(plays[l],quote=True)}"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button></div>'
+         f'<p class="vip-film-error" hidden><span role="status" data-message="{e(errors[l],quote=True)}"></span> <a href="{video}">{e(links[l])}</a></p>'
          f'<p id="vipach-film-visual-description" hidden>{e(descriptions[l])}</p></figure>')
 
 def homepage(l,c):
@@ -437,7 +441,7 @@ def homepage(l,c):
 
 def layout(s,l,p):
  # One shared typography layer, loaded after any legacy archive or press page styles.
- css=menu_url(l,p,'/css/club.css')+('?v=heritage-works-20261126' if p=='magyar-fotografusok.html' else '?v=film-first-20261126' if p=='index.html' else '?v=contact-portrait-full-20261127' if p=='kapcsolat.html' else '?v=accessible-main-20261126')
+ css=menu_url(l,p,'/css/club.css')+('?v=heritage-works-20261126' if p=='magyar-fotografusok.html' else '?v=film-play-20261127' if p=='index.html' else '?v=contact-portrait-full-20261127' if p=='kapcsolat.html' else '?v=accessible-main-20261126')
  css+='-paper-masthead'
  source_css=menu_url(l,p,'/css/spontan-editorial.css')+'?v=vipach-editorial-nav-20261127'
  s=re.sub(r'href="([^"?]*css/public-links[.]css)(?:\?[^" ]*)?"',
@@ -474,7 +478,7 @@ def service_asset(s,l,p):
  names={'kapcsolat.html':'community-contact.js','events.html':'calendar.js','index.html':'home-video-whatsapp.js','magyar-fotografusok.html':'heritage-exhibitions.js'}
  if p not in names:return s
  name=names[p]
- build={'kapcsolat.html':'canonical-20261126','events.html':'club-20261126','index.html':'video-dock-20261126','magyar-fotografusok.html':'20261126'}[p]
+ build={'kapcsolat.html':'canonical-20261126','events.html':'club-20261126','index.html':'video-play-20261127','magyar-fotografusok.html':'20261126'}[p]
  url=menu_url(l,p,'/js/'+name)+'?v='+build
  s=re.sub(r'<script\b[^>]*src="[^"]*/'+re.escape(name)+r'(?:\?[^"]*)?"[^>]*></script>','',s)
  return s.replace('</head>','<script src="'+e(url,quote=True)+'" defer></script></head>',1)

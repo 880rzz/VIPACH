@@ -52,7 +52,7 @@ for k in ('en','de','hu'):
  assert 'adatvedelem.html#google-calendar' in events
  assert privacy.count('id="google-calendar"') == 1
  assert 'https://policies.google.com/privacy?hl='+k in privacy
- assert 'js/home-video-whatsapp.js?v=video-dock-20261126' in home
+ assert 'js/home-video-whatsapp.js?v=video-play-20261127' in home
  assert 'home-video-whatsapp.js' not in contact and 'home-video-whatsapp.js' not in events
  cta = re.search(r'<a class="btn btn-outline vip-event-signup" href="([^"]+)"',events)[1]
  suffix='' if k=='hu' else k+'/'
