@@ -310,29 +310,12 @@ for exhibition in works_catalog.get("exhibitions", []):
         errors.append(f"{exhibition.get('exhibitionId')}: withheldRightsReviewCount mismatch")
     if len(prior_only_ids) != exhibition.get("priorWixPublicationOnlyCount"):
         errors.append(f"{exhibition.get('exhibitionId')}: priorWixPublicationOnlyCount mismatch")
-    # Public pages: gallery marker present; no unverified/withheld image filenames.
+    # The Exhibit domain now owns the galleries; the club's redirects must not display any works.
     for folder in ("", "en", "de"):
-        page = (
-            ROOT / exhibition["exhibitionId"] / "index.html"
-            if folder == ""
-            else ROOT / folder / exhibition["exhibitionId"] / "index.html"
-        )
-        body = page.read_text(encoding="utf-8") if page.is_file() else ""
-        if "vipach-works-gallery:start" not in body or "works-gallery" not in body:
-            errors.append(f"{page}: credited works gallery missing")
-        if 'role="list"' in body:
-            errors.append(f"{page}: invalid role=list on works gallery")
-        for work in exhibition.get("works", []):
-            fname = Path(work["image"]["path"]).name
-            publishable = (
-                work.get("publicationStatus") == "approved-for-public-display"
-                and work.get("publicReleaseApproved") is True
-                and work.get("licenseVerificationStatus") == "verified"
-            )
-            if not publishable and fname in body:
-                errors.append(f"{page}: unverified/withheld image published: {fname}")
-            if publishable and fname not in body:
-                errors.append(f"{page}: licence-verified image missing from gallery: {fname}")
+        page = ROOT / folder / exhibition["exhibitionId"] / "index.html"
+        body = page.read_text(encoding="utf-8")
+        if 'http-equiv="refresh"' not in body or '<img' in body or 'vipach-works-gallery:' in body:
+            errors.append(f"{page}: retired club gallery must only forward to Exhibition")
 
 # Validate CMS staging exports from the private build tree only.
 wix_stage = json.loads((STAGING / "wix-2025-artworks-staging.json").read_text(encoding="utf-8"))
