@@ -28,9 +28,9 @@ for lang, archive in EXHIBITION_ARCHIVE.items():
         header = re.search(r'<header\b.*?</header>',html,re.S)[0]
         assert 'aria-controls="site-nav"' in header and 'id="site-nav"' in header, (lang,page)
         assert header.count(f'href="{archive}"')==1, (lang,page)
-        direct = re.search(r'<a class="top-link vip-nav-direct" href="'+re.escape(archive)+r'"(?P<attrs>[^>]*)>(?P<body>.*?)</a>',header,re.S)
+        direct = re.search(r'<a class="top-link vip-nav-direct vip-nav-row" href="'+re.escape(archive)+r'"(?P<attrs>[^>]*)>(?P<body>.*?)</a>',header,re.S)
         assert direct and f'>{menu_exhibitions[lang]}</span>' in direct["body"], (lang,page)
-        assert 'target=' not in direct["attrs"] and "vip-nav-bullet" not in direct["body"], (lang,page)
+        assert 'target=' not in direct["attrs"] and direct["body"].startswith('<span class="vip-nav-bullet" aria-hidden="true">•</span>'), (lang,page)
         assert all(archive not in group for group in re.findall(r'<details\b.*?</details>',header,re.S)), (lang,page)
         assert not re.search(r'href="[^"]*fotokiallitasok[.]html',html), (lang,page)
     home = file(lang,'index.html').read_text()

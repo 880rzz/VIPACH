@@ -53,7 +53,7 @@ for k in ('en','de','hu'):
  assert privacy.count('id="google-calendar"') == 1
  assert privacy.count('id="youtube-video"') == 1
  assert 'https://policies.google.com/privacy?hl='+k in privacy
- assert 'js/home-video-whatsapp.js?v=video-youtube-20261127' in home
+ assert 'js/home-video-whatsapp.js?v=video-youtube-player-20261127' in home
  assert 'home-video-whatsapp.js' not in contact and 'home-video-whatsapp.js' not in events
  cta = re.search(r'<a class="btn btn-outline vip-event-signup" href="([^"]+)"',events)[1]
  suffix='' if k=='hu' else k+'/'

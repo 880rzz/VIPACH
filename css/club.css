@@ -239,14 +239,6 @@ a.vip-home-tile::after { content:none!important; }
 @media(max-width:760px) {
   .vip-editorial .vip-opening .vip-opening-story { padding-block:1.2rem 1.45rem; }
 }
-.vip-opening-film video {
-  display:block;
-  width:100%;
-  height:auto;
-  aspect-ratio:16/9;
-  object-fit:contain;
-  background:#111;
-}
 #main[tabindex="-1"] {
   scroll-margin-block-start:calc(var(--vip-masthead-row,60px) + var(--vip-masthead-border,1px) + .75rem);
 }
@@ -263,52 +255,18 @@ a.vip-home-tile::after { content:none!important; }
 
 .vip-editorial .vip-opening-title .vip-opening-definition { max-width:42ch; margin:.9rem 0 0; color:var(--mag-muted,#515156); font-size:var(--vip-copy); line-height:1.58; }
 
-/* Keep a visible play action over the poster without covering the native controls. */
-.vip-film-player { position:relative; }
-.vip-film-play {
-  position:absolute;
-  inset:50% auto auto 50%;
-  transform:translate(-50%,-50%);
-  display:grid;
-  place-items:center;
-  width:3.25rem;
-  height:3.25rem;
-  padding:0;
-  border:1px solid currentColor;
-  border-radius:5px;
-  background:#141414;
-  color:#fff;
-  cursor:pointer;
+/* The native YouTube player replaces the consent panel; no custom cover or play overlay. */
+.vip-film-player { position:relative; inline-size:100%; min-inline-size:0; aspect-ratio:16/9; min-block-size:200px; background:#151515; color:#fff; border-radius:5px; overflow:hidden; }
+.vip-film-player iframe { position:absolute; inset:0; display:block; width:100%; height:100%; border:0; }
+.vip-film-consent { display:grid; place-content:center; justify-items:center; gap:.4rem; height:100%; padding:.65rem; text-align:center; }
+.vip-film-consent p { max-width:46ch; margin:0; color:#f2f2ef; font-size:.8rem; line-height:1.35; }
+.vip-film-consent a { color:#fff; border-block-end:1px solid currentColor; }
+.vip-film-consent[hidden],.vip-film-enable[hidden],.vip-film-disable[hidden] { display:none; }
+.vip-film-enable,.vip-film-disable {
+  min-height:44px; padding:.35rem .75rem; border:1px solid currentColor; border-radius:5px;
+  background:transparent; color:inherit; font:inherit; font-size:.85rem; cursor:pointer;
 }
-.vip-film-play:hover { background:#383838; }
-.vip-film-play:focus-visible { outline:2px solid #fff; outline-offset:3px; }
-.vip-film-play[hidden], .vip-film-error[hidden] { display:none; }
-.vip-film-error { margin:.75rem 0 0; }
-.vip-film-error a { text-decoration:underline; }
-
-/* A slow connection must not make a successful tap look ignored. */
-.vip-film-wait { display:none; }
-.vip-film-play[aria-busy="true"] { width:auto; min-width:3.25rem; padding-inline:1rem; cursor:progress; }
-.vip-film-play[aria-busy="true"] svg { display:none; }
-.vip-film-play[aria-busy="true"] .vip-film-wait { display:inline; }
-.vip-film-status { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
-
-/* Click-to-load YouTube facade: no external media until activation. */
-.vip-film-player { aspect-ratio:16/9; background:#111; border-radius:5px; overflow:hidden; }
-.vip-film-poster,.vip-film-player iframe { display:block; width:100%; height:100%; border:0; }
-.vip-film-poster { object-fit:cover; }
-.vip-film-poster[hidden],.vip-film-notice[hidden],.vip-film-controls[hidden] { display:none; }
-.vip-film-notice {
-  position:absolute; inset:auto .5rem .5rem; width:fit-content; max-width:calc(100% - 1rem);
-  margin:0 auto; padding:.25rem .45rem; border-radius:5px;
-  background:#141414; color:#fff; font-size:.75rem; line-height:1.2; text-align:center;
-  pointer-events:none;
-}
-.vip-film-controls { display:flex; align-items:center; flex-wrap:wrap; gap:.65rem 1rem; margin-block:.75rem; }
-.vip-film-controls a { text-decoration:underline; }
-.vip-film-status:not(:empty) {
-  z-index:1; inset:50% auto auto 50%; transform:translate(-50%,-50%);
-  width:max-content; height:auto; max-width:calc(100% - 1rem); overflow:visible; clip-path:none;
-  white-space:normal; padding:.5rem .7rem; border-radius:5px;
-  background:#141414; color:#fff; font-size:.875rem; text-align:center; pointer-events:none;
-}
+.vip-film-enable:hover { background:#353432; }
+.vip-film-enable:focus-visible,.vip-film-consent a:focus-visible { outline:2px solid #fff; outline-offset:2px; }
+.vip-film-controls { display:flex; justify-content:flex-end; align-items:center; flex-wrap:wrap; gap:.4rem .8rem; margin-block:.45rem; font-size:.8rem; }
+.vip-film-controls a { display:inline-flex; align-items:center; min-height:44px; }

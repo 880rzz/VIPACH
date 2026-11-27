@@ -39,12 +39,11 @@ a.btn,button.btn{border-radius:5px!important}
 .vip-nav-main,.vip-nav-compact{gap:clamp(.45rem,1.12vw,1rem)}
 .vip-nav-compact{display:flex;flex-wrap:wrap;align-items:center}
 .vip-nav-group{position:relative;min-width:0}
-.vip-nav-summary,.vip-nav-compact a.vip-nav-direct{display:flex;align-items:center;min-height:44px}
-.vip-nav-summary{cursor:pointer;list-style:none;gap:.45em;font-size:.88rem;white-space:nowrap}
+.vip-nav-compact a.vip-nav-direct{display:flex;align-items:center;min-height:44px}
+.vip-nav-summary{list-style:none}
 .vip-nav-summary::-webkit-details-marker{display:none}
 .vip-nav-summary::marker{content:""}
 .vip-nav-plus,.vip-nav-bullet{flex:none;color:inherit;font-weight:700}
-.vip-nav-summary:hover,.vip-nav-group[open]>.vip-nav-summary{color:var(--vip-link-gold-hover)}
 .vip-nav-sub{position:absolute;z-index:101;top:100%;inset-inline-start:0;min-width:min(14rem,90vw);width:max-content;max-width:min(20rem,90vw);list-style:none;margin:0;padding:.3rem .45rem;background:#fff;color:#242424;border:1px solid #ddd9d0;border-radius:.6rem;box-shadow:0 8px 24px #0002}
 .vip-nav-sub li{margin:0;padding:0}
 .vip-nav-group .vip-nav-sub-link{display:flex;align-items:center;gap:.55rem;min-height:44px;padding:.35rem .65rem;color:#35312b;text-decoration:none;font-size:.86rem;line-height:1.3;overflow-wrap:anywhere}
@@ -76,7 +75,6 @@ header:has(>.vip-compact-masthead){display:block}
 @media(max-width:1240px){
  .nav-links.vip-nav-main:not(.open){visibility:hidden}
  .nav-links.vip-nav-main.open{visibility:visible}
- .vip-nav-main .vip-nav-summary{min-height:48px;border-bottom:1px solid #ddd9d0}
  .vip-nav-main .vip-nav-sub{position:static;min-width:0;width:auto;max-width:none;padding:.2rem 0 .2rem .55rem;border:0;border-radius:0;box-shadow:none}
 }
 @media(max-width:760px){
@@ -108,8 +106,15 @@ main :where(p,li,dd,figcaption) :where(a,strong,em){overflow-wrap:anywhere}
 .vip-nav-copy{display:grid;gap:.22rem;min-inline-size:0;line-height:1.25}
 .vip-nav-name{font-weight:650}
 .vip-nav-description{display:block;color:#57534a;font-size:.74rem;font-weight:400;line-height:1.32;white-space:normal;overflow-wrap:normal}
-.vip-nav-summary{align-items:start;padding-block:.5rem;white-space:normal}
-.vip-nav-plus{line-height:1.25}
+.nav-links.vip-nav-main .top-link.vip-nav-row{
+ display:flex;width:100%;min-height:48px;align-items:start;justify-content:start;gap:.45em;
+ padding:.5rem 0;border:0;border-block-end:1px solid #ddd9d0;
+ color:#4c4c51;font-size:.88rem;line-height:1.25;white-space:normal;cursor:pointer
+}
+.nav-links.vip-nav-main .top-link.vip-nav-row:hover,
+.nav-links.vip-nav-main .vip-nav-group[open]>.vip-nav-row{color:var(--vip-link-gold-hover)}
+.vip-nav-row:focus-visible{outline:2px solid var(--vip-link-gold-hover);outline-offset:-2px}
+.vip-nav-row>:is(.vip-nav-plus,.vip-nav-bullet){inline-size:1em;line-height:1.25;text-align:center}
 .vip-nav-group .vip-nav-sub-link{align-items:start;padding-block:.55rem;border-radius:5px}
 .vip-nav-sub li + li{margin-block-start:.25rem}
 .vip-nav-business{min-inline-size:0;padding-inline-start:.8rem;border-inline-start:1px solid #d9cfba}
@@ -127,8 +132,7 @@ main :where(p,li,dd,figcaption) :where(a,strong,em){overflow-wrap:anywhere}
   flex-basis:100%;margin-block-start:.8rem;padding:.8rem 0 .2rem;border:0;border-block-start:1px solid #d9cfba
  }
  .vip-nav-business-label{display:block}
- .vip-nav-main .vip-nav-group + .vip-nav-group,.vip-nav-main>.vip-nav-direct{margin-block-start:.35rem}
- .vip-nav-main>.vip-nav-direct,.vip-nav-main .vip-nav-business .vip-nav-direct{padding-block:.45rem}
+ .vip-nav-main .vip-nav-business .vip-nav-direct{padding-block:.45rem}
 }
 
 /* Desktop uses the same hamburger control as mobile, with a narrower panel. */
@@ -138,7 +142,6 @@ main :where(p,li,dd,figcaption) :where(a,strong,em){overflow-wrap:anywhere}
  .nav-bar>.vip-nav-main{position:fixed;inset:60px 0 0 auto;width:min(27rem,100vw);height:auto;overflow:auto;overscroll-behavior:contain;z-index:90;display:block;margin:0;padding:1.1rem 1.5rem;background:#fff;border-inline-start:1px solid #ddd9d0}
  .nav-bar>.vip-nav-main:not(.open){visibility:hidden}
  .vip-nav-main .vip-nav-sub{position:static;min-width:0;max-width:100%;width:auto;box-shadow:none;border:0}
- .vip-nav-main .vip-nav-summary,.vip-nav-main>.vip-nav-direct{min-height:48px;border-bottom:1px solid #ddd9d0}
  .vip-nav-main .vip-nav-copy,.vip-nav-main .vip-nav-business .vip-nav-copy{max-inline-size:none}
  .vip-nav-main .vip-nav-business{margin-top:1rem;padding:1rem 0 0;border:0;border-top:1px solid #d9cfba}
 }

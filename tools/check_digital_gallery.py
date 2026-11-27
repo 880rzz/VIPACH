@@ -87,6 +87,10 @@ for locale, groups in menu_groups.items():
     assert urljoin(site_base+href(locale,site_path)[1:],link) == site_base+expected[1:], (locale,page,link,expected)
   details = re.findall(r'<details class="vip-nav-group" name="vipach-navigation">(.*?)</details>', menu, re.S)
   assert len(details) == 4 and menu.count('vip-nav-direct') == 3, (locale,page)
+  direct_rows = re.findall(r'<a class="top-link vip-nav-direct vip-nav-row" href="([^"]+)"[^>]*><span class="vip-nav-bullet" aria-hidden="true">•</span>', menu)
+  assert len(direct_rows) == 2 and direct_rows[0].startswith('https://exhibition.vipach.at/') and direct_rows[1].endswith('/kapcsolat.html'), (locale,page,direct_rows)
+  assert sum('class="top-link vip-nav-summary vip-nav-row"' in group for group in details) == 4, (locale,page)
+  assert 'vip-nav-row' not in menu.split('class="vip-nav-business"',1)[1], (locale,page)
   assert [len(re.findall('vip-nav-bullet', row)) for row in details] == [4,2,5,3]
   for heading, row in zip(groups, details):
    assert 'aria-hidden="true">+</span>' in row and '<span class="vip-nav-name">'+heading+'</span>' in row
