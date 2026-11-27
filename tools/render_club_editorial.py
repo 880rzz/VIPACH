@@ -316,7 +316,7 @@ def events_calendar(l):
  url=calendar['url']+'&hl='+l
  signup=menu_url(l,'events.html',href(l,'kapcsolat.html')+'?topic=event#inquiry')
  section='<div class="vip-calendar-shell" data-vip-calendar="'+e(url,quote=True)+'" data-show="'+e(c['show'],quote=True)+'" data-hide="'+e(c['hide'],quote=True)+'">'
- privacy=menu_url(l,'events.html',href(l,'adatvedelem.html'))
+ privacy=menu_url(l,'events.html',href(l,'adatvedelem.html')+'#google-calendar')
  section+='<p class="vip-calendar-privacy">'+e(c['privacy'])+' <a class="club-inline" href="'+e(privacy,quote=True)+'">'+e(c['privacyLink'])+'</a></p>'
  section+='<div class="vip-calendar-actions"><button type="button" class="btn btn-solid" data-calendar-toggle aria-expanded="false" aria-controls="vip-calendar-panel" hidden>'+e(c['show'])+'</button>'+ext(url,c['open'],'btn btn-outline',strong_external=True)
  section+='<a class="btn btn-outline vip-event-signup" href="'+e(signup,quote=True)+'">'+e(c['signup'])+'</a></div>'
