@@ -19,6 +19,8 @@ for k in ('en','de','hu'):
   assert '/events.html"' in s
  assert contact.count('class="club-card contact-team-person"')==6
  assert contact.count('class="team-portrait"')==6
+ assert 'club.css?v=contact-portrait-full-20261127-paper-masthead' in contact
+ assert '.team-portrait img{width:100%}' in (root/'css/club.css').read_text()
  assert 'mariann-kobzi' not in contact
  prefix='' if k=='en' else k+'/'
  for p in data['people']:

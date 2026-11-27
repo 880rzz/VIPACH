@@ -44,7 +44,7 @@
 .heritage-venues [hidden]{display:none!important}
 
 .team-portrait{margin:1rem 0}
-.team-portrait img{width:min(100%,11rem)}
+.team-portrait img{width:100%}
 .team-portrait figcaption,.team-profile-source{font-size:.85rem;color:var(--muted)}
 .team-portrait figcaption a{min-height:0!important}
 

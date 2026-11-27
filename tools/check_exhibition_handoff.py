@@ -3,7 +3,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 from legacy_redirects import ROOT, EXHIBITION_ARCHIVE, route_map, verify
-from render_club_editorial import file, menu_pages
+from render_club_editorial import file, menu_pages, menu_exhibitions
 import re
 
 routes = route_map()
@@ -28,6 +28,10 @@ for lang, archive in EXHIBITION_ARCHIVE.items():
         header = re.search(r'<header\b.*?</header>',html,re.S)[0]
         assert 'aria-controls="site-nav"' in header and 'id="site-nav"' in header, (lang,page)
         assert header.count(f'href="{archive}"')==1, (lang,page)
+        direct = re.search(r'<a class="top-link vip-nav-direct" href="'+re.escape(archive)+r'"(?P<attrs>[^>]*)>(?P<body>.*?)</a>',header,re.S)
+        assert direct and f'>{menu_exhibitions[lang]}</span>' in direct["body"], (lang,page)
+        assert 'target=' not in direct["attrs"] and "vip-nav-bullet" not in direct["body"], (lang,page)
+        assert all(archive not in group for group in re.findall(r'<details\b.*?</details>',header,re.S)), (lang,page)
         assert not re.search(r'href="[^"]*fotokiallitasok[.]html',html), (lang,page)
     home = file(lang,'index.html').read_text()
     assert re.search(r'class="vip-home-tile" [^>]*href="'+re.escape(archive)+r'"',home), lang

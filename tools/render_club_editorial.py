@@ -102,12 +102,12 @@ def setmeta(s,p,t,desc,l,new=False):
   s=s.replace('</head>','<script type="application/ld+json">'+json.dumps(schema,ensure_ascii=False).replace('<','\\u003c')+'</script></head>',1)
  return s
 menu_groups = {
- 'hu': ('Közösség', 'Programok', 'Kiállítások', project_1956.COPY['hu']['nav'][0], 'Olvasnivaló'),
- 'en': ('Community', 'Events', 'Exhibitions', project_1956.COPY['en']['nav'][0], 'Explore'),
- 'de': ('Community', 'Veranstaltungen', 'Ausstellungen', project_1956.COPY['de']['nav'][0], 'Lesestoff'),
+ 'hu': ('Közösség', 'Programok', project_1956.COPY['hu']['nav'][0], 'Olvasnivaló'),
+ 'en': ('Community', 'Events', project_1956.COPY['en']['nav'][0], 'Explore'),
+ 'de': ('Community', 'Veranstaltungen', project_1956.COPY['de']['nav'][0], 'Lesestoff'),
 }
 menu_events = {'hu':'Programnaptár','en':'Events calendar','de':'Veranstaltungskalender'}
-menu_archive = {'hu':'Kiállítási archívum','en':'Exhibition archive','de':'Ausstellungsarchiv'}
+menu_exhibitions = {'hu':'Kiállításaink','en':'Our exhibitions','de':'Unsere Ausstellungen'}
 menu_aria = {'hu':'Fő navigáció','en':'Main navigation','de':'Hauptnavigation'}
 language_aria = {'hu':'Oldal nyelve','en':'Site language','de':'Seitensprache'}
 language_names = {'en':'English','de':'Deutsch','hu':'Magyar'}
@@ -145,22 +145,24 @@ def menu_markup(l,p):
   return f'<li>{link}</li>' if bullet else link
  journal={'en':'VIPACH Blog','de':'VIPACH-Blog','hu':'VIPACH blog'}[l]
  hist,history_url=blog_history[l]
- rows=(
-  (item('fotoklub.html'),item('bemutatkozas.html'),item('magyar-fotografusok.html'),item(studio_base+'?lang='+l,studio_label[l])),
-  (item('events.html',menu_events[l]),item(event_albums_url,event_albums_label[l])),
-  (item(ex[l],menu_archive[l]),item(gallery_file,gallery['localized'][l]['nav'])),
-  (item(project_1956.PAGE,labels[2]),item(project_1956.COMMUNITY,labels[4],source_lang='hu'),item(project_1956.PIANO,labels[6],source_lang='hu'),item(project_1956.VFN,labels[8],source_lang='en')),
+ community=(item('fotoklub.html'),item('bemutatkozas.html'),item('magyar-fotografusok.html'),item(studio_base+'?lang='+l,studio_label[l]))
+ events=(item('events.html',menu_events[l]),item(event_albums_url,event_albums_label[l]))
+ exhibitions=item(ex[l],menu_exhibitions[l],bullet=False)
+ gallery_item=item(gallery_file,gallery['localized'][l]['nav'])
+ rows=(community,events,
+  (item(project_1956.PAGE,labels[2]),item(project_1956.COMMUNITY,labels[4],source_lang='hu'),item(project_1956.PIANO,labels[6],source_lang='hu'),item(project_1956.VFN,labels[8],source_lang='en'),gallery_item),
   (item(D['blog'][l]['category'],journal),item(history_url,hist),item('media-megjelenesek.html')),
  )
- groups=''.join(
+ groups=[
   '<details class="vip-nav-group" name="vipach-navigation"><summary class="top-link vip-nav-summary">'
   '<span class="vip-nav-plus" aria-hidden="true">+</span>'+text(label,description)+'</summary>'
   '<ul class="vip-nav-sub">'+''.join(items)+'</ul></details>'
-  for label,description,items in zip(menu_groups[l],(*copy['groups'][:3],labels[1],*copy['groups'][3:]),rows)
- )
+  for label,description,items in zip(menu_groups[l],(*copy['groups'][:2],labels[1],*copy['groups'][3:]),rows,strict=True)
+ ]
+ groups.insert(2,exhibitions)
  contact=item('kapcsolat.html',bullet=False)
  business=item(biz['localized'][l]['url'],'VIPACH for Business',bullet=False)
- return groups+contact+'<div class="vip-nav-business" role="group" aria-label="'+e(copy['heading'],quote=True)+'"><span class="vip-nav-business-label">'+e(copy['heading'])+'</span>'+business+'</div>'
+ return ''.join(groups)+contact+'<div class="vip-nav-business" role="group" aria-label="'+e(copy['heading'],quote=True)+'"><span class="vip-nav-business-label">'+e(copy['heading'])+'</span>'+business+'</div>'
 
 def language_markup(l,p):
  locales=[]
@@ -435,7 +437,7 @@ def homepage(l,c):
 
 def layout(s,l,p):
  # One shared typography layer, loaded after any legacy archive or press page styles.
- css=menu_url(l,p,'/css/club.css')+('?v=heritage-works-20261126' if p=='magyar-fotografusok.html' else '?v=film-first-20261126' if p=='index.html' else '?v=accessible-main-20261126')
+ css=menu_url(l,p,'/css/club.css')+('?v=heritage-works-20261126' if p=='magyar-fotografusok.html' else '?v=film-first-20261126' if p=='index.html' else '?v=contact-portrait-full-20261127' if p=='kapcsolat.html' else '?v=accessible-main-20261126')
  css+='-paper-masthead'
  source_css=menu_url(l,p,'/css/spontan-editorial.css')+'?v=vipach-editorial-nav-20261127'
  s=re.sub(r'href="([^"?]*css/public-links[.]css)(?:\?[^" ]*)?"',

@@ -4,7 +4,7 @@ import re, json
 from urllib.parse import urljoin
 from project_1956 import PAGE, ARCHIVE, LEGACY, ASSETS, WIX_BLOG, COVER, COVER_COPY, SOCIAL_IMAGE, SOCIAL_DIMS, COPY, ORIGINAL, PRESS, PROGRAMME, COMMUNITY, PIANO, VFN
 from legacy_redirects import route_map
-from render_club_editorial import file, href, menu_pages
+from render_club_editorial import file, href, menu_pages, gallery_file
 
 assert route_map()[LEGACY.lstrip("/")+"/index.html"] == "https://vipach.at/"+PAGE
 for lang,c in COPY.items():
@@ -36,7 +36,7 @@ for lang,c in COPY.items():
     for page in menu_pages:
         h=file(lang,page).read_text()
         menu=re.search(r'<nav class="nav-links vip-nav-main".*?</nav>',h,re.S)[0]
-        projects=re.findall(r'<details\b.*?</details>',menu,re.S)[3]
+        projects=re.findall(r'<details\b.*?</details>',menu,re.S)[2]
         assert c['nav'][0] in projects
-        assert [urljoin('https://vipach.at'+href(lang,page),u) for u in re.findall(r'href="([^"]+)"',projects)]==[base,COMMUNITY,PIANO,VFN], (lang,page)
-print('PASS: one translated project article, three scoped images and four exact project links on all content pages.')
+        assert [urljoin('https://vipach.at'+href(lang,page),u) for u in re.findall(r'href="([^"]+)"',projects)]==[base,COMMUNITY,PIANO,VFN,'https://vipach.at'+href(lang,gallery_file)], (lang,page)
+print('PASS: one translated project article, three scoped images and four exact project links and the digital gallery on all content pages.')
