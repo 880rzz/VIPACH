@@ -17,7 +17,7 @@ for lang,c in COPY.items():
     assert c['title'] in unescape(main) and c['byline'] in unescape(main)
     assert re.search(r'id="new-york".*?id="workshop".*?id="premiere".*?id="marcell".*?bemutato.webp.*?<blockquote.*?id="photos".*?id="sources"',main,re.S)
     assert re.search(r'id="sources".*?<ul role="list">',main,re.S)
-    assert "project-source-inset-20261127" in html
+    assert "project-photo-editorial-20261128" in html
     assert all(x in main for x in (ORIGINAL[lang],PRESS,PROGRAMME,ARCHIVE,WIX_BLOG[lang]))
     assert all(x not in html for x in ('@gmail.com','?e=','<iframe','<video'))
     schema=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',html,re.S)[1])
@@ -40,3 +40,13 @@ for lang,c in COPY.items():
         assert c['nav'][0] in projects
         assert [urljoin('https://vipach.at'+href(lang,page),u) for u in re.findall(r'href="([^"]+)"',projects)]==['https://vipach.at'+href(lang,gallery_file),base,VFN,COMMUNITY,PIANO], (lang,page)
 print('PASS: one translated project article, three scoped images and four exact project links and the digital gallery on all content pages.')
+
+# The project’s editorial spread must not spill onto other club pages.
+project_css = (Path(__file__).resolve().parent.parent / 'css/vipach-project.css').read_text()
+for loc in COPY:
+    for page in menu_pages:
+        assert ('vipach-project.css' in file(loc,page).read_text()) == (page == PAGE)
+assert '--project-rail: 78rem;' in project_css
+assert '--project-gutter: 16px;' in project_css
+assert '@media screen and (max-width: 980px)' in project_css
+assert 'object-fit: contain;' in project_css
