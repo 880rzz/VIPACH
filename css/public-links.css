@@ -165,7 +165,8 @@ main :where(p,li,dd,figcaption) :where(a,strong,em){overflow-wrap:anywhere}
 #vip-privacy-panel { box-sizing: border-box; position: fixed; z-index: 70; inset-inline-start: clamp(.6rem, 2vw, 1.35rem); inset-block-end: clamp(.75rem, 2vh, 1.3rem); width: min(31rem, calc(100% - 1.2rem)); max-height: min(69vh, 35rem); overflow: auto; padding: 1rem; border: 1px solid #bcb09c; border-radius: 5px; background: #fff; color: #26221c; box-shadow: 0 4px 20px #26221c33; text-align: start; }
 #vip-privacy-panel h2 { font: 650 1.15rem/1.25 system-ui, sans-serif; margin: 0 0 .6rem; }
 #vip-privacy-panel p { font: 400 .875rem/1.45 system-ui, sans-serif; margin: .45rem 0; }
-#vip-privacy-panel a { color: #312717; text-decoration: underline; }
+/* Distinguish the inline privacy notice from surrounding consent copy without relying on color. */
+#vip-privacy-panel a[href] { color: #312717; text-decoration: underline !important; text-underline-offset: .17em; }
 .vip-consent-actions, #vip-privacy-panel [data-consent-form] { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-block: .65rem .4rem; }
 .vip-consent-button { box-sizing: border-box; border: 1px solid #68543f; border-radius: 5px; min-height: 44px; padding: .35rem .7rem; font: 600 .83rem/1.25 system-ui,sans-serif; background: #fff; color: #26221c; cursor: pointer; }
 .vip-consent-button:hover { background: #f7f1e7; }
