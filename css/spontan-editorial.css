@@ -277,3 +277,109 @@ main.vip-editorial :is(.vip-link-end,.vip-link-end>span){
 .vip-editorial :is(p,div):not(.hero-actions,.club-source-links,.vip-opening-links,.vip-calendar-actions):has(> .btn ~ .btn){
  display:flex;flex-wrap:wrap;align-items:center;gap:.65rem .85rem
 }
+
+/*
+ * Exhibition production layout, assets/styles.css at 147cf729348c.
+ * Use its rail, chapter measure, 2:3 editorial split and responsive rhythm
+ * without importing exhibition artwork, overrides or special page behavior.
+ */
+@media screen {
+  body:has(main.vip-editorial) {
+    --ex-rail: 1500px;
+    --ex-gutter: clamp(20px, 4vw, 72px);
+    --ex-rail-width: min(calc(100% - 2 * var(--ex-gutter)), var(--ex-rail));
+    --ex-gap: clamp(1.45rem, 5vw, 5.75rem);
+    --ex-chapter: clamp(3rem, 7vw, 6.5rem);
+  }
+  body:has(main.vip-editorial) > :is(.site-header,.site-footer) > .wrap,
+  .vip-editorial :is(.club-block,.vip-opening,.vip-home-directory,.partner-section,.hero) > .wrap {
+    width: var(--ex-rail-width);
+    max-width: none;
+    margin-inline: auto;
+  }
+  .vip-editorial :is(.club-block,.vip-home-directory,.partner-section) {
+    padding-block: var(--ex-chapter);
+  }
+  .vip-editorial :is(.vip-opening-grid,.vip-home-how,.club-block > .wrap) {
+    column-gap: var(--ex-gap);
+  }
+  .vip-editorial .vip-opening-film {
+    /* Preserve film-first order and a readable player without edge-to-edge video. */
+    width: min(calc(100% - 2 * var(--ex-gutter)), 70rem);
+  }
+  .vip-editorial .vip-opening :is(.vip-opening-title,.vip-opening-story) {
+    padding-block: clamp(1.75rem, 4vw, 3.5rem);
+  }
+  .vip-editorial .vip-opening .vip-opening-story {
+    border-inline-start: 0;
+    padding-inline: 0;
+  }
+  .vip-editorial .vip-home-how {
+    padding-block: clamp(1.75rem, 4vw, 3.5rem);
+  }
+  .vip-editorial .vip-home-directory .section-head,
+  .vip-editorial .club-block:has(.club-cohort) .section-head {
+    margin-block-end: clamp(1.65rem, 4vw, 3rem);
+  }
+  .vip-editorial .vip-home-directory { border-block-start: 0; }
+  .vip-editorial .vip-home-tile {
+    background: transparent;
+    border-color: var(--mag-line) transparent transparent;
+    border-radius: 0;
+    padding-inline: 0;
+  }
+  .vip-editorial .vip-home-tile:hover,
+  .vip-editorial .vip-home-tile:focus-visible { border-block-start-color: var(--mag-ink); }
+  .vip-editorial .vip-home-tile:hover h3 { color: var(--accent-hover); }
+  .vip-editorial #calendar .vip-calendar-shell { max-inline-size: 68rem; }
+  .vip-editorial .hero.vip-project-hero .hero-content,
+  .vip-editorial .vip-project-cover,
+  .vip-editorial .vip-project-byline {
+    width: min(calc(100% - 2 * var(--ex-gutter)), 70rem);
+    max-width: none;
+  }
+  /* The legacy press template has no section wrappers; use the same outer rail. */
+  main.vip-editorial:has(> .founder-sources),
+  body:has(main.vip-editorial > .founder-sources) > footer {
+    width: var(--ex-rail-width);
+    max-width: none;
+    padding-inline: 0;
+  }
+  main.vip-editorial:has(> .founder-sources) .hero {
+    padding-block: var(--ex-chapter);
+  }
+  .vip-editorial :is(.entries,.vip-home-grid) {
+    gap: clamp(1.25rem, 3vw, 3rem);
+  }
+  .vip-editorial :is(.entry,.vip-home-grid > li) { min-inline-size: 0; }
+  .vip-editorial :is(.vip-chapter-content,.vip-opening-story) > :is(p,ul,ol):not(.club-source-links,.vip-opening-links,.vip-kicker) {
+    max-inline-size: 64ch;
+  }
+  .vip-editorial .vip-chapter-content :is(a,button).btn { vertical-align: middle; }
+}
+@media screen and (min-width: 1920px) {
+  body:has(main.vip-editorial) { --ex-rail: 1740px; }
+}
+@media screen and (max-width: 980px) {
+  .vip-editorial .vip-home-how { grid-template-columns: minmax(0, 1fr); }
+  .vip-editorial .vip-opening .vip-opening-title { padding-block-end: 1rem; }
+  .vip-editorial .vip-opening .vip-opening-story {
+    padding-block-start: 1.15rem;
+    border-block-start: 1px solid var(--mag-line);
+  }
+}
+@media screen and (max-width: 680px) {
+  body:has(main.vip-editorial) {
+    --ex-gutter: 20px;
+    --ex-chapter: clamp(2.65rem, 8vw, 3.6rem);
+  }
+  body:has(main.vip-editorial) > .site-header > .wrap { width: calc(100% - 32px); }
+  .vip-editorial .club-block > .wrap { row-gap: 1.125rem; }
+  .vip-editorial .club-block > .wrap > .section-head { padding-block-end: .75rem; }
+  .vip-editorial .vip-home-how { gap: .85rem; }
+  .vip-editorial :is(.hero,.vip-opening,.vip-home-directory) h1 {
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+  .vip-editorial .vip-home-grid { grid-template-columns: minmax(0, 1fr); }
+}
