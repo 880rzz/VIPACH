@@ -181,3 +181,6 @@ main :where(p,li,dd,figcaption) :where(a,strong,em){overflow-wrap:anywhere}
 .vip-institutional-origin h2 { font-size: clamp(1.12rem, 2.4vw, 1.42rem); margin: 0 0 .5rem; }
 .vip-institutional-origin p { margin-block: .45rem; }
 .vip-institutional-origin a { color: inherit; text-decoration: underline; text-underline-offset: .17em; }
+
+/* Inline encyclopedia references must be identifiable without color alone. */
+.vip-institutional-origin a.vip-wikipedia[href] { text-decoration: underline !important; text-underline-offset: .17em; }

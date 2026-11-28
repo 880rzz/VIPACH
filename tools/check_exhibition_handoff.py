@@ -2,7 +2,7 @@
 from pathlib import Path
 from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
-from legacy_redirects import ROOT, EXHIBITION_ARCHIVE, route_map, verify
+from legacy_redirects import ROOT, EXHIBITION_HOME, route_map, verify
 from render_club_editorial import file, menu_pages, menu_exhibitions
 import re
 
@@ -10,12 +10,12 @@ routes = route_map()
 verify()
 sitemap = ET.parse(ROOT / 'sitemap.xml')
 locs = [n.text for n in sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
-for lang, archive in EXHIBITION_ARCHIVE.items():
+for lang, archive in EXHIBITION_HOME.items():
     prefix = '' if lang == 'hu' else lang+'/'
     for name, target in {
         'fotokiallitasok': archive,
-        'eletemkepe': archive.removesuffix('archive/')+'eletem-kepe/',
-        'asilikeit': archive.removesuffix('archive/')+'as-i-like-it-austria/',
+        'eletemkepe': archive+'eletem-kepe/',
+        'asilikeit': archive+'as-i-like-it-austria/',
     }.items():
         for alias in (prefix+name+'.html',prefix+name+'/index.html'):
             assert routes[alias]==target, alias

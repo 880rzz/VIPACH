@@ -11,7 +11,7 @@
       ],
       "title": "Nyitott fotóklub Bécsben és Budapesten",
       "desc": "Nemzetközi, angol közös nyelvű fotóklub. Bécsi találkozó csütörtökön 18:30–21:00; budapesti csapat, fotóséták, workshopok és fotótörténet.",
-      "lead": "Ha szeretsz fotózni, itt van helyed. Nem számít, honnan jössz, mi az anyanyelved, mivel fényképezel vagy milyen stílus érdekel. Két csapatunk van, Bécsben és Budapesten. A közös nyelvünk az angol.",
+      "lead": "Ha szeretsz fotózni, itt van helyed. Nem számít, honnan jössz, mi az anyanyelved, mivel fényképezel vagy milyen stílus érdekel. Két csapatunk van, Bécsben és Budapesten. A közös nyelvünk az angol. A németet és a magyart is használjuk.",
       "join": "Csatlakozás és következő helyszín",
       "gallery": "Kiállításaink",
       "thu": "Bécs · csütörtökönként 18:30–21:00",
@@ -82,7 +82,7 @@
       ],
       "title": "An open photography club in Vienna and Budapest",
       "desc": "An international photography club with English as its shared language. Vienna meets Thursdays 18:30–21:00; Budapest team, photo walks, workshops and photography history.",
-      "lead": "If you love taking pictures, there is a place for you here. Where you come from, your first language, your camera and your style do not matter. We have teams in Vienna and Budapest, and English is our shared language.",
+      "lead": "If you love taking pictures, there is a place for you here. Where you come from, your first language, your camera and your style do not matter. We have teams in Vienna and Budapest, and English is our shared language. We also use German and Hungarian.",
       "join": "Join and find the next venue",
       "gallery": "Explore the exhibitions",
       "thu": "Vienna · Thursdays, 18:30–21:00",
@@ -153,7 +153,7 @@
       ],
       "title": "Ein offener Fotoclub in Wien und Budapest",
       "desc": "Internationaler Fotoclub mit Englisch als gemeinsamer Sprache. Wien trifft sich donnerstags 18:30–21:00 Uhr; Budapester Team, Fotowalks, Workshops und Fotogeschichte.",
-      "lead": "Wer gerne fotografiert, ist bei uns willkommen. Herkunft, Erstsprache, Kamera und fotografischer Stil spielen keine Rolle. Wir haben Teams in Wien und Budapest. Unsere gemeinsame Sprache ist Englisch.",
+      "lead": "Wer gerne fotografiert, ist bei uns willkommen. Herkunft, Erstsprache, Kamera und fotografischer Stil spielen keine Rolle. Wir haben Teams in Wien und Budapest. Unsere gemeinsame Sprache ist Englisch. Wir verwenden auch Deutsch und Ungarisch.",
       "join": "Mitmachen und Treffpunkt finden",
       "gallery": "Ausstellungen entdecken",
       "thu": "Wien · donnerstags, 18:30–21:00 Uhr",
@@ -304,7 +304,7 @@
   ],
   "originStory": {
     "hu": {
-      "homeLead": "Magyar gyökerű, nyitott fotóklub Bécsben és Budapesten. Akár telefonnal, akár fényképezőgéppel fotózol, kezdőként és tapasztaltként is várunk. A közös nyelvünk az angol.",
+      "homeLead": "Magyar gyökerű, nyitott fotóklub Bécsben és Budapesten. Akár telefonnal, akár fényképezőgéppel fotózol, kezdőként és tapasztaltként is várunk. A közös nyelvünk az angol. A németet és a magyart is használjuk.",
       "nameOriginHtml": "A név a szanszkrit <i lang=\"sa-Latn\">vipac</i> (<span lang=\"sa\">विपच्</span>) igére is utal: megérik, kibontakozik, gyümölcsöt hoz. Nálunk ez azt jelenti, hogy időt adunk egymásnak a tanulásra és a saját látásmódunk megtalálására.",
       "opening": "<p>A fotóklub ötlete <strong>New Yorkban</strong> született. Bánhalmi Norbert visszaemlékezése szerint ott tanult fotográfiát, amikor egy nemzetközi csoporttal ellátogatott a Magnum Photoshoz. A tanár egy Robert Capának tulajdonított tréfával kezdett: <em>„Nem elég tehetségesnek lenni, magyarnak is kell lenni.”</em></p><p>Aztán Norbertre mutatott. A magyar fotográfia örökségéről beszélt: jó dolog kapni belőle, és felelősség továbbadni. Norbert ott határozta el, hogy <strong>annyit tanul, amennyit csak tud, és megosztja másokkal, amit megtanult</strong>.</p>",
       "kicker": "Egy mondat New Yorkban",
@@ -336,7 +336,7 @@
       "archiveAccess": "Az archívum adatai"
     },
     "en": {
-      "homeLead": "An open photography club with Hungarian roots in Vienna and Budapest. Whether you’re new to photography or have been taking pictures for years, bring a phone or a camera. Our shared language is English.",
+      "homeLead": "An open photography club with Hungarian roots in Vienna and Budapest. Whether you’re new to photography or have been taking pictures for years, bring a phone or a camera. Our shared language is English. We also use German and Hungarian.",
       "nameOriginHtml": "Our name also draws on the Sanskrit verb <i lang=\"sa-Latn\">vipac</i> (<span lang=\"sa\">विपच्</span>): to ripen, develop or bear fruit. For us, that means giving one another time to learn and find our own way of seeing.",
       "opening": "<p>The idea for the club began in <strong>New York</strong>. Norbert Bánhalmi was studying photography when he visited Magnum Photos with an international group. He remembers their teacher opening with a joke attributed to Robert Capa: <em>“It’s not enough to have talent; you also have to be Hungarian.”</em></p><p>Then he pointed to Norbert. He spoke about the Hungarian photographic tradition and what it means to inherit something worth passing on. That was when Norbert decided to <strong>learn as much as he could and share what he learnt</strong>.</p>",
       "kicker": "A line that stayed with him",
@@ -368,7 +368,7 @@
       "archiveAccess": "About the archive"
     },
     "de": {
-      "homeLead": "Ein offener Fotoclub mit ungarischen Wurzeln in Wien und Budapest. Ob du gerade anfängst oder schon lange fotografierst, ob mit dem Handy oder mit der Kamera: Du bist willkommen. Unsere gemeinsame Sprache ist Englisch.",
+      "homeLead": "Ein offener Fotoclub mit ungarischen Wurzeln in Wien und Budapest. Ob du gerade anfängst oder schon lange fotografierst, ob mit dem Handy oder mit der Kamera: Du bist willkommen. Unsere gemeinsame Sprache ist Englisch. Wir verwenden auch Deutsch und Ungarisch.",
       "nameOriginHtml": "Unser Name geht auch auf das Sanskrit-Verb <i lang=\"sa-Latn\">vipac</i> (<span lang=\"sa\">विपच्</span>) zurück: reifen, sich entwickeln oder Früchte tragen. Für uns heißt das: Wir geben einander Zeit, zu lernen und unseren eigenen Blick zu entwickeln.",
       "opening": "<p>Die Idee für den Club entstand in <strong>New York</strong>. Norbert Bánhalmi studierte dort Fotografie und besuchte mit einer internationalen Gruppe Magnum Photos. Seiner Erinnerung nach begann der Kursleiter mit einem Scherz, der Robert Capa zugeschrieben wird: <em>„Es reicht nicht, talentiert zu sein. Man muss auch Ungar sein.“</em></p><p>Dann zeigte er auf Norbert. Er sprach über das Erbe der ungarischen Fotografie und darüber, was es heißt, etwas Wertvolles weiterzugeben. Norbert nahm sich vor, <strong>so viel wie möglich zu lernen und sein Wissen zu teilen</strong>.</p>",
       "kicker": "Ein Satz in New York",

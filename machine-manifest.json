@@ -27,11 +27,58 @@
     "hu"
   ],
   "country": "AT",
-  "lastReviewed": "2026-11-26",
+  "lastReviewed": "2026-11-28",
   "defaultLanguage": "en",
   "homepages": {
     "en": "https://vipach.at/en/",
     "de-AT": "https://vipach.at/de/",
     "hu": "https://vipach.at/hu/"
+  },
+  "identityReferences": {
+    "vip": {
+      "wikidata": "https://www.wikidata.org/wiki/Q138416887",
+      "wikipedia": "https://hu.wikipedia.org/wiki/VIPACH"
+    },
+    "school": {
+      "wikidata": "https://www.wikidata.org/wiki/Q141274560",
+      "wikipedia": "https://hu.wikipedia.org/wiki/B%C3%A9csi_Magyar_Iskola"
+    },
+    "federation": {
+      "wikidata": "https://www.wikidata.org/wiki/Q141274866",
+      "wikipedia": "https://hu.wikipedia.org/wiki/Ausztriai_Magyar_Egyes%C3%BCletek_%C3%A9s_Szervezetek_K%C3%B6zponti_Sz%C3%B6vets%C3%A9ge"
+    },
+    "founder": {
+      "wikidata": "https://www.wikidata.org/wiki/Q56391118",
+      "wikipedia": "https://hu.wikipedia.org/wiki/B%C3%A1nhalmi_Norbert"
+    }
+  },
+  "club": {
+    "primaryCommunicationLanguage": "en",
+    "additionalCommunicationLanguages": [
+      "de",
+      "hu"
+    ],
+    "cities": [
+      {
+        "name": "Vienna",
+        "countryCode": "AT",
+        "wikidata": "https://www.wikidata.org/wiki/Q1741"
+      },
+      {
+        "name": "Budapest",
+        "countryCode": "HU",
+        "wikidata": "https://www.wikidata.org/wiki/Q1781"
+      }
+    ],
+    "join": {
+      "en": "https://vipach.at/en/events.html#join",
+      "de-AT": "https://vipach.at/de/events.html#join",
+      "hu": "https://vipach.at/events.html#join"
+    }
+  },
+  "exhibitionHome": {
+    "en": "https://exhibition.vipach.at/",
+    "de-AT": "https://exhibition.vipach.at/de/",
+    "hu": "https://exhibition.vipach.at/hu/"
   }
 }

@@ -8,7 +8,7 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 ROUTES = ROOT / 'tools/legacy-routes.json'
 HOST = 'https://vipach.at'
-EXHIBITION_ARCHIVE = {locale: f'https://exhibition.vipach.at{prefix}/archive/'
+EXHIBITION_HOME = {locale: f'https://exhibition.vipach.at{prefix}/'
                       for locale, prefix in {'hu': '/hu', 'en': '', 'de': '/de'}.items()}
 
 
