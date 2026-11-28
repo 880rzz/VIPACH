@@ -27,11 +27,12 @@ B='https://vipach.at'; lang={'hu':'hu','en':'en','de':'de-AT'}
 CLUB_ORG_ID='https://www.vipach.at/#organization'
 CLUB_WEB_ID='https://www.vipach.at/#website'
 major=['fotoklub.html','bemutatkozas.html','magyar-fotografusok.html','media-megjelenesek.html','events.html','kapcsolat.html']
-from legacy_redirects import EXHIBITION_ARCHIVE as ex
+from legacy_redirects import EXHIBITION_HOME as ex
 portfolio={'hu':'https://www.banhalmiphotography.com/hu/','en':'https://www.banhalmiphotography.com/','de':'https://www.banhalmiphotography.com/de-at/'}
 forigin='https://www.kozpontiszovetseg.at/'
 origin_school='https://www.magyariskola.at/'
-org_description={'hu': 'Nyitott közösségi fotóklub Bécsben és Budapesten, magyar gyökerekkel és angol közös nyelvvel.', 'en': 'Open community photography club in Vienna and Budapest, with Hungarian roots and English as its shared language.', 'de': 'Offener Gemeinschaftsfotoclub in Wien und Budapest mit ungarischen Wurzeln und Englisch als gemeinsamer Sprache.'}
+org_description={'hu': 'Nyitott fotóklub Bécsben és Budapesten, magyar gyökerekkel. A fő közös nyelv az angol; a németet és a magyart is használjuk.', 'en': 'An open photography club in Vienna and Budapest with Hungarian roots. English is our main shared language; we also use German and Hungarian.', 'de': 'Ein offener Fotoclub in Wien und Budapest mit ungarischen Wurzeln. Englisch ist unsere gemeinsame Hauptsprache; wir verwenden auch Deutsch und Ungarisch.'}
+LANGUAGE_ENTITIES=[{'@type': 'Language', 'name': 'English', 'alternateName': 'en'}, {'@type': 'Language', 'name': 'German', 'alternateName': 'de'}, {'@type': 'Language', 'name': 'Hungarian', 'alternateName': 'hu'}]
 gallery_file='digital-gallery-vienna.html'
 event_albums_url='https://www.flickr.com/photos/vipach/albums/'
 studio_base='https://photostudio.vipach.at/'
@@ -453,6 +454,9 @@ def youtube_privacy(s,l):
  s=re.sub(r'<section id="youtube-video">.*?</section>','',s,flags=re.S)
  return s.replace('</main>',section+'</main>',1)
 
+WIKI_IDENTITIES = {'vip': {'wikidata': 'https://www.wikidata.org/wiki/Q138416887', 'wikipedia': 'https://hu.wikipedia.org/wiki/VIPACH'}, 'school': {'wikidata': 'https://www.wikidata.org/wiki/Q141274560', 'wikipedia': 'https://hu.wikipedia.org/wiki/B%C3%A9csi_Magyar_Iskola'}, 'federation': {'wikidata': 'https://www.wikidata.org/wiki/Q141274866', 'wikipedia': 'https://hu.wikipedia.org/wiki/Ausztriai_Magyar_Egyes%C3%BCletek_%C3%A9s_Szervezetek_K%C3%B6zponti_Sz%C3%B6vets%C3%A9ge'}, 'founder': {'wikidata': 'https://www.wikidata.org/wiki/Q56391118', 'wikipedia': 'https://hu.wikipedia.org/wiki/B%C3%A1nhalmi_Norbert'}}
+ORIGIN_WIKI_LABELS = {'hu': ('Ausztriai Magyar Egyesületek és Szervezetek Központi Szövetségének', 'Bécsi Magyar Iskola'), 'en': ('Central Federation of Hungarian Associations and Organisations in Austria', 'Vienna Hungarian School'), 'de': ('Zentralverband Ungarischer Vereine und Organisationen in Österreich', 'Ungarische Schule Wien')}
+
 def institutional_origin(l):
  copy={
   'hu':('Közösségi gyökereink 1980-ig nyúlnak vissza','A VIPACH az 1980-ban alapított Ausztriai Magyar Egyesületek és Szervezetek Központi Szövetségének alkotói közössége. A Bécsi Magyar Iskola 1987 óta működik, és 2027-ben ünnepli fennállásának 40. évfordulóját. A VIPACH itt indult 2024 őszén, és most a harmadik évében jár.','Azért építjük a klubot, hogy a fotográfiai tudás tovább éljen, új hangok kapjanak teret, és tartós kapcsolatok szülessenek Bécs, Budapest és más közösségek között. Erre a közösségi és intézményi háttérre építjük hosszú távú kulturális együttműködéseinket.','A Központi Szövetség története'),
@@ -460,7 +464,14 @@ def institutional_origin(l):
   'de':('Unsere Wurzeln reichen bis 1980 zurück','VIPACH ist eine Kreativgemeinschaft im Zentralverband Ungarischer Vereine und Organisationen in Österreich, der 1980 gegründet wurde. Die Ungarische Schule Wien besteht seit 1987 und feiert 2027 ihr 40-jähriges Bestehen. VIPACH entstand dort im Herbst 2024 und ist heute im dritten Jahr.','Wir bauen den Club langfristig auf: Wir geben fotografisches Wissen weiter, schaffen Raum für neue Stimmen und knüpfen dauerhafte Verbindungen zwischen Wien, Budapest und anderen Gemeinschaften. Auf diesem institutionellen Fundament bauen wir langfristige Kulturpartnerschaften auf.','Geschichte des Zentralverbands'),
  }[l]
  title,origin,mission,source=copy
- return ('<div class="vip-institutional-origin"><h2>'+e(title)+'</h2>'+para(origin)+para(mission)
+ federation,school=ORIGIN_WIKI_LABELS[l]
+ origin=e(origin)
+ for key,label in [('vip','VIPACH'),('federation',federation),('school',school)]:
+  url=WIKI_IDENTITIES[key]['wikipedia']
+  link=f'<a class="club-inline vip-wikipedia" href="{url}" hreflang="hu" rel="noopener noreferrer">{e(label)}</a>'
+  if key=='school' and l in ('hu','en'):link='<strong>'+link+'</strong>'
+  origin=origin.replace(e(label),link,1)
+ return ('<div class="vip-institutional-origin"><h2>'+e(title)+'</h2>'+'<p>'+origin+'</p>'+para(mission)
   +'<p>'+ext('https://www.kozpontiszovetseg.at/r%C3%B3lunk',source,fallback_lang='hu' if l!='hu' else None)+'</p></div>')
 
 def founder_profile(l,p):
@@ -592,6 +603,12 @@ def setup_link(s,p,l):
    if n.get('@id')==CLUB_WEB_ID:n['inLanguage']=['en','de-AT','hu']
    if n.get('@id')==CLUB_ORG_ID:
     n['description']=org_description[l]
+    previous=n.get('sameAs',[])
+    if isinstance(previous,str):previous=[previous]
+    n['sameAs']=list(dict.fromkeys([*WIKI_IDENTITIES['vip'].values(),*previous]))
+    n['areaServed']=[{'@type':'City','name':city_name[l],'sameAs':'https://www.wikidata.org/wiki/Q1741'},{'@type':'City','name':'Budapest','sameAs':'https://www.wikidata.org/wiki/Q1781'}]
+    n['knowsLanguage']=LANGUAGE_ENTITIES
+    if n.get('founder',{}).get('@type')=='Person':n['founder']['sameAs']=[WIKI_IDENTITIES['founder']['wikidata']]
   return m[1]+json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+'</script>'
  s=re.sub(r'(<script type="application/ld\+json">)(.*?)</script>',sync_graph,s,flags=re.S)
  s=layout(s,l,p)

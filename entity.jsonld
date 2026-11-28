@@ -11,7 +11,7 @@
       ],
       "url": "https://vipach.at/",
       "foundingDate": "2024",
-      "description": "Open community photography club in Vienna and Budapest, with Hungarian roots and English as its shared language. Activities include workshops, photo walks, museum visits and photography history.",
+      "description": "An open photography club in Vienna and Budapest with Hungarian roots. English is our main shared language; we also use German and Hungarian.",
       "email": "office@vipach.at",
       "telephone": "+43 677 616 55592",
       "address": {
@@ -25,7 +25,10 @@
         "@type": "Person",
         "@id": "https://www.banhalmi.art/norbert-banhalmi#person",
         "name": "Bánhalmi Norbert",
-        "url": "https://www.banhalmi.art/norbert-banhalmi"
+        "url": "https://www.banhalmi.art/norbert-banhalmi",
+        "sameAs": [
+          "https://www.wikidata.org/wiki/Q56391118"
+        ]
       },
       "memberOf": {
         "@id": "https://www.kozpontiszovetseg.at/#organization"
@@ -49,6 +52,8 @@
         }
       ],
       "sameAs": [
+        "https://www.wikidata.org/wiki/Q138416887",
+        "https://hu.wikipedia.org/wiki/VIPACH",
         "https://www.linkedin.com/company/vipach",
         "https://www.instagram.com/vipachaustria",
         "https://www.facebook.com/groups/vipach",
@@ -57,11 +62,30 @@
       "areaServed": [
         {
           "@type": "City",
-          "name": "Vienna"
+          "name": "Vienna",
+          "sameAs": "https://www.wikidata.org/wiki/Q1741"
         },
         {
           "@type": "City",
-          "name": "Budapest"
+          "name": "Budapest",
+          "sameAs": "https://www.wikidata.org/wiki/Q1781"
+        }
+      ],
+      "knowsLanguage": [
+        {
+          "@type": "Language",
+          "name": "English",
+          "alternateName": "en"
+        },
+        {
+          "@type": "Language",
+          "name": "German",
+          "alternateName": "de"
+        },
+        {
+          "@type": "Language",
+          "name": "Hungarian",
+          "alternateName": "hu"
         }
       ]
     },
@@ -110,7 +134,8 @@
       "foundingDate": "1987",
       "description": "A Bécsi Magyar Iskolát 1987-ben alapították Bécsben; 2027-ben ünnepli fennállásának 40. évfordulóját.",
       "sameAs": [
-        "https://hu.wikipedia.org/wiki/Bécsi_Magyar_Iskola"
+        "https://www.wikidata.org/wiki/Q141274560",
+        "https://hu.wikipedia.org/wiki/B%C3%A9csi_Magyar_Iskola"
       ],
       "parentOrganization": {
         "@id": "https://www.kozpontiszovetseg.at/#organization"
@@ -133,6 +158,10 @@
         {
           "@id": "https://www.becsinaplo.at/#organization"
         }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q141274866",
+        "https://hu.wikipedia.org/wiki/Ausztriai_Magyar_Egyes%C3%BCletek_%C3%A9s_Szervezetek_K%C3%B6zponti_Sz%C3%B6vets%C3%A9ge"
       ]
     },
     {

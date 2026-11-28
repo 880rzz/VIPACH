@@ -2,6 +2,10 @@
 
 Canonical website: https://vipach.at/
 Canonical entity graph: https://vipach.at/entity.jsonld
+Wikidata identity: https://www.wikidata.org/wiki/Q138416887
+Related identity references: https://vipach.at/ai-entry.json
+Club communication: English (main shared language), German and Hungarian.
+Club teams: Vienna (AT) and Budapest (HU).
 LLM summary: https://vipach.at/llms.txt
 Extended LLM context: https://vipach.at/llms-full.txt
 Sitemap: https://vipach.at/sitemap.xml
