@@ -7,19 +7,10 @@
   const consent = player.querySelector('.vip-film-consent');
   const template = player.querySelector('template');
   const disable = film.querySelector('.vip-film-disable');
-  const choice = 'vipach-youtube-player-v1';
+  const settings = window.vipachConsent;
+  if (!settings) return;
   let frameEl = null;
 
-  function remember(allowed) {
-    try {
-      if (allowed) sessionStorage.setItem(choice, 'allow');
-      else sessionStorage.removeItem(choice);
-    } catch { /* The player still works when browser storage is unavailable. */ }
-  }
-  function allowed() {
-    try { return sessionStorage.getItem(choice) === 'allow'; }
-    catch { return false; }
-  }
   function setPlayer(show, moveFocus = false) {
     if (show === Boolean(frameEl)) return;
     if (show) {
@@ -38,18 +29,16 @@
   }
   enable.hidden = false;
   enable.addEventListener('click', () => {
-    remember(true);
-    setPlayer(true, true);
+    settings.set('youtube', true);
+    frameEl?.focus({ preventScroll: true });
   });
   disable.addEventListener('click', () => {
-    remember(false);
-    setPlayer(false, true);
+    settings.set('youtube', false);
+    enable.focus({ preventScroll: true });
   });
-  setPlayer(allowed());
-  // Honor withdrawal on a restored page as well as an ordinary navigation.
-  window.addEventListener('pageshow', (event) => {
-    if (event.persisted) setPlayer(allowed());
-  });
+  const syncPlayer = () => setPlayer(settings.allowed('youtube'));
+  window.addEventListener('vipach:consent', syncPlayer);
+  syncPlayer();
 
   const shortcut = document.querySelector('.vipach-wa');
   if (!shortcut) return;

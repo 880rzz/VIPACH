@@ -92,6 +92,12 @@ for locale, groups in menu_groups.items():
   assert sum('class="top-link vip-nav-summary vip-nav-row"' in group for group in details) == 4, (locale,page)
   assert 'vip-nav-row' not in menu.split('class="vip-nav-business"',1)[1], (locale,page)
   assert [len(re.findall('vip-nav-bullet', row)) for row in details] == [4,2,5,3]
+  years = re.findall(r'<li class="vip-nav-year"><span aria-hidden="true">(’[0-9]{2})</span><span class="vishidden">([0-9]{4})</span><ul>(.*?)</ul></li>', details[2], re.S)
+  assert [(short,full) for short,full,_ in years] == [('’27','2027'),('’26','2026'),('’25','2025')], (locale,page,years)
+  for (_,_,contents), expected_links in zip(years,(('digital-gallery-vienna.html',),('1956-a-jovo-szemevel.html','mailchi.mp/viennafamilynetwork.com'),('magyariskola.at/tamogatoink','magyariskola.at/zongora-projekt')),strict=True):
+   assert contents.count('class="vip-nav-sub-link"')==len(expected_links)
+   assert all(target in contents for target in expected_links), (locale,page,expected_links)
+  assert {'hu':'tervezett','en':'planned','de':'geplant'}[locale] in years[0][2]
   for heading, row in zip(groups, details):
    assert 'aria-hidden="true">+</span>' in row and '<span class="vip-nav-name">'+heading+'</span>' in row
    assert 'open>' not in row and 'aria-hidden="true">•</span>' in row

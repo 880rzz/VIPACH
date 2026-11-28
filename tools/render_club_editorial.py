@@ -1,5 +1,6 @@
 from pathlib import Path
 from club_nav_copy import NAV_COPY
+from club_consent import controls
 from html import escape as e
 from vipach_highlights import highlight
 from vipach_roots import content as roots_gallery
@@ -148,9 +149,18 @@ def menu_markup(l,p):
  community=(item('fotoklub.html'),item('bemutatkozas.html'),item('magyar-fotografusok.html'),item(studio_base+'?lang='+l,studio_label[l]))
  events=(item('events.html',menu_events[l]),item(event_albums_url,event_albums_label[l]))
  exhibitions=item(ex[l],menu_exhibitions[l],bullet=False,primary=True)
- gallery_item=item(gallery_file,gallery['localized'][l]['nav'])
+ status={'hu':'Tervezett','en':'Planned','de':'Geplant'}[l]
+ gallery_item=item(gallery_file,f"{gallery['localized'][l]['nav']} · {status.lower()}")
+ # Consume the existing copy in source order; arrange the finished links by year.
+ film=item(project_1956.PAGE,labels[2])
+ school=item(project_1956.COMMUNITY,labels[4],source_lang='hu')
+ piano=item(project_1956.PIANO,labels[6],source_lang='hu')
+ vfn=item(project_1956.VFN,labels[8],source_lang='en')
+ def year(number,*entries):
+  return (f'<li class="vip-nav-year"><span aria-hidden="true">’{str(number)[-2:]}</span>'
+          f'<span class="vishidden">{number}</span><ul>'+''.join(entries)+'</ul></li>')
  rows=(community,events,
-  (item(project_1956.PAGE,labels[2]),item(project_1956.COMMUNITY,labels[4],source_lang='hu'),item(project_1956.PIANO,labels[6],source_lang='hu'),item(project_1956.VFN,labels[8],source_lang='en'),gallery_item),
+  (year(2027,gallery_item),year(2026,film,vfn),year(2025,school,piano)),
   (item(D['blog'][l]['category'],journal),item(history_url,hist),item('media-megjelenesek.html')),
  )
  groups=[
@@ -433,8 +443,25 @@ def youtube_privacy(s,l):
   'de':'Auf der Startseite wird der YouTube-Player erst nach deiner Einwilligung geladen. Deine Entscheidung wird für die Dauer der Sitzung in diesem Browser-Tab gespeichert. YouTube (Google) erhält dann deine IP-Adresse und technische Browserdaten und kann Daten auf deinem Gerät speichern. Der Player nutzt den erweiterten Datenschutzmodus von YouTube. „YouTube-Player deaktivieren“ widerruft die Einwilligung und entfernt die Einbettung, löscht aber keine bereits von YouTube gespeicherten Daten.',
  }[l]
  section=f'<section id="youtube-video"><h2>{e(heading)}</h2><p>{e(body)}</p><p>{ext("https://policies.google.com/privacy?hl="+l,{"hu":"A Google adatvédelmi tájékoztatója","en":"Google’s Privacy Policy","de":"Datenschutzerklärung von Google"}[l])}</p></section>'
+ opt={
+  'hu':('Cookie-k és külső tartalmak','A beállításokat az oldal alján az Adatvédelmi beállítások gombbal bármikor megnyithatod. Az elfogadás a videót és a naptárt a megfelelő oldalon betölti; külön kikapcsolhatod őket. A döntést csak ebben a böngészőfülben tároljuk. A visszavonás kiveszi a beágyazást, de nem törli a Google által korábban tárolt adatokat. Az oldalon jelenleg nincs aktív webanalitika.'),
+  'en':('Cookies and embedded content','Use Privacy settings at the bottom of the page at any time. Accepting loads the video and calendar on their respective pages; you can disable either one individually. Your choice is kept only in this browser tab. Withdrawing removes the embed but does not clear data Google already stored. Website analytics is not active.'),
+  'de':('Cookies und eingebettete Inhalte','Über die Datenschutzeinstellungen am Seitenende kannst du deine Auswahl jederzeit ändern. Bei Zustimmung laden Video und Kalender auf den jeweiligen Seiten; du kannst beide einzeln deaktivieren. Deine Auswahl wird nur in diesem Browser-Tab gespeichert. Der Widerruf entfernt die Einbettung, löscht aber keine bereits bei Google gespeicherten Daten. Die Webanalyse ist nicht aktiv.'),
+ }[l]
+ section+=f'<section id="optional-content"><h2>{e(opt[0])}</h2><p>{e(opt[1])}</p></section>'
+ s=re.sub(r'<section id="optional-content">.*?</section>','',s,flags=re.S)
  s=re.sub(r'<section id="youtube-video">.*?</section>','',s,flags=re.S)
  return s.replace('</main>',section+'</main>',1)
+
+def institutional_origin(l):
+ copy={
+  'hu':('Közösségi gyökereink 1980-ig nyúlnak vissza','A VIPACH az 1980-ban alapított Ausztriai Magyar Egyesületek és Szervezetek Központi Szövetségének alkotói közössége. A Bécsi Magyar Iskola 1987 óta működik, és 2027-ben ünnepli fennállásának 40. évfordulóját. A VIPACH itt indult 2024 őszén, és most a harmadik évében jár.','Azért építjük a klubot, hogy a fotográfiai tudás tovább éljen, új hangok kapjanak teret, és tartós kapcsolatok szülessenek Bécs, Budapest és más közösségek között. Erre a közösségi és intézményi háttérre építjük hosszú távú kulturális együttműködéseinket.','A Központi Szövetség története'),
+  'en':('Community roots going back to 1980','VIPACH is a creative community within the Central Federation of Hungarian Associations and Organisations in Austria, founded in 1980. The Vienna Hungarian School has been active since 1987 and marks its 40th anniversary in 2027. VIPACH began there in autumn 2024 and is now in its third year.','We are building the club for the long term: to pass on photographic knowledge, make room for new voices and build lasting connections between Vienna, Budapest and other communities. This track record is the foundation for long-term cultural partnerships.','History of the Central Federation'),
+  'de':('Unsere Wurzeln reichen bis 1980 zurück','VIPACH ist eine Kreativgemeinschaft im Zentralverband Ungarischer Vereine und Organisationen in Österreich, der 1980 gegründet wurde. Die Ungarische Schule Wien besteht seit 1987 und feiert 2027 ihr 40-jähriges Bestehen. VIPACH entstand dort im Herbst 2024 und ist heute im dritten Jahr.','Wir bauen den Club langfristig auf: Wir geben fotografisches Wissen weiter, schaffen Raum für neue Stimmen und knüpfen dauerhafte Verbindungen zwischen Wien, Budapest und anderen Gemeinschaften. Auf diesem institutionellen Fundament bauen wir langfristige Kulturpartnerschaften auf.','Geschichte des Zentralverbands'),
+ }[l]
+ title,origin,mission,source=copy
+ return ('<div class="vip-institutional-origin"><h2>'+e(title)+'</h2>'+para(origin)+para(mission)
+  +'<p>'+ext('https://www.kozpontiszovetseg.at/r%C3%B3lunk',source,fallback_lang='hu' if l!='hu' else None)+'</p></div>')
 
 def homepage(l,c):
  _,headline,_,_=opening[l]
@@ -450,7 +477,7 @@ def homepage(l,c):
   '<p class="vip-opening-action"><a class="btn btn-solid" href="'+link('events.html#join')+'">'+e(headline_cta)+'</a></p>'
   '<p class="vip-opening-definition vip-opening-name-origin">'+story['nameOriginHtml']+'</p></div>'
   '<div class="vip-opening-story"><p class="vip-kicker"><span aria-hidden="true">01 / </span>'+e(story['kicker'])+'</p>'
-  +story['opening']+'<p class="vip-opening-links">'+ext(link('bemutatkozas.html#origin-story'),story['storylink'],'btn btn-outline')
+  +institutional_origin(l)+story['opening']+'<p class="vip-opening-links">'+ext(link('bemutatkozas.html#origin-story'),story['storylink'],'btn btn-outline')
   +'</p></div></div>'
   '<div id="join" class="wrap vip-home-how"><h2>'+e(copy['how'])+'</h2><div>'+para(copy['meet'])+para(copy['activities'])
   +'<p class="vip-opening-links">'+ext(link('fotoklub.html'),club_more,'btn btn-outline')+'</p></div></div>'
@@ -497,7 +524,7 @@ def service_asset(s,l,p):
  names={'kapcsolat.html':'community-contact.js','events.html':'calendar.js','index.html':'home-video-whatsapp.js','magyar-fotografusok.html':'heritage-exhibitions.js'}
  if p not in names:return s
  name=names[p]
- build={'kapcsolat.html':'canonical-20261126','events.html':'club-20261126','index.html':'video-youtube-player-20261127','magyar-fotografusok.html':'20261126'}[p]
+ build={'kapcsolat.html':'canonical-20261126','events.html':'consent-20261128','index.html':'video-consent-20261128','magyar-fotografusok.html':'20261126'}[p]
  url=menu_url(l,p,'/js/'+name)+'?v='+build
  s=re.sub(r'<script\b[^>]*src="[^"]*/'+re.escape(name)+r'(?:\?[^"]*)?"[^>]*></script>','',s)
  return s.replace('</head>','<script src="'+e(url,quote=True)+'" defer></script></head>',1)
@@ -508,7 +535,7 @@ def body(p,l,c):
  if p==gallery_file:return digital_gallery(l)
  if p=='index.html':return homepage(l,c),c['title'],c['desc']
  if p=='fotoklub.html':return club(l,c),c['clubTitle'],c['clubDesc']
- if p=='bemutatkozas.html':return hero(c,c['root'],c['lead'])+about(l,c)+about_links(l,c)+business_intro(l)+c['partnerHtml'],c['root'],c['desc']
+ if p=='bemutatkozas.html':return hero(c,c['root'],c['lead'])+block({'hu':'A közösség gyökerei','en':'Our community roots','de':'Die Wurzeln unserer Community'}[l],institutional_origin(l),'institutional-origin')+about(l,c)+about_links(l,c)+business_intro(l)+c['partnerHtml'],c['root'],c['desc']
  if p=='events.html':
   k=calendar['localized'][l]
   description={'hu':'Itt találod a fotóklub következő bécsi és budapesti programjait.','en':'Find the club’s upcoming activities in Vienna and Budapest.','de':'Hier findest du die kommenden Aktivitäten des Fotoclubs in Wien und Budapest.'}[l]
@@ -555,6 +582,13 @@ def setup_link(s,p,l):
  s=re.sub(r'(<script type="application/ld\+json">)(.*?)</script>',sync_graph,s,flags=re.S)
  s=layout(s,l,p)
  s=service_asset(s,l,p)
+ s=re.sub(r'<div id="vip-privacy-trigger"[^>]*>.*?</div><section id="vip-privacy-panel"[^>]*>.*?</section>','',s,count=1,flags=re.S)
+ s=re.sub(r'<script src="[^"]*/club-consent[.]js[^"]*" defer></script>','',s,count=1)
+ js=menu_url(l,p,'/js/club-consent.js')+'?v=20261128'
+ # Insert first so both deferred embed scripts can subscribe to the same state.
+ s=re.sub(r'<head\b[^>]*>',lambda m:m[0]+'<script src="'+e(js,quote=True)+'" defer></script>',s,count=1)
+ policy=menu_url(l,p,href(l,'adatvedelem.html')+'#optional-content')
+ s=s.replace('</body>',controls(l,policy)+'</body>',1)
  s=re.sub(r'<script (?:src="/js/entry-language.js"|id="vipach-entry-language")>.*?</script>','',s,flags=re.S)
  return s
 if __name__=='__main__':
