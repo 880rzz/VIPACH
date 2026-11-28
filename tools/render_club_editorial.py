@@ -463,6 +463,20 @@ def institutional_origin(l):
  return ('<div class="vip-institutional-origin"><h2>'+e(title)+'</h2>'+para(origin)+para(mission)
   +'<p>'+ext('https://www.kozpontiszovetseg.at/r%C3%B3lunk',source,fallback_lang='hu' if l!='hu' else None)+'</p></div>')
 
+def founder_profile(l,p):
+ values={
+  'hu':('Bánhalmi Norbert, a VIPACH alapítója','Bánhalmi Norbert bécsi fotóművész és kurátor, az OM SYSTEM márkanagykövete és 2026 óta a Magyar Fotóművészek Világszövetségének diaszpóratagja. Munkáit Bécsben, Budapesten és New Yorkban is bemutatták.','A Világszövetség a Magyarországon és a határokon túl élő, magyar identitású fotóművészeket fogja össze, és kiállításokon, pályázatokon mutatja be munkáikat. Norbert Ausztriából kapcsolódik ehhez a közösséghez. A VIPACH-on keresztül az ausztriai alkotóknak és a magyar fotográfiai közösségnek teremt alkalmat a találkozásra és a közös munkára.','Az alapítóról','OM SYSTEM nagykövetek','Világszövetségi tagprofil','A Világszövetség küldetése'),
+  'en':('Norbert Bánhalmi, founder of VIPACH','Norbert Bánhalmi is a Vienna-based photographic artist and curator, an OM SYSTEM ambassador and, since 2026, a diaspora member of the World Federation of Hungarian Photographic Artists. His work has been exhibited in Vienna, Budapest and New York.','The federation brings together photographic artists who identify as Hungarian, both in Hungary and abroad, and presents their work through exhibitions and open calls. Norbert takes part from Austria. Through VIPACH, he creates opportunities for artists in Austria and the Hungarian photography community to meet and work together.','About our founder','OM SYSTEM ambassadors','Federation member profile','The federation’s mission'),
+  'de':('Norbert Bánhalmi, Gründer von VIPACH','Norbert Bánhalmi ist Fotokünstler und Kurator in Wien, OM SYSTEM Markenbotschafter und seit 2026 Mitglied der Diaspora-Region im Weltverband ungarischer Fotokünstlerinnen und Fotokünstler. Seine Arbeiten wurden in Wien, Budapest und New York ausgestellt.','Der Weltverband vernetzt Fotokünstlerinnen und Fotokünstler mit ungarischer Identität im In- und Ausland und macht ihre Arbeiten durch Ausstellungen und Ausschreibungen sichtbar. Norbert wirkt von Österreich aus mit. Über VIPACH schafft er Gelegenheiten für Begegnungen und gemeinsame Projekte zwischen der österreichischen und der ungarischen Fotoszene.','Über unseren Gründer','OM SYSTEM Markenbotschafter','Mitgliedsprofil im Weltverband','Der Auftrag des Weltverbands'),
+ }[l]
+ title,intro,mission,more,ambassador,member,about=values
+ if p=='index.html':
+  url=menu_url(l,p,href(l,'bemutatkozas.html')+'#founder')
+  return '<p class="vip-founder-intro">'+e(intro)+' '+ext(url,more)+'</p>'
+ links=(('https://www.milcclub.com/ambassadors',ambassador),('https://mfvsz.com/hu/tagsag/uj-tagok/825',member),('https://mfvsz.com/hu/',about))
+ sources=' '.join(ext(url,label,fallback_lang='hu' if l!='hu' else None) for url,label in links)
+ return block(title,para(intro)+para(mission)+'<p class="club-source-links">'+sources+'</p>','founder',True)
+
 def homepage(l,c):
  _,headline,_,_=opening[l]
  story=D['originStory'][l]
@@ -477,7 +491,7 @@ def homepage(l,c):
   '<p class="vip-opening-action"><a class="btn btn-solid" href="'+link('events.html#join')+'">'+e(headline_cta)+'</a></p>'
   '<p class="vip-opening-definition vip-opening-name-origin">'+story['nameOriginHtml']+'</p></div>'
   '<div class="vip-opening-story"><p class="vip-kicker"><span aria-hidden="true">01 / </span>'+e(story['kicker'])+'</p>'
-  +institutional_origin(l)+story['opening']+'<p class="vip-opening-links">'+ext(link('bemutatkozas.html#origin-story'),story['storylink'],'btn btn-outline')
+  +institutional_origin(l)+founder_profile(l,'index.html')+story['opening']+'<p class="vip-opening-links">'+ext(link('bemutatkozas.html#origin-story'),story['storylink'],'btn btn-outline')
   +'</p></div></div>'
   '<div id="join" class="wrap vip-home-how"><h2>'+e(copy['how'])+'</h2><div>'+para(copy['meet'])+para(copy['activities'])
   +'<p class="vip-opening-links">'+ext(link('fotoklub.html'),club_more,'btn btn-outline')+'</p></div></div>'
@@ -535,7 +549,7 @@ def body(p,l,c):
  if p==gallery_file:return digital_gallery(l)
  if p=='index.html':return homepage(l,c),c['title'],c['desc']
  if p=='fotoklub.html':return club(l,c),c['clubTitle'],c['clubDesc']
- if p=='bemutatkozas.html':return hero(c,c['root'],c['lead'])+block({'hu':'A közösség gyökerei','en':'Our community roots','de':'Die Wurzeln unserer Community'}[l],institutional_origin(l),'institutional-origin')+about(l,c)+about_links(l,c)+business_intro(l)+c['partnerHtml'],c['root'],c['desc']
+ if p=='bemutatkozas.html':return hero(c,c['root'],c['lead'])+block({'hu':'A közösség gyökerei','en':'Our community roots','de':'Die Wurzeln unserer Community'}[l],institutional_origin(l),'institutional-origin')+founder_profile(l,p)+about(l,c)+about_links(l,c)+business_intro(l)+c['partnerHtml'],c['root'],c['desc']
  if p=='events.html':
   k=calendar['localized'][l]
   description={'hu':'Itt találod a fotóklub következő bécsi és budapesti programjait.','en':'Find the club’s upcoming activities in Vienna and Budapest.','de':'Hier findest du die kommenden Aktivitäten des Fotoclubs in Wien und Budapest.'}[l]
