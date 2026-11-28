@@ -152,3 +152,32 @@ main :where(p,li,dd,figcaption) :where(a,strong,em){overflow-wrap:anywhere}
  .nav-bar>.vip-nav-main:not(.open){position:static;display:flex;visibility:visible;order:1;flex:1 0 100%;flex-wrap:wrap;width:auto;border:0;padding:.3rem 0 .65rem}
  .vip-nav-main .vip-nav-group[open]{flex-basis:100%}
 }
+
+/* Year breaks in the Projects dropdown; keep the existing link hit areas. */
+.vip-nav-sub .vip-nav-year { padding-block-start: .5rem; }
+.vip-nav-sub .vip-nav-year + .vip-nav-year { border-block-start: 1px solid #e5e0d7; }
+.vip-nav-year > span:first-child { display: block; padding-inline: .65rem; color: #595047; font: 600 .8rem/1.35 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.vip-nav-year > ul { list-style: none; margin: 0; padding: 0; }
+.vip-nav-year .vishidden { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Non-modal, localized privacy controls. Direct links remain available. */
+#vip-privacy-trigger { margin: .75rem auto; padding-inline: 1rem; max-width: 74rem; }
+#vip-privacy-panel { box-sizing: border-box; position: fixed; z-index: 70; inset-inline-start: clamp(.6rem, 2vw, 1.35rem); inset-block-end: clamp(.75rem, 2vh, 1.3rem); width: min(31rem, calc(100% - 1.2rem)); max-height: min(69vh, 35rem); overflow: auto; padding: 1rem; border: 1px solid #bcb09c; border-radius: 5px; background: #fff; color: #26221c; box-shadow: 0 4px 20px #26221c33; text-align: start; }
+#vip-privacy-panel h2 { font: 650 1.15rem/1.25 system-ui, sans-serif; margin: 0 0 .6rem; }
+#vip-privacy-panel p { font: 400 .875rem/1.45 system-ui, sans-serif; margin: .45rem 0; }
+/* Distinguish the inline privacy notice from surrounding consent copy without relying on color. */
+#vip-privacy-panel a[href] { color: #312717; text-decoration: underline !important; text-underline-offset: .17em; }
+.vip-consent-actions, #vip-privacy-panel [data-consent-form] { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-block: .65rem .4rem; }
+.vip-consent-button { box-sizing: border-box; border: 1px solid #68543f; border-radius: 5px; min-height: 44px; padding: .35rem .7rem; font: 600 .83rem/1.25 system-ui,sans-serif; background: #fff; color: #26221c; cursor: pointer; }
+.vip-consent-button:hover { background: #f7f1e7; }
+#vip-privacy-panel summary, #vip-privacy-panel label { display: flex; align-items: center; min-height: 44px; gap: .35rem; font: 600 .83rem/1.25 system-ui,sans-serif; cursor: pointer; }
+#vip-privacy-panel summary::before { content: "+"; }
+#vip-privacy-panel details[open] summary::before { content: "−"; }
+#vip-privacy-panel :focus-visible, #vip-privacy-trigger :focus-visible { outline: 2px solid #684b2b; outline-offset: 2px; }
+#vip-privacy-trigger[hidden], #vip-privacy-panel[hidden] { display: none; }
+@media(max-width: 42rem) { #vip-privacy-panel { inset-block-end: 4.4rem; } }
+
+.vip-institutional-origin { border-block-start: 1px solid #ded8cc; padding-block-start: .8rem; margin-block: .65rem 1.15rem; }
+.vip-institutional-origin h2 { font-size: clamp(1.12rem, 2.4vw, 1.42rem); margin: 0 0 .5rem; }
+.vip-institutional-origin p { margin-block: .45rem; }
+.vip-institutional-origin a { color: inherit; text-decoration: underline; text-underline-offset: .17em; }

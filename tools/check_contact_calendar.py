@@ -17,6 +17,10 @@ for k in ('en','de','hu'):
   css = css_path(int(k != 'hu' or s == home))
   assert s.count(f'href="{css}"') == 1
   assert '/events.html"' in s
+  assert s.count('id="vip-privacy-panel"')==1 and s.count('data-consent-open')==1
+  assert 'data-consent-all="allow"' in s and 'data-consent-all="reject"' in s
+  assert 'name="youtube"' in s and 'name="calendar"' in s
+  assert s.index('club-consent.js?v=20261128')<s.index('</head>')
  assert contact.count('class="club-card contact-team-person"')==6
  assert contact.count('class="team-portrait"')==6
  assert 'club.css?v=contact-portrait-full-20261127-paper-masthead' in contact
@@ -38,7 +42,7 @@ for k in ('en','de','hu'):
  assert '<div id="vip-calendar-panel" class="google-calendar-responsive"></div>' in events
  assert re.search(r'<template><iframe\b(?:(?!\bsrc=)[^>])*referrerpolicy="no-referrer"></iframe></template>', events)
  assert 'data-vip-calendar=' in events and '&amp;hl='+k in events and '&amp;mode=AGENDA' in events
- assert re.search(r'<script src="(?:\./|\.\./)js/calendar\.js\?v=club-20261126" defer>',events)
+ assert re.search(r'<script src="(?:\./|\.\./)js/calendar\.js\?v=consent-20261128" defer>',events)
  assert re.search(r'<script src="(?:\./|\.\./)js/community-contact\.js\?v=canonical-20261126" defer>',contact)
  assert events.index('class="btn btn-solid" data-calendar-toggle') < events.index('class="btn btn-outline vip-event-signup"')
  assert events.count('href="#calendar"')==1 and 'id="calendar"' in events
@@ -52,8 +56,9 @@ for k in ('en','de','hu'):
  assert 'adatvedelem.html#google-calendar' in events
  assert privacy.count('id="google-calendar"') == 1
  assert privacy.count('id="youtube-video"') == 1
+ assert privacy.count('id="optional-content"') == 1
  assert 'https://policies.google.com/privacy?hl='+k in privacy
- assert 'js/home-video-whatsapp.js?v=video-youtube-player-20261127' in home
+ assert 'js/home-video-whatsapp.js?v=video-consent-20261128' in home
  assert 'home-video-whatsapp.js' not in contact and 'home-video-whatsapp.js' not in events
  cta = re.search(r'<a class="btn btn-outline vip-event-signup" href="([^"]+)"',events)[1]
  suffix='' if k=='hu' else k+'/'

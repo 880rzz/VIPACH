@@ -38,5 +38,5 @@ for lang,c in COPY.items():
         menu=re.search(r'<nav class="nav-links vip-nav-main".*?</nav>',h,re.S)[0]
         projects=re.findall(r'<details\b.*?</details>',menu,re.S)[2]
         assert c['nav'][0] in projects
-        assert [urljoin('https://vipach.at'+href(lang,page),u) for u in re.findall(r'href="([^"]+)"',projects)]==[base,COMMUNITY,PIANO,VFN,'https://vipach.at'+href(lang,gallery_file)], (lang,page)
+        assert [urljoin('https://vipach.at'+href(lang,page),u) for u in re.findall(r'href="([^"]+)"',projects)]==['https://vipach.at'+href(lang,gallery_file),base,VFN,COMMUNITY,PIANO], (lang,page)
 print('PASS: one translated project article, three scoped images and four exact project links and the digital gallery on all content pages.')
