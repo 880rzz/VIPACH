@@ -56,6 +56,17 @@ for l in ['en','de','hu']:
   assert a.als['x-default']==a.als['en'],(l,p,a.als)
   assert '18:30–20:30' not in s,(l,p,'old hours')
   if p!='kapcsolat.html': assert '<form' not in s,(l,p,'unexpected form')
+  if p in ('index.html','bemutatkozas.html'):
+   origin=re.search(r'<div class="vip-institutional-origin">(.*?)</div>',s,re.S)[1]
+   assert all(str(year) in origin for year in (1980,1987,2024,2027,40))
+   assert 'https://www.kozpontiszovetseg.at/r%C3%B3lunk' in origin
+   assert 'IBM' not in origin
+  if p=='index.html':
+   assert 'vip-founder-intro' in s and 'bemutatkozas.html#founder' in s
+  if p=='bemutatkozas.html':
+   founder=re.search(r'<section[^>]*id="founder".*?</section>',s,re.S)[0]
+   assert all(x in founder for x in ('OM SYSTEM','https://www.milcclub.com/ambassadors','https://mfvsz.com/hu/tagsag/uj-tagok/825','2026'))
+
   for target in a.links:
    u=urlsplit(target)
    if u.scheme or not u.path:continue
