@@ -13,7 +13,7 @@ for locale, strings in D['localized'].items():
         assert markup == service_asset(layout(markup, locale, page), locale, page), (locale, page)
         css = re.search(r'<link rel="stylesheet" href="([^"]*club\.css)\?', markup)[1]
         assert (path.parent / css).resolve() == R / 'css/club.css', (locale, page, css)
-        source = re.search(r'<link rel="stylesheet" href="([^"]*spontan-editorial\.css)\?v=vipach-editorial-nav-20261127', markup)[1]
+        source = re.search(r'<link rel="stylesheet" href="([^"]*spontan-editorial\.css)\?v=exhibition-layout-20261128', markup)[1]
         assert (path.parent / source).resolve() == R / 'css/spontan-editorial.css'
         assert '<strong>' in markup.split('<main',1)[1].split('</main>',1)[0], (locale,page)
         main_tag = re.search(r'<main\b[^>]+>', markup)[0]
@@ -120,3 +120,17 @@ assert 'img,body video' in links_css and 'border-radius:5px!important' in links_
 
 assert "main.vip-editorial :is(a,button).btn" in css and "border:1px solid var(--accent,#765812)" in css
 assert ".vip-link-end" in css and "white-space:nowrap;overflow-wrap:normal;word-break:normal" in css
+
+# Exhibition geometry is shared by the club, without narrowing the mobile player
+# or changing the established routes and DOM asserted above.
+for token in (
+    '--ex-rail: 1500px;',
+    '--ex-rail: 1740px;',
+    '--ex-gutter: clamp(20px, 4vw, 72px);',
+    '--ex-gutter: 20px;',
+    '--ex-gap: clamp(1.45rem, 5vw, 5.75rem);',
+    'max-inline-size: 64ch;',
+    '@media screen and (max-width: 980px)',
+    '@media screen and (max-width: 680px)',
+):
+    assert token in css, ('Missing Exhibition layout contract', token)
