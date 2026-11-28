@@ -469,6 +469,7 @@ def institutional_origin(l):
  for key,label in [('vip','VIPACH'),('federation',federation),('school',school)]:
   url=WIKI_IDENTITIES[key]['wikipedia']
   link=f'<a class="club-inline vip-wikipedia" href="{url}" hreflang="hu" rel="noopener noreferrer">{e(label)}</a>'
+  if key=='school' and l in ('hu','en'):link='<strong>'+link+'</strong>'
   origin=origin.replace(e(label),link,1)
  return ('<div class="vip-institutional-origin"><h2>'+e(title)+'</h2>'+'<p>'+origin+'</p>'+para(mission)
   +'<p>'+ext('https://www.kozpontiszovetseg.at/r%C3%B3lunk',source,fallback_lang='hu' if l!='hu' else None)+'</p></div>')
