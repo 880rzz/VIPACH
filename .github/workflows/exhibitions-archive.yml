@@ -10,6 +10,9 @@ on:
       - data/exhibitions.json
       - tools/generate_exhibitions.py
       - tools/exhibition_postprocess.py
+      - tools/check_exhibition_handoff.py
+      - tools/render_club_editorial.py
+      - tools/home_sections.py
       - eletemkepe/**
       - asilikeit/**
       - en/eletemkepe/**

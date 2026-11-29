@@ -49,6 +49,8 @@ def tile_grid(l, urls):
   # Strip the directional cue from internal tiles; the entire framed tile is the action.
   arrow = ARROW % 'M5 15 15 5M7 5h8v8' if external else ''
   attrs = ' rel="noopener noreferrer"' if external else ''
+  if key == 'exhibitions':
+   attrs += ' target="_blank"'
   items.append(f'<li><a class="vip-home-tile" data-topic="{key}" href="{escape(url,quote=True)}"{attrs} aria-labelledby="tile-{key}" aria-describedby="tile-{key}-copy">'
                f'<svg class="vip-tile-art" viewBox="0 -24 160 160" width="160" height="160" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">{DRAWINGS[key]}</svg>'
                f'<h3 id="tile-{key}">{escape(title)}</h3><p id="tile-{key}-copy">{escape(description)}</p>{arrow}</a></li>')
