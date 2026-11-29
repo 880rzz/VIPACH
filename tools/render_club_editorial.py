@@ -51,7 +51,7 @@ def file(l,p):return R/href(l,p).lstrip('/')
 def href(l,p):
  if l=='hu' and p in ('','index.html'):return '/hu/'+p
  return pref(l)+'/'+p
-def ext(url,label,kind='club-inline',fallback_lang=None,*,strong_external=False):
+def ext(url,label,kind='club-inline',fallback_lang=None,*,strong_external=False,new_tab=False):
  language=f' hreflang="{fallback_lang}"' if fallback_lang else ''
  label_html=e(label)
  if fallback_lang:
@@ -62,7 +62,8 @@ def ext(url,label,kind='club-inline',fallback_lang=None,*,strong_external=False)
  if strong_external and (urlsplit(url).scheme != 'https' or urlsplit(url).hostname in {'vipach.at','www.vipach.at'}):
   raise ValueError('Editorial arrows require an external HTTPS destination')
  intent=' data-vip-external' if strong_external else ''
- return f'<a class="{kind}" href="{e(url,quote=True)}" rel="noopener noreferrer"{language}{intent}>{label_html}</a>'
+ target=' target="_blank"' if new_tab else ''
+ return f'<a class="{kind}" href="{e(url,quote=True)}" rel="noopener noreferrer"{target}{language}{intent}>{label_html}</a>'
 def head(title,text,p,l):
  c=B+href(l,'' if p=='index.html' else p); default=B+href('en','' if p=='index.html' else p)
  return f'<link rel="canonical" href="{c}">'+''.join(f'<link rel="alternate" hreflang="{lang[k]}" href="{B+href(k,"" if p=="index.html" else p)}">' for k in ('en','de','hu'))+f'<link rel="alternate" hreflang="x-default" href="{default}">'
@@ -135,11 +136,12 @@ def menu_markup(l,p):
  descriptions=iter((*copy['items'][:8], *labels[3::2], *copy['items'][8:]))
  def text(label, description):
   return f'<span class="vip-nav-copy"><span class="vip-nav-name">{e(label)}</span><small class="vip-nav-description">{e(description)}</small></span>'
- def item(target,label=None,bullet=True,source_lang=None,primary=False):
+ def item(target,label=None,bullet=True,source_lang=None,primary=False,new_tab=False):
   external=target.startswith('https://')
   url=target if external else menu_url(l,p,href(l,target))
   current=' aria-current="page"' if not external and target==p else ''
   rel=' rel="noopener noreferrer"' if external else ''
+  if new_tab:rel+=' target="_blank"'
   if source_lang and source_lang!=l:rel+=f' hreflang="{source_lang}"'
   css='vip-nav-sub-link' if bullet else 'top-link vip-nav-direct'+(' vip-nav-row' if primary else '')
   mark='<span class="vip-nav-bullet" aria-hidden="true">•</span>' if bullet or primary else ''
@@ -149,7 +151,7 @@ def menu_markup(l,p):
  hist,history_url=blog_history[l]
  community=(item('fotoklub.html'),item('bemutatkozas.html'),item('magyar-fotografusok.html'),item(studio_base+'?lang='+l,studio_label[l]))
  events=(item('events.html',menu_events[l]),item(event_albums_url,event_albums_label[l]))
- exhibitions=item(ex[l],menu_exhibitions[l],bullet=False,primary=True)
+ exhibitions=item(ex[l],menu_exhibitions[l],bullet=False,primary=True,new_tab=True)
  status={'hu':'Tervezett','en':'Planned','de':'Geplant'}[l]
  gallery_item=item(gallery_file,f"{gallery['localized'][l]['nav']} · {status.lower()}")
  # Consume the existing copy in source order; arrange the finished links by year.
@@ -268,7 +270,7 @@ def join(l,c):
  note='<p class="club-note">'+e(c['wat'])+' <a href="mailto:office@vipach.at">office@vipach.at</a>.</p>'
  return block(c['where'],grid(card(c['vienna'],c['wherebody'],ext(D['channels']['vienna'],'WhatsApp · '+c['vienna'],'btn btn-solid',strong_external=True)),card(c['budapest'],c['budabody'],ext(D['channels']['budapest'],'WhatsApp · '+c['budapest'],'btn btn-outline',strong_external=True)))+note,'join',True)
 def club(l,c):
- return hero(c,c['clubTitle'],c['lead'],f'<a class="btn btn-solid" href="#join">{e(c["join"])}</a> '+ext(ex[l],c['gallery'],'btn btn-outline',strong_external=True),True)+join(l,c)+block(c['what'],grid(*(card(t,b) for t,b in c['areas'])))+block(c['learn'],grid(card(c['practice'],c['practicetxt']),card(c['history'],c['historytxt'])),alt=True)+stories(l,c)+club_background(l,c)
+ return hero(c,c['clubTitle'],c['lead'],f'<a class="btn btn-solid" href="#join">{e(c["join"])}</a> '+ext(ex[l],c['gallery'],'btn btn-outline',strong_external=True,new_tab=True),True)+join(l,c)+block(c['what'],grid(*(card(t,b) for t,b in c['areas'])))+block(c['learn'],grid(card(c['practice'],c['practicetxt']),card(c['history'],c['historytxt'])),alt=True)+stories(l,c)+club_background(l,c)
 def club_background(l,c):
  label={'hu':'Olvasd el a VIPACH történetét','en':'Read the VIPACH story','de':'Die Geschichte von VIPACH lesen'}[l]
  links=ext(menu_url(l,'fotoklub.html',href(l,'bemutatkozas.html')+'#origin-story'),label)
@@ -564,7 +566,7 @@ def body(p,l,c):
  if p=='events.html':
   k=calendar['localized'][l]
   description={'hu':'Itt találod a fotóklub következő bécsi és budapesti programjait.','en':'Find the club’s upcoming activities in Vienna and Budapest.','de':'Hier findest du die kommenden Aktivitäten des Fotoclubs in Wien und Budapest.'}[l]
-  return hero(c,k['title'],k['lead'],'<a class="btn btn-solid" href="#calendar">'+e(k['nav'])+'</a>')+events_calendar(l)+join(l,c)+block(c['gallery'],para(c['archive'])+ext(ex[l],c['gallery'])),k['title'],description
+  return hero(c,k['title'],k['lead'],'<a class="btn btn-solid" href="#calendar">'+e(k['nav'])+'</a>')+events_calendar(l)+join(l,c)+block(c['gallery'],para(c['archive'])+ext(ex[l],c['gallery'],new_tab=True)),k['title'],description
  if p=='kapcsolat.html':
   label={'hu':'Üzenetet írok','en':'Write a message','de':'Nachricht schreiben'}[l]
   return hero(c,c['contact'],c['wherebody'],'<a class="btn btn-solid" href="#inquiry">'+e(label)+'</a>')+inquiry_form(l)+contact_channels(l,c)+contact_team(l),c['contact'],c['desc']
