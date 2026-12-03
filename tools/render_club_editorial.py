@@ -562,6 +562,114 @@ def service_asset(s,l,p):
  s=re.sub(r'<script\b[^>]*src="[^"]*/'+re.escape(name)+r'(?:\?[^"]*)?"[^>]*></script>','',s)
  return s.replace('</head>','<script src="'+e(url,quote=True)+'" defer></script></head>',1)
 
+# Public photo links only. Credit is recorded for each collection, not the event organiser.
+COMMUNITY_ARCHIVE_ALBUMS = [
+  [
+    "72177720336845983",
+    "2026-11-09",
+    "Norbert Bánhalmi / BANHALMI Photography"
+  ],
+  [
+    "72177720336826772",
+    "2026-11-07",
+    "Norbert Bánhalmi / BANHALMI Photography"
+  ],
+  [
+    "72177720335859544",
+    "2026-09-24",
+    "VIPACH: Hölcz Eszter, Denise Trajkovska, Mano Tóth, Ayadi Lívia, Bánhalmi Norbert"
+  ],
+  [
+    "72177720334376008",
+    "2026-06-20",
+    "Norbert Bánhalmi / BANHALMI Photography"
+  ],
+  [
+    "72177720332071419",
+    "2026-02-14",
+    "Anett Elek, Norbert Bánhalmi / BANHALMI Photography"
+  ]
+]
+COMMUNITY_ARCHIVE_COPY = {
+  "hu": {
+    "title": "Bécsi események képekben",
+    "description": "Korábbi bécsi kulturális és közösségi események válogatott nyilvános fotóalbumai. A kreditek az egyes albumokra vonatkoznak. A hivatkozás nem jelenti, hogy a rendezvényt a VIPACH szervezte.",
+    "label": "Fotó",
+    "lang": "hu",
+    "names": [
+      "A Bécsi Magyar Iskolaegyesület centenáriuma",
+      "27. Bécsi Magyar Táncháztalálkozó",
+      "Fellegi Ádám: Beethoven három arca",
+      "Nyár Ünnep! – a Bécsi Magyar Iskola tanévzárója",
+      "Szent István jótékonysági bál, 2026"
+    ],
+    "dates": [
+      "2026. november 9.",
+      "2026. november 7.",
+      "2026. szeptember 24.",
+      "2026. június 20.",
+      "2026. február 14."
+    ]
+  },
+  "en": {
+    "title": "Vienna in photographs",
+    "description": "Selected public albums of past cultural and community events in Vienna. The credits belong to the respective albums; the links do not imply that VIPACH organised the events.",
+    "label": "Photography",
+    "lang": "en",
+    "names": [
+      "Centenary of the Vienna Hungarian School Association",
+      "27th Vienna Hungarian Dance House Festival",
+      "Ádám Fellegi: Beethoven’s Three Faces",
+      "Nyár Ünnep! – Vienna Hungarian School end-of-year celebration",
+      "Sankt Stephan Charity Ball 2026"
+    ],
+    "dates": [
+      "9 November 2026",
+      "7 November 2026",
+      "24 September 2026",
+      "20 June 2026",
+      "14 February 2026"
+    ]
+  },
+  "de": {
+    "title": "Wien in Bildern",
+    "description": "Ausgewählte öffentliche Fotoalben vergangener Kultur- und Gemeinschaftsveranstaltungen in Wien. Die Bildnachweise gelten für die jeweiligen Alben. Die Verlinkung bedeutet nicht, dass VIPACH die Veranstaltungen organisiert hat.",
+    "label": "Fotografie",
+    "lang": "de-AT",
+    "names": [
+      "100 Jahre Wiener Ungarischer Schulverein",
+      "27. Wiener Ungarisches Tanzhausfestival",
+      "Ádám Fellegi: Beethovens drei Gesichter",
+      "Nyár Ünnep! – Schulschlussfeier der Wiener Ungarischen Schule",
+      "Sankt Stephan Wohltätigkeitsball 2026"
+    ],
+    "dates": [
+      "9. November 2026",
+      "7. November 2026",
+      "24. September 2026",
+      "20. Juni 2026",
+      "14. Februar 2026"
+    ]
+  }
+}
+
+def community_photo_archive(l):
+ copy=COMMUNITY_ARCHIVE_COPY[l]
+ section_id='community-photo-archive'
+ venue={'@type':'Place','name':'Vienna, Austria'}
+ geo_path={'hu':'/events.html','en':'/en/events.html','de':'/de/events.html'}[l]
+ list_items=[]
+ rows=[]
+ for position,(album_id,date,credit) in enumerate(COMMUNITY_ARCHIVE_ALBUMS,1):
+  url='https://www.flickr.com/photos/vipach/albums/'+album_id
+  title=copy['names'][position-1]
+  date_label=copy['dates'][position-1]
+  rows.append(f'<li><p><a class="club-inline" href="{url}" rel="noopener noreferrer" target="_blank" data-vip-external>{e(title,quote=False)}</a><br><time datetime="{date}">{e(date_label,quote=False)}</time> · {e(copy["label"],quote=False)}: {e(credit,quote=False)}</p></li>')
+  list_items.append({'@type':'ListItem','position':position,'item':{'@type':'CollectionPage','name':title,'url':url,'creditText':credit,'temporalCoverage':date,'spatialCoverage':venue}})
+ schema={'@context':'https://schema.org','@type':'ItemList','@id':'https://vipach.at'+geo_path+'#'+section_id,'name':copy['title'],'description':copy['description'],'inLanguage':copy['lang'],'numberOfItems':len(list_items),'itemListElement':list_items}
+ structured=json.dumps(schema,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
+ return f'<section class="club-block" id="{section_id}" aria-labelledby="{section_id}-title"><div class="wrap"><div class="section-head left"><h2 id="{section_id}-title">{e(copy["title"],quote=False)}</h2></div><div class="vip-chapter-content"><p>{e(copy["description"],quote=False)}</p><ul>{"".join(rows)}</ul></div></div><script type="application/ld+json">{structured}</script></section>'
+
 def body(p,l,c):
  if p==project_1956.PAGE:
   return project_1956.render(l,lambda title,desc:hero(c,title,desc),block,ext,lambda src:menu_url(l,p,'/'+src))
@@ -572,7 +680,7 @@ def body(p,l,c):
  if p=='events.html':
   k=calendar['localized'][l]
   description={'hu':'Itt találod a fotóklub következő bécsi és budapesti programjait.','en':'Find the club’s upcoming activities in Vienna and Budapest.','de':'Hier findest du die kommenden Aktivitäten des Fotoclubs in Wien und Budapest.'}[l]
-  return hero(c,k['title'],k['lead'],'<a class="btn btn-solid" href="#calendar">'+e(k['nav'])+'</a>')+events_calendar(l)+join(l,c)+block(c['gallery'],para(c['archive'])+ext(ex[l],c['gallery'],new_tab=True)),k['title'],description
+  return hero(c,k['title'],k['lead'],'<a class="btn btn-solid" href="#calendar">'+e(k['nav'])+'</a>')+events_calendar(l)+join(l,c)+block(c['gallery'],para(c['archive'])+ext(ex[l],c['gallery'],new_tab=True))+community_photo_archive(l),k['title'],description
  if p=='kapcsolat.html':
   label={'hu':'Üzenetet írok','en':'Write a message','de':'Nachricht schreiben'}[l]
   return hero(c,c['contact'],c['wherebody'],'<a class="btn btn-solid" href="#inquiry">'+e(label)+'</a>')+inquiry_form(l)+contact_channels(l,c)+contact_team(l),c['contact'],c['desc']
