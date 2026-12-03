@@ -374,6 +374,10 @@ def digital_gallery(l):
  main+=block(d['eyebrow'],para(d['status']))
  for sec in d['sections']:
   content=''.join(para(p) for p in sec['paragraphs'])
+  if sec['id']=='vision':
+   asset=gallery['conceptImage']; visual=d['conceptImage']
+   src=menu_url(l,gallery_file,'/'+asset['path'])
+   content+=f'<figure class="vip-gallery-concept"><img src="{e(src,quote=True)}" width="{asset["width"]}" height="{asset["height"]}" loading="lazy" decoding="async" alt="{e(visual["alt"],quote=True)}"><figcaption>{e(visual["caption"])}</figcaption></figure>'
   refs=[]
   for ref in sec.get('sources',[]):
    source=gallery['primarySources'][ref['key']]
@@ -525,6 +529,8 @@ def layout(s,l,p):
  link=f'<link rel="stylesheet" href="{e(css,quote=True)}"><link rel="stylesheet" href="{e(source_css,quote=True)}">'
  if p=='bemutatkozas.html':
   link+='<link rel="stylesheet" href="'+e(menu_url(l,p,'/css/vipach-roots.css'),quote=True)+'">'
+ if p==gallery_file:
+  link+='<link rel="stylesheet" href="'+e(menu_url(l,p,'/css/digital-gallery-vienna.css'),quote=True)+'">'
  if p==project_1956.PAGE:
   link+='<link rel="stylesheet" href="'+e(menu_url(l,p,'/css/vipach-project.css')+'?v=project-photo-editorial-20261128',quote=True)+'">'
  s=s.replace('</head>',link+'</head>',1)

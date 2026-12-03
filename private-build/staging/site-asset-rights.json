@@ -5,6 +5,17 @@
   "policy": "Only assets with publicationStatus=approved-for-public-display and licenseVerificationStatus=verified may enter the public Pages artifact. Partnership existence ≠ logo licence. Missing catalogue entries for referenced assets fail the build. The three exact organizer-supplied 2025 editorial covers are separately hash- and homepage-scoped; the exact organizer-specified OM SYSTEM mark is allowed separately for its homepage and About partner placement only. No general reuse right is inferred.",
   "assets": [
     {
+      "path": "images/projects/digital-gallery-vienna/vipach-63-inch-concept.webp",
+      "publicationStatus": "approved-for-public-display",
+      "licenseVerificationStatus": "organizer-attested-exact-generated-concept-use",
+      "permissionSource": "vipach-organizer-gallery-concept-request",
+      "permittedUses": [
+        "vipach-digital-gallery-concept-illustration"
+      ],
+      "sha256": "faa9597a1b3539f6821b94c66397cf98c3d12f07f96993025a80a097cc0d1d89",
+      "permissionEvidence": "2026-12-03: VIPACH organizer requested this assistant-generated 63-inch concept image be added to the site repository. Fictional venue, artworks and visitors. Display only on the three localized digital gallery pages, with visible AI disclosure; no third-party art or venue attribution."
+    },
+    {
       "path": "images/projects/1956/1956-share.jpg",
       "publicationStatus": "approved-for-public-display",
       "licenseVerificationStatus": "organizer-attested-exact-project-use",
