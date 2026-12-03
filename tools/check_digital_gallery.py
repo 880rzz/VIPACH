@@ -21,6 +21,12 @@ for l,t in D['localized'].items():
  tihany = next(section for section in t['sections'] if section['id']=='tihany')
  visible = unescape(re.sub(r'<[^>]+>', '', s))
  assert all(paragraph in visible for paragraph in tihany['paragraphs'])
+ assert [section['id'] for section in t['sections']] == ['vision', 'programme', 'magazine', 'tihany', 'invitation']
+ for section in t['sections']:
+  assert f'id="{section["id"]}"' in s and section['title'] in unescape(s)
+  assert all(paragraph in visible for paragraph in section['paragraphs'])
+ assert not re.search(r'\b(?:IBM|Samsung|ViewSonic|AmCham)\b', visible, re.I)
+ assert s.count(t['description']) == 3
  assert all(term in visible for term in ('2021', '2027', 'Oravetz', 'Bittman'))
  assert not re.search(r'revenue[- ]share|case for decision|confirmed venue partner', s, flags=re.I)
  assert all(query not in s.lower() for query in ('decision case','executive proposal','no client venue yet'))
