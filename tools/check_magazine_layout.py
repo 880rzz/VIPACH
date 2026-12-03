@@ -117,7 +117,8 @@ for loc in D['localized']:
     archive_urls = re.findall(r'<a\b[^>]*href="(https://www\.flickr\.com/[^"]+)"[^>]*data-vip-external', archive)
     archive_schema = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', archive, re.S)[1])
     assert events.count('data-vip-external') == 3 + len(archive_paths)
-    assert events.count('https://www.flickr.com/photos/vipach/albums/') == 2 * len(archive_paths)
+    assert archive.count('https://www.flickr.com/photos/vipach/albums/') == 2 * len(archive_paths)
+    assert not re.search(r'https://www\.flickr\.com/photos/vipach/albums/[0-9]+', events.replace(archive, '', 1))
     assert {urlsplit(url).path for url in archive_urls} == archive_paths
     assert [item['item']['url'] for item in archive_schema['itemListElement']] == archive_urls
     assert [item['item']['creditText'] for item in archive_schema['itemListElement']] == [credit for _, _, credit in COMMUNITY_ARCHIVE_ALBUMS]
