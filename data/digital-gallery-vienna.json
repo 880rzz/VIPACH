@@ -87,7 +87,11 @@
         }
       ],
       "contactLabel": "Írok a VIPACH-nak a helyszínről",
-      "contactEmail": "office@vipach.at"
+      "contactEmail": "office@vipach.at",
+      "conceptImage": {
+        "alt": "Világos előcsarnok falra és állványra szerelt tévékkel, a művek előtt látogatókkal.",
+        "caption": "AI-generált látványterv 63 colos tévékkel. A helyszín és a bemutatott művek képzeletbeliek."
+      }
     },
     "en": {
       "lang": "en",
@@ -158,7 +162,11 @@
         }
       ],
       "contactLabel": "Contact VIPACH about a venue",
-      "contactEmail": "office@vipach.at"
+      "contactEmail": "office@vipach.at",
+      "conceptImage": {
+        "alt": "A light-filled foyer with wall-mounted and freestanding screens and visitors looking at the artworks.",
+        "caption": "AI-generated concept image with 63-inch screens. The venue and artworks shown are fictional."
+      }
     },
     "de": {
       "lang": "de-AT",
@@ -229,7 +237,16 @@
         }
       ],
       "contactLabel": "VIPACH wegen eines Standorts kontaktieren",
-      "contactEmail": "office@vipach.at"
+      "contactEmail": "office@vipach.at",
+      "conceptImage": {
+        "alt": "Ein heller Eingangsbereich mit wandmontierten und freistehenden Bildschirmen, vor denen Besucher:innen Kunst betrachten.",
+        "caption": "KI-generierte Visualisierung mit 63-Zoll-Bildschirmen. Der gezeigte Ort und die Kunstwerke sind fiktiv."
+      }
     }
+  },
+  "conceptImage": {
+    "path": "images/projects/digital-gallery-vienna/vipach-63-inch-concept.webp",
+    "width": 1440,
+    "height": 810
   }
 }

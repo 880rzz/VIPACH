@@ -90,6 +90,8 @@ FORBIDDEN_BASENAMES = {
     "build.py",
 }
 
+GALLERY_CONCEPT_PATH = "images/projects/digital-gallery-vienna/vipach-63-inch-concept.webp"
+GALLERY_CONCEPT_PAGES = {f"{prefix}digital-gallery-vienna.html" for prefix in ("", "en/", "de/")}
 PARTNER_MARK_PATH = "images/partners/om-system-supporter.svg"
 
 # The square SPONTÁN cover was supplied for a homepage card only. Public viewers
@@ -142,6 +144,12 @@ def approved_site_assets(site_rights: dict) -> dict[str, dict]:
                     and asset.get("licenseVerificationStatus") == "organizer-attested-exact-project-use"
                     and asset.get("permissionSource") == "vipach-organizer-project-photo-submission"
                     and asset.get("permittedUses") == PROJECT_PHOTO_USES[asset["path"]]
+                )
+                or (
+                    asset.get("path") == GALLERY_CONCEPT_PATH
+                    and asset.get("licenseVerificationStatus") == "organizer-attested-exact-generated-concept-use"
+                    and asset.get("permissionSource") == "vipach-organizer-gallery-concept-request"
+                    and asset.get("permittedUses") == ["vipach-digital-gallery-concept-illustration"]
                 )
                 or (
                     asset.get("path") == PARTNER_MARK_PATH
@@ -276,7 +284,7 @@ def main() -> int:
                 if rel.startswith("images/heritage/") and approved_site[rel].get("sha256") != digest:
                     errors.append(f"heritage image bytes do not match the approved Commons record: {rel}")
                     continue
-                if rel in EDITORIAL_COVER_PATHS | {PARTNER_MARK_PATH, *PROJECT_PHOTOS} and approved_site[rel].get("sha256") != digest:
+                if rel in EDITORIAL_COVER_PATHS | {PARTNER_MARK_PATH, GALLERY_CONCEPT_PATH, *PROJECT_PHOTOS} and approved_site[rel].get("sha256") != digest:
                     errors.append(f"asset bytes differ from the organizer-supplied record: {rel}")
                     continue
                 if digest in denied_digests or rel in denied_paths:
@@ -335,6 +343,12 @@ def main() -> int:
             errors.append(f"partner mark used outside approved placement: {path.relative_to(OUT)}")
 
     project_pages = {PROJECT_PAGE, f"en/{PROJECT_PAGE}", f"de/{PROJECT_PAGE}"}
+    for html_page in OUT.rglob("*.html"):
+        page = html_page.relative_to(OUT).as_posix()
+        expected = int(page in GALLERY_CONCEPT_PAGES)
+        if html_page.read_text(encoding="utf-8").count(GALLERY_CONCEPT_PATH) != expected:
+            errors.append(f"unexpected gallery concept image use on {page}")
+
     for rel in PROJECT_PHOTOS:
         if not (OUT / rel).is_file():
             errors.append(f"missing supplied project photo: {rel}")

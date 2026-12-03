@@ -27,6 +27,11 @@ for l,t in D['localized'].items():
   assert all(paragraph in visible for paragraph in section['paragraphs'])
  assert not re.search(r'\b(?:IBM|Samsung|ViewSonic|AmCham)\b', visible, re.I)
  assert s.count(t['description']) == 3
+ visual = re.search(r'<figure class="vip-gallery-concept">.*?</figure>', s, re.S)
+ assert visual and D['conceptImage']['path'] in visual[0]
+ assert t['conceptImage']['alt'] in unescape(visual[0])
+ assert t['conceptImage']['caption'] in unescape(visual[0])
+ assert 'width="1440" height="810" loading="lazy"' in visual[0]
  assert all(term in visible for term in ('2021', '2027', 'Oravetz', 'Bittman'))
  assert not re.search(r'revenue[- ]share|case for decision|confirmed venue partner', s, flags=re.I)
  assert all(query not in s.lower() for query in ('decision case','executive proposal','no client venue yet'))
