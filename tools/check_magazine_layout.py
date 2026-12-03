@@ -2,8 +2,9 @@
 from html import unescape
 from urllib.parse import urljoin, urlsplit
 from home_sections import COPY, IDS, DRAWINGS
+import json
 import re
-from render_club_editorial import D, R, blog_history, ex, file, homepage, href, layout, menu_pages, opening, service_asset, story_chapters
+from render_club_editorial import COMMUNITY_ARCHIVE_ALBUMS, D, R, blog_history, ex, file, homepage, href, layout, menu_pages, opening, service_asset, story_chapters
 
 for locale, strings in D['localized'].items():
     for page in menu_pages:
@@ -95,6 +96,8 @@ assert 'a.btn,button.btn{border-radius:5px!important}' in links_css
 assert 'text-decoration:none!important' in links_css
 assert 'main a[data-vip-external]:not(:has(img))::after' in links_css
 assert '[href^=' not in links_css, 'Arrows must never be inferred from the URL shape'
+archive_paths = {'/photos/vipach/albums/'+album_id for album_id, _, _ in COMMUNITY_ARCHIVE_ALBUMS}
+assert len(archive_paths) == len(COMMUNITY_ARCHIVE_ALBUMS)
 for loc in D['localized']:
     for page in menu_pages:
         source = file(loc, page).read_text()
@@ -102,12 +105,23 @@ for loc in D['localized']:
         assert 'data-vip-external' not in main_start + main_end, (loc,page)
         for tag, body in re.findall(r'(<a\b[^>]*\bdata-vip-external\b[^>]*>)(.*?)</a>', markup, re.S):
             url = urlsplit(re.search(r'\bhref="([^"]+)"',tag)[1])
-            assert url.scheme == 'https' and url.hostname in ('exhibition.vipach.at','business.vipach.at','photostudio.vipach.at','chat.whatsapp.com','calendar.google.com','blog.banhalmi.art','1956.vipach.at','rolunk.at','www.kozpontiszovetseg.at','www.korosiprogram.hu'), (loc,page,tag)
+            archive_link = (page == 'events.html' and url.netloc == 'www.flickr.com'
+                            and url.path in archive_paths and not (url.query or url.fragment))
+            assert url.scheme == 'https' and (archive_link or url.hostname in ('exhibition.vipach.at','business.vipach.at','photostudio.vipach.at','chat.whatsapp.com','calendar.google.com','blog.banhalmi.art','1956.vipach.at','rolunk.at','www.kozpontiszovetseg.at','www.korosiprogram.hu')), (loc,page,tag)
             assert not re.search(r'<img\b|partner-mark-link',tag+body), (loc,page,tag)
     # One primary internal action, two plain navigation surfaces and carefully selected exits.
     assert file(loc, 'photostudio.html').read_text().count('data-vip-external') == 1
     assert file(loc, 'kapcsolat.html').read_text().count('data-vip-external') == 2
-    assert file(loc, 'events.html').read_text().count('data-vip-external') == 3
+    events = file(loc, 'events.html').read_text()
+    archive = re.search(r'<section class="club-block" id="community-photo-archive".*?</section>', events, re.S)[0]
+    archive_urls = re.findall(r'<a\b[^>]*href="(https://www\.flickr\.com/[^"]+)"[^>]*data-vip-external', archive)
+    archive_schema = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', archive, re.S)[1])
+    assert events.count('data-vip-external') == 3 + len(archive_paths)
+    assert events.count('https://www.flickr.com/photos/vipach/albums/') == 2 * len(archive_paths)
+    assert {urlsplit(url).path for url in archive_urls} == archive_paths
+    assert [item['item']['url'] for item in archive_schema['itemListElement']] == archive_urls
+    assert [item['item']['creditText'] for item in archive_schema['itemListElement']] == [credit for _, _, credit in COMMUNITY_ARCHIVE_ALBUMS]
+    assert not re.search(r'<(?:img|iframe)\b', archive), (loc, 'photo archive must not embed external media or children’s photos')
     assert file(loc, 'index.html').read_text().count('vip-tile-arrow') == 3
 assert '.vip-editorial .vip-opening .vip-opening-grid { border-block-start:' in css
 assert '--vip-ed-measure:64ch' in css
