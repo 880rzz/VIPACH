@@ -59,7 +59,7 @@ for locale, label in album_labels.items():
   assert album and '<span class="vip-nav-name">'+label+'</span>' in album[1], (locale, page)
   depth = len(selected.relative_to(R).parts) - 1
   stylesheet = css_path(depth)
-  assert html.count(f'href="{stylesheet}"') == 1 and html.count(albums) == 1, (locale, page)
+  assert html.count(f'href="{stylesheet}"') == 1 and html.count(f'href="{albums}"') == 1, (locale, page)
 css = (R/'css/public-links.css').read_text(encoding='utf-8')
 assert '--vip-external-arrow:url("data:image/svg+xml,' in css and 'mask:var(--vip-external-arrow)' in css
 print('PASS Flickr event album navigation (39 localized menus; existing SVG arrow).')
