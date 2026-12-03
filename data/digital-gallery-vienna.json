@@ -22,16 +22,33 @@
       "lang": "hu",
       "nav": "Digitális galéria",
       "title": "VIPACH Digitális Galéria Bécs",
-      "description": "Nyitott bécsi kiállítótér terve a VIPACH-tól, a tihanyi Rege Galéria tapasztalataira építve. A cél 2027, a helyszín még nem végleges.",
+      "description": "A VIPACH 2027-re tervezett bécsi digitális galériája: nyitott kiállítótér, havonta új országfókusz és többnyelvű online magazin. Helyszínt keresünk.",
       "eyebrow": "VIPACH · Bécs",
       "lead": "Egy galériáról álmodunk Bécsben, ahol bárhonnan érkező alkotók mutatkozhatnak be, és ahol a művészet a mindennapokban is megtalál minket.",
       "status": "Kezdeményezés előkészítés alatt. A cél 2027; a bécsi helyszín és a megnyitó időpontja még nincs megerősítve.",
       "sections": [
         {
           "id": "vision",
-          "title": "Művészet út közben",
+          "title": "Milyen galériát képzelünk el?",
           "paragraphs": [
-            "A digitálisan bemutatott művek időről időre váltakoznának: bécsi és nemzetközi alkotók munkái kerülnének egymás mellé."
+            "Olyan bécsi kiállítóteret szeretnénk, ahová egy hétköznapon is be lehet térni. Egy nyilvánosan megközelíthető előcsarnokban több, akár állványra helyezett kijelző kapna helyet. A térben legyen hol megállni és közelről megnézni a műveket, akkor is, ha valaki csak néhány percre érkezik.",
+            "Fotográfiák, festmények, grafikák, kollázsok és szobrok is helyet kaphatnának. A fizikai műveket gondosan elkészített felvételeken mutatnánk be, az alkotó nevével és a mű történetével. Így olyan alkotások is eljuthatnak Bécsbe, amelyek eredetiben nehezen mozdíthatók."
+          ]
+        },
+        {
+          "id": "programme",
+          "title": "Havonta új ország, hetente új művek",
+          "paragraphs": [
+            "Az első évre tizenkét havi programot tervezünk. Minden hónap más ország kulturális nézőpontját mutatná be, helyben élő, az adott országhoz kötődő alkotókon keresztül. A hónapot megnyitó indítaná, a válogatás pedig hetente frissülhetne. Több alkotó párhuzamosan is bemutatkozhatna: az elképzelés szerint kijelzőnként legfeljebb egy alkotó kapna helyet egy adott héten.",
+            "Az alkotókat nyílt felhívással keresnénk. A pályázathoz a mű digitális képe, akár kollázs formájában, és egy rövid történet tartozna: hogyan született a mű, és mit érdemes tudni róla. A válogatott kiállításokat alkotói beszélgetések és, ahol erre közös szándék van, kulturális intézményekkel szervezett programok egészíthetnék ki."
+          ]
+        },
+        {
+          "id": "magazine",
+          "title": "A kiállítás története online is megmarad",
+          "paragraphs": [
+            "A helyszínhez többnyelvű online magazin kapcsolódna, eseménynaptárral, alkotói profilokkal, műleírásokkal és interjúkkal. A tárlatok után az anyagok visszakereshetők maradnának, így azokhoz is eljuthatnak, akik nem tudnak személyesen eljönni.",
+            "A VIPACH vállalná a felhívások, a kurátori válogatás, a szerkesztés és a kommunikáció szervezését. A megnyitókról és az alkotói beszélgetésekről fotó- és videóbeszámoló készülhetne, előzetesen egyeztetett felhasználással."
           ]
         },
         {
@@ -64,8 +81,8 @@
           "id": "invitation",
           "title": "Helyet keresünk a galériának",
           "paragraphs": [
-            "A VIPACH olyan bécsi helyszíngazdával keres párbeszédet, aki szívesen nyitná meg épülete egy részét a művészet és a közönség előtt. Egy irodaház előcsarnoka is szóba jöhet, ha a helyszín a látogatók számára megközelíthető, és a művek előtt meg lehet állni.",
-            "Ha van erre alkalmas helyszíne, az érdeklődését a VIPACH-nál, a Központi Szövetség keretében jelezheti."
+            "Olyan bécsi helyszíngazdával szeretnénk beszélni, aki szívesen megnyitná épülete egy részét a közönség előtt. A tér legyen megközelíthető a látogatók számára, legyen benne hely a kijelzőknek és egy kisebb havi megnyitónak. A kijelzők és a megnyitók támogatására külön partnereket keresnénk.",
+            "A galériát 2027-re tervezzük. A helyszín, a nyitvatartás, a pályázati felhívás és az első megnyitó időpontja még nem végleges. Ha van alkalmas helyszíne, a VIPACH-nál, a Központi Szövetség keretében jelezheti."
           ]
         }
       ],
@@ -76,16 +93,33 @@
       "lang": "en",
       "nav": "Digital gallery",
       "title": "VIPACH Digital Gallery Vienna",
-      "description": "VIPACH’s plans for an open exhibition space in Vienna, drawing on Tihany’s Rege Galéria. The target is 2027; a venue is not yet confirmed.",
+      "description": "VIPACH’s planned Vienna digital gallery for 2027: a publicly accessible exhibition space, a different country each month and a multilingual online magazine.",
       "eyebrow": "VIPACH · Vienna",
       "lead": "We dream of a gallery in Vienna where artists from anywhere can show their work, and where art can find us in the middle of everyday life.",
       "status": "This initiative is in development. The target is 2027; neither a Vienna venue nor an opening date has been confirmed.",
       "sections": [
         {
           "id": "vision",
-          "title": "Art along the way",
+          "title": "What would the gallery be like?",
           "paragraphs": [
-            "The digital selection would change over time, with works by Vienna-based and international artists shown side by side."
+            "We want to create a place in Vienna you can drop into on an ordinary weekday. Several displays, freestanding if the space suits them, would turn a publicly accessible foyer into an exhibition space. There would be room to stop and look closely, even if you only have a few minutes.",
+            "The exhibitions could include photography, painting, graphic art, collage and sculpture. Physical works would be presented through carefully made photographs, alongside the artist’s name and the story behind the work. That would make it possible to show work in Vienna even when the original is difficult to move."
+          ]
+        },
+        {
+          "id": "programme",
+          "title": "A different country each month, new work each week",
+          "paragraphs": [
+            "We envisage twelve monthly programmes in the first year. Each would explore a different country’s cultural perspective through artists living locally who have a connection to that country. A monthly opening would introduce the theme, with room for a different selection each week. Several artists could show at once, with up to one artist per display in any given week.",
+            "Artists would be invited through an open call. We would ask for a digital image of the artwork, which could be a collage, and a short story about how the work came to be or what the artist wants people to notice. The exhibitions could be accompanied by artist talks and events co-organised with cultural institutions where there is mutual interest."
+          ]
+        },
+        {
+          "id": "magazine",
+          "title": "An online magazine that keeps the exhibitions accessible",
+          "paragraphs": [
+            "A multilingual online magazine would accompany the gallery, with an events calendar, artist profiles, artwork notes and interviews. The material would remain available after each exhibition, including to people who cannot visit in person.",
+            "VIPACH would coordinate the open calls, curatorial selection, editorial work and communications. Openings and artist talks could be documented in photographs and video, with usage agreed in advance."
           ]
         },
         {
@@ -118,8 +152,8 @@
           "id": "invitation",
           "title": "Seeking a home for the gallery",
           "paragraphs": [
-            "VIPACH would like to hear from venue hosts in Vienna who are interested in opening part of their building to art and the public. An office-building lobby is one possibility, provided visitors can reach it and have room to stop and look.",
-            "If you have a suitable space, please get in touch with VIPACH through the Central Federation of Hungarian Associations and Organisations in Austria."
+            "We would like to hear from Vienna venue hosts who are interested in opening part of their building to the public. The space should be accessible to visitors, have room for displays and be suitable for a small monthly opening. We would seek additional partners to support the displays and openings.",
+            "We are aiming for 2027. The venue, visiting hours, open call and first opening date are not yet confirmed. If you have a suitable space, please get in touch with VIPACH through the Central Federation of Hungarian Associations and Organisations in Austria."
           ]
         }
       ],
@@ -130,16 +164,33 @@
       "lang": "de-AT",
       "nav": "Digitale Galerie",
       "title": "VIPACH Digitale Galerie Wien",
-      "description": "VIPACH plant einen offenen Ausstellungsraum in Wien nach dem Vorbild der Rege Galéria in Tihany. Ziel ist 2027, ein Standort steht noch nicht fest.",
+      "description": "VIPACH plant für 2027 eine digitale Galerie in Wien: mit öffentlich zugänglichem Ausstellungsraum, monatlichem Länderschwerpunkt und mehrsprachigem Onlinemagazin.",
       "eyebrow": "VIPACH · Wien",
       "lead": "Wir träumen von einer Galerie in Wien, in der Kunstschaffende aus aller Welt ihre Arbeiten zeigen können und uns Kunst mitten im Alltag begegnet.",
       "status": "Die Initiative ist in Vorbereitung. Ziel ist 2027; weder der Wiener Standort noch ein Eröffnungstermin stehen fest.",
       "sections": [
         {
           "id": "vision",
-          "title": "Kunst auf dem täglichen Weg",
+          "title": "Wie stellen wir uns die Galerie vor?",
           "paragraphs": [
-            "Die digital gezeigten Werke würden regelmäßig wechseln. Arbeiten aus Wien und anderen Teilen der Welt wären nebeneinander zu sehen."
+            "Wir wünschen uns einen Ort in Wien, an dem man auch an einem gewöhnlichen Werktag vorbeischauen kann. In einem öffentlich zugänglichen Foyer würden mehrere Bildschirme einen Ausstellungsraum schaffen, bei Bedarf auch auf freistehenden Ständern. Vor den Werken soll genug Platz sein, um stehen zu bleiben und sie in Ruhe anzusehen, selbst wenn man nur ein paar Minuten hat.",
+            "Gezeigt werden könnten Fotografien, Gemälde, Grafiken, Collagen und Skulpturen. Physische Werke würden wir sorgfältig fotografieren und mit dem Namen der Kunstschaffenden und der Geschichte des Werks präsentieren. So könnten auch Arbeiten in Wien gezeigt werden, deren Originale sich nur schwer transportieren lassen."
+          ]
+        },
+        {
+          "id": "programme",
+          "title": "Jeden Monat ein anderes Land, jede Woche neue Werke",
+          "paragraphs": [
+            "Für das erste Jahr sehen wir zwölf Monatsprogramme vor. Jedes würde sich einem anderen Land widmen, aus der Perspektive von hier lebenden Kunstschaffenden mit Bezug zu diesem Land. Der Monat würde mit einer Vernissage beginnen; die Auswahl könnte wöchentlich wechseln. Mehrere Kunstschaffende könnten gleichzeitig ausstellen, pro Bildschirm und Woche jeweils höchstens eine Person.",
+            "Die Kunstschaffenden würden wir über eine offene Ausschreibung einladen. Zur Einreichung gehören eine digitale Abbildung des Werks, gern in Form einer Collage, und eine kurze Geschichte dazu, wie es entstanden ist oder worauf das Publikum beim Betrachten achten kann. Gespräche mit den Kunstschaffenden und gemeinsame Veranstaltungen mit Kulturinstitutionen könnten das Programm ergänzen, wenn beiderseitiges Interesse besteht."
+          ]
+        },
+        {
+          "id": "magazine",
+          "title": "Ein Onlinemagazin, das die Ausstellungen zugänglich hält",
+          "paragraphs": [
+            "Die Galerie würde von einem mehrsprachigen Onlinemagazin begleitet: mit Veranstaltungskalender, Porträts der Kunstschaffenden, Werktexten und Interviews. Die Beiträge blieben nach den Ausstellungen abrufbar, auch für Menschen, die nicht persönlich vorbeikommen können.",
+            "VIPACH würde die Ausschreibungen, die kuratorische Auswahl, die Redaktion und die Kommunikation übernehmen. Vernissagen und Gespräche könnten in Foto und Video dokumentiert werden; die Nutzung würde vorab abgestimmt."
           ]
         },
         {
@@ -172,8 +223,8 @@
           "id": "invitation",
           "title": "Wir suchen einen Ort für die Galerie",
           "paragraphs": [
-            "VIPACH sucht das Gespräch mit Gastgeber:innen in Wien, die einen Teil ihres Gebäudes für Kunst und Publikum öffnen möchten. Auch das Foyer eines Bürogebäudes kommt infrage, sofern es für Besucher:innen zugänglich ist und Raum zum Stehenbleiben und Schauen bietet.",
-            "Wenn Sie einen geeigneten Ort haben, melden Sie sich bitte bei VIPACH im Rahmen des Zentralverbands Ungarischer Vereine und Organisationen in Österreich."
+            "Wir möchten mit Wiener Gastgeber:innen ins Gespräch kommen, die einen Teil ihres Gebäudes für die Öffentlichkeit öffnen würden. Der Ort sollte für Besucher:innen gut zugänglich sein und Platz für die Bildschirme sowie eine kleine monatliche Vernissage bieten. Für die Ausstattung und die Vernissagen würden wir weitere Partner suchen.",
+            "Die Galerie ist für 2027 geplant. Standort, Besuchszeiten, Ausschreibung und erster Eröffnungstermin stehen noch nicht fest. Wenn Sie einen geeigneten Ort haben, melden Sie sich bitte bei VIPACH im Rahmen des Zentralverbands Ungarischer Vereine und Organisationen in Österreich."
           ]
         }
       ],
