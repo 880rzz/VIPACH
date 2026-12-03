@@ -524,7 +524,7 @@ def layout(s,l,p):
  s=re.sub(r'href="([^"?]*css/public-links[.]css)(?:\?[^" ]*)?"',
           lambda _: f'href="{public_links_css_path(len(file(l,p).relative_to(R).parts)-1)}"', s, count=1)
  for h in re.findall(r'<link\b[^>]*>',s):
-  if re.search(r'\bhref="[^"]*css/(?:club|spontan-editorial|vipach-roots|vipach-project)\.css(?:\?[^"]*)?"',h):
+  if re.search(r'\bhref="[^"]*css/(?:club|spontan-editorial|vipach-roots|vipach-project|digital-gallery-vienna)\.css(?:\?[^"]*)?"',h):
    s=s.replace(h,'',1)
  link=f'<link rel="stylesheet" href="{e(css,quote=True)}"><link rel="stylesheet" href="{e(source_css,quote=True)}">'
  if p=='bemutatkozas.html':
