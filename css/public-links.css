@@ -184,3 +184,26 @@ main :where(p,li,dd,figcaption) :where(a,strong,em){overflow-wrap:anywhere}
 
 /* Inline encyclopedia references must be identifiable without color alone. */
 .vip-institutional-origin a.vip-wikipedia[href] { text-decoration: underline !important; text-underline-offset: .17em; }
+
+/* Quiet legal navigation, with a real button for optional-content settings. */
+.vip-footer-legal {
+ display:flex;flex-wrap:wrap;justify-content:center;align-items:center;
+ gap:0 clamp(.8rem,2.4vw,1.7rem);margin:.65rem auto 0;
+ padding:.35rem 1rem 0;border-top:1px solid currentColor;
+ border-color:color-mix(in srgb,currentColor 22%,transparent);
+ text-align:start;font:500 .825rem/1.35 system-ui,sans-serif;
+}
+.vip-footer-legal #vip-privacy-trigger {margin:0;padding:0;max-width:none}
+footer .vip-footer-legal > a,
+.vip-footer-legal .vip-consent-button {
+ display:inline-flex;align-items:center;min-height:44px;margin:0;padding:0 .2rem;
+ border:0;border-radius:0;background:transparent;color:inherit;
+ font:inherit;text-decoration:underline;text-underline-offset:.24em;
+ text-decoration-thickness:1px;
+}
+footer .vip-footer-legal > a:hover,
+.vip-footer-legal .vip-consent-button:hover {background:transparent;text-decoration-thickness:2px}
+.vip-footer-legal :is(a,button):focus-visible {outline:2px solid currentColor;outline-offset:2px}
+@media (max-width:42rem) {
+ .vip-footer-legal {justify-content:flex-start;row-gap:0;padding-inline:0}
+}

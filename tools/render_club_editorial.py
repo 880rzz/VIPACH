@@ -1,6 +1,6 @@
 from pathlib import Path
 from club_nav_copy import NAV_COPY
-from club_consent import controls
+from club_consent import place_in_footer
 from html import escape as e
 from vipach_highlights import highlight
 from vipach_roots import content as roots_gallery
@@ -729,13 +729,12 @@ def setup_link(s,p,l):
  s=re.sub(r'(<script type="application/ld\+json">)(.*?)</script>',sync_graph,s,flags=re.S)
  s=layout(s,l,p)
  s=service_asset(s,l,p)
- s=re.sub(r'<div id="vip-privacy-trigger"[^>]*>.*?</div><section id="vip-privacy-panel"[^>]*>.*?</section>','',s,count=1,flags=re.S)
  s=re.sub(r'<script src="[^"]*/club-consent[.]js[^"]*" defer></script>','',s,count=1)
  js=menu_url(l,p,'/js/club-consent.js')+'?v=20261128'
  # Insert first so both deferred embed scripts can subscribe to the same state.
  s=re.sub(r'<head\b[^>]*>',lambda m:m[0]+'<script src="'+e(js,quote=True)+'" defer></script>',s,count=1)
  policy=menu_url(l,p,href(l,'adatvedelem.html')+'#optional-content')
- s=s.replace('</body>',controls(l,policy)+'</body>',1)
+ s=place_in_footer(s,l,policy)
  s=re.sub(r'<script (?:src="/js/entry-language.js"|id="vipach-entry-language")>.*?</script>','',s,flags=re.S)
  return s
 if __name__=='__main__':
