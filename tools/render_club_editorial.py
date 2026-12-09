@@ -331,14 +331,14 @@ def exhibition_profile_list(l, person):
  c=json.loads((R/'data/contact-team.json').read_text())['localized'][l]
  events=[dict(show=person['exhibition'],anchor=person['anchor'])]+person.get('additionalExhibitions',[])
  if not person['exhibition'] or not person['anchor']: return ''
- links=''.join('<li>'+ext('https://exhibition.vipach.at/'+prefix+event['show']+'/#'+event['anchor'],c[event['show']],'club-inline',strong_external=True)+'</li>' for event in events)
+ links=''.join('<li>'+ext('https://exhibition.vipach.at/'+prefix+event['show']+'/#'+event['anchor'],c[event['show']],'club-inline')+'</li>' for event in events)
  return '<ul class="vip-team-exhibitions" role="list">'+links+'</ul>'
 
 def founder_portrait(l):
  person=json.loads((R/'data/contact-team.json').read_text())['people'][0]
  pic=person['portrait']
  caption={'hu':'Fotó: ','en':'Photo: ','de':'Foto: '}[l]+pic['author']
- return ('<figure class="vip-founder-portrait"><img src="/'+e(pic['path'],quote=True)+'" width="'+str(pic['width'])+'" height="'+str(pic['height'])+'" loading="lazy" decoding="async" alt="'+e(person['names'][l],quote=True)+'"><figcaption>'+e(caption)+' · '+ext(pic['source'],'Commons')+' · '+ext(pic['license'],'CC BY-SA 4.0')+'</figcaption></figure>')
+ return ('<figure class="vip-founder-portrait"><img src="'+('../' if l!='hu' else '')+e(pic['path'],quote=True)+'" width="'+str(pic['width'])+'" height="'+str(pic['height'])+'" loading="lazy" decoding="async" alt="'+e(person['names'][l],quote=True)+'"><figcaption>'+e(caption)+' · '+ext(pic['source'],'Commons')+' · '+ext(pic['license'],'CC BY-SA 4.0')+'</figcaption></figure>')
 
 def contact_team(l):
  data=json.loads((R/'data/contact-team.json').read_text()); c=data['localized'][l]
