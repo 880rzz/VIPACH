@@ -326,6 +326,20 @@ def photographers(l,c):
   g.setdefault(tag,[]).append(heritage_profile(r,l,c,ls))
  cards=''.join('<div class="club-cohort"><h2>'+e(k)+'</h2>'+grid(*v)+'</div>' for k,v in g.items())
  return hero(c,c['heritageTitle'],c['canonIntro'])+block(c['chronologyHeading'],q+'<p class="club-note heritage-note">'+e(c['heritageNote'])+'</p>'+editorial_note(l)+cards+'<p>'+ext(href(l,'fotoklub.html'),c['return'])+'</p>')
+def exhibition_profile_list(l, person):
+ prefix='' if l=='en' else l+'/'
+ c=json.loads((R/'data/contact-team.json').read_text())['localized'][l]
+ events=[dict(show=person['exhibition'],anchor=person['anchor'])]+person.get('additionalExhibitions',[])
+ if not person['exhibition'] or not person['anchor']: return ''
+ links=''.join('<li>'+ext('https://exhibition.vipach.at/'+prefix+event['show']+'/#'+event['anchor'],c[event['show']],'club-inline',strong_external=True)+'</li>' for event in events)
+ return '<ul class="vip-team-exhibitions" role="list">'+links+'</ul>'
+
+def founder_portrait(l):
+ person=json.loads((R/'data/contact-team.json').read_text())['people'][0]
+ pic=person['portrait']
+ caption={'hu':'Fotó: ','en':'Photo: ','de':'Foto: '}[l]+pic['author']
+ return ('<figure class="vip-founder-portrait"><img src="/'+e(pic['path'],quote=True)+'" width="'+str(pic['width'])+'" height="'+str(pic['height'])+'" loading="lazy" decoding="async" alt="'+e(person['names'][l],quote=True)+'"><figcaption>'+e(caption)+' · '+ext(pic['source'],'Commons')+' · '+ext(pic['license'],'CC BY-SA 4.0')+'</figcaption></figure>')
+
 def contact_team(l):
  data=json.loads((R/'data/contact-team.json').read_text()); c=data['localized'][l]
  photo={'en':'Photo','hu':'Fotó','de':'Foto'}[l]
@@ -336,10 +350,7 @@ def contact_team(l):
   target='https://exhibition.vipach.at/'+('' if l=='en' else l+'/')+slug+'/#'+anchor if slug and anchor else None
   primary=person.get('primary',{}).get(l) or target
   heading=ext(primary,name,'team-name') if primary else e(name)
-  label=c['profileLabel']+c[slug] if slug else ''
-  if 'primary' in person and target:
-   profile='<p>'+ext(target,label)+'</p>'
-  else: profile='<p class="team-profile-source">'+e(c[slug])+'</p>' if target else ''
+  profile=exhibition_profile_list(l,person)
   pic=person.get('portrait'); figure=''
   if pic:
    src=('' if l=='hu' else '../')+pic['path']
@@ -451,9 +462,9 @@ def youtube_privacy(s,l):
  }[l]
  section=f'<section id="youtube-video"><h2>{e(heading)}</h2><p>{e(body)}</p><p>{ext("https://policies.google.com/privacy?hl="+l,{"hu":"A Google adatvédelmi tájékoztatója","en":"Google’s Privacy Policy","de":"Datenschutzerklärung von Google"}[l])}</p></section>'
  opt={
-  'hu':('Cookie-k és külső tartalmak','A beállításokat az oldal alján az Adatvédelmi beállítások gombbal bármikor megnyithatod. Az elfogadás a videót és a naptárt a megfelelő oldalon betölti; külön kikapcsolhatod őket. A döntést csak ebben a böngészőfülben tároljuk. A visszavonás kiveszi a beágyazást, de nem törli a Google által korábban tárolt adatokat. Az oldalon jelenleg nincs aktív webanalitika.'),
-  'en':('Cookies and embedded content','Use Privacy settings at the bottom of the page at any time. Accepting loads the video and calendar on their respective pages; you can disable either one individually. Your choice is kept only in this browser tab. Withdrawing removes the embed but does not clear data Google already stored. Website analytics is not active.'),
-  'de':('Cookies und eingebettete Inhalte','Über die Datenschutzeinstellungen am Seitenende kannst du deine Auswahl jederzeit ändern. Bei Zustimmung laden Video und Kalender auf den jeweiligen Seiten; du kannst beide einzeln deaktivieren. Deine Auswahl wird nur in diesem Browser-Tab gespeichert. Der Widerruf entfernt die Einbettung, löscht aber keine bereits bei Google gespeicherten Daten. Die Webanalyse ist nicht aktiv.'),
+  'hu':('Cookie-k és külső tartalmak','Ezen az oldalon, az Adatvédelmi beállítások gombbal bármikor módosíthatod a választásodat. Az elfogadás a videót és a naptárt a megfelelő oldalon betölti; külön kikapcsolhatod őket. A döntést csak ebben a böngészőfülben tároljuk. A visszavonás kiveszi a beágyazást, de nem törli a Google által korábban tárolt adatokat. Az oldalon jelenleg nincs aktív webanalitika.'),
+  'en':('Cookies and embedded content','You can change your choice at any time using Privacy settings on this page. Accepting loads the video and calendar on their respective pages; you can disable either one individually. Your choice is kept only in this browser tab. Withdrawing removes the embed but does not clear data Google already stored. Website analytics is not active.'),
+  'de':('Cookies und eingebettete Inhalte','Über die Datenschutzeinstellungen auf dieser Seite kannst du deine Auswahl jederzeit ändern. Bei Zustimmung laden Video und Kalender auf den jeweiligen Seiten; du kannst beide einzeln deaktivieren. Deine Auswahl wird nur in diesem Browser-Tab gespeichert. Der Widerruf entfernt die Einbettung, löscht aber keine bereits bei Google gespeicherten Daten. Die Webanalyse ist nicht aktiv.'),
  }[l]
  section+=f'<section id="optional-content"><h2>{e(opt[0])}</h2><p>{e(opt[1])}</p></section>'
  s=re.sub(r'<section id="optional-content">.*?</section>','',s,flags=re.S)
@@ -492,7 +503,8 @@ def founder_profile(l,p):
   return '<p class="vip-founder-intro">'+e(intro)+' '+ext(url,more)+'</p>'
  links=(('https://www.milcclub.com/ambassadors',ambassador),('https://mfvsz.com/hu/tagsag/uj-tagok/825',member),('https://mfvsz.com/hu/',about))
  sources=' '.join(ext(url,label,fallback_lang='hu' if l!='hu' else None) for url,label in links)
- return block(title,para(intro)+para(mission)+'<p class="club-source-links">'+sources+'</p>','founder',True)
+ person=json.loads((R/'data/contact-team.json').read_text())['people'][0]
+ return block(title,founder_portrait(l)+'<div>'+para(intro)+para(mission)+exhibition_profile_list(l,person)+'<p class="club-source-links">'+sources+'</p></div>','founder',True)
 
 def homepage(l,c):
  _,headline,_,_=opening[l]
@@ -528,7 +540,7 @@ def layout(s,l,p):
    s=s.replace(h,'',1)
  link=f'<link rel="stylesheet" href="{e(css,quote=True)}"><link rel="stylesheet" href="{e(source_css,quote=True)}">'
  if p=='bemutatkozas.html':
-  link+='<link rel="stylesheet" href="'+e(menu_url(l,p,'/css/vipach-roots.css'),quote=True)+'">'
+  link+='<link rel="stylesheet" href="'+e(menu_url(l,p,'/css/vipach-roots.css?v=20261209-members'),quote=True)+'">'
  if p==gallery_file:
   link+='<link rel="stylesheet" href="'+e(menu_url(l,p,'/css/digital-gallery-vienna.css'),quote=True)+'">'
  if p==project_1956.PAGE:
@@ -730,11 +742,11 @@ def setup_link(s,p,l):
  s=layout(s,l,p)
  s=service_asset(s,l,p)
  s=re.sub(r'<script src="[^"]*/club-consent[.]js[^"]*" defer></script>','',s,count=1)
- js=menu_url(l,p,'/js/club-consent.js')+'?v=20261128'
+ js=menu_url(l,p,'/js/club-consent.js')+'?v=20261209-consent-policy'
  # Insert first so both deferred embed scripts can subscribe to the same state.
  s=re.sub(r'<head\b[^>]*>',lambda m:m[0]+'<script src="'+e(js,quote=True)+'" defer></script>',s,count=1)
  policy=menu_url(l,p,href(l,'adatvedelem.html')+'#optional-content')
- s=place_in_footer(s,l,policy)
+ s=place_in_footer(s,l,policy,p=='adatvedelem.html')
  s=re.sub(r'<script (?:src="/js/entry-language.js"|id="vipach-entry-language")>.*?</script>','',s,flags=re.S)
  return s
 if __name__=='__main__':

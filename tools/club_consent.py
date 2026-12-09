@@ -27,7 +27,7 @@ def controls(locale, policy):
  f'<label><input type="checkbox" name="calendar"> {e(cal)}</label><button class="vip-consent-button" type="button" data-consent-save>{e(save)}</button></div></details></section>')
 
 
-def place_in_footer(source, locale, policy):
+def place_in_footer(source, locale, policy, on_policy=False):
     """Use one localized legal navigation and keep the consent panel independent."""
     import re
 
@@ -44,7 +44,7 @@ def place_in_footer(source, locale, policy):
     }[locale]
     links = ''.join(f'<a href="{e(prefix+path, quote=True)}">{e(label)}</a>'
                     for path, label in zip(('adatvedelem.html', 'impresszum.html', 'ai-trust.html'), labels[1:]))
-    nav = f'<nav class="vip-footer-legal" aria-label="{labels[0]}">{links}{trigger}</nav>'
+    nav = f'<nav class="vip-footer-legal" aria-label="{labels[0]}">{links}</nav>'
     legal_link = r'<a\b[^>]*\bhref="(?:[^"#]*/)?(?:adatvedelem|impresszum|ai-trust)\.html"[^>]*>[^<]*</a>'
 
     def update(match):
@@ -58,4 +58,8 @@ def place_in_footer(source, locale, policy):
     source, count = foot.subn(update, source, count=1)
     if count != 1:
         raise ValueError('VIPACH consent page is missing its footer')
+    if on_policy:
+        source, count = re.subn(r'(<section id="optional-content">.*?)(</section>)', lambda m: m[1]+trigger+m[2], source, count=1, flags=re.S)
+        if count != 1:
+            raise ValueError('VIPACH privacy page is missing its optional-content section')
     return source.replace('</body>', '<section' + panel + '</body>', 1)

@@ -193,17 +193,23 @@ main :where(p,li,dd,figcaption) :where(a,strong,em){overflow-wrap:anywhere}
  border-color:color-mix(in srgb,currentColor 22%,transparent);
  text-align:start;font:500 .825rem/1.35 system-ui,sans-serif;
 }
-.vip-footer-legal #vip-privacy-trigger {margin:0;padding:0;max-width:none}
-footer .vip-footer-legal > a,
-.vip-footer-legal .vip-consent-button {
+footer .vip-footer-legal > a {
  display:inline-flex;align-items:center;min-height:44px;margin:0;padding:0 .2rem;
  border:0;border-radius:0;background:transparent;color:inherit;
  font:inherit;text-decoration:underline;text-underline-offset:.24em;
  text-decoration-thickness:1px;
 }
-footer .vip-footer-legal > a:hover,
-.vip-footer-legal .vip-consent-button:hover {background:transparent;text-decoration-thickness:2px}
+footer .vip-footer-legal > a:hover {background:transparent;text-decoration-thickness:2px}
 .vip-footer-legal :is(a,button):focus-visible {outline:2px solid currentColor;outline-offset:2px}
 @media (max-width:42rem) {
  .vip-footer-legal {justify-content:flex-start;row-gap:0;padding-inline:0}
 }
+
+#optional-content #vip-privacy-trigger{margin:1rem 0 0;padding:0;max-width:none}
+.vip-editorial .contact-team-person h3{font-size:clamp(.95rem,1.3vw,1.0625rem);line-height:1.35}
+.vip-team-exhibitions{margin:.65rem 0 0;padding-inline-start:1.15rem;font-size:.875rem;line-height:1.5}
+#founder .vip-founder-portrait{margin:0;max-width:15rem;align-self:start}
+#founder .vip-founder-portrait img{display:block;width:100%;height:auto;border-radius:5px}
+#founder .vip-founder-portrait figcaption{font-size:.75rem;line-height:1.4;margin-top:.4rem}
+#founder .vip-chapter-content:has(>.vip-founder-portrait){display:grid;grid-template-columns:minmax(0,1fr);gap:1.2rem}
+@media(min-width:42rem){#founder .vip-chapter-content:has(>.vip-founder-portrait){grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:clamp(1rem,4vw,2.4rem)}}

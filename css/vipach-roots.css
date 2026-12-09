@@ -26,7 +26,7 @@
 }
 #vipach-roots .vip-roots-card h3 {
   margin: 0;
-  font-size: clamp(1rem, 2vw, 1.28rem);
+  font-size: clamp(.95rem, 1.3vw, 1.0625rem);
   line-height: 1.25;
   overflow-wrap: anywhere;
 }

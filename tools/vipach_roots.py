@@ -32,11 +32,9 @@ def content(lang, ext):
                  + '" height="' + str(portrait['height'])
                  + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">')
         heading = '<h3>' + ext(links[0][0], name, 'vip-roots-name') + '</h3>'
-        other = ''
-        if len(links) > 1:
-            other = '<ul class="vip-roots-profiles" role="list">' + ''.join(
-                '<li>' + ext(url, label, 'vip-roots-profile', strong_external=True) + '</li>'
-                for url, label in links
-            ) + '</ul>'
+        other = '<ul class="vip-roots-profiles" role="list">' + ''.join(
+            '<li>' + ext(url, label, 'vip-roots-profile', strong_external=True) + '</li>'
+            for url, label in links
+        ) + '</ul>'
         cards.append(f'<li class="vip-roots-card" id="roots-{person["id"]}">{photo}{heading}{other}</li>')
     return '<p class="vip-roots-intro">' + escape(INTRO[lang]) + '</p><ul class="vip-roots-grid" role="list">' + ''.join(cards) + '</ul>'
