@@ -31,7 +31,17 @@
         "source": "https://exhibition.vipach.at/hu/spontan-2026/#norbert-banhalmi-exhibitor",
         "width": 480,
         "height": 480
-      }
+      },
+      "additionalExhibitions": [
+        {
+          "show": "eletem-kepe",
+          "anchor": "artist-norbert-banhalmi"
+        },
+        {
+          "show": "as-i-like-it-austria",
+          "anchor": "artist-norbert-banhalmi"
+        }
+      ]
     },
     {
       "id": "david-balogh",
@@ -85,7 +95,13 @@
         "source": "https://exhibition.vipach.at/hu/spontan-2026/#naylivart-exhibitor",
         "width": 480,
         "height": 320
-      }
+      },
+      "additionalExhibitions": [
+        {
+          "show": "as-i-like-it-austria",
+          "anchor": "artist-naylivart"
+        }
+      ]
     },
     {
       "id": "denise-trajkovska",
@@ -103,7 +119,17 @@
         "source": "https://exhibition.vipach.at/hu/spontan-2026/#denise-trajkovska",
         "width": 399,
         "height": 600
-      }
+      },
+      "additionalExhibitions": [
+        {
+          "show": "eletem-kepe",
+          "anchor": "artist-denise-trajkovska"
+        },
+        {
+          "show": "as-i-like-it-austria",
+          "anchor": "artist-denise-trajkovska"
+        }
+      ]
     },
     {
       "id": "eszter-holcz",
@@ -121,7 +147,13 @@
         "source": "https://exhibition.vipach.at/hu/spontan-2026/#eszter-holcz",
         "width": 768,
         "height": 768
-      }
+      },
+      "additionalExhibitions": [
+        {
+          "show": "as-i-like-it-austria",
+          "anchor": "artist-eszter"
+        }
+      ]
     }
   ],
   "localized": {
@@ -135,7 +167,8 @@
       "social": "Közösségi média",
       "profileLabel": "Kiállítói adatlap: ",
       "spontan-2026": "SPONTÁN",
-      "eletem-kepe": "Életem képe"
+      "eletem-kepe": "Életem képe",
+      "as-i-like-it-austria": "As I Like It Austria"
     },
     "en": {
       "title": "The people behind the club",
@@ -147,7 +180,8 @@
       "social": "Social media",
       "profileLabel": "Exhibitor profile: ",
       "spontan-2026": "SPONTÁN",
-      "eletem-kepe": "The Image of My Life"
+      "eletem-kepe": "The Image of My Life",
+      "as-i-like-it-austria": "As I Like It Austria"
     },
     "de": {
       "title": "Die Menschen hinter dem Fotoclub",
@@ -159,7 +193,8 @@
       "social": "Soziale Medien",
       "profileLabel": "Ausstellungsprofil: ",
       "spontan-2026": "SPONTÁN",
-      "eletem-kepe": "Das Bild meines Lebens"
+      "eletem-kepe": "Das Bild meines Lebens",
+      "as-i-like-it-austria": "As I Like It Austria"
     }
   },
   "portraitUse": {

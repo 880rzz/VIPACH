@@ -17,10 +17,10 @@ for k in ('en','de','hu'):
   css = css_path(int(k != 'hu' or s == home))
   assert s.count(f'href="{css}"') == 1
   assert '/events.html"' in s
-  assert s.count('id="vip-privacy-panel"')==1 and s.count('data-consent-open')==1
+  assert s.count('id="vip-privacy-panel"')==1 and s.count('data-consent-open')==0
   assert 'data-consent-all="allow"' in s and 'data-consent-all="reject"' in s
   assert 'name="youtube"' in s and 'name="calendar"' in s
-  assert s.index('club-consent.js?v=20261128')<s.index('</head>')
+  assert s.index('club-consent.js?v=20261209-consent-policy')<s.index('</head>')
  assert contact.count('class="club-card contact-team-person"')==6
  assert contact.count('class="team-portrait"')==6
  assert 'club.css?v=contact-portrait-full-20261127-paper-masthead' in contact
@@ -30,6 +30,8 @@ for k in ('en','de','hu'):
  for p in data['people']:
   url='https://exhibition.vipach.at/'+prefix+p['exhibition']+'/#'+p['anchor']
   assert url in contact
+  for entry in p.get('additionalExhibitions',[]):
+   assert 'https://exhibition.vipach.at/'+prefix+entry['show']+'/#'+entry['anchor'] in contact
   card=re.search(r'<article class="club-card contact-team-person" id="team-'+re.escape(p['id'])+r'">(.*?)</article>',contact,re.S)[1]
   assert re.search(r'</h3>\s*<figure class="team-portrait"><img\b[^>]*>',card)
   assert card.index('</figure>') < card.index('<p>')
@@ -74,3 +76,25 @@ print('PASS: six live-sourced roles, exact profile links and portraits in three 
 
 calendar_css=(root/'css/spontan-editorial.css').read_text()
 assert 'aspect-ratio:4 / 3' in calendar_css and 'aspect-ratio:10 / 13' in calendar_css
+
+# Every public page using this consent panel keeps the three documents and the
+# preferences trigger inside the privacy policy, where it stays available.
+for page in root.rglob('*.html'):
+    if not any(sub in page.parts for sub in ('private-build', 'public-dist', '.git')):
+        markup = page.read_text()
+        if 'id="vip-privacy-panel"' not in markup:
+            continue
+        footer = re.search(r'<footer\b[^>]*>.*?</footer>', markup, re.S)
+        assert footer, page
+        legal = re.search(r'<nav class="vip-footer-legal"[^>]*>.*?</nav>', footer[0], re.S)
+        assert legal, page
+        assert legal[0].count('data-consent-open') == 0, page
+        assert markup.count('data-consent-open') == (1 if page.name=='adatvedelem.html' else 0), page
+        if page.name=='adatvedelem.html':
+            optional = re.search(r'<section id="optional-content">.*?</section>',markup,re.S)
+            assert optional and 'data-consent-open' in optional[0], page
+        paths = re.findall(r'<a href="([^"]+)"', legal[0])
+        assert [p.rsplit('/', 1)[-1] for p in paths] == ['adatvedelem.html', 'impresszum.html', 'ai-trust.html'], page
+        assert all((page.parent / p).is_file() for p in paths), page
+        assert 'id="vip-privacy-panel"' not in footer[0], page
+print('PASS: localized legal footer and accessible consent trigger on the privacy policies.')

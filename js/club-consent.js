@@ -1,7 +1,7 @@
 (() => {
   const panel = document.getElementById('vip-privacy-panel');
   const trigger = document.querySelector('[data-consent-open]');
-  if (!panel || !trigger) return;
+  if (!panel) return;
   const form = panel.querySelector('[data-consent-form]');
   const key = 'vipach-optional-content-v1';
   const names = ['youtube', 'calendar'];
@@ -28,9 +28,10 @@
   }
   function dialog(show, focus = false) {
     panel.hidden = !show;
-    trigger.setAttribute('aria-expanded', String(show));
+    trigger?.setAttribute('aria-expanded', String(show));
     if (show) syncForm();
-    if (focus) (show ? panel.querySelector('h2') : trigger).focus({ preventScroll: true });
+    if (focus && show) panel.querySelector('h2')?.focus({ preventScroll: true });
+    else if (focus && trigger) trigger.focus({ preventScroll: true });
   }
   function choose(value) {
     save({ decided: true, youtube: value, calendar: value });
@@ -42,8 +43,8 @@
       if (names.includes(name)) save({ ...state, [name]: value === true });
     },
   });
-  document.getElementById('vip-privacy-trigger').hidden = false;
-  trigger.addEventListener('click', () => dialog(panel.hidden, true));
+  if (trigger) document.getElementById('vip-privacy-trigger').hidden = false;
+  trigger?.addEventListener('click', () => dialog(panel.hidden, true));
   panel.querySelectorAll('[data-consent-all]').forEach(button => {
     button.addEventListener('click', () => choose(button.dataset.consentAll === 'allow'));
   });
