@@ -16,7 +16,7 @@ for l,t in D['localized'].items():
   assert B['blog'][l]['category'] in n and '/blog/categories/'+M[l] in n and 'digital-gallery-vienna.html' in n
  assert t['title'] in s and t['status'] in re.sub(r'</?strong>', '', s) and '/css/public-links.css' in s
  assert s.count('<h1>')==1
- assert 'href="mailto:office@vipach.at"' in s
+ assert 'href="mailto:vipach@ukkv.at"' in s
  assert all(i['url'] in s for i in D['primarySources'].values())
  tihany = next(section for section in t['sections'] if section['id']=='tihany')
  visible = unescape(re.sub(r'<[^>]+>', '', s))

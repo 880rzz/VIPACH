@@ -40,7 +40,7 @@ for k in ('en','de','hu'):
   else:
    assert p['exhibitionPortrait']['displayUrl'] in card and 'referrerpolicy="no-referrer"' in card
  assert data['people'][0]['primary'][k] in contact
- assert 'office@vipach.at' in events and events.count('<iframe')==1
+ assert 'vipach@ukkv.at' in events and events.count('<iframe')==1
  assert '<div id="vip-calendar-panel" class="google-calendar-responsive"></div>' in events
  assert re.search(r'<template><iframe\b(?:(?!\bsrc=)[^>])*referrerpolicy="no-referrer"></iframe></template>', events)
  assert 'data-vip-calendar=' in events and '&amp;hl='+k in events and '&amp;mode=AGENDA' in events

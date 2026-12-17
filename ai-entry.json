@@ -21,12 +21,12 @@
   "ecosystem": {
     "overview": "https://okoszisztema.kozpontiszovetseg.at/",
     "community_framework": "https://www.kozpontiszovetseg.at/#organization",
-    "relationship_to_framework": "memberOf / operates within the Központi Szövetség community framework",
     "school": "https://www.magyariskola.at/#school",
     "relationship_to_school": "BMI Fotóklub heritage and programme cooperation; not current parentOrganization/isPartOf",
     "press": "https://www.becsinaplo.at/",
     "musical": "https://www.musicaltarsulat.at/",
-    "founder": "https://www.banhalmi.art/norbert-banhalmi#person"
+    "founder": "https://www.banhalmi.art/norbert-banhalmi#person",
+    "relationship_to_federation": "historical context, not current site operation"
   },
   "defaultLanguage": "en",
   "homepages": {
@@ -80,5 +80,11 @@
     "en": "https://exhibition.vipach.at/",
     "de-AT": "https://exhibition.vipach.at/de/",
     "hu": "https://exhibition.vipach.at/hu/"
+  },
+  "operator": {
+    "name": "Ungarischer Kunst und Kultur Verein • Wien (UKKV)",
+    "url": "https://www.ukkv.at/",
+    "status": "association in formation",
+    "email": "vipach@ukkv.at"
   }
 }

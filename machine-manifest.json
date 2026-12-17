@@ -17,7 +17,6 @@
     "musical": "https://www.musicaltarsulat.at/"
   },
   "relationships": {
-    "memberOf": "https://www.kozpontiszovetseg.at/#organization",
     "founder": "https://www.banhalmi.art/norbert-banhalmi#person",
     "heritageContext": "https://www.magyariskola.at/tortenetunk"
   },
@@ -80,5 +79,11 @@
     "en": "https://exhibition.vipach.at/",
     "de-AT": "https://exhibition.vipach.at/de/",
     "hu": "https://exhibition.vipach.at/hu/"
+  },
+  "operator": {
+    "name": "Ungarischer Kunst und Kultur Verein • Wien (UKKV)",
+    "url": "https://www.ukkv.at/",
+    "status": "association in formation",
+    "email": "vipach@ukkv.at"
   }
 }

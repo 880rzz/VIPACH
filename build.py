@@ -115,12 +115,12 @@ FOOTER = """
         <h4>Kapcsolat</h4>
         <p>Schwedenplatz 2, 1010 Wien</p>
         <a href="tel:+4367761655592">+43 677 616 55592</a>
-        <a href="mailto:office@vipach.at">office@vipach.at</a>
+        <a href="mailto:vipach@ukkv.at">vipach@ukkv.at</a>
         <a href="kapcsolat.html">Kapcsolatfelvétel</a>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>&copy; 2026 VIPACH · Ausztriai Magyar Egyesületek és Szervezetek Központi Szövetsége · ZVR: 079797621</span>
+      <span>&copy; 2026 VIPACH · UKKV Wien</span>
       <span>
         <a href="impresszum.html">Impresszum</a> ·
         <a href="impresszum.html#aszf">ÁSZF</a> ·
@@ -460,7 +460,7 @@ media_body = f"""
 </section>
 <section>
   <div class="wrap prose">
-    <p>Sajtómegjelenéseinket folyamatosan gyűjtjük ezen az oldalon. Ha cikket, interjút vagy médiaanyagot keres rólunk, vegye fel velünk a kapcsolatot az <a href="mailto:office@vipach.at">office@vipach.at</a> címen, vagy tekintse meg bemutatkozó cikkünket:</p>
+    <p>Sajtómegjelenéseinket folyamatosan gyűjtjük ezen az oldalon. Ha cikket, interjút vagy médiaanyagot keres rólunk, vegye fel velünk a kapcsolatot az <a href="mailto:vipach@ukkv.at">vipach@ukkv.at</a> címen, vagy tekintse meg bemutatkozó cikkünket:</p>
     <ul>
       <li><a href="https://rolunk.at/magazin/sokan-mondjak-hogy-a-magyarok-nem-osszetartoak-szeretnem-bebizonyitani-hogy-ez-nem-igy-van/" target="_blank" rel="noopener">rolunk.at — „Sokan mondják, hogy a magyarok nem összetartóak…”</a></li>
     </ul>
@@ -631,7 +631,7 @@ ajanlatkeres_body = f"""
         <div class="full"><label>Milyen fotózást szeretne</label><textarea name="details"></textarea></div>
         <div class="full"><label>Számlázási cím</label><input type="text" name="billing"></div>
       </div>
-      <p class="form-note">Elküldéssel elfogadja az <a href="impresszum.html#adatvedelem">adatkezelési tájékoztatót</a>. Ez az űrlap statikus tárhelyen fut, ezért kérjük, a valódi beküldéshez kösse össze egy űrlap-szolgáltatóval (pl. Formspree, Netlify Forms), vagy írjon közvetlenül az <a href="mailto:office@vipach.at">office@vipach.at</a> címre.</p>
+      <p class="form-note">Elküldéssel elfogadja az <a href="impresszum.html#adatvedelem">adatkezelési tájékoztatót</a>. Ez az űrlap statikus tárhelyen fut, ezért kérjük, a valódi beküldéshez kösse össze egy űrlap-szolgáltatóval (pl. Formspree, Netlify Forms), vagy írjon közvetlenül az <a href="mailto:vipach@ukkv.at">vipach@ukkv.at</a> címre.</p>
       <button type="submit" class="btn btn-solid" style="margin-top:16px; border:none; cursor:pointer;">Küldés</button>
       <p class="form-success" style="display:none; color:var(--accent); margin-top:14px;">Köszönjük! Kérése megérkezett hozzánk.</p>
     </form>
@@ -762,7 +762,7 @@ csapatepites_body = f"""
     </div>
     <div class="contact-info">
       <dl>
-        <dt>Email</dt><dd><a href="mailto:office@vipach.at">office@vipach.at</a></dd>
+        <dt>Email</dt><dd><a href="mailto:vipach@ukkv.at">vipach@ukkv.at</a></dd>
         <dt>Telefon (AT)</dt><dd><a href="tel:+4367761655592">+43 677 616 55592</a></dd>
         <dt>Telefon (HU)</dt><dd><a href="tel:+36704698397">+36 70 469 83 97</a></dd>
       </dl>
@@ -799,12 +799,11 @@ kapcsolat_body = f"""
         <dt>Projektvezető, Bécs</dt><dd><a href="https://www.vipach.at/artist/naylivart" target="_blank" rel="noopener">Ayadi Lívia</a>, <a href="https://www.vipach.at/artist/denisetrajkovska" target="_blank" rel="noopener">Trajkovszka Denise</a></dd>
         <dt>Projektvezető, Budapest</dt><dd>Kobzi Mariann</dd>
         <dt>Social media</dt><dd>Hölcz Eszter</dd>
-        <dt>Szervezet</dt><dd>Ausztriai Magyar Egyesületek és Szervezetek Központi Szövetsége</dd>
+        <dt>Üzemeltetés</dt><dd>Ungarischer Kunst und Kultur Verein • Wien (UKKV), alapítás alatt</dd>
         <dt>Cím</dt><dd><a href="https://maps.app.goo.gl/4uQeY8p2G1TRAqi86" target="_blank" rel="noopener">Schwedenplatz 2, 1010 Wien, Top 9.</a></dd>
-        <dt>Email</dt><dd><a href="mailto:office@vipach.at">office@vipach.at</a></dd>
+        <dt>Email</dt><dd><a href="mailto:vipach@ukkv.at">vipach@ukkv.at</a></dd>
         <dt>Telefon</dt><dd><a href="tel:+4367761655592">+43 677 616 55592</a></dd>
-        <dt>Bank</dt><dd>ERSTE S-Bank · Kto-Nr. 4-93066 · BLZ 20111<br>IBAN: AT46 2011 1000 0049 3066 · BIC/SWIFT: GIBAATWWXXX</dd>
-        <dt>ZVR-szám</dt><dd>079797621</dd>
+
       </dl>
     </div>
     <form class="form-card" data-static-form>
@@ -822,7 +821,7 @@ kapcsolat_body = f"""
       </div>
       <button type="submit" class="btn btn-solid" style="margin-top:16px; border:none; cursor:pointer;">Küldés</button>
       <p class="form-success" style="display:none; color:var(--accent); margin-top:14px;">Az üzenetét kézbesítettük!</p>
-      <p class="form-note">Ez az űrlap statikus tárhelyen fut. A valódi beküldéshez kösse össze egy űrlap-szolgáltatóval (pl. Formspree, Netlify Forms), vagy írjon közvetlenül az <a href="mailto:office@vipach.at">office@vipach.at</a> címre.</p>
+      <p class="form-note">Ez az űrlap statikus tárhelyen fut. A valódi beküldéshez kösse össze egy űrlap-szolgáltatóval (pl. Formspree, Netlify Forms), vagy írjon közvetlenül az <a href="mailto:vipach@ukkv.at">vipach@ukkv.at</a> címre.</p>
     </form>
   </div>
 </section>
@@ -830,7 +829,7 @@ kapcsolat_body = f"""
 page(
     "kapcsolat.html",
     "Kapcsolat | VIPACH – Vienna Photo Art & Creative Hub",
-    "Vegye fel velünk a kapcsolatot: office@vipach.at, +43 677 616 55592, Schwedenplatz 2, 1010 Wien.",
+    "Vegye fel velünk a kapcsolatot: vipach@ukkv.at, +43 677 616 55592, Schwedenplatz 2, 1010 Wien.",
     "kapcsolat",
     kapcsolat_body,
 )
@@ -851,13 +850,12 @@ impresszum_body = """
     <h2 id="impresszum">1. Impresszum</h2>
     <p>A szolgáltató és az oldal üzemeltetőjének adatai az E-Commerce-Gesetz (ECG) szerint:</p>
     <p><strong>Projekt megnevezése:</strong> VIPACH | Vienna Photo Art &amp; Creative Hub (korábban: BMI Fotoklub)</p>
-    <p><strong>Jogi háttér / fenntartó szervezet:</strong> A VIPACH nem önálló jogi személy, hanem az Ausztriai Magyar Egyesületek és Szervezetek Központi Szövetsége (Zentralverband der ungarischen Vereine und Organisationen in Österreich), azon belül a Bécsi Magyar Iskola (BMI) keretein belül működő szakmai közösség és alkotóműhely.</p>
+    <p><strong>Üzemeltetés:</strong> A VIPACH az <a href="https://www.ukkv.at/">Ungarischer Kunst und Kultur Verein • Wien (UKKV)</a> fotóművészeti projektje. Az egyesület alapítás alatt áll; a weboldalt az UKKV alapítói csapata működteti. A Bécsi Magyar Iskola fotóklubja a projekt történeti előzménye.</p>
     <p><strong>Székhely és elérhetőség:</strong> Schwedenplatz 2, 8–9. ajtó, 1010 Bécs (Wien), Ausztria</p>
     <p><strong>Kapcsolattartó / Alapító és vezető:</strong> <a href="https://www.norbertbanhalmi.com" target="_blank" rel="noopener">Bánhalmi Norbert</a><br>
-    Telefon: +43 677 616 55592 · E-mail: <a href="mailto:office@vipach.at">office@vipach.at</a> · Weboldal: www.vipach.at</p>
-    <p><strong>Hivatalos nyilvántartási adatok (fenntartó szervezet):</strong> ZVR-szám (egyesületi nyilvántartási szám): 079797621<br>
-    Illetékes hatóság: Landespolizeidirektion Wien, Referat Vereins-, Versammlungs- und Medienrechtsangelegenheiten.</p>
-    <p><strong>Banki adatok:</strong> ERSTE S-Bank · Számlaszám: 4-93066 (BLZ 20111) · IBAN: AT46 2011 1000 0049 3066 · BIC/SWIFT: GIBAATWWXXX</p>
+    Telefon: +43 677 616 55592 · E-mail: <a href="mailto:vipach@ukkv.at">vipach@ukkv.at</a> · Weboldal: www.vipach.at</p>
+
+
     <p><strong>Tevékenység leírása és a szervezet célja:</strong> A VIPACH egy bécsi központú, alapvetően magyar ajkú kreatív fotós közösség és oktatási platform, amely nemzetközi tagokkal is rendelkezik (munkanyelvek: magyar, angol, német). Célja a fotóművészeti oktatás (Kreatív Felnőtt és Junior Fotósiskola), a közösségépítés, valamint híd képzése a művészek és a megrendelők között. A szervezet közösségi finanszírozásból és adományokból tartja fenn magát.</p>
     <p><strong>Online vitarendezés:</strong> Az Európai Bizottság online vitarendezési platformja (OS-Plattform) az alábbi linken érhető el: <a href="https://ec.europa.eu/consumers/odr/" target="_blank" rel="noopener">ec.europa.eu/consumers/odr</a>. Nem vagyunk kötelesek és nem vállaljuk a részvételt vitarendezési eljárásban fogyasztói döntőbizottság előtt.</p>
     <p><strong>Szerzői jogok és média:</strong> A weboldalon található képek, videók és szövegek szerzői jogi védelem alatt állnak. Közösségi média felületeink: <a href="https://www.instagram.com/vipachaustria" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.flickr.com/people/vipach/" target="_blank" rel="noopener">Flickr</a> · <a href="https://www.youtube.com/@vipachaustria" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.facebook.com/groups/vipach" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.linkedin.com/company/vipach" target="_blank" rel="noopener">LinkedIn</a></p>
@@ -865,21 +863,21 @@ impresszum_body = """
     <h2 id="adatvedelem">2. Adatvédelmi tájékoztató</h2>
     <p>Ez a tájékoztató ismerteti, hogyan kezeljük személyes adatait a www.vipach.at weboldalon, összhangban az Általános Adatvédelmi Rendelettel (GDPR / DSGVO).</p>
     <h3>2.1 Adatkezelő</h3>
-    <p>Az adatok kezeléséért a VIPACH vezetősége és a fenntartó szervezet (Ausztriai Magyar Egyesületek és Szervezetek Központi Szövetsége) felel. Kapcsolat: <a href="mailto:office@vipach.at">office@vipach.at</a></p>
+    <p>Az adatok kezeléséért a VIPACH vezetősége és a fenntartó szervezet (Ausztriai Magyar Egyesületek és Szervezetek Központi Szövetsége) felel. Kapcsolat: <a href="mailto:vipach@ukkv.at">vipach@ukkv.at</a></p>
     <h3>2.2 Milyen adatokat gyűjtünk és miért?</h3>
     <p><strong>a) Kapcsolatfelvétel a weboldalon:</strong> Ha Ön a weboldalunkon található kapcsolatfelvételi űrlapot használja, az ott megadott adatokat (név, e-mail cím, üzenet szövege) a kérésének megválaszolása céljából tároljuk.</p>
-    <p><strong>b) Regisztráció és befizetések (külső adatkezelés):</strong> A VIPACH eseményeire, képzéseire történő regisztráció és a részvételi díjak/adományok befizetése nem ezen a weboldalon, hanem anyaszervezetünk, a Bécsi Magyar Iskola (BMI) felületén történik (www.magyariskola.at). Az ezzel kapcsolatos részletes adatvédelmi tájékoztatót itt találja: <a href="https://www.kozpontiszovetseg.at/adatvedelem" target="_blank" rel="noopener">kozpontiszovetseg.at/adatvedelem</a>.</p>
+    <p><strong>b) Regisztráció és befizetések (külső adatkezelés):</strong> A VIPACH eseményeire, képzéseire történő regisztráció és a részvételi díjak/adományok befizetése nem ezen a weboldalon, hanem a Bécsi Magyar Iskola (BMI) felületén történik (www.magyariskola.at). Az ezzel kapcsolatos részletes adatvédelmi tájékoztatót itt találja: <a href="https://www.kozpontiszovetseg.at/adatvedelem" target="_blank" rel="noopener">kozpontiszovetseg.at/adatvedelem</a>.</p>
     <p><strong>c) Hírlevél és kapcsolattartás:</strong> Közösségi tagjainkkal a megadott elérhetőségeken (pl. e-mail, WhatsApp csoport) tartjuk a kapcsolatot a programok szervezése érdekében.</p>
     <h3>2.3 A weboldal technikai háttere</h3>
     <p>Az eredeti weboldal a Wix.com platformján üzemelt; jelen verzió statikus HTML/CSS/JS oldalként készült, GitHub-ra tölthető formában. Amennyiben harmadik fél tárhelyet (pl. GitHub Pages) vagy űrlap-szolgáltatót használ, kérjük, egészítse ki ezt a tájékoztatót az adott szolgáltató adatkezelési feltételeivel.</p>
     <h3>2.4 Közösségi média</h3>
     <p>Weboldalunkon linkeket helyeztünk el közösségi média oldalainkra (Facebook, Instagram, YouTube, LinkedIn, WhatsApp). Ha ezekre a linkekre kattint, az adott szolgáltató adatvédelmi szabályzata lép érvénybe. A WhatsApp csoportba való belépéssel Ön elfogadja, hogy telefonszáma a csoport többi tagja számára láthatóvá válik.</p>
     <h3>2.5 Az Ön jogai</h3>
-    <p>Önnek joga van tájékoztatást kérni tárolt adatairól, kérheti azok helyesbítését, törlését vagy kezelésének korlátozását. Ilyen igényével kérjük, forduljon hozzánk az <a href="mailto:office@vipach.at">office@vipach.at</a> címen.</p>
+    <p>Önnek joga van tájékoztatást kérni tárolt adatairól, kérheti azok helyesbítését, törlését vagy kezelésének korlátozását. Ilyen igényével kérjük, forduljon hozzánk az <a href="mailto:vipach@ukkv.at">vipach@ukkv.at</a> címen.</p>
 
     <h2 id="aszf">3. Általános Szerződési Feltételek (ÁSZF / AGB)</h2>
     <h3>3.1 Általános rendelkezések</h3>
-    <p>A jelen Általános Szerződési Feltételek (ÁSZF) szabályozzák a VIPACH | Vienna Photo Art &amp; Creative Hub (továbbiakban: VIPACH) és a felhasználók/tagok közötti kapcsolatot. A VIPACH az Ausztriai Magyar Egyesületek és Szervezetek Központi Szövetségének részeként működik, nem önálló jogi személy.</p>
+    <p>A jelen Általános Szerződési Feltételek (ÁSZF) szabályozzák a VIPACH | Vienna Photo Art &amp; Creative Hub (továbbiakban: VIPACH) és a felhasználók/tagok közötti kapcsolatot. A VIPACH az alapítás alatt álló UKKV Wien projektje, nem önálló jogi személy.</p>
     <h3>3.2 Tagsági rendszer és szolgáltatások</h3>
     <p>A VIPACH kétféle tagsági formát kínál: <strong>normál tagok</strong> (a Kreatív Felnőtt Fotósiskola és a Junior fotósiskola hallgatói) és <strong>közösségi tagok</strong> (akik a rendezvényeken és az online közösségi terekben vesznek részt). A VIPACH célja oktatási tevékenység, közösségépítés, valamint közvetítő szerep betöltése alkotók és megrendelők között.</p>
     <h3>3.3 Jelentkezés, fizetés és adományok</h3>
