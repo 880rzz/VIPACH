@@ -11,7 +11,7 @@ import hashlib, json, sys
 
 BASE = "https://commons.wikimedia.org"
 TITLE = "File:VIPACH-logo.jpg"
-ua = "VIPACH-Site-Archive/1.0 (website cultural archive; office@vipach.at)"
+ua = "VIPACH-Site-Archive/1.0 (website cultural archive; vipach@ukkv.at)"
 
 def fetch(url, accept):
     req = Request(url, headers={"User-Agent": ua, "Accept": accept})

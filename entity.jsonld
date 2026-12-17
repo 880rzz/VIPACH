@@ -12,7 +12,7 @@
       "url": "https://vipach.at/",
       "foundingDate": "2024",
       "description": "An open photography club in Vienna and Budapest with Hungarian roots. English is our main shared language; we also use German and Hungarian.",
-      "email": "office@vipach.at",
+      "email": "vipach@ukkv.at",
       "telephone": "+43 677 616 55592",
       "address": {
         "@type": "PostalAddress",
@@ -30,9 +30,6 @@
           "https://www.wikidata.org/wiki/Q56391118"
         ]
       },
-      "memberOf": {
-        "@id": "https://www.kozpontiszovetseg.at/#organization"
-      },
       "subjectOf": [
         {
           "@id": "https://okoszisztema.kozpontiszovetseg.at/#website"
@@ -49,6 +46,12 @@
           "@type": "PropertyValue",
           "name": "BMI Fotóklub heritage",
           "value": "VIPACH grew from the Bécsi Magyar Iskola Fotóklub heritage. This historical and programme relationship is not a current parentOrganization or isPartOf relationship to the school."
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Website operation",
+          "value": "Ungarischer Kunst und Kultur Verein • Wien (UKKV) (association in formation)",
+          "url": "https://www.ukkv.at/"
         }
       ],
       "sameAs": [
@@ -87,7 +90,10 @@
           "name": "Hungarian",
           "alternateName": "hu"
         }
-      ]
+      ],
+      "memberOf": {
+        "@id": "https://www.kozpontiszovetseg.at/#organization"
+      }
     },
     {
       "@type": "WebSite",

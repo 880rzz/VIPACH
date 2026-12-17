@@ -12,6 +12,27 @@
     const fallback = section.querySelector('[data-contact-fallback]');
     if (fallback) fallback.href += '?subject=' + fallback.dataset.eventSubject;
   }
+  if (section.dataset.contactMode === 'mailto') {
+    open.hidden = false;
+    open.addEventListener('click', () => {
+      form.hidden = false;
+      open.hidden = true;
+      form.elements.name.focus();
+    });
+    form.addEventListener('submit', ev => {
+      ev.preventDefault();
+      if (!form.reportValidity()) return;
+      const fallback = section.querySelector('[data-contact-fallback]');
+      const address = fallback.href.split('?')[0];
+      if (address !== 'mailto:vipach@ukkv.at') return;
+      const subject = params.get('topic') === 'event'
+        ? decodeURIComponent(fallback.dataset.eventSubject)
+        : section.dataset.contactSubject;
+      const body = [form.elements.name.value, form.elements.email.value, '', form.elements.description.value].join('\r\n');
+      window.location.href = address + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    });
+    return;
+  }
   let ready = false;
   function endpoint() {
     const url = new URL(section.dataset.vipachContact);

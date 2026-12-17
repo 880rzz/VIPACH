@@ -107,7 +107,7 @@
           .filter(([, value]) => String(value).trim())
           .map(([key, value]) => `${key}: ${value}`)
           .join('\n');
-        window.location.href = `mailto:office@vipach.at?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        window.location.href = `mailto:vipach@ukkv.at?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       });
     });
   });

@@ -1,11 +1,11 @@
 {
-  "gitHead": "26f8e77cc7037f42e05307d09ff9cd2cd479cff4",
+  "gitHead": "0013378a589f0905bc9bbbb87464155398ac3d27",
   "domainCutover": "NO-GO",
   "checks": [
     {
       "check": "url-redirect-matrix",
       "ok": false,
-      "evidence": "unresolved gaps: 4 e.g. ['https://www.vipach.at/artist/*', 'https://www.vipach.at/blog*', 'https://www.vipach.at/event-details/*']"
+      "evidence": "unresolved gaps: 3 e.g. ['https://www.vipach.at/artist/*', 'https://www.vipach.at/blog*', 'https://www.vipach.at/event-details/*']"
     },
     {
       "check": "dns-zone-export",
@@ -35,7 +35,7 @@
     {
       "check": "public-artifact-and-image-rights",
       "ok": true,
-      "evidence": "files=68 publishedImages=['images/logo-wikimedia.webp', 'images/logo-wikimedia.jpg']"
+      "evidence": "files=172 publishedImages=['images/heritage/andre-kertesz.webp', 'images/heritage/balazs-gardi--portrait.webp', 'images/heritage/balazs-gardi.webp', 'images/heritage/bence-mate.webp', 'images/heritage/brassai.webp', 'images/heritage/esther-horvath.webp', 'images/heritage/eva-besnyo.webp', 'images/heritage/gabor-kerekes.webp', 'images/heritage/laszlo-moholy-nagy--featured.webp', 'images/heritage/laszlo-moholy-nagy.webp', 'images/heritage/lucien-herve.webp', 'images/heritage/peter-korniss--portrait.webp', 'images/heritage/peter-korniss.webp', 'images/heritage/robert-capa.webp', 'images/heritage/sylvia-plachy.webp', 'images/logo-wikimedia.jpg', 'images/logo-wikimedia.webp', 'images/partners/om-system-supporter.svg', 'images/projects/1956/1956-share.jpg', 'images/projects/1956/bemutato.webp', 'images/projects/1956/marcell-es-judit.webp', 'images/projects/1956/premier.webp', 'images/projects/1956/wix-1956-cover.webp', 'images/projects/digital-gallery-vienna/vipach-63-inch-concept.webp', 'images/team/norbert-banhalmi.webp']"
     },
     {
       "check": "exhibition-subdomain-untouched",
@@ -45,7 +45,7 @@
     {
       "check": "pages-publishing-source-doc",
       "ok": true,
-      "evidence": "/workspace/docs/PAGES_PUBLISHING_SOURCE.md"
+      "evidence": "/tmp/vipach-move.njjg/VIPACH/docs/PAGES_PUBLISHING_SOURCE.md"
     }
   ],
   "note": "Plan documents alone never produce GO. DNS is never modified by this script."
