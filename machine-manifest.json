@@ -18,7 +18,8 @@
   },
   "relationships": {
     "founder": "https://www.banhalmi.art/norbert-banhalmi#person",
-    "heritageContext": "https://www.magyariskola.at/tortenetunk"
+    "heritageContext": "https://www.magyariskola.at/tortenetunk",
+    "memberOf": "https://www.kozpontiszovetseg.at/#organization"
   },
   "languages": [
     "en",

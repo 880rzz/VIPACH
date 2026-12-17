@@ -21,7 +21,7 @@ entity=json.loads((root/'entity.jsonld').read_text())
 graph={n['@id']:n for n in entity['@graph']}
 for key,ref in [('vip',entry['organization_id']),('school',entry['ecosystem']['school']),('federation',entry['ecosystem']['community_framework'])]:
     assert graph[ref]['sameAs'][:2]==list(ids[key].values()),key
-assert 'memberOf' not in graph[entry['organization_id']]
+assert graph[entry['organization_id']]['memberOf']['@id']==entry['ecosystem']['community_framework']
 assert entry['operator']==manifest['operator']
 assert entry['operator']['url']=='https://www.ukkv.at/'
 assert entry['operator']['email']=='vipach@ukkv.at'
