@@ -404,7 +404,7 @@ def business_intro(l):
 def inquiry_form(l):
  d=contact_config['localized'][l]; event=calendar['localized'][l]
  privacy=menu_url(l,'kapcsolat.html',href(l,'adatvedelem.html'))
- data={'vipach-contact':contact_config['endpoint'],'contact-context':contact_config['context'],'locale':l,'release':'yes' if contact_config['enabled'] else 'no','waiting':d['waiting'],'success':d['success'],'pending':d['pending'],'unavailable':d['unavailable']}
+ data={'vipach-contact':contact_config['endpoint'],'contact-context':contact_config['context'],'contact-mode':contact_config.get('mode','server'),'contact-subject':d['subject'],'locale':l,'release':'yes' if contact_config['enabled'] else 'no','waiting':d['waiting'],'success':d['success'],'pending':d['pending'],'unavailable':d['unavailable']}
  attrs=' '.join('data-'+key+'="'+e(val,quote=True)+'"' for key,val in data.items())
  fields='<label for="club-contact-name">'+e(d['name'])+'</label><input id="club-contact-name" name="name" autocomplete="name" maxlength="120" required>'
  fields+='<label for="club-contact-email">'+e(d['email'])+'</label><input id="club-contact-email" name="email" type="email" autocomplete="email" maxlength="254" required>'
@@ -412,7 +412,7 @@ def inquiry_form(l):
  fields+='<div hidden><label for="club-contact-fax">Fax</label><input id="club-contact-fax" name="website_hp" autocomplete="off" tabindex="-1"></div>'
  fields+='<label class="club-contact-check"><input name="gdpr" value="accepted" type="checkbox" required>'+e(d['accept'])+'</label>'
  fields+='<p><a href="'+e(privacy,quote=True)+'">'+e(d['privacy'])+'</a></p><button type="submit" class="btn btn-solid">'+e(d['send'])+'</button>'
- return block(d['title'],'<p class="vip-event-context" data-event-context hidden><strong>'+e(event['eventHint'])+'</strong></p><div '+attrs+'>'+(para(d['hint']) if contact_config['enabled'] else '')+'<button type="button" class="btn btn-outline" data-contact-open hidden>'+e(d['open'])+'</button><form class="club-inquiry-form" method="post" hidden>'+fields+'</form><p role="status" aria-live="polite">'+('' if contact_config['enabled'] else e(d['unavailable']))+'</p><p><a data-contact-fallback data-event-subject="'+e(quote(event['eventSubject']),quote=True)+'" href="mailto:vipach@ukkv.at">vipach@ukkv.at</a></p></div>','inquiry',True)
+ return block(d['title'],'<p class="vip-event-context" data-event-context hidden><strong>'+e(event['eventHint'])+'</strong></p><div '+attrs+'>'+(para(d['hint']) if contact_config['enabled'] or contact_config.get('mode')=='mailto' else '')+'<button type="button" class="btn btn-outline" data-contact-open hidden>'+e(d['open'])+'</button><form class="club-inquiry-form" method="post" hidden>'+fields+'</form><p role="status" aria-live="polite">'+('' if contact_config['enabled'] else e(d['unavailable']))+'</p><p><a data-contact-fallback data-event-subject="'+e(quote(event['eventSubject']),quote=True)+'" href="mailto:vipach@ukkv.at">vipach@ukkv.at</a></p></div>','inquiry',True)
 # Start the homepage in the voice of the club, not with its navigation or a sign-up pitch.
 opening = {
  'hu': ('A VIPACH története', 'A fotográfia összehoz.', 'Honnan indultunk', 'Hogyan működik a klub?'),
@@ -569,7 +569,7 @@ def service_asset(s,l,p):
  names={'kapcsolat.html':'community-contact.js','events.html':'calendar.js','index.html':'home-video-whatsapp.js','magyar-fotografusok.html':'heritage-exhibitions.js'}
  if p not in names:return s
  name=names[p]
- build={'kapcsolat.html':'canonical-20261126','events.html':'consent-20261128','index.html':'video-consent-20261128','magyar-fotografusok.html':'20261126'}[p]
+ build={'kapcsolat.html':'ukkv-20261217-mail','events.html':'consent-20261128','index.html':'video-consent-20261128','magyar-fotografusok.html':'20261126'}[p]
  url=menu_url(l,p,'/js/'+name)+'?v='+build
  s=re.sub(r'<script\b[^>]*src="[^"]*/'+re.escape(name)+r'(?:\?[^"]*)?"[^>]*></script>','',s)
  return s.replace('</head>','<script src="'+e(url,quote=True)+'" defer></script></head>',1)

@@ -863,7 +863,7 @@ impresszum_body = """
     <h2 id="adatvedelem">2. Adatvédelmi tájékoztató</h2>
     <p>Ez a tájékoztató ismerteti, hogyan kezeljük személyes adatait a www.vipach.at weboldalon, összhangban az Általános Adatvédelmi Rendelettel (GDPR / DSGVO).</p>
     <h3>2.1 Adatkezelő</h3>
-    <p>Az adatok kezeléséért a VIPACH vezetősége és a fenntartó szervezet (Ausztriai Magyar Egyesületek és Szervezetek Központi Szövetsége) felel. Kapcsolat: <a href="mailto:vipach@ukkv.at">vipach@ukkv.at</a></p>
+    <p>A VIPACH saját kapcsolatfelvételénél Bánhalmi Norbert és Hierholcz Anna közös adatkezelők. Levelezési cím: Schwedenplatz 2 / Laurenzenberg 5, Top 8–9, 1010 Wien, Ausztria. Kapcsolat: <a href="mailto:vipach@ukkv.at">vipach@ukkv.at</a>.</p>
     <h3>2.2 Milyen adatokat gyűjtünk és miért?</h3>
     <p><strong>a) Kapcsolatfelvétel a weboldalon:</strong> Ha Ön a weboldalunkon található kapcsolatfelvételi űrlapot használja, az ott megadott adatokat (név, e-mail cím, üzenet szövege) a kérésének megválaszolása céljából tároljuk.</p>
     <p><strong>b) Regisztráció és befizetések (külső adatkezelés):</strong> A VIPACH eseményeire, képzéseire történő regisztráció és a részvételi díjak/adományok befizetése nem ezen a weboldalon, hanem a Bécsi Magyar Iskola (BMI) felületén történik (www.magyariskola.at). Az ezzel kapcsolatos részletes adatvédelmi tájékoztatót itt találja: <a href="https://www.kozpontiszovetseg.at/adatvedelem" target="_blank" rel="noopener">kozpontiszovetseg.at/adatvedelem</a>.</p>

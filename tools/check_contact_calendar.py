@@ -45,7 +45,7 @@ for k in ('en','de','hu'):
  assert re.search(r'<template><iframe\b(?:(?!\bsrc=)[^>])*referrerpolicy="no-referrer"></iframe></template>', events)
  assert 'data-vip-calendar=' in events and '&amp;hl='+k in events and '&amp;mode=AGENDA' in events
  assert re.search(r'<script src="(?:\./|\.\./)js/calendar\.js\?v=consent-20261128" defer>',events)
- assert re.search(r'<script src="(?:\./|\.\./)js/community-contact\.js\?v=canonical-20261126" defer>',contact)
+ assert re.search(r'<script src="(?:\./|\.\./)js/community-contact\.js\?v=ukkv-20261217-mail" defer>',contact)
  assert events.index('class="btn btn-solid" data-calendar-toggle') < events.index('class="btn btn-outline vip-event-signup"')
  assert events.count('href="#calendar"')==1 and 'id="calendar"' in events
  assert 'class="vip-calendar-actions"' in events
@@ -72,6 +72,15 @@ for k in ('en','de','hu'):
  assert ('data-release="yes"' in contact) == contact_config['enabled']
  assert 'data-contact-context="vipach-community-contact-v1"' in contact
  assert calendar['localized'][k]['title'] in events
+ if contact_config.get('mode') == 'mailto':
+  assert not contact_config['enabled'] and not contact_config['endpoint']
+  assert 'data-vipach-contact=""' in contact
+  assert 'data-contact-mode="mailto"' in contact
+  assert 'href="mailto:vipach@ukkv.at"' in contact
+  assert 'data-contact-subject=' in contact
+  for policy in (privacy, (d/'impresszum.html').read_text()):
+   assert 'Bánhalmi Norbert' in policy and 'Hierholcz Anna' in policy
+   assert '079797621' not in policy and 'office@vipach.at' not in policy
 print('PASS: six live-sourced roles, exact profile links and portraits in three languages, opt-in calendar and direct WhatsApp.')
 
 calendar_css=(root/'css/spontan-editorial.css').read_text()
