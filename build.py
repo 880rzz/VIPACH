@@ -570,81 +570,10 @@ page(
 )
 
 # ---------------------------------------------------------------------------
-# AJÁNLATKÉRÉS (Fotózás szolgáltatás + form)
-# ---------------------------------------------------------------------------
-ajanlatkeres_body = f"""
-<section class="hero" style="min-height:44vh;">
-  <div class="wrap hero-content">
-    <span class="eyebrow">Szolgáltatásaink · Fotózás</span>
-    <h1>Találja meg álmai fotósát vagy videósát</h1>
-    <p class="lead">Klubunk egyedülálló módon közel 50 hivatásos fotós és videós szakembert fog össze Ausztriában és Magyarországon.</p>
-  </div>
-</section>
-
-<section>
-  <div class="wrap prose">
-    <p>Legyen szó bármilyen fotózási témáról — esküvő, portré, rendezvény, termékfotózás vagy éppen művészi alkotások —, nálunk biztosan megtalálja azt a profi vagy művész beállítottságú szakembert, aki a leginkább illeszkedik az Ön igényeihez.</p>
-    <p>Büszkék vagyunk rá, hogy klubunk az OM System fényképezőgép márka támogatottja, így többek között a márka nagykövetei is elérhetőek nálunk, garantálva a legmagasabb minőséget és szakértelmet. Szolgáltatásaink lefedik egész Ausztriát és Magyarországot, így bárhol is legyen, számíthat ránk.</p>
-
-    <h2>Nonprofit háttér és átlátható működés</h2>
-    <p>A VIPACH az Ausztriai Magyar Egyesületek és Szervezetek Központi Szövetsége része, amely egy nonprofit szervezet. Ha nem közvetlenül a szakemberrel szeretne szerződni, a fotózások adomány alapon is működhetnek — ekkor a szerződéskötés és a számlázás az egyesületen keresztül történik, biztosítva a teljes átláthatóságot és a jogi kereteket.</p>
-
-    <h2>Így működik az árajánlatkérés</h2>
-    <ul>
-      <li><strong>1. Töltse ki az űrlapunkat</strong> — mondja el pontosan, mire van szüksége.</li>
-      <li><strong>2. Személyre szabott ajánlatok</strong> — átnézzük az igényeit, és kiválasztjuk a legmegfelelőbb szakembereket.</li>
-      <li><strong>3. Összehasonlítás és választás</strong> — bekérjük az árajánlatokat, Ön kényelmesen összehasonlíthatja és kiválaszthatja a legszimpatikusabbat.</li>
-      <li><strong>4. Szerződéstervezet és biztonság</strong> — elkészítjük a mindkét felet védő szerződéstervezetet.</li>
-    </ul>
-
-    <h2>Fizetési feltételek</h2>
-    <p>Amennyiben az egyesületen keresztül történik a megállapodás, a szerződés aláírását követően 50% előleg átutalását kérjük letétként, amit kizárólag a munka elkészülte után utalunk tovább a szolgáltatónak. A fennmaradó 50%-ot a képek leadását követő 3 munkanapon belül kell rendezni. A szerződés részletesen rögzíti a képek felhasználási jogát az Európai Uniós törvények alapján.</p>
-
-    <h2>Mit tartalmaz egy jó fotós/videós szerződés?</h2>
-    <ul>
-      <li>A szolgáltatás pontos leírása (óraszám, képmennyiség, fájlformátum, leadási határidő)</li>
-      <li>Díjazás és fizetési feltételek, plusz költségek (utazás, retusálás, stúdióbérlet)</li>
-      <li>Felhasználási jogok (személyes vagy üzleti célú felhasználás)</li>
-      <li>Az anyagok átadásának módja és határideje</li>
-      <li>Vis maior és lemondási feltételek</li>
-      <li>Adatvédelem (GDPR) és titoktartás</li>
-    </ul>
-    <p><a href="galeria.html">Referencia galéria megtekintése →</a></p>
-  </div>
-</section>
-
-<section class="section-alt">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">Árajánlatkérő űrlap</span>
-      <h2>Kérjen ajánlatot néhány kattintással</h2>
-      <p>Kérjük, adjon meg pontos információkat, hogy a legjobb szakembereket tudjuk ajánlani.</p>
-    </div>
-    <form class="form-card" data-static-form>
-      <div class="form-grid">
-        <div><label>Hogyan szólíthatjuk?</label><input type="text" name="name" required></div>
-        <div><label>Telefonszáma</label><input type="tel" name="phone"></div>
-        <div><label>Email címe</label><input type="email" name="email" required></div>
-        <div><label>Hol szeretné a fotózást</label><input type="text" name="location"></div>
-        <div><label>Mikor szeretné a fotózást</label><input type="text" name="date"></div>
-        <div><label>Mekkora a költségkeret</label><input type="text" name="budget"></div>
-        <div class="full"><label>Milyen fotózást szeretne</label><textarea name="details"></textarea></div>
-        <div class="full"><label>Számlázási cím</label><input type="text" name="billing"></div>
-      </div>
-      <p class="form-note">Elküldéssel elfogadja az <a href="impresszum.html#adatvedelem">adatkezelési tájékoztatót</a>. Ez az űrlap statikus tárhelyen fut, ezért kérjük, a valódi beküldéshez kösse össze egy űrlap-szolgáltatóval (pl. Formspree, Netlify Forms), vagy írjon közvetlenül az <a href="mailto:vipach@ukkv.at">vipach@ukkv.at</a> címre.</p>
-      <button type="submit" class="btn btn-solid" style="margin-top:16px; border:none; cursor:pointer;">Küldés</button>
-      <p class="form-success" style="display:none; color:var(--accent); margin-top:14px;">Köszönjük! Kérése megérkezett hozzánk.</p>
-    </form>
-  </div>
-</section>
-"""
-page(
-    "ajanlatkeres.html",
-    "Ajánlatkérés fotós / videós szolgáltatásra | VIPACH",
-    "Kérjen ajánlatot közel 50 profi fotós és videós szakemberünktől Ausztriában és Magyarországon.",
-    "ajanlatkeres",
-    ajanlatkeres_body,
-)
+# AJÁNLATKÉRÉS (korábbi útvonal, nincs klubos ajánlatkérő vagy fizetés)
+# A mai, jóváhagyott átvezetés egyben marad, legacy build ne aktiválja újra az űrlapot.
+with open(os.path.join(ROOT, "ajanlatkeres.html"), "w", encoding="utf-8") as redirect_file:
+    redirect_file.write("<!doctype html><html lang=\"hu\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Az oldal új helyre került | VIPACH</title><meta name=\"robots\" content=\"noindex,follow\"><meta http-equiv=\"refresh\" content=\"0;url=kapcsolat.html\"><link rel=\"canonical\" href=\"https://vipach.at/kapcsolat.html\"><style>body{font:1.1rem/1.65 system-ui,-apple-system,Arial,sans-serif;max-width:680px;margin:12vh auto;padding:24px;color:#161616}a{color:#71582c}</style></head><body><main><h1>Az oldal új helyre került</h1><p>A VIPACH fotóművészeti közösségként működik. A keresett korábbi oldalt kivezettük.</p><a href=\"kapcsolat.html\">Folytatás</a></main></body></html>\n")
 
 # ---------------------------------------------------------------------------
 # GALÉRIA (Esemény fotózás)
@@ -806,23 +735,12 @@ kapcsolat_body = f"""
 
       </dl>
     </div>
-    <form class="form-card" data-static-form>
-      <div class="form-grid">
-        <div class="full"><label>Név</label><input type="text" name="name" required></div>
-        <div class="full"><label>E-mail</label><input type="email" name="email" required></div>
-        <div class="full"><label>Hol szeretne választ kapni?</label>
-          <select name="response_channel">
-            <option>E-mailben</option>
-            <option>Telefonon</option>
-          </select>
-        </div>
-        <div class="full"><label>Telefon</label><input type="tel" name="phone"></div>
-        <div class="full"><label>Üzenet</label><textarea name="message" required></textarea></div>
-      </div>
-      <button type="submit" class="btn btn-solid" style="margin-top:16px; border:none; cursor:pointer;">Küldés</button>
-      <p class="form-success" style="display:none; color:var(--accent); margin-top:14px;">Az üzenetét kézbesítettük!</p>
-      <p class="form-note">Ez az űrlap statikus tárhelyen fut. A valódi beküldéshez kösse össze egy űrlap-szolgáltatóval (pl. Formspree, Netlify Forms), vagy írjon közvetlenül az <a href="mailto:vipach@ukkv.at">vipach@ukkv.at</a> címre.</p>
-    </form>
+    <div class="form-card">
+      <h2>Írj a VIPACH közösségnek</h2>
+      <p>Az e-mail-link a saját levelezőprogramodat nyitja meg; a weboldal nem küld és nem tárol üzenetet.</p>
+      <a class="btn btn-solid" href="mailto:vipach@ukkv.at">vipach@ukkv.at</a>
+      <p><a href="adatvedelem.html">Adatvédelmi tájékoztató</a></p>
+    </div>
   </div>
 </section>
 """
@@ -865,8 +783,8 @@ impresszum_body = """
     <h3>2.1 Adatkezelő</h3>
     <p>A VIPACH saját kapcsolatfelvételénél Bánhalmi Norbert és Hierholcz Anna közös adatkezelők. Levelezési cím: Schwedenplatz 2 / Laurenzenberg 5, Top 8–9, 1010 Wien, Ausztria. Kapcsolat: <a href="mailto:vipach@ukkv.at">vipach@ukkv.at</a>.</p>
     <h3>2.2 Milyen adatokat gyűjtünk és miért?</h3>
-    <p><strong>a) Kapcsolatfelvétel a weboldalon:</strong> Ha Ön a weboldalunkon található kapcsolatfelvételi űrlapot használja, az ott megadott adatokat (név, e-mail cím, üzenet szövege) a kérésének megválaszolása céljából tároljuk.</p>
-    <p><strong>b) Regisztráció és befizetések (külső adatkezelés):</strong> A VIPACH eseményeire, képzéseire történő regisztráció és a részvételi díjak/adományok befizetése nem ezen a weboldalon, hanem a Bécsi Magyar Iskola (BMI) felületén történik (www.magyariskola.at). Az ezzel kapcsolatos részletes adatvédelmi tájékoztatót itt találja: <a href="https://www.kozpontiszovetseg.at/adatvedelem" target="_blank" rel="noopener">kozpontiszovetseg.at/adatvedelem</a>.</p>
+    <p><strong>a) Kapcsolatfelvétel:</strong> E-mailt a saját levelezőprogramjából küldhet. A weboldal nem küldi és nem tárolja az üzenetet. A megérkezett megkeresést a válaszadás és a kapcsolódó ügyintézés céljából használjuk.</p>
+    <p><strong>b) Külső jelentkezés és fizetés:</strong> A külső eseménylinken történő esetleges jelentkezést és fizetést az ott megjelölt szervező kezeli. A VIPACH ezen az oldalon nem végez fizetési műveletet.</p>
     <p><strong>c) Hírlevél és kapcsolattartás:</strong> Közösségi tagjainkkal a megadott elérhetőségeken (pl. e-mail, WhatsApp csoport) tartjuk a kapcsolatot a programok szervezése érdekében.</p>
     <h3>2.3 A weboldal technikai háttere</h3>
     <p>Az eredeti weboldal a Wix.com platformján üzemelt; jelen verzió statikus HTML/CSS/JS oldalként készült, GitHub-ra tölthető formában. Amennyiben harmadik fél tárhelyet (pl. GitHub Pages) vagy űrlap-szolgáltatót használ, kérjük, egészítse ki ezt a tájékoztatót az adott szolgáltató adatkezelési feltételeivel.</p>
