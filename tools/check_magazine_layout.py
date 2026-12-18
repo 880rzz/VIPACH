@@ -3,6 +3,7 @@ from html import unescape
 from urllib.parse import urljoin, urlsplit
 from home_sections import COPY, IDS, DRAWINGS
 import json
+from vfn_project import PAGE as VFN_PROJECT_PAGE, JUNE_REPORT as VFN_JUNE_REPORT, INSTAGRAM as VFN_INSTAGRAM
 import re
 from render_club_editorial import COMMUNITY_ARCHIVE_ALBUMS, D, R, blog_history, ex, file, homepage, href, layout, menu_pages, opening, service_asset, story_chapters
 
@@ -107,7 +108,8 @@ for loc in D['localized']:
             url = urlsplit(re.search(r'\bhref="([^"]+)"',tag)[1])
             archive_link = (page == 'events.html' and url.netloc == 'www.flickr.com'
                             and url.path in archive_paths and not (url.query or url.fragment))
-            assert url.scheme == 'https' and (archive_link or url.hostname in ('exhibition.vipach.at','business.vipach.at','photostudio.vipach.at','chat.whatsapp.com','calendar.google.com','blog.banhalmi.art','1956.vipach.at','rolunk.at','www.kozpontiszovetseg.at','www.korosiprogram.hu')), (loc,page,tag)
+            official_vfn_source = page == VFN_PROJECT_PAGE and url.geturl() in (VFN_JUNE_REPORT, VFN_INSTAGRAM)
+            assert url.scheme == 'https' and (archive_link or official_vfn_source or url.hostname in ('exhibition.vipach.at','business.vipach.at','photostudio.vipach.at','chat.whatsapp.com','calendar.google.com','blog.banhalmi.art','1956.vipach.at','rolunk.at','www.kozpontiszovetseg.at','www.korosiprogram.hu')), (loc,page,tag)
             assert not re.search(r'<img\b|partner-mark-link',tag+body), (loc,page,tag)
     # One primary internal action, two plain navigation surfaces and carefully selected exits.
     assert file(loc, 'photostudio.html').read_text().count('data-vip-external') == 1

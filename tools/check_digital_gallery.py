@@ -64,6 +64,7 @@ css = (R/'css/public-links.css').read_text(encoding='utf-8')
 assert '--vip-external-arrow:url("data:image/svg+xml,' in css and 'mask:var(--vip-external-arrow)' in css
 print('PASS Flickr event album navigation (39 localized menus; existing SVG arrow).')
 
+from vfn_project import PAGE as VFN_PROJECT_PAGE
 from urllib.parse import urljoin, urlsplit
 from render_club_editorial import menu_groups, replace_menu
 
@@ -105,7 +106,7 @@ for locale, groups in menu_groups.items():
   assert [len(re.findall('vip-nav-bullet', row)) for row in details] == [4,2,5,3]
   years = re.findall(r'<li class="vip-nav-year"><span aria-hidden="true">(’[0-9]{2})</span><span class="vishidden">([0-9]{4})</span><ul>(.*?)</ul></li>', details[2], re.S)
   assert [(short,full) for short,full,_ in years] == [('’27','2027'),('’26','2026'),('’25','2025')], (locale,page,years)
-  for (_,_,contents), expected_links in zip(years,(('digital-gallery-vienna.html',),('1956-a-jovo-szemevel.html','mailchi.mp/viennafamilynetwork.com'),('magyariskola.at/tamogatoink','magyariskola.at/zongora-projekt')),strict=True):
+  for (_,_,contents), expected_links in zip(years,(('digital-gallery-vienna.html',),('1956-a-jovo-szemevel.html',VFN_PROJECT_PAGE),('magyariskola.at/tamogatoink','magyariskola.at/zongora-projekt')),strict=True):
    assert contents.count('class="vip-nav-sub-link"')==len(expected_links)
    assert all(target in contents for target in expected_links), (locale,page,expected_links)
   assert {'hu':'tervezett','en':'planned','de':'geplant'}[locale] in years[0][2]
@@ -114,7 +115,7 @@ for locale, groups in menu_groups.items():
    assert 'open>' not in row and 'aria-hidden="true">•</span>' in row
   assert all('>'+label+'</span>' in details[1] for label in subscriptions[locale])
   assert menu.count('vip-nav-description') == 21 and menu.count('vip-nav-business-label') == 1
-  assert all(('magyariskola.at/' in tag or 'mailchi.mp/viennafamilynetwork.com/' in tag) for tag in re.findall(r'<a [^>]*hreflang=[^>]*>',menu))
+  assert all('magyariskola.at/' in tag for tag in re.findall(r'<a [^>]*hreflang=[^>]*>',menu))
   assert sum(row.count(f'href="https://photostudio.vipach.at/?lang={locale}"') for row in details[:1]) == 1, (locale,page)
   assert replace_menu(html,locale,page) == html
   for link in re.findall(r'href="([^"]+)"',menu):

@@ -5,6 +5,7 @@ from html import escape as e
 from vipach_highlights import highlight
 from vipach_roots import content as roots_gallery
 import project_1956
+import vfn_project
 from heritage_exhibitions import editorial_note, venues_for
 from heritage_featured import FEATURED, additional_work, featured_work, portrait_source
 from home_sections import COPY as HOME_COPY, tile_grid
@@ -88,6 +89,14 @@ def setmeta(s,p,t,desc,l,new=False):
  if new or p==gallery_file:
   s=re.sub(r'<script type="application/ld\+json">.*?</script>','',s,flags=re.S)
   s=s.replace('</head>',f'<script type="application/ld+json">'+json.dumps({'@context':'https://schema.org','@type':('WebPage' if p==gallery_file else 'CollectionPage'),'@id':B+href(l,p)+'#webpage','url':B+href(l,p),'name':t,'description':desc,'inLanguage':lang[l],'publisher':{'@id':CLUB_ORG_ID}},ensure_ascii=False).replace('<','\\u003c')+'</script></head>')
+ if p==vfn_project.PAGE:
+  url=B+href(l,p)
+  schema={'@context':'https://schema.org','@type':'Article','@id':url+'#article',
+          'url':url,'headline':t,'description':desc,'inLanguage':lang[l],
+          'publisher':{'@id':CLUB_ORG_ID},'citation':[vfn_project.JUNE_REPORT,vfn_project.INSTAGRAM]}
+  s=re.sub(r'<script type="application/ld\+json">.*?</script>','',s,flags=re.S)
+  s=re.sub(r'<meta (?=[^>]*property="og:type")[^>]*>', '<meta property="og:type" content="article">',s,count=1)
+  s=s.replace('</head>','<script type="application/ld+json">'+json.dumps(schema,ensure_ascii=False).replace('<','\\u003c')+'</script></head>',1)
  if p==project_1956.PAGE:
   url=B+href(l,p)
   social_image=B+'/'+project_1956.SOCIAL_IMAGE
@@ -117,7 +126,7 @@ language_names = {'en':'English','de':'Deutsch','hu':'Magyar'}
 menu_pages = (
  'index.html','fotoklub.html','bemutatkozas.html','magyar-fotografusok.html',
  'media-megjelenesek.html','events.html','kapcsolat.html',gallery_file,'photostudio.html',
- 'impresszum.html','adatvedelem.html','ai-trust.html',project_1956.PAGE,
+ 'impresszum.html','adatvedelem.html','ai-trust.html',project_1956.PAGE,vfn_project.PAGE,
 )
 def menu_url(l,p,url):
  # Keep navigation portable between the canonical domain and the Pages project preview.
@@ -136,7 +145,7 @@ def menu_markup(l,p):
  descriptions=iter((*copy['items'][:8], *labels[3::2], *copy['items'][8:]))
  def text(label, description):
   return f'<span class="vip-nav-copy"><span class="vip-nav-name">{e(label)}</span><small class="vip-nav-description">{e(description)}</small></span>'
- def item(target,label=None,bullet=True,source_lang=None,primary=False,new_tab=False):
+ def item(target,label=None,bullet=True,source_lang=None,primary=False,new_tab=False,description=None):
   external=target.startswith('https://')
   url=target if external else menu_url(l,p,href(l,target))
   current=' aria-current="page"' if not external and target==p else ''
@@ -145,7 +154,8 @@ def menu_markup(l,p):
   if source_lang and source_lang!=l:rel+=f' hreflang="{source_lang}"'
   css='vip-nav-sub-link' if bullet else 'top-link vip-nav-direct'+(' vip-nav-row' if primary else '')
   mark='<span class="vip-nav-bullet" aria-hidden="true">•</span>' if bullet or primary else ''
-  link=f'<a class="{css}" href="{e(url,quote=True)}"{rel}{current}>{mark}{text(label or titles[target],next(descriptions))}</a>'
+  default_description=next(descriptions)
+  link=f'<a class="{css}" href="{e(url,quote=True)}"{rel}{current}>{mark}{text(label or titles[target],description or default_description)}</a>'
   return f'<li>{link}</li>' if bullet else link
  journal={'en':'VIPACH Blog','de':'VIPACH-Blog','hu':'VIPACH blog'}[l]
  hist,history_url=blog_history[l]
@@ -158,7 +168,8 @@ def menu_markup(l,p):
  film=item(project_1956.PAGE,labels[2])
  school=item(project_1956.COMMUNITY,labels[4],source_lang='hu')
  piano=item(project_1956.PIANO,labels[6],source_lang='hu')
- vfn=item(project_1956.VFN,labels[8],source_lang='en')
+ vfn_copy=vfn_project.COPY[l]
+ vfn=item(vfn_project.PAGE,vfn_copy['nav'],description=vfn_copy['nav_description'])
  def year(number,*entries):
   return (f'<li class="vip-nav-year"><span aria-hidden="true">’{str(number)[-2:]}</span>'
           f'<span class="vishidden">{number}</span><ul>'+''.join(entries)+'</ul></li>')
@@ -685,6 +696,8 @@ def community_photo_archive(l):
 def body(p,l,c):
  if p==project_1956.PAGE:
   return project_1956.render(l,lambda title,desc:hero(c,title,desc),block,ext,lambda src:menu_url(l,p,'/'+src))
+ if p==vfn_project.PAGE:
+  return vfn_project.render(l,lambda title,desc:hero(c,title,desc),block,ext)
  if p==gallery_file:return digital_gallery(l)
  if p=='index.html':return homepage(l,c),c['title'],c['desc']
  if p=='fotoklub.html':return club(l,c),c['clubTitle'],c['clubDesc']
@@ -753,15 +766,15 @@ if __name__=='__main__':
  migrate_hungarian_home()
  for l,c in D['localized'].items():
   src=file(l,'index.html').read_text()
-  for p in ['index.html','fotoklub.html','bemutatkozas.html','events.html','kapcsolat.html','photostudio.html','magyar-fotografusok.html',gallery_file,project_1956.PAGE]:
+  for p in ['index.html','fotoklub.html','bemutatkozas.html','events.html','kapcsolat.html','photostudio.html','magyar-fotografusok.html',gallery_file,project_1956.PAGE,vfn_project.PAGE]:
    t=file(l,p)
-   s=t.read_text() if t.exists() else (file(l,'bemutatkozas.html').read_text() if p==project_1956.PAGE else src)
+   s=t.read_text() if t.exists() else (file(l,'bemutatkozas.html').read_text() if p in (project_1956.PAGE,vfn_project.PAGE) else src)
    b,title,description=body(p,l,c)
    s=re.sub(r'(<main\b[^>]*>).*?</main>',lambda m:m[1]+b+'</main>',s,count=1,flags=re.S)
    if 'id="main"' not in s:s=re.sub(r'(<main)(?=>)',r'\1 id="main"',s,count=1)
-   s=setmeta(s,p,title,description,l,p in ('magyar-fotografusok.html',gallery_file,project_1956.PAGE))
+   s=setmeta(s,p,title,description,l,p in ('magyar-fotografusok.html',gallery_file,project_1956.PAGE,vfn_project.PAGE))
    t.write_text(setup_link(s,p,l))
-  for p in major+[gallery_file,'index.html','events.html','photostudio.html','impresszum.html','adatvedelem.html','ai-trust.html',project_1956.PAGE]:
+  for p in major+[gallery_file,'index.html','events.html','photostudio.html','impresszum.html','adatvedelem.html','ai-trust.html',project_1956.PAGE,vfn_project.PAGE]:
    t=file(l,p); s=nav(t.read_text(),l,p)
    t.write_text(setup_link(s,p,l))
 

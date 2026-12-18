@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+from vfn_project import PAGE as VFN_PROJECT_PAGE
 import json
 import mimetypes
 import re
@@ -39,6 +40,7 @@ ALLOW_EXACT = {
     "bemutatkozas.html",
     "fotokiallitasok.html",
     PROJECT_PAGE,
+    VFN_PROJECT_PAGE,
     "fotoklub.html",
     "magyar-fotografusok.html",
     "kapcsolat.html",
