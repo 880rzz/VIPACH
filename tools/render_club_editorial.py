@@ -517,6 +517,32 @@ def founder_profile(l,p):
  person=json.loads((R/'data/contact-team.json').read_text())['people'][0]
  return block(title,founder_portrait(l)+'<div>'+para(intro)+para(mission)+exhibition_profile_list(l,person)+'<p class="club-source-links">'+sources+'</p></div>','founder',True)
 
+# Future programme direction; not a confirmed event or a booking offer.
+PLAN_2027 = {
+ "hu": {
+  "section": "<section class=\"club-block\" id=\"plans-2027\" aria-labelledby=\"plans-2027-heading\"><div class=\"wrap\"><div class=\"section-head left\"><h2 id=\"plans-2027-heading\">2027-es tervek · Különleges fotóélmények</h2></div><div class=\"vip-chapter-content\"><p>2027-ben Bécsben és Budapesten szeretnénk a fotográfiát olyan kulturális terekbe is elvinni, ahol a fény, az építészet és az emberi jelenlét találkozik. <strong>Kiscsoportos, művészileg megtervezett fotóélményeket</strong> tervezünk múzeumokban, galériákban, színházi és más különleges helyszíneken, szakmai mentorálással és közös képértékeléssel. A fotózás és más művészeti ágak találkozásából akár kiállítási projektek is születhetnek.</p><p class=\"club-note\"><strong>Tervezett programirány.</strong> A helyszíneket, időpontokat, részvételi feltételeket és együttműködéseket a végleges egyeztetések után tesszük közzé.</p></div></div></section>",
+  "home": "2027-ben Bécsben és Budapesten, különleges kulturális helyszíneken, művészeti együttműködésekben is szeretnénk fotóélményeket szervezni.",
+  "label": "2027-es terveink"
+ },
+ "en": {
+  "section": "<section class=\"club-block\" id=\"plans-2027\" aria-labelledby=\"plans-2027-heading\"><div class=\"wrap\"><div class=\"section-head left\"><h2 id=\"plans-2027-heading\">2027 plans · Special photography experiences</h2></div><div class=\"vip-chapter-content\"><p>In 2027, we would like to bring photography into cultural spaces in Vienna and Budapest where light, architecture and human presence meet. We are planning <strong>small-group, artistically curated photography experiences</strong> in museums, galleries, theatres and other distinctive venues, with professional mentoring and shared image reviews. Bringing photography together with other arts may also lead to exhibition projects.</p><p class=\"club-note\"><strong>Planned programme direction.</strong> Venues, dates, participation details and collaborations will be announced once arrangements are confirmed.</p></div></div></section>",
+  "home": "In 2027, we also hope to organise photography experiences in distinctive cultural spaces in Vienna and Budapest, bringing different artistic disciplines together.",
+  "label": "Our 2027 plans"
+ },
+ "de": {
+  "section": "<section class=\"club-block\" id=\"plans-2027\" aria-labelledby=\"plans-2027-heading\"><div class=\"wrap\"><div class=\"section-head left\"><h2 id=\"plans-2027-heading\">Pläne für 2027 · Besondere Fotografie-Erlebnisse</h2></div><div class=\"vip-chapter-content\"><p>2027 möchten wir die Fotografie in Wien und Budapest auch in Kulturräume bringen, in denen Licht, Architektur und menschliche Präsenz aufeinandertreffen. Geplant sind <strong>künstlerisch gestaltete Fotografie-Erlebnisse in kleinen Gruppen</strong> in Museen, Galerien, Theatern und anderen besonderen Räumen, mit fachlicher Begleitung und gemeinsamen Bildbesprechungen. Aus dem Zusammenspiel von Fotografie und anderen Kunstformen können auch Ausstellungsprojekte entstehen.</p><p class=\"club-note\"><strong>Geplante Programmausrichtung.</strong> Orte, Termine, Teilnahmebedingungen und Kooperationen geben wir nach Abschluss der jeweiligen Abstimmungen bekannt.</p></div></div></section>",
+  "home": "2027 möchten wir in Wien und Budapest auch Fotografie-Erlebnisse an besonderen Kulturorten und im Zusammenspiel verschiedener Kunstformen gestalten.",
+  "label": "Unsere Pläne für 2027"
+ }
+}
+
+def plans_2027(l):
+ return PLAN_2027[l]['section']
+
+def home_plans_2027(l,url):
+ p=PLAN_2027[l]
+ return '<p>'+e(p['home'])+' <a class="club-inline" href="'+e(url,quote=True)+'">'+e(p['label'])+'</a></p>'
+
 def homepage(l,c):
  _,headline,_,_=opening[l]
  story=D['originStory'][l]
@@ -533,7 +559,7 @@ def homepage(l,c):
   '<div class="vip-opening-story"><p class="vip-kicker"><span aria-hidden="true">01 / </span>'+e(story['kicker'])+'</p>'
   +institutional_origin(l)+founder_profile(l,'index.html')+story['opening']+'<p class="vip-opening-links">'+ext(link('bemutatkozas.html#origin-story'),story['storylink'],'btn btn-outline')
   +'</p></div></div>'
-  '<div id="join" class="wrap vip-home-how"><h2>'+e(copy['how'])+'</h2><div>'+para(copy['meet'])+para(copy['activities'])
+  '<div id="join" class="wrap vip-home-how"><h2>'+e(copy['how'])+'</h2><div>'+para(copy['meet'])+para(copy['activities'])+home_plans_2027(l,link('events.html#plans-2027'))
   +'<p class="vip-opening-links">'+ext(link('fotoklub.html'),club_more,'btn btn-outline')+'</p></div></div>'
   +'</section>'
   +tile_grid(l,(link('magyar-fotografusok.html'),ex[l],link('events.html'),D['blog'][l]['category'],blog_history[l][1],link('kapcsolat.html')))
@@ -705,7 +731,7 @@ def body(p,l,c):
  if p=='events.html':
   k=calendar['localized'][l]
   description={'hu':'Itt találod a fotóklub következő bécsi és budapesti programjait.','en':'Find the club’s upcoming activities in Vienna and Budapest.','de':'Hier findest du die kommenden Aktivitäten des Fotoclubs in Wien und Budapest.'}[l]
-  return hero(c,k['title'],k['lead'],'<a class="btn btn-solid" href="#calendar">'+e(k['nav'])+'</a>')+events_calendar(l)+join(l,c)+block(c['gallery'],para(c['archive'])+ext(ex[l],c['gallery'],new_tab=True))+community_photo_archive(l),k['title'],description
+  return hero(c,k['title'],k['lead'],'<a class="btn btn-solid" href="#calendar">'+e(k['nav'])+'</a>')+events_calendar(l)+plans_2027(l)+join(l,c)+block(c['gallery'],para(c['archive'])+ext(ex[l],c['gallery'],new_tab=True))+community_photo_archive(l),k['title'],description
  if p=='kapcsolat.html':
   label={'hu':'Üzenetet írok','en':'Write a message','de':'Nachricht schreiben'}[l]
   return hero(c,c['contact'],c['wherebody'],'<a class="btn btn-solid" href="#inquiry">'+e(label)+'</a>')+inquiry_form(l)+contact_channels(l,c)+contact_team(l),c['contact'],c['desc']
