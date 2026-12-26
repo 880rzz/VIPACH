@@ -72,15 +72,16 @@ for folder in LANGS:
         if 'noindex,follow' not in s or 'http-equiv="refresh"' not in s:
             errors.append(f"{p}: unsafe legacy landing page")
 
-# Legitimate external Business links are explicit, locale-bound and never club offers.
+# External Business links are explicit and locale-bound; this planned initiative is separate from the photo club.
 BUSINESS={'':'https://business.vipach.at/','en/':'https://business.vipach.at/en/','de/':'https://business.vipach.at/de-at/'}
 for folder,target in BUSINESS.items():
     homepage=locale_file(folder,'index.html').read_text(encoding='utf-8')
     header=re.search(r'<header[^>]*>.*?</header>',homepage,re.S).group()
     about=(ROOT/folder/'bemutatkozas.html').read_text(encoding='utf-8')
     section=re.search(r'<section[^>]*id="vipach-business"[^>]*>.*?</section>',about,re.S).group()
-    if 'href="'+target+'"' not in header or 'href="'+target+'"' not in section or 'Banhalmi Norbert e.U.' not in section:
-        errors.append(f'{folder or "hu/"}: Business link or separate legal provider missing')
+    required_text={'': ('alapítás alatt álló UKKV Wien', 'VIPACH Form', 'átadásának igazolásáig'), 'en/': ('UKKV Wien, an association in formation', 'VIPACH Form', 'transfer of legal operation and data processing is verified'), 'de/': ('UKKV Wien, eines Vereins in Gründung', 'VIPACH Form', 'bestätigten Übertragung der rechtlichen Trägerschaft')}
+    if 'href="'+target+'"' not in header or 'href="'+target+'"' not in section or any(t not in section for t in required_text[folder]) or 'Banhalmi Norbert e.U.' in section:
+        errors.append(f'{folder or "hu/"}: Business link or verified in-formation / transfer boundary missing')
     if 'business.vipach.at' in homepage.replace(header,'',1):
         errors.append(f'{folder or "hu/"}: Business is not a homepage club offer')
 

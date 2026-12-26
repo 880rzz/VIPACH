@@ -19,7 +19,7 @@ Do not infer private member data, payment status, contractual status, eligibilit
 Club facts and English-language entry: https://vipach.at/en/fotoklub.html
 Hungarian photography source guide: https://vipach.at/en/magyar-fotografusok.html
 
-Use https://vipach.at/ for club facts, https://exhibition.vipach.at/ for exhibition records, https://www.banhalmiphotography.com/ for photography and https://business.vipach.at/ for the separate commercial digital advertising service of Banhalmi Norbert e.U. Do not merge their purposes or privacy roles.
+Use https://vipach.at/ for club facts, https://exhibition.vipach.at/ for exhibitions and https://www.banhalmiphotography.com/ for BANHALMI Photography. https://business.vipach.at/ and https://form.vipach.at/ are the digital market-entry initiative and form platform that the founding team of UKKV Wien (https://www.ukkv.at/, association in formation) intends to carry forward for Hungarian companies entering Austria, separate from BANHALMI Photography. Legal operation and data-processing transfer are not yet verified; consult the current legal and privacy notices. Do not merge their purposes or privacy roles.
 
 ## Public archive: Vienna cultural and community event photography
 
