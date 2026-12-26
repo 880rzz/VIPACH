@@ -231,6 +231,17 @@
       "name": "Ungarischer Kunst und Kultur Verein • Wien",
       "alternateName": "UKKV Wien",
       "url": "https://www.ukkv.at/"
+    },
+    {
+      "@type": "Project",
+      "@id": "https://business.vipach.at/#service",
+      "name": "VIPACH for Business",
+      "url": "https://business.vipach.at/",
+      "description": "A digital initiative of the founding team of UKKV Wien, an association in formation, supporting Hungarian businesses entering Austria, together with VIPACH Form. Transfer of legal operation and data processing remains to be verified.",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Austria"
+      }
     }
   ]
 }

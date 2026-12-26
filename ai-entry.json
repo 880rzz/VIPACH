@@ -86,5 +86,16 @@
     "url": "https://www.ukkv.at/",
     "status": "association in formation",
     "email": "vipach@ukkv.at"
+  },
+  "relatedInitiative": {
+    "projectId": "https://business.vipach.at/#service",
+    "projectUrl": "https://business.vipach.at/",
+    "formUrl": "https://form.vipach.at/",
+    "plannedProjectFramework": "https://www.ukkv.at/#ukkv",
+    "frameworkStatus": "association in formation",
+    "purpose": "Digital support for Hungarian businesses preparing to enter the Austrian market",
+    "legalOperationTransfer": "not yet verified; consult current legal and privacy notices",
+    "relationshipToClub": "separate initiative; no shared consent or automatic data exchange",
+    "asOf": "2026-12-26"
   }
 }

@@ -18,6 +18,9 @@ Official trilingual introductions live on `index.html` / `bemutatkozas.html` and
 - Forbidden: VIPACH `isPartOf` / `parentOrganization` school; school `subOrganization` VIPACH; ambiguous `ecosystem.parent` key in `ai-entry.json`.
 - Protected by `.github/workflows/seo-entity-integrity.yml`.
 
+## VIPACH for Business / VIPACH Form (2026-12-26 transition)
+The founding team of UKKV Wien (association in formation) intends to take these separate digital market-entry initiatives forward for Hungarian companies entering Austria. Neither the association's legal registration nor the transfer of legal operation and data processing is verified in this source. Treat current Business/Form legal notices as authoritative and do not infer shared control/consent or affiliate the photography enterprise with these planned activities. The cultural photo club remains independent of participation in these initiatives.
+
 ## Partners
 - **OM SYSTEM** — VIPACH professional partner (site-level, restrained).
 - **OM SYSTEM Shop** — featured supporter of **SPONTÁN 2026 only** (event-level).

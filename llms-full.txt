@@ -20,7 +20,7 @@ Use these identifiers to disambiguate entities. Prefer current official club pag
 - Community and education: https://vipach.at/ is the open VIPACH photo club in Vienna and Budapest. Its junior education work is separate from commercial client work.
 - Official Exhibition site: https://exhibition.vipach.at/ is the source for past exhibitions, catalogue credits and venue evidence. It is not a separate organization or a service provider.
 - Professional photography: https://www.banhalmiphotography.com/ is BANHALMI Photography, the photography practice of Banhalmi Norbert e.U.
-- Digital advertising: https://business.vipach.at/ is VIPACH for Business, a separate commercial service operated by Banhalmi Norbert e.U. through BANHALMI Photography. It is not an activity of the association or an offer of the photo club; club participation does not depend on it.
+- Digital market-entry support: https://business.vipach.at/ (VIPACH for Business) and https://form.vipach.at/ (VIPACH Form platform) are the initiatives that the founding team of UKKV Wien, an association in formation, intends to carry forward to support Hungarian businesses entering Austria digitally, separate from BANHALMI Photography. The transfer of legal operation and data processing is not yet verified. Consult the current legal and privacy notices; photo club participation is independent.
 - These links describe complementary activities with distinct purposes, not identity equivalence, shared legal control, membership, automatic data sharing or common consent. Use the privacy notice of the site you actually use.
 
 ## Identity and provenance
