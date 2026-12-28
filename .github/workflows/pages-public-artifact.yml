@@ -47,7 +47,7 @@ jobs:
           python3 tools/test_release_provenance.py
       - name: Install pinned browser test runner
         run: |
-          python3 -m pip install playwright==1.51.0
+          python3 -m pip install playwright==1.63.0
           python3 -m playwright install --with-deps chromium
       - name: Derive browser E2E evidence from exact public artifact
         run: python3 tools/check_public_artifact_journeys.py
