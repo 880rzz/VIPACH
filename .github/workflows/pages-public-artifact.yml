@@ -1,41 +1,37 @@
 name: Selective public Pages artifact (V4.1)
 
-# Fail-closed allowlist build. Full source-tree Pages publish is forbidden.
-# PR: build + prove + upload preview tarball (not live Pages).
-# Deploy: workflow_dispatch with RELEASE-GATE-ACK + approved_sha matching this run,
-# machine-verified E2E evidence JSON (not a typed markdown PASS alone),
-# private manifest + regression + rights gate, github-pages env (main-only).
-
+# Explicit release only. PR and main pushes generate non-deploying preview/proof.
+# Manual deployment imports immutable proof of the exact main commit from a
+# successful push run; it never relies on a self-referential committed SHA.
 on:
   pull_request:
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       approved_sha:
-        description: 'Exact git SHA approved for public deploy'
+        description: 'Exact main commit SHA approved for public deploy'
         required: true
         type: string
       confirm_release_gate:
         description: 'Type RELEASE-GATE-ACK to allow deploy'
         required: true
         type: string
-      e2e_evidence_path:
-        description: 'Path to machine E2E evidence JSON under private-build/staging/'
+      proof_run_id:
+        description: 'Successful exact main-push proof workflow run ID'
         required: true
-        default: 'private-build/staging/e2e-cutover-evidence.json'
         type: string
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: vipach-public-artifact-${{ github.event_name }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build-and-prove:
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' || github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -48,15 +44,44 @@ jobs:
           python3 tools/check_public_regression.py
           python3 tools/test_release_gate_negatives.py
           python3 tools/test_pages_release_evidence.py
+          python3 tools/test_release_provenance.py
+      - name: Install pinned browser test runner
+        run: |
+          python3 -m pip install playwright==1.51.0
+          python3 -m playwright install --with-deps chromium
+      - name: Derive browser E2E evidence from exact public artifact
+        run: python3 tools/check_public_artifact_journeys.py
       - uses: actions/upload-artifact@v4
         with:
-          name: public-dist-preview
+          name: public-dist-preview-${{ github.sha }}-${{ github.run_attempt }}
           path: public-dist
           retention-days: 7
+          if-no-files-found: error
+      - name: Preserve exact main release proof (no deployment)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-proof-${{ github.sha }}-${{ github.run_attempt }}
+          path: private-build/staging/release-proof
+          retention-days: 7
+          if-no-files-found: error
+      - name: Preserve isolated PR proof for review only
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: preview-proof-${{ github.sha }}-${{ github.run_attempt }}
+          path: private-build/staging/release-proof
+          retention-days: 7
+          if-no-files-found: error
 
   deploy:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -65,31 +90,42 @@ jobs:
         env:
           APPROVED_SHA: ${{ inputs.approved_sha }}
           CONFIRM_RELEASE_GATE: ${{ inputs.confirm_release_gate }}
+          PROOF_RUN_ID: ${{ inputs.proof_run_id }}
         run: |
           set -euo pipefail
-          if [ "$CONFIRM_RELEASE_GATE" != "RELEASE-GATE-ACK" ]; then
-            echo "Refusing deploy: confirm_release_gate must be RELEASE-GATE-ACK"
-            exit 1
-          fi
-          if [ -z "$APPROVED_SHA" ]; then
-            echo "Refusing deploy: approved_sha required"
-            exit 1
-          fi
-          if [ "$APPROVED_SHA" != "$GITHUB_SHA" ]; then
-            echo "Refusing deploy: approved_sha ($APPROVED_SHA) != workflow sha ($GITHUB_SHA)"
-            echo "Re-run workflow_dispatch from the exact approved commit."
-            exit 1
-          fi
+          test "$CONFIRM_RELEASE_GATE" = "RELEASE-GATE-ACK"
+          test "$GITHUB_REF" = "refs/heads/main"
+          [[ "$APPROVED_SHA" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$PROOF_RUN_ID" =~ ^[1-9][0-9]*$ ]]
+          test "$APPROVED_SHA" = "$GITHUB_SHA"
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.approved_sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Rebuild, prove rights, require machine E2E evidence
+      - name: Verify proof run provenance
+        id: proof
         env:
           APPROVED_SHA: ${{ inputs.approved_sha }}
-          E2E_EVIDENCE_PATH: ${{ inputs.e2e_evidence_path }}
+          PROOF_RUN_ID: ${{ inputs.proof_run_id }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 tools/verify_release_provenance.py run "$APPROVED_SHA" "$PROOF_RUN_ID"
+      - name: Reject pre-existing proof material at checkout
+        run: test ! -e private-build/staging/release-proof
+      - name: Fetch immutable tested proof from exact main push
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ steps.proof.outputs.name }}
+          run-id: ${{ inputs.proof_run_id }}
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: private-build/staging/release-proof
+      - name: Rebuild, prove rights, bind machine E2E evidence exactly
+        env:
+          APPROVED_SHA: ${{ inputs.approved_sha }}
+          PROOF_RUN_ID: ${{ inputs.proof_run_id }}
+          PROOF_ATTEMPT: ${{ steps.proof.outputs.attempt }}
         run: |
           set -euo pipefail
           python3 tools/build_public_artifact.py
@@ -98,7 +134,8 @@ jobs:
           test -f public-dist/publish-receipt.json
           ! grep -q excludedExhibitionDigests public-dist/publish-receipt.json
           test "$(git rev-parse HEAD)" = "$APPROVED_SHA"
-          python3 tools/check_pages_release_evidence.py "$APPROVED_SHA" "$E2E_EVIDENCE_PATH"
+          python3 tools/verify_release_provenance.py imported "$APPROVED_SHA" "$PROOF_RUN_ID" "$PROOF_ATTEMPT"
+          python3 tools/check_pages_release_evidence.py "$APPROVED_SHA" private-build/staging/release-proof/e2e-cutover-evidence.json
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public-dist
