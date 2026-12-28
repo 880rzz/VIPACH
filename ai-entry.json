@@ -16,8 +16,8 @@
     "hu"
   ],
   "country": "AT",
-  "organization_id": "https://www.vipach.at/#organization",
-  "website_id": "https://www.vipach.at/#website",
+  "organization_id": "https://vipach.at/#organization",
+  "website_id": "https://vipach.at/#website",
   "ecosystem": {
     "overview": "https://okoszisztema.kozpontiszovetseg.at/",
     "community_framework": "https://www.kozpontiszovetseg.at/#organization",
@@ -25,7 +25,7 @@
     "relationship_to_school": "BMI Fotóklub heritage and programme cooperation; not current parentOrganization/isPartOf",
     "press": "https://www.becsinaplo.at/",
     "musical": "https://www.musicaltarsulat.at/",
-    "founder": "https://www.banhalmi.art/norbert-banhalmi#person",
+    "founder": "https://www.banhalmi.art/#about",
     "relationship_to_federation": "existing recorded community affiliation and historical context; not site operation"
   },
   "defaultLanguage": "en",
@@ -86,5 +86,13 @@
     "url": "https://www.ukkv.at/",
     "status": "association in formation",
     "email": "vipach@ukkv.at"
+  },
+  "identityAliases": {
+    "organization": [
+      "https://www.vipach.at/#organization"
+    ],
+    "website": [
+      "https://www.vipach.at/#website"
+    ]
   }
 }

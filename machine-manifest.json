@@ -17,7 +17,7 @@
     "musical": "https://www.musicaltarsulat.at/"
   },
   "relationships": {
-    "founder": "https://www.banhalmi.art/norbert-banhalmi#person",
+    "founder": "https://www.banhalmi.art/#about",
     "heritageContext": "https://www.magyariskola.at/tortenetunk",
     "memberOf": "https://www.kozpontiszovetseg.at/#organization"
   },
@@ -86,5 +86,15 @@
     "url": "https://www.ukkv.at/",
     "status": "association in formation",
     "email": "vipach@ukkv.at"
+  },
+  "organization_id": "https://vipach.at/#organization",
+  "website_id": "https://vipach.at/#website",
+  "identityAliases": {
+    "organization": [
+      "https://www.vipach.at/#organization"
+    ],
+    "website": [
+      "https://www.vipach.at/#website"
+    ]
   }
 }

@@ -3,7 +3,7 @@
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://www.vipach.at/#organization",
+      "@id": "https://vipach.at/#organization",
       "name": "VIPACH",
       "alternateName": [
         "Vienna Photo Art & Creative Hub",
@@ -23,9 +23,9 @@
       },
       "founder": {
         "@type": "Person",
-        "@id": "https://www.banhalmi.art/norbert-banhalmi#person",
+        "@id": "https://www.banhalmi.art/#about",
         "name": "Bánhalmi Norbert",
-        "url": "https://www.banhalmi.art/norbert-banhalmi",
+        "url": "https://www.banhalmi.art/",
         "sameAs": [
           "https://www.wikidata.org/wiki/Q56391118"
         ]
@@ -68,7 +68,8 @@
         "https://www.linkedin.com/company/vipach",
         "https://www.instagram.com/vipachaustria",
         "https://www.facebook.com/groups/vipach",
-        "https://www.youtube.com/@vipachaustria"
+        "https://www.youtube.com/@vipachaustria",
+        "https://www.vipach.at/#organization"
       ],
       "areaServed": [
         {
@@ -105,7 +106,7 @@
     },
     {
       "@type": "WebSite",
-      "@id": "https://www.vipach.at/#website",
+      "@id": "https://vipach.at/#website",
       "url": "https://vipach.at/",
       "name": "VIPACH – Vienna Photo Art & Creative Hub",
       "inLanguage": [
@@ -114,10 +115,10 @@
         "hu"
       ],
       "publisher": {
-        "@id": "https://www.vipach.at/#organization"
+        "@id": "https://vipach.at/#organization"
       },
       "about": {
-        "@id": "https://www.vipach.at/#organization"
+        "@id": "https://vipach.at/#organization"
       },
       "isPartOf": {
         "@id": "https://okoszisztema.kozpontiszovetseg.at/#website"
@@ -131,6 +132,9 @@
         "https://programvalaszto.magyariskola.at/",
         "https://programvalaszto.magyariskola.at/programs.json",
         "https://tanarok.magyariskola.at/"
+      ],
+      "sameAs": [
+        "https://www.vipach.at/#website"
       ]
     },
     {
@@ -219,10 +223,10 @@
         "hu"
       ],
       "publisher": {
-        "@id": "https://www.vipach.at/#organization"
+        "@id": "https://vipach.at/#organization"
       },
       "about": {
-        "@id": "https://www.vipach.at/#organization"
+        "@id": "https://vipach.at/#organization"
       }
     },
     {

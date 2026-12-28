@@ -59,7 +59,7 @@ assert 'Sitemap: ' + HOST + '/sitemap.xml' in (ROOT / 'robots.txt').read_text(en
 manifest = json.loads((ROOT / 'machine-manifest.json').read_text(encoding='utf-8'))
 assert manifest['canonical'] == HOST + '/' and 'isPartOf' not in manifest['relationships']
 entity = json.loads((ROOT / 'entity.jsonld').read_text(encoding='utf-8'))
-organization = next(x for x in entity['@graph'] if x.get('@id') == 'https://www.vipach.at/#organization')
+organization = next(x for x in entity['@graph'] if x.get('@id') == 'https://vipach.at/#organization')
 assert organization['url'] == HOST + '/'
 verify()
 print(f'{len(sitemap)} reciprocal canonical locale routes; {len(route_map())} exact historical aliases.')
