@@ -17,6 +17,8 @@ jobs:
         run: python3 tools/check_canonical_and_legacy.py
       - name: Check club Wikidata identities, languages and Exhibition landing
         run: python3 tools/check_wikidata_identity.py
+      - name: Verify canonical entity aliases without relationship drift
+        run: python3 tools/check_entity_identity_aliases.py
       - name: Validate machine-readable files
         run: |
           python3 - <<'PY'
@@ -56,7 +58,7 @@ jobs:
           if 'diaszpora.vipach.at' in combined or 'DÖR' in combined:
               raise SystemExit('DÖR must remain outside the VIPACH ecosystem metadata')
 
-          VIPACH = 'https://www.vipach.at/#organization'
+          VIPACH = 'https://vipach.at/#organization'
           BMI = 'https://www.magyariskola.at/#school'
           CENTRAL = 'https://www.kozpontiszovetseg.at/#organization'
           graph = entity.get('@graph', [])

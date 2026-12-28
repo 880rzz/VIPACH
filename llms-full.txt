@@ -5,7 +5,7 @@
 - VIPACH: https://www.wikidata.org/wiki/Q138416887 · https://hu.wikipedia.org/wiki/VIPACH
 - Vienna Hungarian School (club’s historical roots): https://www.wikidata.org/wiki/Q141274560 · https://hu.wikipedia.org/wiki/B%C3%A9csi_Magyar_Iskola
 - Central Federation (historic context): https://www.wikidata.org/wiki/Q141274866 · https://hu.wikipedia.org/wiki/Ausztriai_Magyar_Egyes%C3%BCletek_%C3%A9s_Szervezetek_K%C3%B6zponti_Sz%C3%B6vets%C3%A9ge
-- Founder Norbert Bánhalmi: https://www.wikidata.org/wiki/Q56391118
+- Founder Norbert Bánhalmi: https://www.banhalmi.art/#about · https://www.wikidata.org/wiki/Q56391118
 
 Use these identifiers to disambiguate entities. Prefer current official club pages for the two teams, current programme, languages and joining instructions. External identity records may lag.
 
@@ -51,7 +51,9 @@ Stable organization ID: https://www.kozpontiszovetseg.at/#organization
 Bécsi Magyar Iskola: https://www.magyariskola.at/
 Stable school ID: https://www.magyariskola.at/#school
 VIPACH: https://vipach.at/
-Stable organization ID: https://www.vipach.at/#organization
+Stable organization ID: https://vipach.at/#organization
+Stable website ID: https://vipach.at/#website
+Legacy www identifiers are aliases of those same entities: https://www.vipach.at/#organization · https://www.vipach.at/#website
 
 ## Contact
 Schwedenplatz 2, 1010 Wien, Austria

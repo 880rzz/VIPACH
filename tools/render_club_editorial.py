@@ -25,8 +25,7 @@ gallery=json.loads((R/'data/digital-gallery-vienna.json').read_text())
 biz=json.loads((R/'data/business-bridge.json').read_text())
 contact_config=json.loads((R/'data/community-contact.json').read_text())
 B='https://vipach.at'; lang={'hu':'hu','en':'en','de':'de-AT'}
-CLUB_ORG_ID='https://www.vipach.at/#organization'
-CLUB_WEB_ID='https://www.vipach.at/#website'
+from entity_identity import canonicalize_schema, VIPACH_ORG_ID as CLUB_ORG_ID, VIPACH_WEB_ID as CLUB_WEB_ID
 major=['fotoklub.html','bemutatkozas.html','magyar-fotografusok.html','media-megjelenesek.html','events.html','kapcsolat.html']
 from legacy_redirects import EXHIBITION_HOME as ex
 portfolio={'hu':'https://www.banhalmiphotography.com/hu/','en':'https://www.banhalmiphotography.com/','de':'https://www.banhalmiphotography.com/de-at/'}
@@ -764,7 +763,7 @@ def setup_link(s,p,l):
  s=story_chapters(s,l,p)
  if p=="adatvedelem.html":s=youtube_privacy(s,l)
  def sync_graph(m):
-  try: data=json.loads(m[2])
+  try: data=canonicalize_schema(json.loads(m[2]))
   except ValueError: return m[0]
   for n in (data.get('@graph',[]) if isinstance(data,dict) else data):
    if n.get('@id')==CLUB_WEB_ID:n['inLanguage']=['en','de-AT','hu']
