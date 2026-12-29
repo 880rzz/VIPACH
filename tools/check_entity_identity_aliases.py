@@ -3,7 +3,7 @@ from pathlib import Path
 import json
 from entity_identity import (
     VIPACH_ORG_ID, VIPACH_WEB_ID, LEGACY_ORG_ID, LEGACY_WEB_ID, FOUNDER_ID,
-    FOUNDER_Q, OLD_FOUNDER_ID, OLD_FOUNDER_URL, ALIASES, SCRIPT,
+    FOUNDER_Q, OLD_FOUNDER_ID, OLD_FOUNDER_URL, ALIASES, SCRIPT, CENTRAL_ID, FRAMEWORK_PROPERTIES,
     canonicalize_schema, canonicalize_jsonld_html,
 )
 
@@ -24,9 +24,13 @@ assert org['founder']['@id'] == FOUNDER_ID and FOUNDER_Q in org['founder']['same
 assert LEGACY_ORG_ID in org['sameAs'] and LEGACY_WEB_ID in web['sameAs']
 assert LEGACY_WEB_ID not in org['sameAs'] and LEGACY_ORG_ID not in web['sameAs']
 assert web['publisher']['@id'] == web['about']['@id'] == VIPACH_ORG_ID
-assert org['memberOf']['@id'] == 'https://www.kozpontiszovetseg.at/#organization'
+assert 'memberOf' not in org
+assert all(p in org['additionalProperty'] for p in FRAMEWORK_PROPERTIES)
 assert not any(k in org for k in ('parentOrganization','isPartOf'))
-assert manifest['relationships']['memberOf'] == org['memberOf']['@id']
+assert 'memberOf' not in manifest['relationships']
+assert manifest['relationships']['historicalCommunityFramework'] == CENTRAL_ID
+assert manifest['relationships']['currentFederationProgramListing'] == FRAMEWORK_PROPERTIES[1]['url']
+assert web['isPartOf']['@id'] == 'https://okoszisztema.kozpontiszovetseg.at/#website'
 
 def walk(v):
     if isinstance(v, dict):
@@ -62,6 +66,7 @@ for locale in ('','hu/','en/','de/'):
     web=next(n for n in nodes if n.get('@id')==VIPACH_WEB_ID)
     assert org['founder']['@id']==FOUNDER_ID and FOUNDER_Q in org['founder']['sameAs'],locale
     assert LEGACY_ORG_ID in org['sameAs'] and LEGACY_WEB_ID in web['sameAs'],locale
+    assert 'memberOf' not in org and all(p in org['additionalProperty'] for p in FRAMEWORK_PROPERTIES),locale
 for file in ('llms.txt','llms-full.txt'):
     s=(ROOT/file).read_text(encoding='utf-8')
     assert all(x in s for x in (VIPACH_ORG_ID,VIPACH_WEB_ID,FOUNDER_ID,FOUNDER_Q)),file

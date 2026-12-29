@@ -68,8 +68,16 @@ jobs:
               raise SystemExit('VIPACH organization node missing')
           if vip.get('isPartOf', {}).get('@id') == BMI or vip.get('parentOrganization', {}).get('@id') == BMI:
               raise SystemExit('BMI Fotóklub heritage must not become a current VIPACH school hierarchy relation')
-          if vip.get('memberOf', {}).get('@id') != CENTRAL:
-              raise SystemExit('VIPACH must preserve the explicit Központi Szövetség community-framework relationship')
+          if 'memberOf' in vip:
+              raise SystemExit('VIPACH must not imply unverified current legal membership')
+          props = {p.get('propertyID'): p for p in vip.get('additionalProperty', [])}
+          if not {'historicalCommunityFramework','currentFederationProgramListing'} <= props.keys():
+              raise SystemExit('Missing historical Federation affiliation or current programme listing')
+          if props['currentFederationProgramListing'].get('url') != 'https://www.kozpontiszovetseg.at/kapcsolat':
+              raise SystemExit('Current Federation listing source missing')
+          manifest = json.load(open(root/'machine-manifest.json', encoding='utf-8'))
+          if manifest['relationships'].get('historicalCommunityFramework') != CENTRAL or 'memberOf' in manifest['relationships']:
+              raise SystemExit('Community-framework history must remain without unverified current legal membership')
           if school and any(x.get('@id') == VIPACH for x in school.get('subOrganization', []) if isinstance(x, dict)):
               raise SystemExit('Bécsi Magyar Iskola must not declare VIPACH as a current subOrganization')
 

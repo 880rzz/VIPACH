@@ -58,8 +58,22 @@
         {
           "@type": "PropertyValue",
           "name": "Website operation",
-          "value": "Ungarischer Kunst und Kultur Verein • Wien (UKKV) (association in formation)",
+          "value": "Founding team of UKKV Wien (association in formation); not a verified registered legal operator or completed legal transfer.",
           "url": "https://www.ukkv.at/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "historicalCommunityFramework",
+          "name": "Historical Central Federation community affiliation",
+          "value": "VIPACH originated in the BMI Fotóklub and Central Federation community. Earlier public project material described a membership relationship; current legal membership is not verified.",
+          "url": "https://modell.vipach.at/en/"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "currentFederationProgramListing",
+          "name": "Current Central Federation programme listing",
+          "value": "The Central Federation currently lists VIPACH among its institutions and programmes. The listing documents a public community connection, not proof of legal membership or ownership.",
+          "url": "https://www.kozpontiszovetseg.at/kapcsolat"
         }
       ],
       "sameAs": [
@@ -99,10 +113,7 @@
           "name": "Hungarian",
           "alternateName": "hu"
         }
-      ],
-      "memberOf": {
-        "@id": "https://www.kozpontiszovetseg.at/#organization"
-      }
+      ]
     },
     {
       "@type": "WebSite",

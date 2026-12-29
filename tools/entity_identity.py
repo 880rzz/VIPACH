@@ -19,11 +19,23 @@ OLD_FOUNDER_URL = 'https://www.banhalmi.art/norbert-banhalmi'
 ID_MAP = {LEGACY_ORG_ID: VIPACH_ORG_ID, LEGACY_WEB_ID: VIPACH_WEB_ID, OLD_FOUNDER_ID: FOUNDER_ID}
 ALIASES = {'organization': [LEGACY_ORG_ID], 'website': [LEGACY_WEB_ID]}
 ALIASES_FOR_ID = {VIPACH_ORG_ID: LEGACY_ORG_ID, VIPACH_WEB_ID: LEGACY_WEB_ID}
+CENTRAL_ID = 'https://www.kozpontiszovetseg.at/#organization'
+FRAMEWORK_PROPERTIES = [
+    {'@type': 'PropertyValue', 'propertyID': 'historicalCommunityFramework',
+     'name': 'Historical Central Federation community affiliation',
+     'value': 'VIPACH originated in the BMI Fotóklub and Central Federation community. Earlier public project material described a membership relationship; current legal membership is not verified.',
+     'url': 'https://modell.vipach.at/en/'},
+    {'@type': 'PropertyValue', 'propertyID': 'currentFederationProgramListing',
+     'name': 'Current Central Federation programme listing',
+     'value': 'The Central Federation currently lists VIPACH among its institutions and programmes. The listing documents a public community connection, not proof of legal membership or ownership.',
+     'url': 'https://www.kozpontiszovetseg.at/kapcsolat'}
+]
+
 SCRIPT = re.compile(r'(<script type="application/ld\+json">)(.*?)(</script>)', re.S)
 
 
 def canonicalize_schema(value):
-    """Update only identity fields; leave each public relationship untouched."""
+    """Update identity fields and qualify the one documented historical Federation relationship; preserve all other relationships."""
     if isinstance(value, list):
         return [canonicalize_schema(x) for x in value]
     if not isinstance(value, dict):
@@ -45,6 +57,16 @@ def canonicalize_schema(value):
         if isinstance(previous, str):
             previous = [previous]
         out['sameAs'] = list(dict.fromkeys([*previous, alias]))
+    if out.get('@id') == VIPACH_ORG_ID and out.get('@type') == 'Organization':
+        membership = out.get('memberOf')
+        props = out.get('additionalProperty', [])
+        if isinstance(membership, dict) and membership.get('@id') == CENTRAL_ID:
+            out.pop('memberOf')
+            out['additionalProperty'] = [p for p in props if p.get('propertyID') not in {x['propertyID'] for x in FRAMEWORK_PROPERTIES}] + FRAMEWORK_PROPERTIES
+        if 'additionalProperty' in out:
+            for prop in out['additionalProperty']:
+                if prop.get('name') == 'Website operation':
+                    prop['value'] = 'Founding team of UKKV Wien (association in formation); not a verified registered legal operator or completed legal transfer.'
     return out
 
 

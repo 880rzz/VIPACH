@@ -19,7 +19,8 @@
   "relationships": {
     "founder": "https://www.banhalmi.art/#about",
     "heritageContext": "https://www.magyariskola.at/tortenetunk",
-    "memberOf": "https://www.kozpontiszovetseg.at/#organization"
+    "historicalCommunityFramework": "https://www.kozpontiszovetseg.at/#organization",
+    "currentFederationProgramListing": "https://www.kozpontiszovetseg.at/kapcsolat"
   },
   "languages": [
     "en",
@@ -85,7 +86,8 @@
     "name": "Ungarischer Kunst und Kultur Verein • Wien (UKKV)",
     "url": "https://www.ukkv.at/",
     "status": "association in formation",
-    "email": "vipach@ukkv.at"
+    "email": "vipach@ukkv.at",
+    "role": "Website operation by the founding team, as documented; no verified registered legal operator or completed legal/data-controller transfer is implied."
   },
   "organization_id": "https://vipach.at/#organization",
   "website_id": "https://vipach.at/#website",
