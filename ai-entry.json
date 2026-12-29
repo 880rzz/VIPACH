@@ -26,7 +26,12 @@
     "press": "https://www.becsinaplo.at/",
     "musical": "https://www.musicaltarsulat.at/",
     "founder": "https://www.banhalmi.art/#about",
-    "relationship_to_federation": "existing recorded community affiliation and historical context; not site operation"
+    "relationship_to_federation": "Historical community affiliation and current public programme listing by the Central Federation; neither establishes current legal membership, ownership or site operation.",
+    "federation_sources": [
+      "https://modell.vipach.at/en/",
+      "https://www.magyariskola.at/tortenetunk",
+      "https://www.kozpontiszovetseg.at/kapcsolat"
+    ]
   },
   "defaultLanguage": "en",
   "homepages": {
@@ -85,7 +90,8 @@
     "name": "Ungarischer Kunst und Kultur Verein • Wien (UKKV)",
     "url": "https://www.ukkv.at/",
     "status": "association in formation",
-    "email": "vipach@ukkv.at"
+    "email": "vipach@ukkv.at",
+    "role": "Website operation by the founding team, as documented; no verified registered legal operator or completed legal/data-controller transfer is implied."
   },
   "identityAliases": {
     "organization": [
